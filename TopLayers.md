@@ -58,7 +58,7 @@ $$
 E=c-3+F_p^3(4). \tag{1}
 $$
 
-We will show that opening with $p$ forks always falls short of $E$. We may extend such an opening to have exactly two unary steps. This replaces the first term by one into which it embeds, so every allowed continuation remains allowed by transitivity. No later term can have $p+2$ or more forks, since the extended opening has just $p+2$ steps on its main path.
+We will show that opening with $p$ forks always falls short of $E$. We may extend such an opening to have exactly two unary steps. This replaces the first term by one into which it embeds, so every allowed continuation remains allowed by transitivity. It suffices to bound the longest continuation of the extended opening, even if it allows more choices than the original. No later term can have $p+2$ or more forks, since the extended opening has just $p+2$ steps on its main path.
 
 ### Surviving runs
 
@@ -101,4 +101,22 @@ Strict increase gives $T+1<F_p^3(4)$, below (1). This proves optimality of the p
 
 ## Source check
 
-The only external tuple bound used in these two notes is Proposition 2.3 in [León Sánchez and Ovchinnikov, p. 5](https://arxiv.org/pdf/1508.07508#page=5). The authors' [corrigendum, p. 1](https://arxiv.org/pdf/1710.07632#page=1), addresses inequality (3.5) and Lemma 3.12. It confirms that the other statements remain valid. We use Proposition 2.3 only for an upper bound and give the attaining sequences directly.
+The only external tuple bound used in these two notes is Proposition 2.3 in [León Sánchez and Ovchinnikov, p. 3](https://arxiv.org/pdf/1508.07508#page=3). The authors' [corrigendum, p. 1](https://arxiv.org/pdf/1710.07632#page=1), addresses inequality (3.5) and Lemma 3.12. It confirms that the other statements remain valid. We use Proposition 2.3 only for an upper bound and give the attaining sequences directly.
+
+## A testable arithmetic consequence
+
+This paragraph depends on the proposed upper bound. It is separate from the unconditional Lean construction.
+
+Write $N=v_4-8$. The final layer would give $h=7+A(5,N)$. The fourth Ackermann row has $A(4,n)+3=b_{n+2}$, as proved in TreeThree.Bound.ack_four. Since $N>0$, the fifth row then gives
+
+$$
+h-4=A(5,N)+3=b_{A(5,N-1)+2}.
+$$
+
+In particular the number of trailing decimal digits shared by TREE(3) and TREE(4) would itself be a tower. The index in this expression is at least 21 because $v_4 \ge u \ge 4096$. Barstein's tower stabilization gives a predicted last twenty digits for the height itself.
+
+$$
+h \equiv b_{21}+4 \equiv 98615075353432948740 \pmod {10^{20}}.
+$$
+
+This is a prediction for the unknown height. The established last twenty digits of TREE(3) are 94460301413731794943.

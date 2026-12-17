@@ -1,0 +1,18 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Build completed successfully.
+Residual.three : FriedmanOrderBridge.TREE 3 = 4 * CombReplay.tower (Residual.turns 0 - 1) - 1
+TreeThree.diagonal_lower (r : ℕ) :
+  let k := TreeThree.Bound.atTurn (CombReplay.tower 250);
+  4 * CombReplay.tower (TreeThree.Bound.ack k k + (2 * k - 6)) - 1 ≤ FriedmanOrderBridge.TREE (r + 3)
+TreeThree.lower : 4 * CombReplay.tower (TreeThree.H - 3) - 1 ≤ FriedmanOrderBridge.TREE 3
+TreeThree.suffix (r k : ℕ) (ok : k + 4 ≤ TreeThree.H) :
+  FriedmanOrderBridge.TREE (r + 3) % 10 ^ k = (4 * CombReplay.tower (k + 1) - 1) % 10 ^ k
+'Search.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collapse.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residual.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplify.amplified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Layers.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.diagonal_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 8 axiom checks.

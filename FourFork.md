@@ -42,7 +42,7 @@ $$
 
 These functions are strictly increasing and $F_m(x)\ge2^x$ on this domain. For the last inequality, when $m>2$ the first iteration at 4 gives at least 16 and each additional iteration at least doubles the current value. Also $F_m(4)\ge b_m$, by induction from $F_2(4)=16$ and $F_{m+1}(4)=F_m(F_m(4))$.
 
-For a bad sequence in $\mathbb N^m$ under coordinatewise comparison, let the coordinate sum at step $i$ be at most $d+i$, starting with $i=0$. For $d\ge1$ the longest length is $A(m+1,d-1)-d$. For the upper bound append the nonnegative slack as one more coordinate. Degrees are then exactly $d+i$ and badness is preserved. Apply the result of Moreno Socías given in [León Sánchez and Ovchinnikov, Proposition 2.3](https://arxiv.org/pdf/1508.07508#page=5) (see also their [corrigendum](https://arxiv.org/abs/1710.07632)).
+For a bad sequence in $\mathbb N^m$ under coordinatewise comparison, let the coordinate sum at step $i$ be at most $d+i$, starting with $i=0$. For $d\ge1$ the longest length is $A(m+1,d-1)-d$. For the upper bound append the nonnegative slack as one more coordinate. Degrees are then exactly $d+i$ and badness is preserved. Apply the result of Moreno Socías given in [León Sánchez and Ovchinnikov, Proposition 2.3](https://arxiv.org/pdf/1508.07508#page=3) (see also their [corrigendum](https://arxiv.org/abs/1710.07632)).
 
 For attainability let $B_m(d)$ be the next budget of the following construction. In one dimension descend from $d$ to zero, so $B_1(d)=2d+1$. For $m>1$ and $d=0$ play just the zero vector. For $d>0$ take the construction at $(m,d-1)$ and raise the first coordinate of every term by one. Then use zero in the first coordinate and run the $(m-1)$-dimensional construction starting at the resulting budget. There is no embedding from the first block into the second, and
 
@@ -85,7 +85,7 @@ Fix $3\le r\le f-2$ and a longest play in $C_{\ge r}$ from $u$. Existence follow
 
 All later terms have fewer than $u$ forks, because the initial term of size at most $u$ embeds in any comb with $u$ forks. They also have at most $r$ runs longer than $j$. Otherwise $r+1$ such runs and a separating fork between each pair would admit $Y$.
 
-Record each run of length at most $j$ by its length plus two and each longer run by one. Pad to $u$ positions with zero. There are at most $Q=(j+3)^u$ labels. Within a label, keep the long run lengths as free coordinates and pad to dimension $r$. Coordinatewise increase implies embedding. With $D=2Q$ the initial argument in (3) at turn $j+1$ is
+Record each run of length at most $j$ by its length plus two and each longer run by one. Pad to $u$ positions with zero. There are at most $Q=(j+3)^u$ labels. Within a label, keep the long run lengths as free coordinates and pad to dimension $r$. Coordinatewise increase implies embedding. Here $k\le Q$ since there is only one class per label. With $D=2Q$ the initial argument in (3) at turn $j+1$ is
 
 $$
 X_0=32rQ(j+2)\le 32Q^3\le 2^Q\le F_r^Q(4).

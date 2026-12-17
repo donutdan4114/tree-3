@@ -1,0 +1,62 @@
+import TreeThree.Exact
+import TreeThree.Amplify
+import TreeThree.Layers
+import SharpFiveDigits
+
+namespace TreeThree
+open Bound Layers
+open CombReplay (tower)
+open FriedmanOrderBridge (TREE)
+
+/-- Entirely arithmetic. No TREE, game maximum or unbounded search occurs
+in this lower bound for the height. -/
+def H := endpoint (Amplify.bound (tower 250))
+
+theorem certificate (r : Nat) : H ≤ TREEn.w r :=
+  Layers.height r _ (Amplify.amplified r)
+
+theorem tower_mono {i j : Nat} (h : i ≤ j) : tower i ≤ tower j := by
+  induction j with
+  | zero => obtain rfl := Nat.eq_zero_of_le_zero h; exact Nat.le_refl _
+  | succ j ih =>
+    rcases Nat.eq_or_lt_of_le h with rfl|lt
+    · exact Nat.le_refl _
+    · exact Nat.le_trans (ih (by omega)) (Nat.le_of_lt (show tower j < tower (j+1) from
+        Nat.lt_two_pow_self))
+
+theorem guaranteed (r : Nat) : 4 * tower (H-3) - 1 ≤ TREE (r+3) := by
+  rw [FriedmanOrderBridge.TREE_eq_native,(TREEn.identity r).2]
+  exact Nat.sub_le_sub_right (Nat.mul_le_mul_left 4
+    (tower_mono (Nat.sub_le_sub_right (certificate r) 3))) 1
+
+theorem lower : 4 * tower (H-3) - 1 ≤ TREE 3 := guaranteed 0
+
+private theorem short_bound (r k : Nat) (large : 5 ≤ k)
+    (fund : ack k k + (2*k-3) ≤ TREEn.w r) :
+    4 * tower (ack k k + (2*k-6)) - 1 ≤ TREE (r+3) := by
+  rw [FriedmanOrderBridge.TREE_eq_native,(TREEn.identity r).2]
+  apply Nat.sub_le_sub_right
+  apply Nat.mul_le_mul_left
+  apply tower_mono
+  omega
+
+private theorem index_large (n : Nat) (big : 10 ≤ n) : 5 ≤ atTurn n := by
+  unfold atTurn; omega
+
+/-- A simpler bound for comparison. -/
+theorem diagonal_lower (r : Nat) :
+    let k := atTurn (tower 250)
+    4 * tower (ack k k + (2*k-6)) - 1 ≤ TREE (r+3) :=
+  short_bound r _ (index_large _ (Nat.le_trans (by decide : 10 ≤ 250+2)
+    (TowerResidues.grow 250))) (diagonal r).1
+
+theorem suffix (r k : Nat) (ok : k+4 ≤ H) :
+    TREE (r+3) % 10^k = (4 * tower (k+1) - 1) % 10^k := by
+  rw [FriedmanOrderBridge.TREE_eq_native,(TREEn.identity r).2]
+  exact SharpFive.digitsStable k _ (by have := certificate r; omega)
+
+#print axioms lower
+#print axioms diagonal_lower
+#print axioms suffix
+#print axioms Residual.three
+end TreeThree
