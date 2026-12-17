@@ -15,4 +15,40 @@ TreeThree.suffix (r k : ℕ) (ok : k + 4 ≤ TreeThree.H) :
 'TreeThree.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.diagonal_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 8 axiom checks.
+TreeThree.Optimum.exactComb {u : ℕ} (big : 4096 ≤ u) :
+  u + GlobalExchange.peak u CombLevels.ThreeOrMore = TreeThree.Layers.endpoint u
+TreeThree.Agreement.tree (r : ℕ) :
+  FriedmanOrderBridge.TREE (r + 3) =
+    4 * CombReplay.tower (CombReplay.tower (TreeThree.Agreement.index (TREEn.u r)) + 1) - 1
+TreeThree.Agreement.threeFour (k : ℕ) :
+  FriedmanOrderBridge.TREE 3 % 10 ^ k = FriedmanOrderBridge.TREE 4 % 10 ^ k ↔
+    k ≤ CombReplay.tower (TreeThree.Agreement.index (TREEn.u 0))
+TreeThree.Agreement.hundredHeight (r : ℕ) :
+  TREEn.w r % 10 ^ 100 =
+    4422568887190225094017989855389270912121282841628624570145528696872600159853338098615075353432948740
+'GeneralLex.macaulay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralLex.tupleEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Comb.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Comb.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Comb.heightInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Interleave.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Exchange.postpone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Optimum.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Optimum.exactComb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Optimum.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Agreement.tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Agreement.threeFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Agreement.hundredCommon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Agreement.hundredHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.stronger : 4 * CombReplay.tower (TreeThree.H₂ - 3) - 1 ≤ FriedmanOrderBridge.TREE 3
+TreeThree.improves : 4 * CombReplay.tower (TreeThree.H - 3) - 1 < 4 * CombReplay.tower (TreeThree.H₂ - 3) - 1
+'TreeThree.Bootstrap.funded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Bootstrap.floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.heightImproves' depends on axioms: [propext, Quot.sound]
+'TreeThree.improves' depends on axioms: [propext, Quot.sound]
+'TreeThree.stronger' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Front.three :
+  FriedmanOrderBridge.TREE 3 = 4 * CombReplay.tower (TreeThree.Layers.endpoint (TreeThree.Front.start 0) - 3) - 1
+'TreeThree.Front.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Front.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 29 axiom checks.

@@ -48,3 +48,8 @@ import TreeThree
 #print axioms TreeThree.heightImproves
 #print axioms TreeThree.improves
 #print axioms TreeThree.stronger
+#guard !(Patterns.outside (Patterns.realize (NativeComb.tree [true,true,true])))
+#guard Patterns.outside (Patterns.realize (CompilerMarkers.marker 3 1))
+#check TreeThree.Front.three
+#print axioms TreeThree.Front.reduction
+#print axioms TreeThree.Front.three
