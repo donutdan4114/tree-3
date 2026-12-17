@@ -1,6 +1,6 @@
 # A direct upper estimate for the comb stage
 
-This paper argument is independent of the proposed layer exchange in [FourFork.md](FourFork.md). It gives a coarser estimate, useful for checking the growth rate. It has not yet been formalized here.
+This estimate holds for every start from 9 onward. It is independent of the layer exchange in [FourFork.md](FourFork.md). The Lean proof is [Comb.interval](TreeThree/Comb.lean), using the general [sharp tuple theorem](TreeThree/Tuples.lean).
 
 Let $u\ge 9$ be the starting turn of a bad sequence of one-colour combs having at least three forks. Let $h$ be the next free turn after a longest such sequence. Let $A$ be the Ackermann–Péter function, with $A(0,n)=n+1$.
 

@@ -1,6 +1,6 @@
 # TREE(3) research
 
-**Open.** The exact value remains unevaluated. This repository contains Lean 4 proofs of lower bounds, an exact reduction to a smaller search and proposals for evaluating part of that search. See [the research log](PROGRESS.md) for verification status.
+**The exact integer is still open.** [Verified results](Results.md) explains the arithmetic evaluation of the entire comb stage, the improved lower bound, and what remains. [Progress](PROGRESS.md) tracks the Lean proofs and the separate paper arguments.
 
 ## Problem and convention
 
@@ -10,14 +10,23 @@ The [order definition](src/FriedmanOrderBridge.lean) is connected by a Lean proo
 
 ## Results
 
-- [Construction](Construction.md) gives two purely arithmetic lower bounds. The larger construction packs ordered lists of combs into the noncomb stage and then plays every initially affordable fork count in descending order. See [the main Lean statements](TreeThree.lean).
-- [Collapse](TreeThree/Collapse.lean) combines the three consecutive restricted maxima of Barstein §8 into a single maximum. For three colours, remove the opening singleton. Call the remaining colours blue and red. At turn 2 start a game allowing exactly those trees that have a blue vertex or whose uncoloured shape contains at least one of three patterns. These are a three-leaf star, a fork with two arms of length two, and a pure comb with three forks. If the restricted length is P then the tower height is P+2.
-- [Exact](TreeThree/Exact.lean) gives a total executable version of the resulting formula. The program searches only the smaller game. It would still be infeasible to run to completion. No numerical evaluation is inferred from its termination proof.
-- [CombUpper](CombUpper.md) bounds the height as a function of the earlier clock. [FourFork](FourFork.md) and [TopLayers](TopLayers.md) give a proposed matching upper bound for the comb stage. Their optimality claims are separate from the Lean lower bound.
+| Checked result | Lean source |
+| --- | --- |
+| Exact tuple length for every dimension | [GeneralLex.tupleEndpoint](TreeThree/Tuples.lean) |
+| Fixed fork count and largest initially affordable layer | [Comb.layer and Comb.top](TreeThree/Comb.lean) |
+| Exact comb endpoint for every starting turn at least 4096 | [Optimum.exactComb](TreeThree/Optimum.lean) |
+| Common decimal suffix length of TREE(3) and TREE(4) is a pure tower | [Agreement.threeFour](TreeThree/Agreement.lean) |
+| Final 100 digits of that length and the tower height | [Agreement.hundredCommon and Agreement.hundredHeight](TreeThree/Hundred.lean) |
+| Stronger arithmetic bound with strict comparison | [TreeThree.stronger and TreeThree.improves](TreeThree.lean) |
+| Reduction of the remaining input to one two-colour game and a total search | [Front.reduction and Front.three](TreeThree/Front.lean) |
 
-### Why the reduction works
+[Construction.md](Construction.md) gives the arithmetic bounds. [CombUpper.md](CombUpper.md) covers starts as low as nine. [FourFork.md](FourFork.md) and [TopLayers.md](TopLayers.md) explain the exact evaluation. [Opening.md](Opening.md) records paper arguments for further reductions.
 
-The three existing optimal blocks concatenate to a legal play in the restricted family. Conversely any restricted play can be followed by the entire reserved red endgame of combs with at most two forks. No earlier tree can enter such a comb. If the restricted play were longer than the combined three blocks, the same endgame could start later and yield a strict improvement, contradicting optimality.
+## The two searches
+
+[Collapse.height](TreeThree/Collapse.lean) and [Residual.three](TreeThree/Exact.lean) express the height directly. After removing the opening singleton, allow any tree with a blue vertex or an all-red tree containing one of three patterns. The patterns are a three-leaf star, a fork with two arms of length two, and a pure comb with three forks.
+
+[Front.three](TreeThree/Front.lean) removes the third pattern. This shorter game gives the input to the arithmetic comb calculation. A history in the shorter game can be followed by any block of red combs. A better prefix than the combined colour and noncomb stages would improve the known optimal history after adjoining the reserved combs. Both searches are infeasible to run to completion.
 
 [Alphabet](TreeThree/Alphabet.lean) enumerates meet tables up to a given size and checks embeddings by enumerating injections. [Patterns](TreeThree/Patterns.lean) recognizes the three excluded shapes. [Search](TreeThree/Search.lean) discards a choice whenever it embeds in a strictly larger affordable choice. Replacing it by that choice keeps all legal continuations. The existence proof for the maximum supplies the decreasing measure for termination and is erased when executing.
 

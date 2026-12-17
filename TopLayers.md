@@ -1,6 +1,6 @@
 # Evaluating the remaining comb game
 
-**Status.** This is a mathematical continuation of [FourFork.md](FourFork.md). It uses that note's notation, tuple bounds and exchange argument. The attainable lower bound is checked in [TreeThree/Layers.lean](TreeThree/Layers.lean). The argument for optimality has not been formally verified or independently reviewed. The result below removes the last comb maximum in that note. The two earlier maxima in [Barstein's preprint, §8](https://hexagonmath.org/pdf/2612.03285v1#page=18) remain unresolved.
+**Status.** [Optimum.exactComb](TreeThree/Optimum.lean) verifies the formula below in Lean for every starting turn at least 4096. It continues [FourFork.md](FourFork.md). The two earlier maxima in [Barstein's preprint, §8](https://hexagonmath.org/pdf/2612.03285v1#page=18) still determine the unknown input. The paper proofs give intuition. The Lean files provide the precise statements and all dependencies.
 
 ## Formula
 
@@ -71,6 +71,8 @@ For the assertions about $y$, ignore the extra leaf at fork $k$ (numbered from 0
 
 Thus the higher terms are a single class of $p$ free coordinates after discarding two forced zeros. The lower terms can be partitioned into two classes of $p$ free coordinates by retaining the case of the first listed equality whenever both apply. Within any one of the classes, coordinatewise increase gives embedding.
 
+The formalization proves the projection with the two forced zeros in [Survivor.project](TreeThree/Survivor.lean). [Merge.enter](TreeThree/Merge.lean) proves that merging two adjacent runs suffices for a tree embedding.
+
 ### Bounding the ending
 
 Consider a longest play with this opening. It must contain a later exactly-$p$-fork term since the pure $p$-fork comb could otherwise be appended. Let $j$ be the turn of the first such term and call it $x$. From turn $u+1$ to turn $j-1$ there are only higher terms. Their overhead is $c+2$, and the first budget for their $p$ free coordinates is 1. Hence
@@ -84,6 +86,8 @@ In the suffix after $x$ there is at most **one** unrestricted class of $p$-tuple
 1. In the class containing $x$, every later term must have a deficient free coordinate relative to $x$. Record the first such position and its value and delete that coordinate. This gives at most $j$ classes of $(p-1)$-tuples.
 2. Among higher terms, if $j>u+1$, the first higher term already occurred at $u+1$ and had coordinate sum at most one. Every later higher term is deficient relative to this first one in some free coordinate. This gives at most one class of $(p-1)$-tuples.
 3. If $j=u+1$, use $x$ itself to restrict the higher terms. In the repeated-position case merge at $i$. The merged value is 1, which accommodates $x_i\le1$. In the distinct-position case with $x_i=0$ merge at $l$. The zero at position $i$ accommodates $x_i$, and the merged run is $y_l+1$. In the other case $x_l=0$ and we merge at $i$, leaving zero at position $l$ and merged value $1+y_{i+1}$. In every case, after omitting the automatically satisfied position, the other $p$ entries of the merged word are exactly the $p$ free coordinates of $y$ in order, with possibly one of them increased by 1. If those free coordinates dominate the corresponding entries of $x$, the earlier $x$ embeds in $y$. Thus a free coordinate must be deficient, giving at most $j$ classes of $(p-1)$-tuples.
+
+The third argument works for every j. [OddChart.lean](TreeThree/OddChart.lean) uses that uniform version to avoid splitting by the time of the first lower term. [TwoTags.lean](TreeThree/TwoTags.lean) and [OddBudget.lean](TreeThree/OddBudget.lean) bound the resulting suffix.
 
 The refinement of [FourFork, equation (3)](FourFork.md#4-comparing-two-endings) applies with $D=2j$, $m=p$, at most one full-dimensional class, and start turn $j+1$. It gives
 
@@ -101,22 +105,22 @@ Strict increase gives $T+1<F_p^3(4)$, below (1). This proves optimality of the p
 
 ## Source check
 
-The only external tuple bound used in these two notes is Proposition 2.3 in [León Sánchez and Ovchinnikov, p. 3](https://arxiv.org/pdf/1508.07508#page=3). The authors' [corrigendum, p. 1](https://arxiv.org/pdf/1710.07632#page=1), addresses inequality (3.5) and Lemma 3.12. It confirms that the other statements remain valid. We use Proposition 2.3 only for an upper bound and give the attaining sequences directly.
+The only external tuple bound used in these two notes is Proposition 2.3 in [León Sánchez and Ovchinnikov, p. 3](https://arxiv.org/pdf/1508.07508#page=3). The authors' [corrigendum, p. 1](https://arxiv.org/pdf/1710.07632#page=1), addresses inequality (3.5) and Lemma 3.12. It confirms that the other statements remain valid. The formal proof [GeneralLex.tupleEndpoint](TreeThree/Tuples.lean) derives both directions in Lean. The cited proposition supplies mathematical context.
 
-## A testable arithmetic consequence
+## A verified arithmetic consequence
 
-This paragraph depends on the proposed upper bound. It is separate from the unconditional Lean construction.
+See [Agreement.lean](TreeThree/Agreement.lean) and [Hundred.lean](TreeThree/Hundred.lean) for the Lean proofs.
 
-Write $N=v_4-8$. The final layer would give $h=7+A(5,N)$. The fourth Ackermann row has $A(4,n)+3=b_{n+2}$, as proved in TreeThree.Bound.ack_four. Since $N>0$, the fifth row then gives
+Write $N=v_4-8$. The final layer gives $h=7+A(5,N)$. The fourth Ackermann row has $A(4,n)+3=b_{n+2}$, as proved in TreeThree.Bound.ack_four. Since $N>0$, the fifth row then gives
 
 $$
 h-4=A(5,N)+3=b_{A(5,N-1)+2}.
 $$
 
-In particular the number of trailing decimal digits shared by TREE(3) and TREE(4) would itself be a tower. The index in this expression is at least 21 because $v_4 \ge u \ge 4096$. Barstein's tower stabilization gives a predicted last twenty digits for the height itself.
+In particular the number of trailing decimal digits shared by TREE(3) and TREE(4) is itself a tower. The index in this expression is at least 21 because $v_4 \ge u \ge 4096$. Barstein's tower stabilization gives the last twenty digits for the height itself.
 
 $$
 h \equiv b_{21}+4 \equiv 98615075353432948740 \pmod {10^{20}}.
 $$
 
-This is a prediction for the unknown height. The established last twenty digits of TREE(3) are 94460301413731794943.
+The last twenty digits of the height are 98615075353432948740. The corresponding digits of TREE(3) are 94460301413731794943. The exact length of the common suffix of TREE(3) and TREE(4) is h − 4 and ends in 98615075353432948736.

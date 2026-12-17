@@ -21,22 +21,37 @@ The project uses Friedman's convention with moving roots, unordered siblings, on
 
 [Construction.md](Construction.md) gives the formulas. The short bound strictly improves the explicit height floor in [Barstein's Theorem 1.1](https://hexagonmath.org/2612.03285v1). No claim of a best known bound is made.
 
-The verification command was ./verify.sh using Lean 4.19.0. All eight smoke tests and eight axiom checks passed. The only reported axioms are propext, Classical.choice and Quot.sound. See [verification output](verification.txt). We rebuilt the dependencies needed by the new theorems. We did not audit every theorem in the author's separate full release.
+The verification command was ./verify.sh using Lean 4.19.0. All eight original smoke tests and eight original axiom checks passed. The only reported axioms are propext, Classical.choice and Quot.sound. The latest [verification output](verification.txt) supersedes that run. We rebuilt the dependencies needed by the new theorems. We did not audit every theorem in the author's separate full release.
 
-## Paper arguments and failed approaches
+## Verified checkpoint 2 · fixed fork counts and interleavings
 
-- [CombUpper.md](CombUpper.md) gives an upper bound in terms of the unknown noncomb endpoint u by padding the final run and applying the fixed-degree tuple theorem.
-- [FourFork.md](FourFork.md) and [TopLayers.md](TopLayers.md) propose an exact evaluation of the comb stage from u. A second agent reviewed both arguments. Only the lower-bound direction is checked in Lean. The prediction for the suffix of the height is conditional.
-- A proposed recolouring to replace the monochromatic two-node opening failed. Lifting a marked branching vertex in the image may change a meet. No verified result here assumes this replacement.
+For an m-dimensional sequence with starting sum budget n+1, the exact final budget is A(m+1,n). The lower construction is matched by an upper proof using compression of finite families. See [GeneralLex.tupleEndpoint](TreeThree/Tuples.lean). The proof extends the four-variable approach in the supplied Lean sources to all dimensions.
 
-## Remaining work
+[Comb.layer and Comb.top](TreeThree/Comb.lean) evaluate every fixed fork count and the largest initially possible layer. [Comb.heightInterval](TreeThree/Comb.lean) gives lower and upper estimates as functions of the earlier clock.
 
-1. Prove the matching upper bound for the comb stage. A first milestone is the sharp controlled tuple upper bound in arbitrary dimension, extending the small-dimensional development in src.
-2. Resolve the earlier monochrome noncomb and two-colour games, or find a different evaluation of the single restricted maximum. Replacing either game by another unknown maximum leaves the problem open.
-3. Compare growth with the strongest literature bounds before making any priority claim. Replay the final proof and inspect its axiom dependencies.
+[Interleave.bound](TreeThree/Interleave.lean) pays for each full-dimensional class once, even if lower-dimensional classes are interspersed. It supplies the final hypothesis of [Exchange.postpone](TreeThree/Exchange.lean) for u ≥ 4096, m ≥ 3 and 2m+4 ≤ u. This leaves the odd boundary u=2m+3.
 
-The source snapshot excludes downloaded tools, build products and dependency caches.
+## Verified checkpoint 3 · exact comb endpoint
 
-## Opening analysis
+- [Survivor.project](TreeThree/Survivor.lean) and [Merge.enter](TreeThree/Merge.lean) supply the missing comparison at the odd boundary. [OddBudget.bound](TreeThree/OddBudget.lean) proves that the competing first move cannot be optimal.
+- [Optimum.exactComb](TreeThree/Optimum.lean) proves equality for the full game of combs with at least three forks at every starting turn u ≥ 4096. There are no remaining interleaving hypotheses.
+- [Agreement.threeFour](TreeThree/Agreement.lean) identifies the exact number of matching trailing digits between TREE(3) and TREE(4) as a power tower. [Agreement.hundredCommon](TreeThree/Hundred.lean) and Agreement.hundredHeight verify the final 100 digits of that count and the height, respectively. See [Results.md](Results.md).
+- [Front.reduction](TreeThree/Front.lean) combines the two remaining stages into one game excluding red combs. Front.three eliminates both the comb and terminal games from the search. The remaining input u has not been evaluated.
 
-[Opening.md](Opening.md) gives an ordinary mathematical reduction to 16 candidate subgames beginning at turn 4. It also explains why the proposed uniform recolouring fails. The independent enumeration in check_opening.py reproduces all three incidence rows and verifies equal size counts through seven vertices. These finite tests do not certify the two replacement arguments in Lean.
+## Verified checkpoint 4 · stronger lower bound
+
+- [Cascade.sweep](TreeThree/Cascade.lean) plays lists in order of decreasing width. Cascade.full then plays all comb counts down to zero.
+- [Bootstrap.restart](TreeThree/Bootstrap.lean) places an arbitrary monochrome history after the protected two-colour opening. Applying it at turn 254 yields a larger lower bound for W. Theorem Bootstrap.floor reuses that larger budget at the next stage.
+- [TreeThree.improves and TreeThree.stronger](TreeThree.lean) prove strict improvement over checkpoint 1 and the lower bound for TREE(3). The comparison with other large lower bounds in the literature remains unsettled.
+
+The latest ./verify.sh run passed all ten small tests and 29 axiom checks. [Read the transcript](verification.txt). The checker permits only propext, Classical.choice and Quot.sound. The computational witnesses for small instances do not replace the general proofs.
+
+## Opening analysis and remaining work
+
+[Opening.md](Opening.md) describes reductions to fifteen candidate subgames beginning at turn 4. These are ordinary mathematical arguments. The enumeration in check_opening.py reproduces the three incidence rows and verifies equal size counts through seven vertices. These finite tests do not establish the general replacement arguments. A proposed uniform recolouring failed because lifting a marked branching vertex in the image may change a meet. No verified result assumes that recolouring.
+
+1. Evaluate u. One route is to work with the opening reductions for the two-pattern game in Front. Another is to resolve the two-colour and noncomb games separately.
+2. Extend the explicit lower bounds by allowing more complex data at each entry of a list and more than one type of terminal marker. Check size accounting and reflection under meet-preserving embeddings.
+3. Compare with published and unpublished bounds before claiming novelty. Replay the exact proof if an evaluation is found.
+
+The source snapshot excludes downloaded tools, dependency caches and build products.

@@ -37,7 +37,7 @@ For either choice of \(B\),
 | Turn 2 \(p\) | Turn 3 alternatives \(q\) |
 |---|---|
 | 00 | 110, 101, 1(0,0), 0(1,1) |
-| 01 | 000, 100, 110, 0(0,0), 1(0,0), 1(0,1) |
+| 01 | 000, 100, 110, 1(0,0), 1(0,1) |
 | 10 | 000, 001, 011, 0(0,0), 0(0,1), 0(1,1) |
 
 Every displayed pair is legal. Conversely, an optimum must spend the full
@@ -47,7 +47,7 @@ extends within the same class by adding a leaf. After 00 add a 1. After
 01 or 10 copy the colour of a leaf into a new child of that leaf.
 In each case the new tree still contains 0. It cannot embed in the old
 move by size, or in its suffix by transitivity. Listing chains and forks
-now gives the table plus two extra cases, both dominated as follows.
+now gives the table plus three extra cases, handled as follows.
 
 **Replace (00,011) by (01,000).** In every subsequent tree the 0-vertices
 are pairwise incomparable. Every strict descendant of a 0 is a 1-leaf,
@@ -82,8 +82,63 @@ embedding. A changed tree cannot map into an unchanged tree, since its
 into a changed target, that zero has to be a leaf. Every other vertex in
 the source is above it, so the same chain fits in the original target.
 An allowed pure 1 source cannot map into a changed target either. Its
-1-vertices induce a chain, whose shape is outside \(B\). This exhausts
-the cases and proves the formula.
+1-vertices induce a chain, whose shape is outside \(B\). This proves
+reflection for the second replacement.
+
+**Identify (01,0(0,0)) with (01,000).** In both cases each maximal
+0-component is an entire descendant subtree. In the first game it is
+a chain and in the second it is a star, including the singleton. Replace
+each component by its counterpart of the same size. This preserves and
+reflects embedding. Indeed each source component must map inside one
+target component and distinct source components go to distinct target
+components, since their cross-meets are 1. Embeddability inside each
+matched pair is exactly comparison of sizes for either shape. Keeping
+the map on all 1-vertices and rechoosing each component map independently
+preserves every meet outside the components, as the attachment branches
+are unchanged. This proves the displayed formula.
+
+## Nine branches suffice for the first colour reduction
+
+For \(W\), every tree contains a 0. Six more rows of choices can be
+eliminated. The following maps preserve size and reflect embeddings.
+
+| Replace | By | Transformation |
+|---|---|---|
+| 01, 1(0,0) | 00, 1(0,0) | Mark the topmost 0 |
+| 01, 1(0,1) | 00, 1(0,0) | Mark any 0 with no strict 0-ancestor |
+| 10, 0(0,0) | 00, 1(0,0) | Mark the deepest 0 |
+| 01, 100 | 00, 101 | Change pure 0 trees to a 0-root over 1s |
+| 10, 011 | 00, 101 | Same pure case, and exchange colours in mixed trees |
+| 10, 000 | 00, 110 | Change the root to 1 if a nonroot 0 exists |
+
+In the first three rows recolour every vertex except the marked one 1.
+The image contains exactly one 0, as required. An embedding must match
+the marks. In row one all original zeros form a single rooted subtree,
+so they are the weak descendants of the mark. In row two every 1 is
+comparable to every 0. All ones are exactly the strict ancestors of
+the mark, by avoidance of 01 and the choice of mark. In row three the
+zeros form a chain from the root, exactly the weak ancestors of the
+mark. Meet-preserving injections preserve and reflect ancestry. Thus
+in all three rows the original colours are recovered on the image.
+
+In rows four and five the transformed mixed trees have a 1-root with
+all zeros at leaves. A transformed pure tree with at least two vertices
+cannot embed in such a mixed tree, as its 0 has a descendant. A mixed
+tree cannot embed in a transformed pure tree, as its 0 has an ancestor.
+The singleton 0 embeds in every original target. Within either type,
+reflection is immediate from the uniform colouring rule.
+
+In row six the zeros are the root and some of its children. When a
+nonroot 0 exists the new root is the only strict ancestor of any 0.
+Thus an embedding between two changed trees matches the roots, and
+a changed tree cannot embed into an unchanged tree. An unchanged
+source embedding into a changed target maps its root to a nonroot 0,
+so no image hits the recoloured vertex. This proves reflection.
+
+These arguments use the presence of a 0. For example a pure 1 source
+could embed after the target gained 1-vertices. The nine-branch formula
+therefore applies to \(W\). One may still recover \(h(3)\) from \(W\)
+via Barstein's remaining two maxima in §8.
 
 ## Why the entire 00 row cannot be dropped by a uniform reflection
 
@@ -141,11 +196,11 @@ remain absent by transitivity.
 * Otherwise branch only over full-budget trees. Any smaller choice can
   be preceded by an available extension, increasing the length.
 
-These steps give an exact recursion. They do not evaluate the sixteen
+These steps give an exact recursion. They do not evaluate the fifteen
 remaining maxima. The mixed rows admit a useful representation for further
 work. After 01, pure 0 subtrees hang below a connected upper tree of 1s,
 which may be empty. After 10 the roles reverse. A further forbidden chain
-bounds how many vertices of each colour can lie on one path. A forbidden
+excludes a particular subsequence of colours on every path. A forbidden
 fork instead limits which child branches can carry its two leaf colours.
 For example, after 01 and 1(0,0), all zeros occupy at most one pure
 0-component, while the upper tree of 1s can still have arbitrary shape.

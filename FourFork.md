@@ -1,6 +1,8 @@
 # Postponing whole layers of combs
 
-**Status.** This is a mathematical argument for a further reduction of the unknown height in Geir Barstein's [*The Arithmetic Structure of Friedman's TREE Function*](https://hexagonmath.org/pdf/2612.03285v1), §§6–8. It adapts the counting and compression argument in §6.4 to arbitrary dimensions. It has not been checked in Lean or independently refereed. Barstein's Lean sources do not certify this extension. The follow-up [TopLayers.md](TopLayers.md) handles the remaining comb maximum. [TreeThree/Layers.lean](TreeThree/Layers.lean) verifies the attainable lower bound for both notes. The claim of optimality remains a paper argument.
+**Status.** [Optimum.exactComb](TreeThree/Optimum.lean) checks the resulting arithmetic formula in Lean, including the remaining cases from [TopLayers.md](TopLayers.md). This proof extends the approach in Geir Barstein's [*The Arithmetic Structure of Friedman's TREE Function*](https://hexagonmath.org/pdf/2612.03285v1), §§6–8. We have not established priority or obtained independent human review.
+
+The exposition below gives the motivation. The Lean argument uses a sum budget for each tagged tuple, which suffices for all applications. This saves a factor of the dimension when counting the first deficient coordinate. The compression in [Funding.lean](TreeThree/Funding.lean) writes the identifying integer into every long position. [Cuts.lean](TreeThree/Cuts.lean) compares both affordable layers at once, so the even upper boundary follows from the same estimate. [Exchange.lean](TreeThree/Exchange.lean) assembles these proofs.
 
 ## Result
 
