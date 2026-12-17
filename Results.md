@@ -1,6 +1,20 @@
 # TREE(3) · Verified results and the remaining problem
 
-**The exact integer is still unknown in this project.** Lean now proves a strictly stronger lower bound using nested histories. It also separates the noncomb stage by degree and proves that one common opening pair attains every stage. The exact arithmetic evaluation of the comb stage and the decimal results from the preceding checkpoint remain valid. Priority relative to other work has not been established.
+**The exact integer is still unknown in this project.** Lean verifies a strict improvement over a published lower bound, two arithmetic upper bounds, the exact comb endpoint, and a product identity. The product encodes the search and has not been evaluated at the full horizon. Originality relative to all other work is unestablished.
+
+## A comparison with a published lower bound
+
+Let $w(x)$ be the maximum length in the one-colour game allowing $x+i$ vertices on move $i$, starting at 1. Let $g^{[j]}$ mean $j$ iterations, and set $f(m)=w^{[m]}(7)$. [Goucher’s Theorem 1](https://cp4space.hatsya.com/2020/07/24/fast-growing-functions-revisited/) uses five iterations of $f$. [Goucher.comparison](TreeThree/Goucher.lean) proves
+
+$$
+\boxed{f^{[5]}(8)<f^{[\,f(f(8))+1\,]}(8)<\mathrm{TREE}(3).}
+$$
+
+[The proof](Goucher.md) first plays two-colour trees with all blue vertices at depth two. It then moves all blue vertices to depth one. Earlier trees cannot embed in the latter trees, so the same branch counts can be used again with a much larger budget. The comparison uses the weak tree function. A separate bound below uses arithmetic recurrences only.
+
+## Two upper bounds
+
+[Horizon.upper](TreeThree/Horizon.lean) proves $\mathrm{TREE}(3)\le\min(B(P_3,1),B(D,3))-1$. The [full arithmetic definitions](UpperVerified.md) do not use a tree-game maximum. The first estimate starts from the three-colour game. The second exploits the exclusion created on turn 2. [The product identity](Product.md) uses the smaller bound to give an unconditional finite expression. Its expansion still counts whole plays.
 
 ## What can now be evaluated
 

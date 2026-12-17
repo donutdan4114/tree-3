@@ -57,13 +57,22 @@ For an m-dimensional sequence with starting sum budget n+1, the exact final budg
 - [MarkerBound.highFloor](TreeThree/MarkerBound.lean) exceeds the earlier floor on u already at v. [TreeThree.improves₃ and TreeThree.stronger₃](TreeThree.lean) prove strict improvement over checkpoint 4 and the new lower bound for TREE(3).
 - [Upper.wf](TreeThree/UpperOrder.lean) and [Upper.B_upper](TreeThree/UpperBound.lean) verify termination and a conditional length theorem. The remaining hypothesis requires an encoding of every legal suffix in a smaller expression. This is not yet an unconditional Lean bound for TREE(3).
 
-The latest ./verify.sh run passed all ten small tests in Check.lean and 61 axiom checks. UpperBound.lean also contains four small computations. [Read the transcript](verification.txt). The checker permits only propext, Classical.choice and Quot.sound.
+## Verified checkpoint 7 · upper bounds and product identity
+
+- [Upper.descent](TreeThree/UpperDescent.lean) supplies the missing semantic proof for checkpoint 6. [UpperBridge](TreeThree/UpperBridge.lean) reflects the three-colour trees into this system. [UpperCollapse](TreeThree/UpperCollapse.lean) reflects the two-colour suffix from turn 3. [Horizon.upper](TreeThree/Horizon.lean) verifies the smaller of the two arithmetic bounds. The exact definitions appear in [UpperVerified.md](UpperVerified.md).
+- [Horizon.packed](TreeThree/Horizon.lean) verifies an unconditional finite product identity. [Product.md](Product.md) explains how the product counts compatible choices. Evaluating its largest occupied score remains computationally infeasible. It does not meet the exact-evaluation criterion.
+
+## Verified checkpoint 8 · improvement over a published comparison
+
+- [Goucher.comparison](TreeThree/Goucher.lean) improves the five iterations in [Goucher, Theorem 1](https://cp4space.hatsya.com/2020/07/24/fast-growing-functions-revisited/) to f(f(8))+1 iterations on the same input. See [the construction and conventions](Goucher.md). The result uses one-colour maxima, unlike the arithmetic bound in checkpoint 6. No ordering of these two project bounds has been assumed.
+- The first attempted schedule contained an early six-marker tree which could enter a later block. The verified version uses the four blocks of GoucherStart.early. Every transition decreases the long-marker count or, at equal long-marker count, decreases the total count.
+- [Verification transcript](verification.txt) records 90 successful axiom checks and a successful build with Lean 4.19.0. Check.lean includes 12 small tests, two of them for the product formula. UpperBound.lean contains four additional computations. The checker permits only propext, Classical.choice and Quot.sound.
 
 ## Open work
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.
 2. Check the proposed reductions from 18 opening pairs to 15, 9, 2 and 1 in [Opening.md](Opening.md), [WOpening.md](WOpening.md) and [WCompare.md](WCompare.md). A first version of the last transfer failed because a grouped branch could enter a deeper target branch, displacing a meet. The revised argument uses extra degree tests and separate cases. It still needs verification.
-3. Complete the semantic proof for the arithmetic upper bound. [UpperResearch.md](UpperResearch.md) describes the argument and the differences between its numerical recursion and the Lean variant.
-4. Compare with other bounds before claiming novelty. An explicit symbolic expression derived by encoding the search would also need a separate assessment against the exact-evaluation objective.
+3. Tighten the upper recursion and compare its magnitude with known upper bounds. The numerical expression in [UpperResearch.md](UpperResearch.md) differs from the verified variant.
+4. Investigate how much of the product calculation can be eliminated analytically. Compare with other work before claiming priority.
 
 The source snapshot excludes downloaded tools, dependency caches and build products.

@@ -1,6 +1,6 @@
 # TREE(3) research
 
-**The exact integer is still open.** [Verified results](Results.md) explains the arithmetic evaluation of the entire comb stage, the improved lower bound, and what remains. [Progress](PROGRESS.md) tracks the Lean proofs and the separate paper arguments.
+**The exact evaluation remains open.** [The comparison with Goucher](Goucher.md) gives the main externally benchmarked advance. [Verified results](Results.md) explains the arithmetic evaluation of the entire comb stage, the improved lower bound, and what remains. [Progress](PROGRESS.md) tracks the Lean proofs and the separate paper arguments.
 
 ## Problem and convention
 
@@ -12,6 +12,9 @@ The [order definition](src/FriedmanOrderBridge.lean) is connected by a Lean proo
 
 | Checked result | Lean source |
 | --- | --- |
+| Strict improvement over Goucher’s five iterations | [Goucher.comparison](TreeThree/Goucher.lean) |
+| Two arithmetic upper bounds | [Horizon.upper](TreeThree/Horizon.lean) |
+| Exact finite product identity, with the search encoded in the product | [Horizon.packed](TreeThree/Horizon.lean) |
 | Exact tuple length for every dimension | [GeneralLex.tupleEndpoint](TreeThree/Tuples.lean) |
 | Fixed fork count and largest initially affordable layer | [Comb.layer and Comb.top](TreeThree/Comb.lean) |
 | Exact comb endpoint for every starting turn at least 4096 | [Optimum.exactComb](TreeThree/Optimum.lean) |
@@ -23,7 +26,7 @@ The [order definition](src/FriedmanOrderBridge.lean) is connected by a Lean proo
 | A common optimum among 18 opening pairs for all clocks | [OpeningLift.witness](TreeThree/OpeningLift.lean) |
 | Reduction of the remaining input to one two-colour game and a total search | [Front.reduction and Front.three](TreeThree/Front.lean) |
 
-[Construction.md](Construction.md) and [LowerDesign.md](LowerDesign.md) give the arithmetic bounds. [Noncomb.md](Noncomb.md) explains binary exchange. [CombUpper.md](CombUpper.md) covers starts as low as nine. [FourFork.md](FourFork.md) and [TopLayers.md](TopLayers.md) explain the exact evaluation. [Opening.md](Opening.md), [WOpening.md](WOpening.md) and [WCompare.md](WCompare.md) give proposed further reductions. The single-opening conclusion remains unverified. [Degree.md](Degree.md) proposes a refinement for larger degrees. [UpperResearch.md](UpperResearch.md) gives a separate upper-bound argument. The verified path order and arithmetic recursion in [UpperBound.lean](TreeThree/UpperBound.lean) require an additional semantic proof to yield a bound on the game.
+[Construction.md](Construction.md) and [LowerDesign.md](LowerDesign.md) give the arithmetic bounds. [Noncomb.md](Noncomb.md) explains binary exchange. [CombUpper.md](CombUpper.md) covers starts as low as nine. [FourFork.md](FourFork.md) and [TopLayers.md](TopLayers.md) explain the exact evaluation. [Opening.md](Opening.md), [WOpening.md](WOpening.md) and [WCompare.md](WCompare.md) give proposed further reductions. The single-opening conclusion remains unverified. [Degree.md](Degree.md) proposes a refinement for larger degrees. [UpperResearch.md](UpperResearch.md) gives a separate upper-bound argument. See [UpperVerified.md](UpperVerified.md) for the verified variant and [Product.md](Product.md) for its application to the product identity.
 
 ## The two searches
 
@@ -45,7 +48,7 @@ For a fresh checkout use the pinned toolchain via elan. To fetch the relevant Ma
 
     . ./env.sh
     lake build Cache.Main
-    lake env lean --run .lake/packages/mathlib/Cache/Main.lean get Mathlib.Combinatorics.SetFamily.KruskalKatona Mathlib.Data.Finset.Sort Mathlib.Data.Fintype.Card Mathlib.Data.Nat.Prime.Defs
+    lake env lean --run .lake/packages/mathlib/Cache/Main.lean get Mathlib.Combinatorics.SetFamily.KruskalKatona Mathlib.Data.Finset.Sort Mathlib.Data.Fintype.Card Mathlib.Data.Nat.Prime.Defs Mathlib.Algebra.BigOperators.Group.List.Basic
     ./verify.sh
 
 ## Sources and attribution
@@ -56,4 +59,4 @@ The files in TreeThree/ and the repository root extend the imported proof. The L
 
 - [Friedman, Finite forms of Kruskal's theorem](https://fomarchive.ugent.be/2006-March/010279.html) gives the labelled game.
 - [León Sánchez and Ovchinnikov, Proposition 2.3](https://arxiv.org/pdf/1508.07508#page=3) gives the tuple bound used in the paper arguments. See the [corrigendum](https://arxiv.org/pdf/1710.07632#page=1).
-- [Googology's index of Goucher's iterated weak-tree lower bound](https://googology.org/papers/goucher/) provides context on other lower-bound methods. The comparison in this repository is specifically with the explicit tower-height floor in Barstein's preprint.
+- [Googology's index of Goucher's iterated weak-tree lower bound](https://googology.org/papers/goucher/) provides context on other lower-bound methods. See [Goucher, Theorem 1](https://cp4space.hatsya.com/2020/07/24/fast-growing-functions-revisited/) and [Giroux, Definitions 3–4](https://arxiv.org/pdf/2601.19658#page=2) for the benchmark and indexing convention.
