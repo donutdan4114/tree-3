@@ -99,3 +99,41 @@ import TreeThree
 #print axioms TreeThree.Upper.R_lt
 #print axioms TreeThree.Upper.B_step
 #print axioms TreeThree.Upper.B_upper
+
+#check TreeThree.Upper.descent
+#check TreeThree.Horizon.upper
+#check TreeThree.Horizon.packed
+#print axioms TreeThree.Upper.Covers.bag
+#print axioms TreeThree.Upper.Covers.tree
+#print axioms TreeThree.Upper.treeChoice
+#print axioms TreeThree.Upper.descent
+#print axioms TreeThree.Upper.encoded
+#print axioms TreeThree.Upper.upperOf
+#print axioms TreeThree.Horizon.native
+#print axioms TreeThree.Horizon.upper
+#print axioms TreeThree.DigitProduct.extract
+#print axioms TreeThree.DigitSlack.correct
+#print axioms TreeThree.TurnChoices.lower
+#print axioms TreeThree.TurnChoices.upper
+#print axioms TreeThree.Conflicts.exact
+#print axioms TreeThree.Packed.feasible
+#print axioms TreeThree.Packed.formula
+#print axioms TreeThree.Horizon.packed
+
+#guard TreeThree.Packed.value 0 == 0
+#guard TreeThree.Packed.value 1 == 1
+#check TreeThree.Horizon.reduced
+#print axioms TreeThree.Upper.twoBridge
+#print axioms TreeThree.Horizon.reduced
+#check TreeThree.Goucher.comparison
+#print axioms TreeThree.GoucherPre.initial
+#print axioms TreeThree.GoucherPre.avoidBody
+#print axioms TreeThree.GoucherPre.avoidCrown
+#print axioms TreeThree.GoucherReflect.bodyOrder
+#print axioms TreeThree.GoucherReflect.crownOrder
+#print axioms TreeThree.GoucherReflect.separated
+#print axioms TreeThree.GoucherRuns.outer
+#print axioms TreeThree.GoucherStart.build
+#print axioms TreeThree.Goucher.strict
+#print axioms TreeThree.Goucher.colour
+#print axioms TreeThree.Goucher.comparison

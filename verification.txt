@@ -109,4 +109,44 @@ TreeThree.Upper.B_upper (play : TreeThree.Upper.Code → ℕ → ℕ → Prop)
 'TreeThree.Upper.R_lt' depends on axioms: [propext, Quot.sound]
 'TreeThree.Upper.B_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.Upper.B_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 61 axiom checks.
+TreeThree.Upper.descent {p : TreeThree.Upper.Code} {x : TreeThree.Upper.Raw} {n : ℕ} (valid : TreeThree.Upper.Valid p x)
+  (cheap : TreeThree.Upper.cost x ≤ n) : ∃ q ∈ TreeThree.Upper.R p n, TreeThree.Upper.Covers p q x
+TreeThree.Horizon.upper : FriedmanOrderBridge.TREE 3 ≤ TreeThree.Horizon.limit
+TreeThree.Horizon.packed : FriedmanOrderBridge.TREE 3 = TreeThree.Packed.value TreeThree.Horizon.limit
+'TreeThree.Upper.Covers.bag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Upper.Covers.tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Upper.treeChoice' depends on axioms: [propext, Quot.sound]
+'TreeThree.Upper.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Upper.encoded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Upper.upperOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Horizon.native' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Horizon.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.DigitProduct.extract' depends on axioms: [propext, Quot.sound]
+'TreeThree.DigitSlack.correct' depends on axioms: [propext, Quot.sound]
+'TreeThree.TurnChoices.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TurnChoices.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Conflicts.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Packed.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Packed.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Horizon.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Horizon.reduced : StandardTree.TREE 3 + 1 ≤ TreeThree.Upper.B TreeThree.Upper.D 3
+'TreeThree.Upper.twoBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Horizon.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Goucher.comparison :
+  TreeThree.MarkerGrowth.iterate TreeThree.GoucherRuns.f 5 8 <
+      TreeThree.MarkerGrowth.iterate TreeThree.GoucherRuns.f (TreeThree.GoucherRuns.f (TreeThree.GoucherRuns.f 8) + 1)
+        8 ∧
+    TreeThree.MarkerGrowth.iterate TreeThree.GoucherRuns.f (TreeThree.GoucherRuns.f (TreeThree.GoucherRuns.f 8) + 1) 8 <
+      FriedmanOrderBridge.TREE 3
+'TreeThree.GoucherPre.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GoucherPre.avoidBody' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GoucherPre.avoidCrown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GoucherReflect.bodyOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GoucherReflect.crownOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GoucherReflect.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GoucherRuns.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GoucherStart.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Goucher.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Goucher.colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Goucher.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 90 axiom checks.

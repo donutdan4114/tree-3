@@ -1,6 +1,7 @@
+import TreeThree.Goucher
 import TreeThree.OpeningLift
 import TreeThree.MarkerBound
-import TreeThree.UpperBound
+import TreeThree.Horizon
 import TreeThree.Front
 import TreeThree.Bootstrap
 import TreeThree.Strict
