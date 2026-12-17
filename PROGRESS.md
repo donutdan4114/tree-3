@@ -44,14 +44,26 @@ For an m-dimensional sequence with starting sum budget n+1, the exact final budg
 - [Bootstrap.restart](TreeThree/Bootstrap.lean) places an arbitrary monochrome history after the protected two-colour opening. Applying it at turn 254 yields a larger lower bound for W. Theorem Bootstrap.floor reuses that larger budget at the next stage.
 - [TreeThree.improves and TreeThree.stronger](TreeThree.lean) prove strict improvement over checkpoint 1 and the lower bound for TREE(3). The comparison with other large lower bounds in the literature remains unsettled.
 
-The latest ./verify.sh run passed all ten small tests and 29 axiom checks. [Read the transcript](verification.txt). The checker permits only propext, Classical.choice and Quot.sound. The computational witnesses for small instances do not replace the general proofs.
+## Verified checkpoint 5 · opening pairs and binary exchange
 
-## Opening analysis and remaining work
+- [Pairs.cover](TreeThree/Pairs.lean) and [Opening.optimal](TreeThree/Opening.lean) replace every legal opening on turns 2 and 3 by one of 18 pairs without losing the suffix. The small finite tests here run in the Lean kernel.
+- [BinarySplit.exchange](TreeThree/BinarySplit.lean) proves that nonbinary terms can precede all binary noncombs in an optimum from any turn at least 2^999. The proof uses the three families and replay argument described in [Noncomb.md](Noncomb.md).
+- [OpeningLift.reduction](TreeThree/OpeningLift.lean) gives the new intermediate endpoint v by a single forbidden red pattern. OpeningLift.joint proves that an optimal pair for W also attains v, u, h and TREE(3). It is sufficient to resolve the choice of opening for W.
 
-[Opening.md](Opening.md) describes reductions to fifteen candidate subgames beginning at turn 4. These are ordinary mathematical arguments. The enumeration in check_opening.py reproduces the three incidence rows and verifies equal size counts through seven vertices. These finite tests do not establish the general replacement arguments. A proposed uniform recolouring failed because lifting a marked branching vertex in the image may change a meet. No verified result assumes that recolouring.
+## Verified checkpoint 6 · repeated markers
 
-1. Evaluate u. One route is to work with the opening reductions for the two-pattern game in Front. Another is to resolve the two-colour and noncomb games separately.
-2. Extend the explicit lower bounds by allowing more complex data at each entry of a list and more than one type of terminal marker. Check size accounting and reflection under meet-preserving embeddings.
-3. Compare with published and unpublished bounds before claiming novelty. Replay the exact proof if an evaluation is found.
+- [Marker.reflect](TreeThree/Marker.lean) and [MarkerProduct.product](TreeThree/MarkerProduct.lean) show how a four-child marker forces the two pieces of a tree to compare separately.
+- [MarkerGrowth.dominates](TreeThree/MarkerGrowth.lean) gives a growth estimate for each depth. [MarkerLift.history](TreeThree/MarkerLift.lean) and MarkerLift.marked realize the iteration using an earlier history as the whole supply of markers. See [LowerDesign.md](LowerDesign.md) for the arithmetic recurrence.
+- [MarkerBound.highFloor](TreeThree/MarkerBound.lean) exceeds the earlier floor on u already at v. [TreeThree.improves₃ and TreeThree.stronger₃](TreeThree.lean) prove strict improvement over checkpoint 4 and the new lower bound for TREE(3).
+- [Upper.wf](TreeThree/UpperOrder.lean) and [Upper.B_upper](TreeThree/UpperBound.lean) verify termination and a conditional length theorem. The remaining hypothesis requires an encoding of every legal suffix in a smaller expression. This is not yet an unconditional Lean bound for TREE(3).
+
+The latest ./verify.sh run passed all ten small tests in Check.lean and 61 axiom checks. UpperBound.lean also contains four small computations. [Read the transcript](verification.txt). The checker permits only propext, Classical.choice and Quot.sound.
+
+## Open work
+
+1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.
+2. Check the proposed reductions from 18 opening pairs to 15, 9, 2 and 1 in [Opening.md](Opening.md), [WOpening.md](WOpening.md) and [WCompare.md](WCompare.md). A first version of the last transfer failed because a grouped branch could enter a deeper target branch, displacing a meet. The revised argument uses extra degree tests and separate cases. It still needs verification.
+3. Complete the semantic proof for the arithmetic upper bound. [UpperResearch.md](UpperResearch.md) describes the argument and the differences between its numerical recursion and the Lean variant.
+4. Compare with other bounds before claiming novelty. An explicit symbolic expression derived by encoding the search would also need a separate assessment against the exact-evaluation objective.
 
 The source snapshot excludes downloaded tools, dependency caches and build products.

@@ -1,6 +1,6 @@
 # TREE(3) · Verified results and the remaining problem
 
-**The exact integer is still unknown in this project.** The main result of this checkpoint eliminates one optimization from the arithmetic formula for TREE(3). The proof also gives a stronger lower bound and an exact structural fact about the decimal digits. All three are checked in Lean. Priority relative to other work has not been established.
+**The exact integer is still unknown in this project.** Lean now proves a strictly stronger lower bound using nested histories. It also separates the noncomb stage by degree and proves that one common opening pair attains every stage. The exact arithmetic evaluation of the comb stage and the decimal results from the preceding checkpoint remain valid. Priority relative to other work has not been established.
 
 ## What can now be evaluated
 
@@ -47,13 +47,47 @@ The height $h$ ends in the same block with the last four digits changed to 8740.
 
 ## Lower bound
 
-The new construction first uses 253 moves in the two-colour game to reserve a second copy of a one-colour construction. In each copy, successively shorter lists of combs with a three-leaf star at the end increase the available turn. Then the construction plays the affordable fork counts in descending order. The [full arithmetic definitions](Construction.md) give two integers $H,H_2$ that use no maximization over trees. Lean verifies
+The earlier construction first uses 253 moves in the two-colour game to reserve a second copy of a one-colour construction. In each copy, successively shorter lists of combs with a three-leaf star at the end increase the available turn. Then the construction plays the affordable fork counts in descending order. The [full arithmetic definitions](Construction.md) give two integers $H,H_2$ that use no maximization over trees. Lean verifies
 
 $$
 4b_{H-3}-1 < 4b_{H_2-3}-1 \le \mathrm{TREE}(3).
 $$
 
 The strict comparison is with this project's earlier bound. The theorem names are TreeThree.improves and TreeThree.stronger.
+
+### The stronger bound
+
+**Theorem.** With $H_3$ given by the [marker recursion](LowerDesign.md), Lean now proves
+
+$$
+4b_{H_2-3}-1 < 4b_{H_3-3}-1 \le \mathrm{TREE}(3).
+$$
+
+The declarations are TreeThree.improves₃ and TreeThree.stronger₃. Every ingredient in $H_3$ is given by arithmetic recursion with explicit starting values. The inequality already improves the previous estimate before the first binary move of the one-colour stage.
+
+The key idea is to turn an entire legal history into markers. Give a tree a new root with three extra leaf children. This four-child root cannot match a binary join, so an embedding of the marker into a binary pair must land entirely in one branch. The marker forces a pair of payloads to compare separately. A previous history of length $d$ can supply $d$ different markers in order.
+
+To see the scale, let $G_0(x)=A(\lfloor x/3\rfloor,\lfloor x/3\rfloor)$ and let $G_{d+1}(x)$ iterate $G_d$ exactly $x$ times starting at $x$. Write $S$ for the earlier arithmetic floor on $W$. Begin with $n_0=254$, $d_0=S-255$. The construction produces histories of lengths $d_i$ at turns $n_i$ satisfying
+
+$$
+n_{i+1}=6(n_i+6),\qquad d_{i+1}>G_{d_i}(n_{i+1}).
+$$
+
+[MarkerLift.growth](TreeThree/MarkerLift.lean) proves this for every $i$. After $R=\lfloor(b_{249}-12)/3\rfloor$ rounds, a final application at turn $S$ gives more than $G_{d_R}(S)$ moves. One can then play the earlier construction with its original budget or restart it with the larger budget. [MarkerBound.highFloor](TreeThree/MarkerBound.lean) verifies the stronger of these two estimates.
+
+## What remains before the comb stage
+
+Let $P(t,F)$ count the maximum number of moves from turn $t$ restricted to a family $F$. Write $A$ for one-colour trees with a vertex having at least three children and $B$ for binary trees that are not combs. In a tree from $B$, some vertex has two children that are both nonleaves.
+
+[BinarySplit.exchange](TreeThree/BinarySplit.lean) proves that for every $s\ge 2^{999}$ a longest noncomb play can place **every nonbinary term first**. In particular
+
+$$
+v=W+P(W,A),\qquad u=v+P(v,B).
+$$
+
+The proof bounds the branching structure of any later nonbinary term at the first binary turn. If one is too large to move up, pruning it and replaying the suffix in binary codes gives a strictly longer history. See [the exchange argument](Noncomb.md). Both maxima still require evaluation.
+
+There are [18 certified pairs](TreeThree/Pairs.lean) to consider for turns 2 and 3. [OpeningLift.joint](TreeThree/OpeningLift.lean) proves that **every** such pair attaining $W$ can also attain $v,u,h$ and the full length TREE(3). This lets a proof about the first colour game select an opening for all subsequent calculations. The paper arguments narrowing the 18 choices further remain outside the verified results.
 
 ## The remaining input
 

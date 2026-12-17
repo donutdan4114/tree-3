@@ -1,8 +1,13 @@
 # Opening reductions for the height game
 
-These are paper proofs. The starting identity for the height is checked in
-[Collapse.lean](TreeThree/Collapse.lean). The additional reductions below
-have not been formalized here.
+[Opening.lean](TreeThree/Opening.lean) verifies the reduction to 18 pairs
+for \(W\) and \(u\), including all under-budget moves in the proof of
+coverage. [OpeningLift.lean](TreeThree/OpeningLift.lean) proves that any
+of these pairs maximizing \(W\) also attains the endpoints \(v,u,h\)
+and the full TREE(3) length. Thus opening comparisons for \(W\) suffice
+to select an optimal opening in all these problems. The reductions to
+15 and 9 pairs below are paper arguments. [WOpening.md](WOpening.md)
+proposes a further reduction to two pairs.
 
 Write \(S\preceq T\) for an injection preserving labels and binary meets.
 The root may move. A play from turn \(t\) uses at most \(t+j\) vertices at
@@ -14,21 +19,23 @@ and [Barstein, §§2 and 8](https://hexagonmath.org/pdf/2612.03285v1).
 
 After the singleton on turn 1, name the remaining colours 0 and 1. Let
 \(D\) consist of all trees containing 0, together with pure 1 trees whose
-uncoloured shapes belong to \(B\). The same proof handles both games.
+uncoloured shapes belong to \(B\). The same proof handles the following games.
 
 | Choice of \(B\) | Endpoint \(2+P_2(D)\) |
 |---|---|
 | Empty | First colour reduction \(W\), given by MultiOrder.W 0 |
+| Trees with a vertex having at least three children | Start of binary noncombs \(v\), given by BinarySplit.v 0 |
+| Noncombs | Start of combs \(u\), given by TREEn.u 0 |
 | Complement of combs with at most two forks | Height \(h(3)\), given by TREEn.w 0 |
 
-Both choices are upward closed under embedding and contain no shape
+All four choices are upward closed under embedding and contain no shape
 on at most three vertices. In particular the corresponding \(D\) is
 upward closed. Write \(D[p,q]\) for its members avoiding both patterns,
 use strings for chains from root to leaf, and use \(a(b,c)\) for a fork.
 
 ## The reduced formula
 
-For either choice of \(B\),
+For each choice of \(B\),
 
 \[
   2+P_2(D)=4+\max_{(p,q)\text{ in the table}} P_4(D[p,q]).
@@ -39,6 +46,9 @@ For either choice of \(B\),
 | 00 | 110, 101, 1(0,0), 0(1,1) |
 | 01 | 000, 100, 110, 1(0,0), 1(0,1) |
 | 10 | 000, 001, 011, 0(0,0), 0(0,1), 0(1,1) |
+
+The 18 pairs certified in [Pairs.lean](TreeThree/Pairs.lean) are these
+15 plus \((00,011)\), \((00,1(0,1))\) and \((01,0(0,0))\).
 
 Every displayed pair is legal. Conversely, an optimum must spend the full
 budget at turns 2 and 3. A smaller opening can be extended by one vertex
@@ -137,8 +147,9 @@ so no image hits the recoloured vertex. This proves reflection.
 
 These arguments use the presence of a 0. For example a pure 1 source
 could embed after the target gained 1-vertices. The nine-branch formula
-therefore applies to \(W\). One may still recover \(h(3)\) from \(W\)
-via Barstein's remaining two maxima in §8.
+therefore applies to \(W\). The joint opening theorem extends the conclusion about
+the choice of an optimizer to the other games without applying any of
+these recolourings to pure 1 trees.
 
 ## Why the entire 00 row cannot be dropped by a uniform reflection
 

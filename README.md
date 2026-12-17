@@ -18,9 +18,12 @@ The [order definition](src/FriedmanOrderBridge.lean) is connected by a Lean proo
 | Common decimal suffix length of TREE(3) and TREE(4) is a pure tower | [Agreement.threeFour](TreeThree/Agreement.lean) |
 | Final 100 digits of that length and the tower height | [Agreement.hundredCommon and Agreement.hundredHeight](TreeThree/Hundred.lean) |
 | Stronger arithmetic bound with strict comparison | [TreeThree.stronger and TreeThree.improves](TreeThree.lean) |
+| Repeated use of a history as marker data and strict improvement over the previous bound | [MarkerLift.growth](TreeThree/MarkerLift.lean), [TreeThree.stronger₃ and TreeThree.improves₃](TreeThree.lean) |
+| Optimal separation of nonbinary and binary trees | [BinarySplit.exchange](TreeThree/BinarySplit.lean) |
+| A common optimum among 18 opening pairs for all clocks | [OpeningLift.witness](TreeThree/OpeningLift.lean) |
 | Reduction of the remaining input to one two-colour game and a total search | [Front.reduction and Front.three](TreeThree/Front.lean) |
 
-[Construction.md](Construction.md) gives the arithmetic bounds. [CombUpper.md](CombUpper.md) covers starts as low as nine. [FourFork.md](FourFork.md) and [TopLayers.md](TopLayers.md) explain the exact evaluation. [Opening.md](Opening.md) records paper arguments for further reductions.
+[Construction.md](Construction.md) and [LowerDesign.md](LowerDesign.md) give the arithmetic bounds. [Noncomb.md](Noncomb.md) explains binary exchange. [CombUpper.md](CombUpper.md) covers starts as low as nine. [FourFork.md](FourFork.md) and [TopLayers.md](TopLayers.md) explain the exact evaluation. [Opening.md](Opening.md), [WOpening.md](WOpening.md) and [WCompare.md](WCompare.md) give proposed further reductions. The single-opening conclusion remains unverified. [Degree.md](Degree.md) proposes a refinement for larger degrees. [UpperResearch.md](UpperResearch.md) gives a separate upper-bound argument. The verified path order and arithmetic recursion in [UpperBound.lean](TreeThree/UpperBound.lean) require an additional semantic proof to yield a bound on the game.
 
 ## The two searches
 
