@@ -1,0 +1,17 @@
+name = "UppercaseTree"
+version = "1.0.0"
+defaultTargets = ["TreeResults"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+
+[[lean_lib]]
+name = "TreeResults"
+srcDir = "src"
+roots = ["TreeResults"]
+globs = ["AddressRealization", "AdjacentShift", "AllTreeArithmetic", "BarCoordinates", "BarShadow", "BarShifting", "BinaryBudget", "BinaryClassification", "BinaryCompiler", "BinaryFunding", "BinaryNative", "BinarySpine", "BinaryTags", "ChartBranches", "ChartCore", "ColourOpening", "ColourOrder", "ColourReserve", "ColourWarmup", "CombBudget", "CombChart", "CombCompress", "CombEarly", "CombExchange", "CombFrontier", "CombLate", "CombLevels", "CombReplay", "CombReserve", "CompilerCore", "CompilerMarkers", "Consequences", "ControlledTriple", "CoordinateCompression", "Corollaries", "DecimalReduction", "DecimalSuffix", "DeleteIndex", "DoubleMarks", "DoubleMarksParameters", "DoubleMarksWitness", "DynamicLex", "Exchange", "FamilyArity", "FamilyAssignments", "FamilyBudget", "FamilyCalibration", "FamilyClassify", "FamilyCode", "FamilyCover", "FamilyMissingColour", "FamilyNative", "FamilyReflection", "FinalCover", "FinalExchange", "FinalLines", "FinalReserve", "FiniteAbsorption", "FiniteCalibration", "FiniteCut", "FiniteFunding", "FiniteInspection", "FinitePrimality", "FiniteStatement", "FiniteTerminal", "FiniteUncovered", "FiniteUncoveredNative", "FiniteWarmup", "FourLex", "FourShadow", "FramePrune", "FramePruneMixed", "FramePruneNative", "FriedmanOrderBridge", "Funding", "FundingOpening", "FundingPaths", "FundingShapes", "FundingTail", "GlobalColour", "GlobalComb", "GlobalDimension", "GlobalExchange", "Graft", "GreedyClock", "Higman", "JointReview", "Kruskal", "LexDegree", "MarkedAnnotation", "MarkedComparison", "MarkedConflict", "MarkedFrame", "MarkedLocations", "MarkedPicking", "MarkedPruning", "MarkedReflection", "MarkedSelection", "MarkedShape", "MarkedSpines", "MarkedWeights", "MarkerRank", "MinimalBad", "MonomialShadow", "MultiAssign", "MultiBudget", "MultiClassify", "MultiCode", "MultiGlobal", "MultiNative", "MultiOrder", "MultiReflection", "MultiWarmup", "NativeAddresses", "NativeBranches", "NativeChartBounds", "NativeChartExtraction", "NativeChartLabels", "NativeChartOrder", "NativeChartTheorem", "NativeCharts", "NativeChildren", "NativeComb", "NativeEndgame", "NativeGraft", "NativeKruskal", "NativeMatching", "NativeSheets", "OneFork", "OpeningEquivalence", "OrderDecimal", "OrdinaryQuadrant", "OuterAbsorption", "OuterCharts", "OuterHistory", "OuterReserve", "OuterReserveBudget", "OuterReserveIdeal", "OuterReserveObstruction", "OuterReserveSaturation", "PairAssignments", "PairBudget", "PairClassify", "PairCode", "PairContainers", "PairNative", "PairReflection", "PairTags", "ReviewClaude", "ReviewCodex", "SharpFive", "SharpFiveAll", "SharpFiveDigits", "SharpFiveHundred", "SharpFiveTree", "SheetBudget", "SmallTreeCalibration", "SortedFans", "SortedSupply", "StableCompression", "StandardMaximum", "TREEn", "TREEnDigits", "TerminalAssembly", "TowerResidues", "TreeOrder", "TreeResults", "UnrestrictedDecimal", "proofs.Basic"]
+
+[[lean_lib]]
+name = "TreeThree"
