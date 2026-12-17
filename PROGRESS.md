@@ -68,6 +68,21 @@ For an m-dimensional sequence with starting sum budget n+1, the exact final budg
 - The first attempted schedule contained an early six-marker tree which could enter a later block. The verified version uses the four blocks of GoucherStart.early. Every transition decreases the long-marker count or, at equal long-marker count, decreases the total count.
 - [Verification transcript](verification.txt) records 90 successful axiom checks and a successful build with Lean 4.19.0. Check.lean includes 12 small tests, two of them for the product formula. UpperBound.lean contains four additional computations. The checker permits only propext, Classical.choice and Quot.sound.
 
+## Checkpoint 9 · paused at user request
+
+TREE(3) remains unevaluated. The full verification transcript covers checkpoint 8. The following additional modules built successfully in separate Lean runs. To check these targets independently, run `lake build TreeThree.Transition TreeThree.SortedPairs` in the project environment.
+
+- [Profile.schedule](TreeThree/Profile.lean) gives a necessary and sufficient counting criterion for scheduling a fixed collection. [Profile.insert](TreeThree/Insertion.lean) tests whether a new object can be included after rearranging the old ones.
+- [ProfileTrees.reduction](TreeThree/ProfileTrees.lean) reduces convex tree games to families closed under taking allowed embedded trees. The test uses adjacent sizes. [ProfileTrees.transition](TreeThree/Transition.lean) shows that either all eligible extensions are present or one newly available witness determines all omissions.
+- [Sorted](TreeThree/Sorted.lean) and [SortedPairs](TreeThree/SortedPairs.lean) give exact endpoints for sorted pairs, both with and without a row restriction.
+
+### Drafts and leads for resumption
+
+- [ProfileResearch.md](ProfileResearch.md) explores further consequences and obstructions. [BranchSplit.md](BranchSplit.md) gives a proposed counterexample to an exchange with a fixed prefix. The unrestricted exchange remains open.
+- [SortedPair.md](SortedPair.md) and [SortedPairGap.md](SortedPairGap.md) describe two arguments for the game on a stem and two sorted arms. The triple case awaits review and formalization. The result would concern a restricted game.
+- For the binary stage, investigate whether an optimum must first intersect the class of ladders with at most one fork per side subtree before entering the single-fork stage. For the lower bound, investigate several green branches bearing blue markers at the same depth as a way to repeat the two-level construction. Both are ideas only.
+- Add the new modules to the aggregate audit on resumption. No claim of priority has been established.
+
 ## Open work
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.
