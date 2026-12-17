@@ -36,3 +36,7 @@ The verification command was ./verify.sh using Lean 4.19.0. All eight smoke test
 3. Compare growth with the strongest literature bounds before making any priority claim. Replay the final proof and inspect its axiom dependencies.
 
 The source snapshot excludes downloaded tools, build products and dependency caches.
+
+## Opening analysis
+
+[Opening.md](Opening.md) gives an ordinary mathematical reduction to 16 candidate subgames beginning at turn 4. It also explains why the proposed uniform recolouring fails. The independent enumeration in check_opening.py reproduces all three incidence rows and verifies equal size counts through seven vertices. These finite tests do not certify the two replacement arguments in Lean.
