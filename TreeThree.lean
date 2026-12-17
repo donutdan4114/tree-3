@@ -1,3 +1,6 @@
+import TreeThree.Bootstrap
+import TreeThree.Strict
+import TreeThree.Hundred
 import TreeThree.Exact
 import TreeThree.Amplify
 import TreeThree.Layers
@@ -59,4 +62,38 @@ theorem suffix (r k : Nat) (ok : k+4 ≤ H) :
 #print axioms diagonal_lower
 #print axioms suffix
 #print axioms Residual.three
+end TreeThree
+
+namespace TreeThree
+open Layers
+open CombReplay (tower)
+open FriedmanOrderBridge (TREE)
+
+/-- An improved arithmetic lower bound for the height. -/
+def H₂ := endpoint (Bootstrap.noncomb (tower 250) (Bootstrap.initial 19))
+
+theorem certificate₂ (r : Nat) : H₂ ≤ TREEn.w r :=
+  Layers.height r _ (Bootstrap.floor r)
+
+theorem heightImproves : H < H₂ := endpoint_strict Bootstrap.improves
+
+private theorem height_floor (n : Nat) : n+3 ≤ endpoint (Amplify.bound n) :=
+  (Nat.le_add_right _ _).trans (endpoint_ge _)
+
+private theorem largerFloor {a b : Nat} (lo : 3 ≤ a) (h : a < b) :
+    4*tower (a-3)-1 < 4*tower (b-3)-1 := by
+  have := TREEnDigits.towerStrict (by omega : a-3 < b-3)
+  have := TowerResidues.grow (a-3)
+  omega
+
+theorem improves : 4*tower (H-3)-1 < 4*tower (H₂-3)-1 :=
+  largerFloor (Nat.le_trans (Nat.le_add_left _ _) (height_floor _)) heightImproves
+
+theorem guaranteed₂ (r : Nat) : 4*tower (H₂-3)-1 ≤ TREE (r+3) := by
+  rw [FriedmanOrderBridge.TREE_eq_native,(TREEn.identity r).2]
+  exact Nat.sub_le_sub_right (Nat.mul_le_mul_left 4
+    (tower_mono (Nat.sub_le_sub_right (certificate₂ r) 3))) 1
+
+theorem stronger : 4*tower (H₂-3)-1 ≤ TREE 3 := guaranteed₂ 0
+
 end TreeThree

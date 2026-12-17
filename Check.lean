@@ -22,3 +22,29 @@ import TreeThree
 #print axioms TreeThree.lower
 #print axioms TreeThree.diagonal_lower
 #print axioms TreeThree.suffix
+
+#check TreeThree.Optimum.exactComb
+#check TreeThree.Agreement.tree
+#check TreeThree.Agreement.threeFour
+#check TreeThree.Agreement.hundredHeight
+#print axioms GeneralLex.macaulay
+#print axioms GeneralLex.tupleEndpoint
+#print axioms TreeThree.Comb.layer
+#print axioms TreeThree.Comb.top
+#print axioms TreeThree.Comb.heightInterval
+#print axioms TreeThree.Interleave.bound
+#print axioms TreeThree.Exchange.postpone
+#print axioms TreeThree.Optimum.odd
+#print axioms TreeThree.Optimum.exactComb
+#print axioms TreeThree.Optimum.height
+#print axioms TreeThree.Agreement.tree
+#print axioms TreeThree.Agreement.threeFour
+#print axioms TreeThree.Agreement.hundredCommon
+#print axioms TreeThree.Agreement.hundredHeight
+#check TreeThree.stronger
+#check TreeThree.improves
+#print axioms TreeThree.Bootstrap.funded
+#print axioms TreeThree.Bootstrap.floor
+#print axioms TreeThree.heightImproves
+#print axioms TreeThree.improves
+#print axioms TreeThree.stronger
