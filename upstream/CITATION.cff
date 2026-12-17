@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Cite this source edition with the version and commit inspected."
+title: "The Arithmetic Structure of Friedman's TREE Function"
+type: software
+version: 1.0.0-rc1
+authors:
+  - family-names: Barstein
+    given-names: Geir
