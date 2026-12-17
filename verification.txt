@@ -72,4 +72,41 @@ TreeThree.BinarySplit.endpoint (r : ℕ) :
 'TreeThree.BinarySplit.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.BinarySplit.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.BinarySplit.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 42 axiom checks.
+TreeThree.OpeningLift.witness :
+  ∃ b ∈ TreeThree.Pairs.raw,
+    MultiOrder.W 0 = 4 + TreeThree.Opening.score TreeThree.Small.hit b ∧
+      TreeThree.BinarySplit.v 0 = 4 + TreeThree.Opening.score (TreeThree.OpeningLift.wide 0) b ∧
+        TREEn.u 0 = 4 + TreeThree.Opening.score (TreeThree.Front.allow 0) b ∧
+          TREEn.w 0 = 4 + TreeThree.Opening.score (Collapse.external 0) b ∧
+            FriedmanOrderBridge.TREE 3 = 3 + TreeThree.Opening.score TreeThree.OpeningLift.anyTree b
+'TreeThree.OpeningLift.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningLift.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningLift.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.MarkerGrowth.dominates (d n t : ℕ) (active : 6 * (n + 6) ≤ t) :
+  TreeThree.MarkerGrowth.G d t + 1 ≤ TreeThree.MarkerGrowth.L d n t
+TreeThree.MarkerLift.growth (i : ℕ) :
+  TreeThree.MarkerGrowth.G (TreeThree.MarkerLift.depth i) (TreeThree.MarkerLift.start (i + 1)) <
+    TreeThree.MarkerLift.depth (i + 1)
+TreeThree.MarkerBound.highFloor (r : ℕ) : TreeThree.MarkerBound.floor ≤ TreeThree.BinarySplit.v r
+TreeThree.improves₃ : 4 * CombReplay.tower (TreeThree.H₂ - 3) - 1 < 4 * CombReplay.tower (TreeThree.H₃ - 3) - 1
+TreeThree.stronger₃ : 4 * CombReplay.tower (TreeThree.H₃ - 3) - 1 ≤ FriedmanOrderBridge.TREE 3
+'TreeThree.Marker.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.MarkerProduct.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.MarkerGrowth.dominates' depends on axioms: [propext, Quot.sound]
+'TreeThree.MarkerLift.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.MarkerLift.growth' depends on axioms: [propext, Quot.sound]
+'TreeThree.MarkerLift.gainLarge' depends on axioms: [propext, Quot.sound]
+'TreeThree.MarkerLift.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.MarkerBound.highFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.MarkerBound.improves' depends on axioms: [propext, Quot.sound]
+'TreeThree.heightImproves₃' depends on axioms: [propext, Quot.sound]
+'TreeThree.improves₃' depends on axioms: [propext, Quot.sound]
+'TreeThree.stronger₃' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Upper.B_upper (play : TreeThree.Upper.Code → ℕ → ℕ → Prop)
+  (step : ∀ (p : TreeThree.Upper.Code) (n k : ℕ), play p n (k + 1) → ∃ q ∈ TreeThree.Upper.R p n, play q (n + 1) k)
+  {p : TreeThree.Upper.Code} {n k : ℕ} (h : play p n k) : n + k ≤ TreeThree.Upper.B p n
+'TreeThree.Upper.wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Upper.R_lt' depends on axioms: [propext, Quot.sound]
+'TreeThree.Upper.B_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Upper.B_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 61 axiom checks.

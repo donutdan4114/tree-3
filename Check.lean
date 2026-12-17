@@ -71,3 +71,31 @@ import TreeThree
 #print axioms TreeThree.BinarySplit.unrestricted
 #print axioms TreeThree.BinarySplit.exchange
 #print axioms TreeThree.BinarySplit.endpoint
+#check TreeThree.OpeningLift.witness
+#print axioms TreeThree.OpeningLift.reduction
+#print axioms TreeThree.OpeningLift.joint
+#print axioms TreeThree.OpeningLift.witness
+
+#check TreeThree.MarkerGrowth.dominates
+#check TreeThree.MarkerLift.growth
+#check TreeThree.MarkerBound.highFloor
+#check TreeThree.improves₃
+#check TreeThree.stronger₃
+#print axioms TreeThree.Marker.reflect
+#print axioms TreeThree.MarkerProduct.product
+#print axioms TreeThree.MarkerGrowth.dominates
+#print axioms TreeThree.MarkerLift.construct
+#print axioms TreeThree.MarkerLift.growth
+#print axioms TreeThree.MarkerLift.gainLarge
+#print axioms TreeThree.MarkerLift.marked
+#print axioms TreeThree.MarkerBound.highFloor
+#print axioms TreeThree.MarkerBound.improves
+#print axioms TreeThree.heightImproves₃
+#print axioms TreeThree.improves₃
+#print axioms TreeThree.stronger₃
+
+#check TreeThree.Upper.B_upper
+#print axioms TreeThree.Upper.wf
+#print axioms TreeThree.Upper.R_lt
+#print axioms TreeThree.Upper.B_step
+#print axioms TreeThree.Upper.B_upper

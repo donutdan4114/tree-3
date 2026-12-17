@@ -1,5 +1,6 @@
-import TreeThree.Opening
-import TreeThree.BinarySplit
+import TreeThree.OpeningLift
+import TreeThree.MarkerBound
+import TreeThree.UpperBound
 import TreeThree.Front
 import TreeThree.Bootstrap
 import TreeThree.Strict
@@ -98,5 +99,32 @@ theorem guaranteed₂ (r : Nat) : 4*tower (H₂-3)-1 ≤ TREE (r+3) := by
     (tower_mono (Nat.sub_le_sub_right (certificate₂ r) 3))) 1
 
 theorem stronger : 4*tower (H₂-3)-1 ≤ TREE 3 := guaranteed₂ 0
+
+end TreeThree
+
+namespace TreeThree
+open Layers
+open CombReplay (tower)
+open FriedmanOrderBridge (TREE)
+
+/-- The length of each bad history supplies the number of recursive
+levels of its successor. This bound is independent of all game maxima. -/
+def H₃ := endpoint MarkerBound.floor
+
+theorem certificate₃ (r : Nat) : H₃ ≤ TREEn.w r :=
+  Layers.height r _ (MarkerBound.noncombFloor r)
+
+theorem heightImproves₃ : H₂ < H₃ := endpoint_strict MarkerBound.improves
+
+theorem improves₃ : 4*tower (H₂-3)-1 < 4*tower (H₃-3)-1 :=
+  largerFloor (Nat.le_trans (Nat.le_trans (Nat.le_add_left _ _) (height_floor _))
+    heightImproves.le) heightImproves₃
+
+theorem guaranteed₃ (r : Nat) : 4*tower (H₃-3)-1 ≤ TREE (r+3) := by
+  rw [FriedmanOrderBridge.TREE_eq_native,(TREEn.identity r).2]
+  exact Nat.sub_le_sub_right (Nat.mul_le_mul_left 4
+    (tower_mono (Nat.sub_le_sub_right (certificate₃ r) 3))) 1
+
+theorem stronger₃ : 4*tower (H₃-3)-1 ≤ TREE 3 := guaranteed₃ 0
 
 end TreeThree
