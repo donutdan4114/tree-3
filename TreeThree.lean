@@ -1,3 +1,5 @@
+import TreeThree.Opening
+import TreeThree.BinarySplit
 import TreeThree.Front
 import TreeThree.Bootstrap
 import TreeThree.Strict

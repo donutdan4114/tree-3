@@ -51,4 +51,25 @@ TreeThree.Front.three :
   FriedmanOrderBridge.TREE 3 = 4 * CombReplay.tower (TreeThree.Layers.endpoint (TreeThree.Front.start 0) - 3) - 1
 'TreeThree.Front.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.Front.three' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 29 axiom checks.
+TreeThree.Opening.front : TREEn.u 0 = 4 + TreeThree.Opening.best (TreeThree.Front.allow 0) TreeThree.Pairs.raw
+TreeThree.Opening.colour : MultiOrder.W 0 = 4 + TreeThree.Opening.best TreeThree.Small.hit TreeThree.Pairs.raw
+TreeThree.BinarySplit.exchange (s : ℕ) (large : 2 ^ 999 ≤ s) :
+  GlobalExchange.peak s OuterAbsorption.Noncomb =
+    GlobalExchange.peak s TreeThree.BinarySplit.high +
+      GlobalExchange.peak (s + GlobalExchange.peak s TreeThree.BinarySplit.high) TreeThree.BinarySplit.low
+TreeThree.BinarySplit.endpoint (r : ℕ) :
+  TREEn.u r = TreeThree.BinarySplit.v r + GlobalExchange.peak (TreeThree.BinarySplit.v r) TreeThree.BinarySplit.low
+'TreeThree.Pairs.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Opening.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Opening.colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.BinHits.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.BinHeight.denseStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.BinBound.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.BinReplay.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.BinWarm.warm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.BinPay.affordableAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.BinarySplit.affordable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.BinarySplit.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.BinarySplit.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.BinarySplit.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 42 axiom checks.

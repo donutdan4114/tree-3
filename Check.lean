@@ -53,3 +53,21 @@ import TreeThree
 #check TreeThree.Front.three
 #print axioms TreeThree.Front.reduction
 #print axioms TreeThree.Front.three
+
+#check TreeThree.Opening.front
+#check TreeThree.Opening.colour
+#check TreeThree.BinarySplit.exchange
+#check TreeThree.BinarySplit.endpoint
+#print axioms TreeThree.Pairs.cover
+#print axioms TreeThree.Opening.front
+#print axioms TreeThree.Opening.colour
+#print axioms TreeThree.BinHits.hit
+#print axioms TreeThree.BinHeight.denseStar
+#print axioms TreeThree.BinBound.bound
+#print axioms TreeThree.BinReplay.replay
+#print axioms TreeThree.BinWarm.warm
+#print axioms TreeThree.BinPay.affordableAt
+#print axioms TreeThree.BinarySplit.affordable
+#print axioms TreeThree.BinarySplit.unrestricted
+#print axioms TreeThree.BinarySplit.exchange
+#print axioms TreeThree.BinarySplit.endpoint
