@@ -1,3 +1,4 @@
+import TreeThree.Surplus
 import TreeThree.Transition
 import TreeThree.SortedPairs
 import TreeThree.Goucher

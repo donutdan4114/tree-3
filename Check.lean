@@ -141,7 +141,6 @@ import TreeThree
 -- End-to-end reduction and the input bound for the comb theorem.
 #check TreeThree.Optimum.tree
 #print axioms TreeThree.Optimum.large
-#print axioms TreeThree.Optimum.height
 #print axioms TreeThree.Optimum.tree
 
 -- Fixed-family scheduling and the constraints on missing extensions.
@@ -152,6 +151,7 @@ import TreeThree
 #print axioms TreeThree.Profile.Maxed.downward
 #print axioms TreeThree.Profile.Maxed.layer
 #print axioms TreeThree.ProfileTrees.identity
+#print axioms TreeThree.ProfileTrees.test
 #print axioms TreeThree.ProfileTrees.reduction
 #print axioms TreeThree.ProfileTrees.rigid
 #print axioms TreeThree.ProfileTrees.transition
@@ -163,3 +163,10 @@ import TreeThree
 #print axioms TreeThree.Sorted.rowsUpper
 #print axioms TreeThree.Sorted.pairLower
 #print axioms TreeThree.Sorted.pairUpper
+
+-- Use the spare budget in both marker stages, then append the all-green game.
+#check TreeThree.Surplus.comparison
+#print axioms TreeThree.Surplus.strict
+#print axioms TreeThree.Surplus.colour
+#print axioms TreeThree.Surplus.lower
+#print axioms TreeThree.Surplus.comparison

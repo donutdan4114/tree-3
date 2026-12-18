@@ -149,4 +149,49 @@ TreeThree.Goucher.comparison :
 'TreeThree.Goucher.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.Goucher.colour' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.Goucher.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 90 axiom checks.
+TreeThree.Optimum.tree (r : ℕ) :
+  FriedmanOrderBridge.TREE (r + 3) = 4 * CombReplay.tower (TreeThree.Layers.endpoint (TREEn.u r) - 3) - 1
+'TreeThree.Optimum.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Optimum.tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Profile.schedule {α : Type} {R : α → α → Prop} {w : α → ℕ} {xs : List α} {t : ℕ}
+  (law : TreeThree.Profile.Law R) : TreeThree.Profile.Fits R w t xs ↔ ∃ ys, xs.Perm ys ∧ TreeResearch.Legal R w t ys
+TreeThree.ProfileTrees.transition {q t j : ℕ} {A : TreeResearch.Tree q → Prop} {xs : List (TreeResearch.Tree q)}
+  (c : TreeThree.ProfileTrees.Convex A)
+  (m : TreeThree.Profile.Maxed TreeThree.ProfileTrees.E TreeResearch.Tree.n A t xs) (valid : j < xs.length) :
+  (∀ (x : TreeResearch.Tree q),
+      TreeThree.ProfileTrees.Next A xs (t + j) x → TreeThree.Profile.Present TreeThree.ProfileTrees.E xs x) ∨
+    TreeThree.ProfileTrees.priorCount xs t j = j ∧
+      (∃ y ∈ xs, TreeThree.ProfileTrees.New xs t j y) ∧
+        ∀ y ∈ xs,
+          TreeThree.ProfileTrees.New xs t j y →
+            ∀ (x : TreeResearch.Tree q),
+              TreeThree.ProfileTrees.Next A xs (t + j) x →
+                (TreeThree.Profile.Present TreeThree.ProfileTrees.E xs x ↔ ¬TreeThree.ProfileTrees.E y x)
+'TreeThree.Profile.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Profile.insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Profile.Maxed.downward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Profile.Maxed.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.ProfileTrees.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.ProfileTrees.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.ProfileTrees.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.ProfileTrees.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.ProfileTrees.transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Sorted.pairLower (t : ℕ) : ∃ xs, TreeThree.Sorted.Pairs t xs ∧ t + xs.length + 1 = TreeThree.Sorted.F t
+TreeThree.Sorted.pairUpper {t : ℕ} {xs : List TreeThree.Sorted.Pair} (ok : TreeThree.Sorted.Pairs t xs) :
+  t + xs.length + 1 ≤ TreeThree.Sorted.F t
+'TreeThree.Sorted.rowsLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Sorted.rowsUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Sorted.pairLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Sorted.pairUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Surplus.comparison :
+  TreeThree.Goucher.improved < TreeThree.Surplus.S ∧
+    TreeThree.Surplus.S + 20 + TreeThree.GoucherRuns.weak (TreeThree.Surplus.S + 20) ≤ FriedmanOrderBridge.TREE 3
+'TreeThree.Surplus.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Surplus.colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Surplus.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Surplus.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 109 axiom checks.
+00 {'1(0,0)': 5, '1(0,1)': 8, '0(1,1)': 3, '110': 6, '101': 5, '011': 4} 31
+10 {'0(0,0)': 5, '0(0,1)': 7, '0(1,1)': 5, '000': 6, '001': 6, '011': 5} 34
+01 {'0(0,0)': 4, '1(0,0)': 5, '1(0,1)': 7, '000': 4, '100': 5, '110': 6} 31
+Opening counts match through size 7.
