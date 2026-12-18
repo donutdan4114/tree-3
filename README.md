@@ -1,62 +1,115 @@
-# TREE(3) research
+# TREE(3) · Bounds and exact reductions in Lean 4
 
-**The exact evaluation remains open.** [The comparison with Goucher](Goucher.md) gives the main externally benchmarked advance. [Verified results](Results.md) explains the arithmetic evaluation of the entire comb stage, the improved lower bound, and what remains. [Progress](PROGRESS.md) tracks the Lean proofs and the separate paper arguments.
+[Read the three-page research note](paper/markers.pdf) · [Follow the proof](Goucher.md) · [Browse the results](Results.md) · [Check the build transcript](verification.txt)
 
-## Problem and convention
+**How long can you keep drawing trees before an earlier one must fit inside a later one?** For three colours, the maximum length is called TREE(3). This project gives a construction that lasts strictly longer than a specific published lower bound. It also evaluates one of the remaining stages of the exact calculation.
 
-At turn i choose a nonempty rooted tree with at most i vertices, each bearing one of three colours. A move is illegal if an earlier tree embeds into it by a colour-preserving injection that preserves the greatest common ancestor of every pair. The image of the root can move. Sibling order is irrelevant. TREE(3) is the maximum legal length.
+**The value of TREE(3) is still unknown here.** The Lean proofs are available for inspection. Independent human review and a full comparison with earlier work are pending. We make no claim of priority or a world record.
 
-The [order definition](src/FriedmanOrderBridge.lean) is connected by a Lean proof to the [meet-table model](src/proofs/Basic.lean). The target in the main theorem is FriedmanOrderBridge.TREE 3.
+## The game
 
-## Results
+On turn $i$, starting at 1, draw a nonempty rooted tree with at most $i$ vertices. Colour each vertex red, green or blue. If an earlier tree embeds into the new tree, the move is illegal.
 
-| Checked result | Lean source |
+An embedding sends distinct vertices to distinct vertices, preserves colours and preserves the lowest common ancestor of every pair. Edges can stretch into paths, siblings have no prescribed order, and the root can move. These details matter when comparing bounds.
+
+For example, the first tree has to be a singleton. If it is red, any later red vertex would already contain that singleton. From turn 2 onward, two colours remain. The difficulty is deciding which shapes to use as the size budget grows by one on each turn.
+
+See [Friedman's formulation](https://fomarchive.ugent.be/2006-March/010279.html), the [order model](src/FriedmanOrderBridge.lean) and the [meet-table model](src/proofs/Basic.lean).
+
+## A stronger lower bound
+
+A lower bound is a guaranteed number of legal moves. It says nothing by itself about the distance to the maximum.
+
+Write $w(x)$ for the longest **one-colour** game with a budget of $x+i$ vertices on move $i$. This is the weak tree function in [Goucher's definition](https://cp4space.hatsya.com/2012/12/19/fast-growing-2/). Write $g^{[m]}$ for applying $g$ exactly $m$ times. Define
+
+$$
+f(m)=w^{[m]}(7), \qquad R=f(f(9)+10), \qquad S=f^{[R+3]}(8).
+$$
+
+[Goucher's Theorem 1](https://cp4space.hatsya.com/2020/07/24/fast-growing-functions-revisited/) gives the leftmost benchmark. Combining [Goucher.comparison](TreeThree/Goucher.lean) with [Surplus.comparison](TreeThree/Surplus.lean) gives
+
+$$
+\boxed{f^{[5]}(8) < S < S+20+w(S+20) \le \mathrm{TREE}(3).}
+$$
+
+**Why two depths help.** Attach blue marker branches and a green subtree to the same green vertex. First play trees with the blue vertices two edges below the root. Later, place them only one edge below it. An embedding cannot shorten a path to a blue vertex. That lets the second group reuse the branch counts of the first, with a much larger budget. Every tree in both groups contains blue, so a whole all-green game can still follow.
+
+The [illustrated note](paper/markers.pdf) proves the inequality in three pages. The [proof guide](Goucher.md) includes the opening moves, turn budgets and corresponding Lean declarations. The bound uses a one-colour maximum. A [separate arithmetic lower bound](LowerDesign.md) uses only explicit recursions. We have not established an ordering between those two project bounds.
+
+A separate [contribution to the Googology register](https://github.com/yhay81/googology/pull/42) targets **Goucher's original fivefold inequality** in that library's own model. The stronger comparison above is checked in this repository.
+
+## What would finish the exact calculation?
+
+Start on turn 2. Allow every tree containing blue. Allow a green-only tree if it contains either a vertex with at least three children or a vertex with two children that both have descendants. Call the maximum number of moves in this restricted game $P$.
+
+1. [Front.reduction](TreeThree/Front.lean) identifies the next turn as $u=2+P$.
+2. [Optimum.exactComb](TreeThree/Optimum.lean) evaluates the next stage for every $u\ge4096$. It processes the remaining combs with at least three forks in descending order of fork count. The [Ackermann recurrence](Results.md#what-can-now-be-evaluated) gives the resulting turn $h$.
+3. [Barstein's tower identity](https://hexagonmath.org/pdf/2612.03285v1#page=18) gives $\mathrm{TREE}(3)=4b_{h-3}-1$, where $b_0=2$ and $b_{j+1}=2^{b_j}$.
+
+**Evaluating $P$ is the unresolved step.** A [terminating search](TreeThree/Search.lean) and a [finite product identity](Product.md) encode this kind of optimization. Their computational cost still prevents an evaluation at the required scale.
+
+## Guide to the evidence
+
+| Question | Lean declarations and notes |
 | --- | --- |
-| Strict improvement over Goucher’s five iterations | [Goucher.comparison](TreeThree/Goucher.lean) |
-| Two arithmetic upper bounds | [Horizon.upper](TreeThree/Horizon.lean) |
-| Exact finite product identity, with the search encoded in the product | [Horizon.packed](TreeThree/Horizon.lean) |
-| Exact tuple length for every dimension | [GeneralLex.tupleEndpoint](TreeThree/Tuples.lean) |
-| Fixed fork count and largest initially affordable layer | [Comb.layer and Comb.top](TreeThree/Comb.lean) |
-| Exact comb endpoint for every starting turn at least 4096 | [Optimum.exactComb](TreeThree/Optimum.lean) |
-| Common decimal suffix length of TREE(3) and TREE(4) is a pure tower | [Agreement.threeFour](TreeThree/Agreement.lean) |
-| Final 100 digits of that length and the tower height | [Agreement.hundredCommon and Agreement.hundredHeight](TreeThree/Hundred.lean) |
-| Stronger arithmetic bound with strict comparison | [TreeThree.stronger and TreeThree.improves](TreeThree.lean) |
-| Repeated use of a history as marker data and strict improvement over the previous bound | [MarkerLift.growth](TreeThree/MarkerLift.lean), [TreeThree.stronger₃ and TreeThree.improves₃](TreeThree.lean) |
-| Optimal separation of nonbinary and binary trees | [BinarySplit.exchange](TreeThree/BinarySplit.lean) |
-| A common optimum among 18 opening pairs for all clocks | [OpeningLift.witness](TreeThree/OpeningLift.lean) |
-| Reduction of the remaining input to one two-colour game and a total search | [Front.reduction and Front.three](TreeThree/Front.lean) |
+| Can nonbinary one-colour trees be played before binary noncombs? | [BinarySplit.exchange](TreeThree/BinarySplit.lean) for starts at least $2^{999}$ · [proof outline](Noncomb.md) |
+| How many opening pairs need consideration? | [Pairs.cover](TreeThree/Pairs.lean) and [OpeningLift.witness](TreeThree/OpeningLift.lean) give a common optimum among 18 pairs |
+| Can a fixed family of moves be put in legal order? | [Profile.schedule](TreeThree/Profile.lean), [Profile.insert](TreeThree/Insertion.lean) and [ProfileTrees.transition](TreeThree/Transition.lean) |
+| How long can the tuple and sorted-pair games last? | [GeneralLex.tupleEndpoint](TreeThree/Tuples.lean) and [Sorted.pairLower and pairUpper](TreeThree/SortedPairs.lean) |
+| Are there explicit upper bounds? | [Horizon.upper](TreeThree/Horizon.lean) takes the smaller of [two arithmetic ceilings](UpperVerified.md) |
+| What can we say about the digits? | [Agreement.threeFour](TreeThree/Agreement.lean) and [Agreement.hundredCommon](TreeThree/Hundred.lean) concern the **number of matching trailing digits** of TREE(3) and TREE(4) |
 
-[Construction.md](Construction.md) and [LowerDesign.md](LowerDesign.md) give the arithmetic bounds. [Noncomb.md](Noncomb.md) explains binary exchange. [CombUpper.md](CombUpper.md) covers starts as low as nine. [FourFork.md](FourFork.md) and [TopLayers.md](TopLayers.md) explain the exact evaluation. [Opening.md](Opening.md), [WOpening.md](WOpening.md) and [WCompare.md](WCompare.md) give proposed further reductions. The single-opening conclusion remains unverified. [Degree.md](Degree.md) proposes a refinement for larger degrees. [UpperResearch.md](UpperResearch.md) gives a separate upper-bound argument. See [UpperVerified.md](UpperVerified.md) for the verified variant and [Product.md](Product.md) for its application to the product identity.
+**Draft arguments.** The proposed [single opening](WCompare.md), [sorted triples](SortedPair.md), [alternative interleaving proof](SortedPairGap.md), [further profile arguments](ProfileResearch.md) and [branching counterexample](BranchSplit.md) require review. See the [research log](PROGRESS.md) for the boundary between verified results and conjectural extensions.
 
-## The two searches
+## Reproduce the verification
 
-[Collapse.height](TreeThree/Collapse.lean) and [Residual.three](TreeThree/Exact.lean) express the height directly. After removing the opening singleton, allow any tree with a blue vertex or an all-red tree containing one of three patterns. The patterns are a three-leaf star, a fork with two arms of length two, and a pure comb with three forks.
+Requirements are Git, Python 3 and [elan](https://github.com/leanprover/elan). The repository pins [Lean 4.19.0](lean-toolchain) and [Mathlib](lake-manifest.json). The first build downloads dependencies. Run from the checkout root.
 
-[Front.three](TreeThree/Front.lean) removes the third pattern. This shorter game gives the input to the arithmetic comb calculation. A history in the shorter game can be followed by any block of red combs. A better prefix than the combined colour and noncomb stages would improve the known optimal history after adjoining the reserved combs. Both searches are infeasible to run to completion.
+```sh
+git clone https://github.com/donutdan4114/tree-3.git
+cd tree-3
+. ./env.sh
+lake exe cache get
+./verify.sh
+```
 
-[Alphabet](TreeThree/Alphabet.lean) enumerates meet tables up to a given size and checks embeddings by enumerating injections. [Patterns](TreeThree/Patterns.lean) recognizes the three excluded shapes. [Search](TreeThree/Search.lean) discards a choice whenever it embeds in a strictly larger affordable choice. Replacing it by that choice keeps all legal continuations. The existence proof for the maximum supplies the decreasing measure for termination and is erased when executing.
+The [verification script](verify.sh) builds the extension, runs [Check.lean](Check.lean), checks the reported axioms of **109 distinct declarations**, then independently checks the opening counts in Python through size 7. The final output includes `Passed 109 axiom checks.` and `Opening counts match through size 7.` The [recorded run](verification.txt) includes all checked theorem statements printed by the driver.
 
-## Reproduce
+Only `propext`, `Classical.choice` and `Quot.sound` are allowed by the audit. Lean checks the formal statements against their definitions. Reviewers should also check that the definitions match the intended game and that the written explanation matches the theorem.
 
-Lean 4.19.0 and Mathlib commit c44e0c8ee63ca166450922a373c7409c5d26b00b are pinned. With the dependencies present, run the following command from the repository root.
+<details>
+<summary>Focused checks, smaller cache download and proof size</summary>
 
-    ./verify.sh
+To download only the relevant Mathlib modules on a fresh checkout, use these commands in place of the full cache download.
 
-The script builds TreeThree, runs [Check.lean](Check.lean) on small cases and checks the declared axiom dependencies. It accepts only propext, Classical.choice and Quot.sound. Python 3 is used for the log check. On the original machine env.sh selects a project-local Lean installation. The toolchain and build cache are excluded from Git.
+```sh
+lake build Cache.Main
+lake env lean --run .lake/packages/mathlib/Cache/Main.lean get \
+  Mathlib.Combinatorics.SetFamily.KruskalKatona Mathlib.Data.Finset.Sort \
+  Mathlib.Data.Fintype.Card Mathlib.Data.Nat.Prime.Defs \
+  Mathlib.Algebra.BigOperators.Group.List.Basic
+```
 
-For a fresh checkout use the pinned toolchain via elan. To fetch the relevant Mathlib cache with the Lean interpreter, use the following commands.
+To inspect the two lower-bound comparisons separately, run
 
-    . ./env.sh
-    lake build Cache.Main
-    lake env lean --run .lake/packages/mathlib/Cache/Main.lean get Mathlib.Combinatorics.SetFamily.KruskalKatona Mathlib.Data.Finset.Sort Mathlib.Data.Fintype.Card Mathlib.Data.Nat.Prime.Defs Mathlib.Algebra.BigOperators.Group.List.Basic
-    ./verify.sh
+```sh
+mkdir -p work
+lake build TreeThree.Surplus
+lake env lean tools/Measure.lean > work/deps.log
+head -n 16 work/deps.log
+python3 tools/measure.py
+```
 
-## Sources and attribution
+The eight dedicated lower-bound files contain 872 physical lines and 57 explicit theorem declarations, including private helpers. They rely on shared results and imported libraries. The [measurement report](tools/counts.txt) separates those categories. Counting lines or generated declarations does not measure mathematical significance.
 
-The unmodified src directory comes from Geir Barstein, [The Arithmetic Structure of Friedman's TREE Function](https://hexagonmath.org/2612.03285v1), 17 December 2026, software edition 1.0.0-rc1, source snapshot 9ee5e48e06eb868be19577b70ce8b858c5b86f43. The [author's project page](https://tree-arithmetic-barstein.barstein.chatgpt.site/) distributes the proof sources under Apache 2.0. The downloaded TREE-Lean.zip SHA-256 is 98c4356f588fc19410d8c2b7b73f00662cb8d592b4a86d3055f067ecbd73a8b1. The preprint reports AI assistance and pending independent human review. See [the source citation](upstream/CITATION.cff) and [license](LICENSE).
+</details>
 
-The files in TreeThree/ and the repository root extend the imported proof. The Lake configuration adds the new library. These research notes and extensions were developed using Codex agents. Originality relative to all published or unpublished work is unestablished.
+## Credit, sources and review
 
-- [Friedman, Finite forms of Kruskal's theorem](https://fomarchive.ugent.be/2006-March/010279.html) gives the labelled game.
-- [León Sánchez and Ovchinnikov, Proposition 2.3](https://arxiv.org/pdf/1508.07508#page=3) gives the tuple bound used in the paper arguments. See the [corrigendum](https://arxiv.org/pdf/1710.07632#page=1).
-- [Googology's index of Goucher's iterated weak-tree lower bound](https://googology.org/papers/goucher/) provides context on other lower-bound methods. See [Goucher, Theorem 1](https://cp4space.hatsya.com/2020/07/24/fast-growing-functions-revisited/) and [Giroux, Definitions 3–4](https://arxiv.org/pdf/2601.19658#page=2) for the benchmark and indexing convention.
+- **Project contact** — Dan Pepin · [danpepin@pm.me](mailto:danpepin@pm.me). Dan initiated the investigation and requested formal verification. OpenAI Codex agents developed the new arguments, code and draft exposition. The [TeX source](paper/markers.tex) accompanies the PDF.
+- **Prior work** — The 169 Lean files in [src](src) are unchanged from Geir Barstein's [The Arithmetic Structure of Friedman's TREE Function](https://hexagonmath.org/2612.03285v1), software edition 1.0.0-rc1. See the [upstream citation](upstream/CITATION.cff), [Apache 2.0 license](LICENSE) and [dependency notices](upstream/RIGHTS.md). This project adds [TreeThree](TreeThree), the [aggregate module](TreeThree.lean), verification tools and notes.
+- **Further reading** — [Giroux on weak trees](https://arxiv.org/pdf/2601.19658#page=2), [León Sánchez and Ovchinnikov on tuples](https://arxiv.org/pdf/1508.07508#page=3) and their [corrigendum](https://arxiv.org/pdf/1710.07632#page=1), and the [MathOverflow discussion](https://mathoverflow.net/questions/93828/how-large-is-tree3).
+
+The [upstream archive](https://tree-arithmetic-barstein.barstein.chatgpt.site/) identifies its source snapshot as `9ee5e48e06eb868be19577b70ce8b858c5b86f43`. The SHA-256 of the downloaded `TREE-Lean.zip` is `98c4356f588fc19410d8c2b7b73f00662cb8d592b4a86d3055f067ecbd73a8b1`.
+
+**Reviewers are welcome.** The most useful feedback would be a prior construction attaining this bound or better, a check of the weak-tree indexing and depth argument, or a reproducible build report. Please [open an issue](https://github.com/donutdan4114/tree-3/issues) with the relevant theorem, source or counterexample.

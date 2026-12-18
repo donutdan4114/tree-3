@@ -1,6 +1,6 @@
 # A strict improvement over the five-iteration bound for TREE(3)
 
-**Lean-verified result.** Take $w(x)$ to be the longest bad sequence of unlabelled rooted trees in which move $i$ has at most $x+i$ vertices, starting with $i=1$. Embeddings preserve binary meets, are injective and allow root movement. This is the weak tree function in [Giroux, Definitions 3–4](https://arxiv.org/pdf/2601.19658#page=2). It differs from uppercase TREE.
+**Lean-verified result.** Take $w(x)$ to be the longest bad sequence of unlabelled rooted trees in which move $i$ has at most $x+i$ vertices, starting with $i=1$. Embeddings preserve binary meets, are injective and allow root movement. This is the weak tree function in [Goucher’s 2012 definition](https://cp4space.hatsya.com/2012/12/19/fast-growing-2/) and [Giroux, Definitions 3–4](https://arxiv.org/pdf/2601.19658#page=2). It differs from uppercase TREE.
 
 Write $g^{[j]}(x)$ for applying $g$ exactly $j$ times to $x$. Let $f(m)=w^{[m]}(7)$. [Goucher, Theorem 1](https://cp4space.hatsya.com/2020/07/24/fast-growing-functions-revisited/) gives the lower bound $f^{[5]}(8)$. [Goucher.comparison](TreeThree/Goucher.lean) verifies
 
@@ -9,6 +9,8 @@ $$
 $$
 
 This compares two mathematical expressions in the stated convention. It does not establish a world record, a first proof, or the absence of stronger estimates elsewhere. No numerical comparison with the separate arithmetic construction in [LowerDesign.md](LowerDesign.md) is needed.
+
+The [three-page research note](paper/markers.pdf) gives the stronger version below. The first construction explains what is reused.
 
 ## The trees
 
@@ -51,6 +53,29 @@ Still using $Q$, take $a=1,m=8$, then $a=0,m=f(8)+1$. These passes fit because t
 Switch to $P$. The available turn is at least $21+2r$, enough to start at $a=r,m=8$. Each pass adds at least $f(m)$ moves. Decrease $a$ by one and replace $m$ by $f(m)$. The two saved vertices and the turns just gained cover the new cost. The last pass uses $a=0$, so there are $r+1$ passes. [GoucherRuns.outer](TreeThree/GoucherRuns.lean) shows that their combined length is at least $f^{[r+1]}(8)$.
 
 All these moves contain blue. In fact [Goucher.colour](TreeThree/Goucher.lean) proves that the next turn in the first colour stage alone is at least $21+f^{[r+1]}(8)$. Since $f(m)>m$, the improvement over five applications is strict.
+
+## Using the remaining budget
+
+The four initial $Q$ blocks already reach turn 21. The previous choice only required turn 20. Using even one more marker changes the input of the next iteration. Define
+
+$$
+R=f(f(9)+10),\qquad S=f^{[R+3]}(8).
+$$
+
+| Phase | Long branches $a$ | Initial short branches $m$ | Required turn | Guaranteed moves |
+| --- | ---: | ---: | ---: | ---: |
+| First $Q$ pass | $1$ | $9$ | $21$ | $f(9)$ |
+| Second $Q$ pass | $0$ | $f(9)+11$ | $21+f(9)$ | $w(R)$ |
+| All $P$ passes | $R+2$ down to $0$ | Start at $8$ | $21+2R$ | $S$ |
+| All green | — | — | $21+S$ | $w(S+20)$ |
+
+The second pass contributes at least $f(f(9)+11)=w(R)\ge 2R$. The next turn therefore permits $R+2$ long branches alongside eight short branches. Reducing the long count through zero gives $R+3$ passes. Since $f$ increases strictly, this improves the earlier $r+1$ bound.
+
+Every move after the opening singleton has used blue. At least $S+20$ moves have been played. Starting now with only green vertices permits an entire weak-tree game at allowance $S+20$. The last step uses [FundingTail.protect](src/FundingTail.lean). Together [Goucher.comparison](TreeThree/Goucher.lean) and [Surplus.comparison](TreeThree/Surplus.lean) give
+
+$$
+f^{[5]}(8)<f^{[r+1]}(8)<S<S+20+w(S+20)\le\mathrm{TREE}(3).
+$$
 
 ## What is still unknown
 

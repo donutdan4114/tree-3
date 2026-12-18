@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Cite the specific release or commit inspected. Cite Goucher and Barstein separately for their prior work. This is an AI-assisted research preview pending independent review."
+type: software
+title: "TREE(3) bounds and exact reductions in Lean 4"
+authors:
+  - family-names: "Pepin"
+    given-names: "Dan"
+    email: "danpepin@pm.me"
+repository-code: "https://github.com/donutdan4114/tree-3"
+url: "https://github.com/donutdan4114/tree-3"
+version: "0.1.0"
+date-released: 2026-12-17
+keywords:
+  - "formal verification"
+  - "Kruskal's tree theorem"
+  - "Lean 4"
+  - "combinatorics"
+abstract: "A Lean formalization of a stronger iterated weak-tree lower bound for TREE(3), arithmetic bounds, and an exact comb-stage calculation. The exact value of TREE(3) remains unevaluated. Dan Pepin initiated the project. Codex agents developed the extension and drafted the exposition."

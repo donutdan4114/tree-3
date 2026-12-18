@@ -12,6 +12,16 @@ $$
 
 [The proof](Goucher.md) first plays two-colour trees with all blue vertices at depth two. It then moves all blue vertices to depth one. Earlier trees cannot embed in the latter trees, so the same branch counts can be used again with a much larger budget. The comparison uses the weak tree function. A separate bound below uses arithmetic recurrences only.
 
+### Spending the extra turn
+
+Let $R=f(f(9)+10)$ and $S=f^{[R+3]}(8)$. [Surplus.comparison](TreeThree/Surplus.lean) strengthens this result to
+
+$$
+ f^{[\,f(f(8))+1\,]}(8)<S<S+20+w(S+20)\le \mathrm{TREE}(3).
+$$
+
+The [research note](paper/markers.pdf) shows how one extra short branch changes the next budget. Switching from depth two to depth one then permits $R+3$ passes. The last term in the bound comes from the all-green sequence that can still follow. We have not shown this schedule is optimal.
+
 ## Two upper bounds
 
 [Horizon.upper](TreeThree/Horizon.lean) proves $\mathrm{TREE}(3)\le\min(B(P_3,1),B(D,3))-1$. The [full arithmetic definitions](UpperVerified.md) do not use a tree-game maximum. The first estimate starts from the three-colour game. The second exploits the exclusion created on turn 2. [The product identity](Product.md) uses the smaller bound to give an unconditional finite expression. Its expansion still counts whole plays.

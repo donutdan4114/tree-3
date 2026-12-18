@@ -1,0 +1,135 @@
+% Public research note. The proof sources are separate from this file.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.95in,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{RGB}{25,49,69}
+\definecolor{accent}{RGB}{0,95,86}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,
+  pdftitle={Two marker depths in a lower bound for TREE(3)},
+  pdfauthor={The tree-3 project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{accent}TREE(3) \quad / \quad FINITE COMBINATORICS}
+\fancyhead[R]{\small\sffamily\color{accent}RESEARCH NOTE \quad 01}
+\fancyfoot[L]{\small\sffamily\color{ink}\href{https://github.com/donutdan4114/tree-3}{github.com/donutdan4114/tree-3}}
+\fancyfoot[R]{\small\sffamily\color{ink}Draft for review \quad / \quad \thepage}
+\newcommand{\TREE}{\operatorname{TREE}}
+\newcommand{\iter}[2]{#1^{[#2]}}
+\newcommand{\sect}[1]{\par\medskip\noindent{\large\sffamily\bfseries\color{accent}#1}\par\smallskip}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{ink}Two marker depths in a lower bound for $\TREE(3)$\par}
+{\small\sffamily Dan Pepin \enspace / \enspace \href{mailto:danpepin@pm.me}{danpepin@pm.me} \enspace / \enspace 17 December 2026}
+
+\sect{Statement}
+Use finite nonempty rooted trees with unordered children. An embedding is a colour-preserving injection preserving the lowest common ancestor of each pair. It may move the root. In a legal sequence, no earlier tree embeds in any later tree. Friedman's $\TREE(3)$ is the maximum length with three colours and at most $i$ vertices on turn $i$, starting at one~\cite{friedman}.
+
+Let $w(x)$ be the maximum length with one colour and at most $x+i$ vertices on turn $i$. This is the weak tree function in Goucher's definition~\cite{weak}. Existence of the maxima follows from Kruskal's theorem and finite branching up to isomorphism. Write $\iter{g}{m}$ for $m$ successive applications, with $\iter{g}{0}$ the identity. Set
+\[
+ f(m)=\iter{w}{m}(7),\qquad R=f(f(9)+10),\qquad S=\iter{f}{R+3}(8).
+\]
+\textbf{Theorem.} In this convention the following inequalities hold.
+\[
+ \boxed{\displaystyle \iter{f}{5}(8)< S < S+20+w(S+20)\le \TREE(3).}
+\]
+
+The left term is the benchmark in Goucher's Theorem 1~\cite{goucher}. His construction uses two kinds of blue branches and one-colour subtrees. We first place those branches one level deeper. This permits a second use of both branch counts after the available size budget has increased. The bound still depends on $w$. We make no claim to a best known bound or to an exact value of $\TREE(3)$.
+
+\sect{Trees with markers}
+Use a red singleton on turn 1, then use only green and blue. Given a green tree $X$, let $P(a,b,X)$ have a green root with $a$ blue children each bearing one green leaf, $b$ blue leaf children and one further child at the root of $X$. Require $a+b>0$. Let $Q(a,b,X)$ add a new green parent above the root of $P(a,b,X)$. Their respective sizes are
+\[
+ 1+2a+b+|X| \quad\text{and}\quad 2+2a+b+|X|.
+\]
+Every blue vertex in $Q$ has two strict ancestors. Every blue vertex in $P$ has one. An embedding preserves strict ancestry, so no $Q$ embeds in a $P$.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\newcommand{\branchpicture}{%
+ \put(0,0){\line(-1,-1){20}}\put(0,0){\line(0,-1){20}}
+ \put(0,0){\line(1,-1){17}}\put(-20,-20){\line(0,-1){20}}
+ \put(0,0){\color{accent}\circle*{7}}
+ \put(-23.5,-23.5){\color{blue!70!black}\rule{7pt}{7pt}}
+ \put(-3.5,-23.5){\color{blue!70!black}\rule{7pt}{7pt}}
+ \put(-20,-40){\color{accent}\circle*{7}}
+ \put(22,-22){\makebox(0,0){\color{accent}$X$}}}
+\begin{picture}(350,72)
+\put(40,44){\branchpicture}\put(40,44){\line(0,1){20}}\put(40,64){\color{accent}\circle*{7}}
+\put(80,39){\makebox(0,0)[l]{$Q(1,1,X)$}}
+\put(165,38){\vector(1,0){22}}
+\put(230,54){\branchpicture}\put(270,39){\makebox(0,0)[l]{$P(1,1,X)$}}
+\end{picture}
+
+{\small Markers are blue squares. The arrow denotes play order.}
+\end{center}
+
+\newpage
+\sect{Why the one-colour sequences survive}
+Within either family an embedding from parameters $(a,b,X)$ to $(c,d,Y)$ requires
+\[
+ a\le c,\qquad a+b\le c+d.
+\]
+Indeed blue vertices map injectively to blue vertices, and each blue vertex with a descendant must retain a descendant. If both inequalities are equalities, every blue target vertex is occupied. A chosen blue vertex forces its parent to map to its counterpart because their depths agree. The common parent is therefore fixed in the comparison. The subtree $X$ lies strictly below that parent, in a separate branch from every blue vertex. Preservation of meets puts its image in the only remaining target branch, namely $Y$. Hence $X$ embeds in $Y$.
+
+Write $e=1$ for $P$ and $e=2$ for $Q$. A \emph{block} fixes $(e,a,b)$ and runs through a longest sequence for $w(x)$ as $X$. It fits starting at any turn at least
+\[
+ e+2a+b+x+1. \tag{1}
+\]
+The preceding argument proves legality within a block. Between blocks it suffices to decrease $a$, or keep $a$ fixed and decrease $b$.
+
+A \emph{pass} at fixed $e,a$ uses $b=m,m-1,\ldots,1$, where $m>0$. Start with $x=7$ and replace $x$ by $w(x)$ after each block. When $b$ decreases by one, the new turn has advanced by $w(x)$ and the fixed part of the tree has shrunk by one, so (1) holds again. The last block alone has length $f(m)$. A pass therefore takes at least $f(m)$ turns and can start at
+\[
+ e+2a+m+8. \tag{2}
+\]
+
+\sect{Reaching the first long pass}
+Denote blue by $0$ and green by $1$. A string denotes a chain from its root. Parentheses list child subtrees. Play on turns 2 through 8, respectively,
+\[
+ 00,\quad 0(1,1),\quad 0(1(1,1)),\quad 01111,\quad
+ 0111,\quad 011,\quad 1110.
+\]
+The second tree on this list needs two distinct branches below blue. The third needs a fork strictly below blue. The subsequent chains beginning with blue get shorter. The last chain ends with its only blue vertex. Together with the first tree's two blues this verifies the exclusions within the list. None can enter either family, since there each blue vertex has at most one descendant, no blue descendant and at most two ancestors.
+
+Start four $Q$ blocks on turn 9. Descending paths give $w(x)\ge x+1$. Applying this bound at each step gives the following guaranteed turns.
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$a$ & $b$ & $x$ & Required by (1) & Minimum length & Next turn at least\\
+\midrule
+3 & 0 & 0 & 9 & 1 & 10\\
+2 & 3 & 0 & 10 & 1 & 11\\
+2 & 2 & 2 & 11 & 3 & 14\\
+2 & 1 & 6 & 14 & 7 & 21\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\sect{Switching depths}
+Still in $Q$, take $a=1,m=9$, then $a=0,m=f(9)+11$. By (2) the first pass requires turn 21 and adds at least $f(9)$ moves. The second requires turn $21+f(9)$ and adds at least $f(f(9)+11)=w(R)$ moves.
+
+For $x\ge3$, play paths of sizes $x+1$ down to 3, then stars of sizes $2x$ down to 1, including the edge and the singleton. The first star is at turn $x$, and none of the preceding paths enters any star. Thus $w(x)\ge 3x-1\ge 2x$. Since $w(x)\ge x+1$ for all $x$, we have $f(m)\ge m+7$ and $R\ge 3$. Consequently we have reached at least turn $21+2R$.
+
+Switch to $P$ with $a=R+2,m=8$. This pass requires turn $21+2R$. After each pass with $a>0$, decrease $a$ by one and replace $m$ by $f(m)$. The turn advances by at least $f(m)$, whereas the requirement in (2) increases by $f(m)-m-2$. The final pass has $a=0$ and contributes at least $S=\iter{f}{R+3}(8)$ moves on its own.
+
+The next turn is at least $S+21$. Every move after the red singleton has used blue, so we can now play an entire all-green sequence for $w(S+20)$ without interference. Its first tree needs at most $S+21$ vertices. This gives at least $S+20+w(S+20)$ moves overall. Finally $R+3>5$ and $f(m)>m$, so $\iter{f}{5}(8)<S$.\hfill$\square$
+
+\sect{Verification and scope}
+\begingroup\raggedright
+Our Lean 4.19.0 proofs use the tree model and existence results from Barstein's archive~\cite{barstein}. Under the \texttt{TreeThree} namespace the two key results are \texttt{Goucher.comparison} and \texttt{Surplus.comparison}. The hand proof above uses paths and stars for the doubling estimate. The Lean proof uses a previously verified comb construction at the larger threshold $x\ge11$ and proves that $R$ meets it. Run \texttt{./verify.sh} in the \href{https://github.com/donutdan4114/tree-3}{source repository}. The \href{https://github.com/donutdan4114/tree-3/blob/main/Goucher.md}{proof guide} maps the construction to the source files.\par\endgroup
+
+\textbf{Review status.} Dan Pepin initiated this investigation and requested formal verification. OpenAI Codex agents developed the argument and the Lean extension and drafted this note. Independent human review is pending. We invite checks of the conventions, the marker argument and related prior work, including the different hierarchies in the \href{https://mathoverflow.net/questions/93828/how-large-is-tree3}{MathOverflow discussion}.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{friedman} H. Friedman, \href{https://fomarchive.ugent.be/2006-March/010279.html}{FOM 273, Sigma01/optimal/size}, 2006.
+\bibitem{weak} A. P. Goucher, \href{https://cp4space.hatsya.com/2012/12/19/fast-growing-2/}{TREE(3) and impartial games}, 2012.
+\bibitem{goucher} A. P. Goucher, \href{https://cp4space.hatsya.com/2020/07/24/fast-growing-functions-revisited/}{Fast-growing functions revisited}, Theorem 1, 2020.
+\bibitem{barstein} G. Barstein, \href{https://hexagonmath.org/2612.03285v1}{The Arithmetic Structure of Friedman's TREE Function}, preprint and Lean sources, edition 1.0.0-rc1, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

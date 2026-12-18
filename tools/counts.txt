@@ -1,0 +1,28 @@
+Source scope                        Files    Lines  Nonblank   Thm/lem
+TreeThree.Goucher                      1       69        62        4
+TreeThree.GoucherPre                   1      121       103       10
+TreeThree.GoucherReflect               1      136       121       11
+TreeThree.GoucherRuns                  1      151       138        8
+TreeThree.GoucherShape                 1       25        19        0
+TreeThree.GoucherSize                  1       77        67        8
+TreeThree.GoucherStart                 1      151       137        8
+TreeThree.Surplus                      1      142       131        8
+Lower bound, dedicated                 8      872       778       57
+Project extension                     95   11,985    10,634      816
+Verification and measurement           2      199       185        0
+Imported Barstein source             169   19,275    17,196    1,530
+Total repository                     266   31,459    28,015    2,346
+Local transitive imports incl. main  150   18,625    16,596    1,414
+
+Lean axiom traversal                Files    Decls  Thm info
+Lower bound, dedicated                 8      187       160
+Other extension files                  8      133       107
+Imported Barstein source              26      531       365
+Library dependencies                  82    2,547     1,354
+Total incl. libraries                124    3,398     1,986
+
+Physical source lines include whitespace and comments. Theorem/lemma counts
+are line-based estimates, including private declarations. The dependency
+traversal includes generated declarations, referenced types, bodies and
+inductive constructors, following Lean 4.19 CollectAxioms. Counts overlap
+across scopes. Generated declarations are not human-written lemmas.

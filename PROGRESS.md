@@ -2,7 +2,7 @@
 
 ## Status
 
-**TREE(3) is still unevaluated.** The active objective requires an exact evaluation and a checked Lean proof. An unevaluated search and a lower bound each leave that objective open.
+**TREE(3) is still unevaluated.** The long-term objective is an exact evaluation with a checked Lean proof. An unevaluated search and a lower bound each leave that objective open.
 
 ## Verified checkpoint 1
 
@@ -70,7 +70,7 @@ For an m-dimensional sequence with starting sum budget n+1, the exact final budg
 
 ## Checkpoint 9 · paused at user request
 
-TREE(3) remains unevaluated. The full verification transcript covers checkpoint 8. The following additional modules built successfully in separate Lean runs. To check these targets independently, run `lake build TreeThree.Transition TreeThree.SortedPairs` in the project environment.
+TREE(3) remains unevaluated. At this checkpoint the full verification transcript covered checkpoint 8. The following additional modules built successfully in separate Lean runs. To check these targets independently, run `lake build TreeThree.Transition TreeThree.SortedPairs` in the project environment.
 
 - [Profile.schedule](TreeThree/Profile.lean) gives a necessary and sufficient counting criterion for scheduling a fixed collection. [Profile.insert](TreeThree/Insertion.lean) tests whether a new object can be included after rearranging the old ones.
 - [ProfileTrees.reduction](TreeThree/ProfileTrees.lean) reduces convex tree games to families closed under taking allowed embedded trees. The test uses adjacent sizes. [ProfileTrees.transition](TreeThree/Transition.lean) shows that either all eligible extensions are present or one newly available witness determines all omissions.
@@ -81,7 +81,14 @@ TREE(3) remains unevaluated. The full verification transcript covers checkpoint 
 - [ProfileResearch.md](ProfileResearch.md) explores further consequences and obstructions. [BranchSplit.md](BranchSplit.md) gives a proposed counterexample to an exchange with a fixed prefix. The unrestricted exchange remains open.
 - [SortedPair.md](SortedPair.md) and [SortedPairGap.md](SortedPairGap.md) describe two arguments for the game on a stem and two sorted arms. The triple case awaits review and formalization. The result would concern a restricted game.
 - For the binary stage, investigate whether an optimum must first intersect the class of ladders with at most one fork per side subtree before entering the single-fork stage. For the lower bound, investigate several green branches bearing blue markers at the same depth as a way to repeat the two-level construction. Both are ideas only.
-- Add the new modules to the aggregate audit on resumption. No claim of priority has been established.
+- At this point the new modules still needed to be included in the aggregate audit.
+
+## Verified checkpoint 10 · marker budgets and the all-green tail
+
+- [Surplus.comparison](TreeThree/Surplus.lean) improves the bound at checkpoint 8. The depth-two stage starts with nine short markers on the first pass. The depth-one stage uses the available space for two additional long branches. A full one-colour history can follow. See the [note](paper/markers.pdf) and [proof guide](Goucher.md).
+- The [verification transcript](verification.txt) now includes the checkpoint 9 results, the full reduction and the stronger marker bound. [Check.lean](Check.lean) requests 109 distinct axiom reports and runs 12 small checks. The driver rejects duplicate requests and also runs [the opening enumeration](check_opening.py).
+- [Googology PR #42](https://github.com/yhay81/googology/pull/42) targets the fivefold benchmark alone, using that project's own definitions and Lean 4.36.0. It is separate from the stronger inequalities here. The local checker accepted that comparison. See the pull request for the live status.
+- Independent review is pending. The stronger lower bound does not determine the optimum.
 
 ## Open work
 

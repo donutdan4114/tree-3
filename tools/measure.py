@@ -1,0 +1,57 @@
+"""Run with Python 3 from the repository root.
+The input is Lean's output from Measure.lean in work/deps.log.
+"""
+from pathlib import Path
+import re
+base = Path('work')
+src = {p.relative_to('src').with_suffix('').as_posix().replace('/','.'):p for p in Path('src').rglob('*.lean')}
+local = {p.with_suffix('').as_posix().replace('/','.'):p for p in Path('TreeThree').rglob('*.lean')}
+local['TreeThree'] = Path('TreeThree.lean')
+module = src | local | {'Check':Path('Check.lean'), 'Measure':Path('tools/Measure.lean')}
+assert all(f.is_file() for f in module.values())
+code = {m:p.read_text() for m,p in module.items()}
+dedicated = {m for m in local if m.startswith('TreeThree.Goucher') or m == 'TreeThree.Surplus'}
+def row(label, keys):
+    text = ''.join(code[k]+'\n' for k in keys)
+    lines = sum(len(code[k].splitlines()) for k in keys)
+    nonblank = sum(bool(t.strip()) for t in text.splitlines())
+    statements = re.findall(r'^\s*(?:private\s+|protected\s+)?(?:theorem|lemma)\s+\S+',text,re.M)
+    print(f'{label:35} {len(keys):4,} {lines:8,} {nonblank:9,} {len(statements):8,}')
+print('Source scope                        Files    Lines  Nonblank   Thm/lem')
+for k in sorted(dedicated): row(k,[k])
+row('Lower bound, dedicated',dedicated)
+row('Project extension',local)
+row('Verification and measurement',['Check','Measure'])
+row('Imported Barstein source',src)
+row('Total repository',module)
+imports=set()
+def visit(m):
+    if m not in module or m in imports: return
+    imports.add(m)
+    for child in re.findall(r'^import\s+(\S+)',code[m],re.M):
+        visit(child)
+visit('TreeThree.Surplus')
+row('Local transitive imports incl. main',imports)
+deps={}
+for line in (base/'deps.log').read_text().splitlines():
+    if line.startswith('USED '):
+        _,md,total,thms=line.split()
+        assert md not in deps
+        deps[md]=int(total),int(thms)
+assert 'TreeThree.Goucher' in deps and (module.keys() & deps.keys()) <= imports
+print('\nLean axiom traversal                Files    Decls  Thm info')
+def used(label,keys):
+    keys = set(keys) & deps.keys()
+    tot=sum(deps[k][0] for k in keys)
+    thm=sum(deps[k][1] for k in keys)
+    print(f'{label:35} {len(keys):4,} {tot:8,} {thm:9,}')
+used('Lower bound, dedicated',dedicated)
+used('Other extension files',local.keys()-dedicated)
+used('Imported Barstein source',src)
+used('Library dependencies',deps.keys()-module.keys())
+used('Total incl. libraries',deps)
+print('\nPhysical source lines include whitespace and comments. Theorem/lemma counts')
+print('are line-based estimates, including private declarations. The dependency')
+print('traversal includes generated declarations, referenced types, bodies and')
+print('inductive constructors, following Lean 4.19 CollectAxioms. Counts overlap')
+print('across scopes. Generated declarations are not human-written lemmas.')

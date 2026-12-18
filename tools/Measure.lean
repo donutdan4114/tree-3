@@ -1,0 +1,27 @@
+import TreeThree.Surplus
+import Lean.Util.CollectAxioms
+import Lean.Elab.Command
+
+open Lean
+#check TreeThree.Surplus.comparison
+#print axioms TreeThree.Surplus.comparison
+#check TreeThree.Goucher.comparison
+#print axioms TreeThree.Goucher.comparison
+
+-- Use the same traversal Lean uses to find axioms. Each constant is visited once.
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  let (_, s) := ((do
+    CollectAxioms.collect ``TreeThree.Goucher.comparison
+    CollectAxioms.collect ``TreeThree.Surplus.comparison : CollectAxioms.M Unit).run env).run {}
+  let mut counts : Std.HashMap Name (Nat × Nat) := {}
+  for c in s.visited do
+    let some ci := env.find? c | throwError "missing constant {c}"
+    let some idx := env.getModuleIdxFor? c | throwError "unmapped module for {c}"
+    let md := env.header.moduleNames[idx.toNat]!
+    let (all, thms) := counts.getD md (0, 0)
+    let isThm := match ci with | .thmInfo _ => 1 | _ => 0
+    counts := counts.insert md (all+1, thms+isThm)
+  for (md, tot, thms) in counts.toList.mergeSort (fun a b => Name.quickLt a.1 b.1) do
+    IO.println s!"USED {md} {tot} {thms}"
