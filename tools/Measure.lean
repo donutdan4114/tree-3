@@ -1,8 +1,10 @@
-import TreeThree.Surplus
+import TreeThree.SpineBound
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
 open Lean
+#check TreeThree.Spine.comparison
+#print axioms TreeThree.Spine.comparison
 #check TreeThree.Surplus.comparison
 #print axioms TreeThree.Surplus.comparison
 #check TreeThree.Goucher.comparison
@@ -13,6 +15,7 @@ set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
   let (_, s) := ((do
+    CollectAxioms.collect ``TreeThree.Spine.comparison
     CollectAxioms.collect ``TreeThree.Goucher.comparison
     CollectAxioms.collect ``TreeThree.Surplus.comparison : CollectAxioms.M Unit).run env).run {}
   let mut counts : Std.HashMap Name (Nat × Nat) := {}

@@ -11,6 +11,8 @@ module = src | local | {'Check':Path('Check.lean'), 'Measure':Path('tools/Measur
 assert all(f.is_file() for f in module.values())
 code = {m:p.read_text() for m,p in module.items()}
 dedicated = {m for m in local if m.startswith('TreeThree.Goucher') or m == 'TreeThree.Surplus'}
+spines = {m for m in local if m.startswith('TreeThree.Spine')}
+dedicated |= spines
 def row(label, keys):
     text = ''.join(code[k]+'\n' for k in keys)
     lines = sum(len(code[k].splitlines()) for k in keys)
@@ -19,6 +21,7 @@ def row(label, keys):
     print(f'{label:35} {len(keys):4,} {lines:8,} {nonblank:9,} {len(statements):8,}')
 print('Source scope                        Files    Lines  Nonblank   Thm/lem')
 for k in sorted(dedicated): row(k,[k])
+row('Variable-depth extension',spines)
 row('Lower bound, dedicated',dedicated)
 row('Project extension',local)
 row('Verification and measurement',['Check','Measure'])
@@ -30,7 +33,7 @@ def visit(m):
     imports.add(m)
     for child in re.findall(r'^import\s+(\S+)',code[m],re.M):
         visit(child)
-visit('TreeThree.Surplus')
+visit('TreeThree.SpineBound')
 row('Local transitive imports incl. main',imports)
 deps={}
 for line in (base/'deps.log').read_text().splitlines():
@@ -38,7 +41,7 @@ for line in (base/'deps.log').read_text().splitlines():
         _,md,total,thms=line.split()
         assert md not in deps
         deps[md]=int(total),int(thms)
-assert 'TreeThree.Goucher' in deps and (module.keys() & deps.keys()) <= imports
+assert {'TreeThree.Goucher', 'TreeThree.SpineBound'} <= deps.keys() and (module.keys() & deps.keys()) <= imports
 print('\nLean axiom traversal                Files    Decls  Thm info')
 def used(label,keys):
     keys = set(keys) & deps.keys()

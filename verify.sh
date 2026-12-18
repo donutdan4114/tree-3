@@ -28,3 +28,4 @@ for name in names:
 print(f'Passed {len(names)} axiom checks.')
 PY
 python3 check_opening.py
+python3 check_spine.py

@@ -90,6 +90,12 @@ TREE(3) remains unevaluated. At this checkpoint the full verification transcript
 - [Googology PR #42](https://github.com/yhay81/googology/pull/42) targets the fivefold benchmark alone, using that project's own definitions and Lean 4.36.0. It is separate from the stronger inequalities here. The local checker accepted that comparison. See the pull request for the live status.
 - Independent review is pending. The stronger lower bound does not determine the optimum.
 
+## Verified checkpoint 11 · repeated diagonal iteration (local draft)
+
+- [Spine.comparison](TreeThree/SpineBound.lean) proves that one diagonal step beats the full checkpoint 10 expression and the formula from [Deedlit, 2013](https://math.stackexchange.com/a/320162). [The construction](Spines.md) then iterates this step, starting with $N+1$ long arms and ending at zero. See [the illustrated proof](paper/spines.pdf).
+- The [new files](tools/counts.txt) add 874 Lean source lines and 59 explicitly declared theorems or lemmas. A fresh project build with the pinned dependencies passed 130 distinct axiom checks and 12 small Lean tests. [Independent finite checks](check_spine.py) examined 97,344 ordered pairs and 7,488 fork exclusions. The [transcript](verification.txt) includes the precise result.
+- Codex agents generated this work. Dan Pepin initiated the project and is the contact only. No independent human verification, journal acceptance, overall priority or exact evaluation is claimed. The original release remains a snapshot of the earlier result.
+
 ## Open work
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.

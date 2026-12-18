@@ -170,3 +170,34 @@ import TreeThree
 #print axioms TreeThree.Surplus.colour
 #print axioms TreeThree.Surplus.lower
 #print axioms TreeThree.Surplus.comparison
+
+-- Variable-depth spines and repeated diagonal iteration.
+#check TreeThree.Spine.realize
+#check TreeThree.Spine.resets
+#check TreeThree.Spine.comparison
+#print TreeThree.Spine.D
+#print TreeThree.Spine.H
+#print TreeThree.Spine.N
+#print TreeThree.Spine.rounds
+#print TreeThree.Spine.count
+#print axioms TreeThree.Spine.splitSlot
+#print axioms TreeThree.Spine.splitAvoidBody
+#print axioms TreeThree.Spine.sixLegal
+#print axioms TreeThree.Spine.avoidSix
+#print axioms TreeThree.Spine.avoidSixSplit
+#print axioms TreeThree.Spine.avoidSplit
+#print axioms TreeThree.Spine.opening
+#print axioms TreeThree.Spine.seed
+#print axioms TreeThree.Spine.rowSize
+#print axioms TreeThree.Spine.depth
+#print axioms TreeThree.Spine.reflect
+#print axioms TreeThree.Spine.schedule
+#print axioms TreeThree.Spine.realize
+#print axioms TreeThree.Spine.longCount
+#print axioms TreeThree.Spine.pair
+#print axioms TreeThree.Spine.resets
+#print axioms TreeThree.Spine.surplus
+#print axioms TreeThree.Spine.deedlit
+#print axioms TreeThree.Spine.colour
+#print axioms TreeThree.Spine.lower
+#print axioms TreeThree.Spine.comparison

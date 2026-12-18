@@ -5,7 +5,7 @@ namespace TreeThree.GoucherSize
 open NativeBranches FundingShapes FundingTail GoucherShape
 open NativeComb (Mono)
 
-private theorem sizeGraft {n : Nat} (c : Fin 2) (ks : Fin n → Bi) :
+theorem sizeGraft {n : Nat} (c : Fin 2) (ks : Fin n → Bi) :
     (graft c ks).nodes.length =
       1 + ((List.finRange n).map (fun i => (ks i).nodes.length)).sum := by
   simp [graft,childAddresses,List.length_flatMap,List.map_map,Nat.add_comm,Function.comp_def]
@@ -45,7 +45,7 @@ theorem crownSize (a b : Nat) (X : Mono) :
   simp [List.finRange,List.ofFn_succ,bodySize]
   omega
 
-private theorem viaChild {n : Nat} (c : Fin 2) (ks : Fin n → Bi) (i : Fin n)
+theorem viaChild {n : Nat} (c : Fin 2) (ks : Fin n → Bi) (i : Fin n)
     (h : hasB (real (ks i))) : hasB (real (graft c ks)) := by
   obtain ⟨j,hj⟩ := h
   let u := address (ks i) j

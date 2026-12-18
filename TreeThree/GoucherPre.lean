@@ -17,7 +17,7 @@ private def check : Nat → List Bi → Bool
   | _,[] => true
   | n,S::ss => decide (S.nodes.length ≤ n) && ss.all (fun T => !(fits S T)) && check (n+1) ss
 
-private theorem checked {n : Nat} {xs : List Bi} (h : check n xs = true) :
+theorem checked {n : Nat} {xs : List Bi} (h : check n xs = true) :
     TreeResearch.TreeLegal n (xs.map real) := by
   induction xs generalizing n with
   | nil => trivial

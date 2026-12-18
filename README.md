@@ -1,10 +1,12 @@
 # TREE(3) · Bounds and exact reductions in Lean 4
 
-[Read the three-page research note](paper/markers.pdf) · [Follow the proof](Goucher.md) · [Browse the results](Results.md) · [Check the build transcript](verification.txt)
+[Read the four-page research note](paper/spines.pdf) · [Follow the proof](Spines.md) · [Browse the results](Results.md) · [Check the build transcript](verification.txt)
 
-**How long can you keep drawing trees before an earlier one must fit inside a later one?** For three colours, the maximum length is called TREE(3). This project gives a construction that lasts strictly longer than a specific published lower bound. It also evaluates one of the remaining stages of the exact calculation.
+**Unpublished working draft.** The [public release](https://github.com/donutdan4114/tree-3/releases/tag/v0.1.0) covers the earlier two-depth proof. This working copy contains the later variable-depth construction.
 
-**The value of TREE(3) is still unknown here.** The Lean proofs are available for inspection. Independent human review and a full comparison with earlier work are pending. We make no claim of priority or a world record.
+**How long can you keep drawing trees before an earlier one must fit inside a later one?** For three colours, the maximum length is called TREE(3). This project gives a construction that lasts strictly longer than two earlier formulas. It also evaluates one of the remaining stages of the exact calculation.
+
+**The value of TREE(3) is still unknown here.** OpenAI Codex agents developed the mathematical arguments, Lean extension and exposition for this project. Dan Pepin is the project initiator and contact only. He has not verified the mathematics. Independent review and a full comparison with earlier work are pending. We make no claim of priority or a world record.
 
 ## The game
 
@@ -16,11 +18,33 @@ For example, the first tree has to be a singleton. If it is red, any later red v
 
 See [Friedman's formulation](https://fomarchive.ugent.be/2006-March/010279.html), the [order model](src/FriedmanOrderBridge.lean) and the [meet-table model](src/proofs/Basic.lean).
 
-## A stronger lower bound
+## The new lower bound
 
 A lower bound is a guaranteed number of legal moves. It says nothing by itself about the distance to the maximum.
 
-Write $w(x)$ for the longest **one-colour** game with a budget of $x+i$ vertices on move $i$. This is the weak tree function in [Goucher's definition](https://cp4space.hatsya.com/2012/12/19/fast-growing-2/). Write $g^{[m]}$ for applying $g$ exactly $m$ times. Define
+Write $w(x)$ for the longest **one-colour** game with a budget of $x+i$ vertices on move $i$. This is the weak tree function in [Goucher's definition](https://cp4space.hatsya.com/2012/12/19/fast-growing-2/). Write $g^{[m]}$ for applying $g$ exactly $m$ times and put $f(m)=w^{[m]}(7)$.
+
+**An example of the new idea.** Picture a path with two levels. The top level has two blue leaves and the next has none. Later, use one blue leaf at the top and fifty at the next level. When the depth stays fixed, leaves at the lower level cannot compensate for the missing leaf at the top. So we can restart the lower level with many more leaves. The proof does this with a variable number of levels. Dropping a different kind of blue branch lets us restart the entire path.
+
+For the precise result define
+
+$$
+D_0(x)=w(x),\qquad D_{d+1}(x)=D_d^{[x]}(x),\qquad H(x)=D_x(x).
+$$
+
+$$
+N=\lfloor f(6)/6\rfloor,\qquad L=H^{[N+2]}(N),\qquad C=7+f(6)+4L.
+$$
+
+[Spine.comparison](TreeThree/SpineBound.lean) proves
+
+$$
+\boxed{D_2(D_1(w(8)))<H(N)\le L<C+w(C)\le\mathrm{TREE}(3).}
+$$
+
+The leftmost expression is from [Deedlit's 2013 answer](https://math.stackexchange.com/a/320162) in the stated convention. The very first diagonal step $H(N)$ also strictly exceeds the full bound in our [v0.1.0 preview](https://github.com/donutdan4114/tree-3/releases/tag/v0.1.0). See the [illustrated proof](paper/spines.pdf) and [Lean guide](Spines.md). We have not established an ordering with the other estimates in the [MathOverflow discussion](https://mathoverflow.net/questions/93828/how-large-is-tree3).
+
+## Earlier two-depth construction
 
 $$
 f(m)=w^{[m]}(7), \qquad R=f(f(9)+10), \qquad S=f^{[R+3]}(8).
@@ -36,7 +60,7 @@ $$
 
 The [illustrated note](paper/markers.pdf) proves the inequality in three pages. The [proof guide](Goucher.md) includes the opening moves, turn budgets and corresponding Lean declarations. The bound uses a one-colour maximum. A [separate arithmetic lower bound](LowerDesign.md) uses only explicit recursions. We have not established an ordering between those two project bounds.
 
-A separate [contribution to the Googology register](https://github.com/yhay81/googology/pull/42) targets **Goucher's original fivefold inequality** in that library's own model. The stronger comparison above is checked in this repository.
+A separate [contribution to the Googology register](https://github.com/yhay81/googology/pull/42) targets **Goucher's original fivefold inequality** in that library's own model. The stronger comparisons above are checked in this working copy.
 
 ## What would finish the exact calculation?
 
@@ -73,7 +97,7 @@ lake exe cache get
 ./verify.sh
 ```
 
-The [verification script](verify.sh) builds the extension, runs [Check.lean](Check.lean), checks the reported axioms of **109 distinct declarations**, then independently checks the opening counts in Python through size 7. The final output includes `Passed 109 axiom checks.` and `Opening counts match through size 7.` The [recorded run](verification.txt) includes all checked theorem statements printed by the driver.
+The [verification script](verify.sh) builds the extension, runs [Check.lean](Check.lean), checks the reported axioms of **130 distinct declarations**, then independently checks the opening counts in Python through size 7. A [second test](check_spine.py) checks 97,344 ordered pairs of small spines and 7,488 fork exclusions. The final output includes `Passed 130 axiom checks.` and `Opening counts match through size 7.` The [recorded run](verification.txt) includes all checked theorem statements printed by the driver.
 
 Only `propext`, `Classical.choice` and `Quot.sound` are allowed by the audit. Lean checks the formal statements against their definitions. Reviewers should also check that the definitions match the intended game and that the written explanation matches the theorem.
 
@@ -90,23 +114,23 @@ lake env lean --run .lake/packages/mathlib/Cache/Main.lean get \
   Mathlib.Algebra.BigOperators.Group.List.Basic
 ```
 
-To inspect the two lower-bound comparisons separately, run
+To measure the lower-bound proofs and their shared dependencies, run
 
 ```sh
 mkdir -p work
-lake build TreeThree.Surplus
+lake build TreeThree.SpineBound
 lake env lean tools/Measure.lean > work/deps.log
-head -n 16 work/deps.log
+head -n 24 work/deps.log
 python3 tools/measure.py
 ```
 
-The eight dedicated lower-bound files contain 872 physical lines and 57 explicit theorem declarations, including private helpers. They rely on shared results and imported libraries. The [measurement report](tools/counts.txt) separates those categories. Counting lines or generated declarations does not measure mathematical significance.
+The nine new spine files contain 874 physical lines and 59 explicit theorem declarations. Together with the eight earlier files, the lower-bound proofs span 1,746 physical lines and 116 explicit declarations of theorems or lemmas, including private helpers. They rely on shared results and imported libraries. The [measurement report](tools/counts.txt) separates those categories. Counting lines or generated declarations does not measure mathematical significance.
 
 </details>
 
 ## Credit, sources and review
 
-- **Project contact** — Dan Pepin · [danpepin@pm.me](mailto:danpepin@pm.me). Dan initiated the investigation and requested formal verification. OpenAI Codex agents developed the new arguments, code and draft exposition. The [TeX source](paper/markers.tex) accompanies the PDF.
+- **Project contact** — Dan Pepin · [danpepin@pm.me](mailto:danpepin@pm.me). Dan initiated the investigation and requested formal verification. OpenAI Codex agents developed the new arguments, code and draft exposition. The new [TeX source](paper/spines.tex) uses a [vector diagram](paper/spine-figure.pdf) generated by [this script](paper/draw_spines.py).
 - **Prior work** — The 169 Lean files in [src](src) are unchanged from Geir Barstein's [The Arithmetic Structure of Friedman's TREE Function](https://hexagonmath.org/2612.03285v1), software edition 1.0.0-rc1. See the [upstream citation](upstream/CITATION.cff), [Apache 2.0 license](LICENSE) and [dependency notices](upstream/RIGHTS.md). This project adds [TreeThree](TreeThree), the [aggregate module](TreeThree.lean), verification tools and notes.
 - **Further reading** — [Giroux on weak trees](https://arxiv.org/pdf/2601.19658#page=2), [León Sánchez and Ovchinnikov on tuples](https://arxiv.org/pdf/1508.07508#page=3) and their [corrigendum](https://arxiv.org/pdf/1710.07632#page=1), and the [MathOverflow discussion](https://mathoverflow.net/questions/93828/how-large-is-tree3).
 

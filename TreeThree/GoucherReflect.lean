@@ -14,7 +14,7 @@ open NativeComb (Mono)
 
 variable {a b c d : Nat} {X Y : Mono}
 
-private theorem noLeaf {n : Nat} (h : 0 < n) {k : Fin n → Bi} {t u : Fin 2} :
+theorem noLeaf {n : Nat} (h : 0 < n) {k : Fin n → Bi} {t u : Fin 2} :
     ¬ Enters (graft t k) (leaf u) := by
   intro e
   obtain ⟨i,_⟩ := forcedDive t u k (m:=0) Fin.elim0 h e
@@ -48,7 +48,7 @@ theorem noBodyDive (ha : 0 < a+b) (i : Fin (c+d+1)) :
       ((labelArm C (kids a b X) j []).trans (blueKid ha))
 
 /-- Restrict an embedding of a graft to one chosen source branch. -/
-private theorem branch {n : Nat} {k : Fin n → Bi} {t : Fin 2} {T : Bi}
+theorem branch {n : Nat} {k : Fin n → Bi} {t : Fin 2} {T : Bi}
     (i : Fin n) (e : Enters (graft t k) T) : Enters (k i) T := by
   obtain ⟨f⟩ := e
   have arm {u : Address} (h : At (k i) [] u) : At (graft t k) [] (i.val::u) :=

@@ -1,8 +1,12 @@
 # TREE(3) · Verified results and the remaining problem
 
-**The exact integer is still unknown in this project.** Lean verifies a strict improvement over a published lower bound, two arithmetic upper bounds, the exact comb endpoint, and a product identity. The product encodes the search and has not been evaluated at the full horizon. Originality relative to all other work is unestablished.
+**The exact integer is still unknown in this project.** Lean verifies strict improvements over two specific lower bounds, two arithmetic upper bounds, the exact comb endpoint, and a product identity. The product encodes the search and has not been evaluated at the full horizon. Originality relative to all other work is unestablished.
 
-## A comparison with a published lower bound
+## Repeated diagonal iteration
+
+[Spine.comparison](TreeThree/SpineBound.lean) proves that the first diagonal step in the [new construction](Spines.md) exceeds both the entire two-depth bound below and the expression in [Deedlit's 2013 answer](https://math.stackexchange.com/a/320162). Decreasing the long-arm count lets the new construction apply that step repeatedly. The [four-page draft](paper/spines.pdf) includes the proof and review status.
+
+## A comparison with Goucher's lower bound
 
 Let $w(x)$ be the maximum length in the one-colour game allowing $x+i$ vertices on move $i$, starting at 1. Let $g^{[j]}$ mean $j$ iterations, and set $f(m)=w^{[m]}(7)$. [Goucher’s Theorem 1](https://cp4space.hatsya.com/2020/07/24/fast-growing-functions-revisited/) uses five iterations of $f$. [Goucher.comparison](TreeThree/Goucher.lean) proves
 

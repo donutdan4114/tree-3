@@ -1,0 +1,133 @@
+% Public research note. The proof sources are separate from this file.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.95in,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,graphicx}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{RGB}{25,49,69}
+\definecolor{accent}{RGB}{0,95,86}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,
+  pdftitle={Iterating a diagonal lower bound for TREE(3)},
+  pdfauthor={The tree-3 project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{accent}TREE(3) \quad / \quad FINITE COMBINATORICS}
+\fancyhead[R]{\small\sffamily\color{accent}RESEARCH NOTE \quad 02}
+\fancyfoot[L]{\small\sffamily\color{ink}The tree-3 project \quad / \quad Unpublished}
+\fancyfoot[R]{\small\sffamily\color{ink}Draft for review \quad / \quad \thepage}
+\newcommand{\TREE}{\operatorname{TREE}}
+\newcommand{\iter}[2]{#1^{[#2]}}
+\newcommand{\sect}[1]{\par\medskip\noindent{\large\sffamily\bfseries\color{accent}#1}\par\smallskip}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{ink}Iterating a diagonal lower bound for $\TREE(3)$\par}
+{\small\sffamily The tree-3 project \enspace / \enspace Unpublished AI-generated draft \enspace / \enspace 17 December 2026}
+
+\sect{What the construction does}
+A legal sequence of trees gets harder to extend as earlier trees rule out more shapes. It also gets easier in one respect. Each move adds one vertex to the next size budget. We use that growth to build a path whose vertices carry counters. Lowering one counter permits a new game below it. A separate counter at the bottom lets us replace the entire path with a longer one.
+
+\sect{Conventions}
+Use finite, nonempty, rooted trees with unordered children. An embedding is an injection preserving colours and the lowest common ancestor of each pair. The root may move. In a legal sequence no earlier tree embeds in any later tree. On turn $i$, starting at 1, the size limit is $i$ for the three-colour game and $x+i$ for the one-colour game of allowance $x$. Their maximum lengths are Friedman's $\TREE(3)$ and the weak tree function $w(x)$ respectively~\cite{friedman,goucher}. Finiteness follows from Kruskal's theorem and finite branching up to isomorphism.
+
+\sect{The bound}
+Write $\iter{g}{m}(x)$ for $m$ applications of $g$ to $x$, with zero applications returning $x$. Define
+\[
+ D_0(x)=w(x),\qquad D_{d+1}(x)=\iter{D_d}{x}(x),\qquad H(x)=D_x(x).
+\]
+Here $H$ uses its input twice, choosing both the number of levels and the starting value. Put
+\[
+ f(m)=\iter{w}{m}(7),\quad N=\left\lfloor f(6)/6\right\rfloor,\quad
+ L=\iter{H}{N+2}(N),\quad C=7+f(6)+4L.
+\]
+\textbf{Theorem.} Under these conventions,
+\[
+ \boxed{\displaystyle D_2(D_1(w(8))) < H(N)\le L<C+w(C)\le\TREE(3).}
+\]
+
+The leftmost expression is the bound stated by Deedlit in 2013~\cite{deedlit}. In that notation $\mathrm{tree}_2=D_1$ and $\mathrm{tree}_3=D_2$. The comparison is between formulas and uses no unverified part of that argument. Our first diagonal step also exceeds the full bound in this project's earlier two-depth note~\cite{earlier}.
+
+\sect{Scope and provenance}
+This is a relative bound involving $w$. The exact value of $\TREE(3)$ and priority remain open here. OpenAI Codex agents developed this argument, the Lean extension and the text. Dan Pepin is the project initiator and \href{mailto:danpepin@pm.me}{contact} only. He has not verified the mathematics. Independent review is pending.
+
+\newpage
+\sect{1 \quad The opening and the first increase in budget}
+Use a red singleton on turn 1. Thereafter write 0 for blue and 1 for green. Strings describe paths from the root and parentheses list the child subtrees. On turns 2 through 7 play
+\[
+ 00,\qquad 0(1,1),\qquad 0(1(1,1)),\qquad 01111,\qquad 0111,\qquad 011.
+\]
+The first term needs comparable blue vertices, the next needs a fork at blue, and the third needs a fork below blue. The remaining paths get shorter. All further two-colour trees have incomparable blue vertices, each with at most one descendant. Thus the six terms are legal and cannot enter any of those trees.
+
+\textbf{Bodies.} Give a green vertex $a$ long arms $01$, $b$ short arms $0$, and one child carrying an arbitrary all-green tree $X$. Require $a+b>0$. Call this body $P(a,b,X)$. For an opening fork, join the body and a guard $10$ below a new green root.
+
+\begin{center}
+\includegraphics[width=0.96\linewidth]{spine-figure.pdf}\\[-2pt]
+{\small Each example uses $P(1,1,X)$. Squares are blue. Circles are green.}
+\end{center}
+
+An embedding between bodies forces the source root to the target root, as each has blue at depth one only. The counts $a$ and $a+b$ cannot decrease. At equal counts all blue branches are occupied, so $X$ must enter the target green tree. The body in an opening fork cannot enter a guard or a proper branch of another body. Thus a comparison of opening forks also requires a comparison of their bodies.
+
+\textbf{Blocks.} Each fork has $4+2a+b+|X|$ vertices. Fix $a,b$ and let $X$ run through an optimal history for $w(x)$. This fits from turn $5+2a+b+x$. Between blocks, decrease $a$, or keep $a$ fixed and decrease $b$. Descending paths give $w(x)\ge x+1$. A two-leaf star followed by paths of sizes $4,3,2,1$ gives $w(2)\ge5$.
+
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$a$ & $b$ & $x$ & Start at least & Length at least\\
+\midrule
+1 & 1 & 0 & 8 & 1\\
+1 & 0 & 2 & 9 & 5\\
+0 & 7 & 2 & 14 & 5\\
+0 & 6 down to 1 & $7$ then $x\gets w(x)$ & 19 & $f(6)$ in total\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last row each block adds $w(x)$ turns and saves one short arm. Hence the next block fits at allowance $w(x)$. The sixth block alone supplies $f(6)$ terms.
+
+\newpage
+\sect{2 \quad Why the counters are independent}
+Add a row to a tree $T$ by making a new green root with $m\ge0$ blue leaf children and one child $T$. A spine of depth $d$ consists of $d$ such rows above a body. Its depth here counts the added rows, including rows with no leaves.
+
+\textbf{Separating the opening.} In an opening fork, two distinct children of its root each contain a green ancestor of a blue vertex. At any vertex of a spine at most one child has this property. As distinct child branches must have distinct target branches at their meet, no opening fork can enter a spine.
+
+\textbf{Separating depths.} The deepest blue vertex has depth $d+1$ from the root. Injectivity and meet preservation preserve strict ancestry. Hence depth cannot decrease. At equal depths the path to a deepest blue vertex must use every level of the target. Corresponding row roots and body roots therefore match. Each row's continuing child takes the unique continuation. Its remaining blue leaves must fit into distinct blue leaves in the target row. This holds also when a row is empty.
+
+\textbf{Separating long arms.} At any depth, even in a comparison of unequal depths, a blue vertex with a descendant must map to one with a descendant. Only the long arms have such blue vertices. The number $a$ therefore cannot decrease.
+
+\sect{3 \quad How to schedule an arbitrary depth}
+\textbf{Lemma.} For all $a,d,x\ge0$, spines with $a$ long arms and $d$ rows give at least $2D_d(x)$ moves from any turn
+\[
+ t\ge 2a+2x+2d+4. \tag{1}
+\]
+At $d=0$ play the same $w(x)$ history in two body blocks with $b=2$ and $b=1$. This needs only $2a+x+4$ on the first turn. Putting $d$ empty rows on top gives a preliminary block of at least $2x$ terms for a cost of $2a+x+d+4$.
+
+Suppose the claim holds at $d$. At depth $d+1$ use the outermost counter $m=x,x-1,\ldots,0$. At $m=x$ use the preliminary block below that row. It fits because $2a+x+d+4+x+1\le 2a+2x+2(d+1)+4$. If $x=0$ the required length is zero. Otherwise, for the remaining $x$ values of $m$, start with $y=x$ and use the induction hypothesis at input $y$ below the outer row. Each block requires
+\[
+ 2a+2y+2d+4+m+1
+\]
+and adds at least $2D_d(y)$ turns. The preliminary $2x$ terms cover the first such cost. Replacing $y$ by $D_d(y)$ and decreasing $m$ by one is affordable after each block. Distinct blocks are separated by $m$. The last gives $2\iter{D_d}{x}(x)=2D_{d+1}(x)$ moves.\hfill$\square$
+
+\newpage
+\sect{4 \quad Restarting the whole spine}
+At fixed $a$, use (1) at depths $x+1$ and $x$, in this order, with input $x\ge1$. This needs turn $2a+4x+6$ and yields at least $4H(x)$ terms, since $D_{x+1}(x)\ge D_x(x)$. Here $w$ is nondecreasing, $w(x)>x$, and induction gives monotonicity in the input and in the level for positive inputs.
+
+Take $a=N+1$ and $x=N$. The required turn is $6N+8\le f(6)+8$, available from the opening. Decrease $a$ by one after each pair and replace $x$ by $H(x)$. The new cost is covered by the preceding $4H(x)$ terms. The long-arm restriction allows the depth to increase again. The pair with $a=0$ is the $(N+2)$nd and gives at least $4L$ terms. Counting the red singleton, the next six terms and the fork blocks gives at least $C$ terms. All of them contain red or blue. Append an all-green history of length $w(C)$, starting with budget at least $C+1$.
+
+\sect{5 \quad Checking the comparisons}
+For $r\ge11$, $w(r)\ge 4r+6$. To see this, take a star with $k$ leaves below a possibly empty unary stem. Use $k=r,r-1,\ldots,2$. For each $k$ take the longest affordable stem and decrease its length down to zero. The unique fork forces both the degree and the stem length to be nondecreasing in any embedding. Successive block lengths are $1,3,7,\ldots,2^{r-1}-1$, which suffices. Thus $f(4)\ge\max(11,w(8))$ and two more applications of $w$ give $N\ge w(8)\ge9$.
+
+Now $D_2(D_1(w(8)))\le D_2(D_2(N))<D_3(N)\le H(N)$. This proves the stated comparison. For the earlier note~\cite{earlier}, let $R=f(f(9)+10)$ and $S=\iter{f}{R+3}(8)$. The inequality $f(z)\ge z+7$ gives $R+3\le\iter{f}{6}(8)$. For $z\ge8$, one has $\iter{f}{z}(8)\le D_2(z)$. Consequently $S\le D_2(D_2(N))$. Since $D_2(z)\ge 2z$ and $D_2(z)\ge w(z)$ for $z\ge1$, three further iterations give a value strictly above $S+20+w(S+20)$, still at most $H(N)$.
+
+{\small\textbf{Verification.} See \texttt{TreeThree.Spine.comparison} and \texttt{Spines.md} in the accompanying source archive. Lean uses Barstein's model~\cite{barstein} and a comb estimate for the linear bound on $w$. We have not compared all ordinal estimates, including Wythagoras's \href{https://mathoverflow.net/questions/93828/how-large-is-tree3/216362\#216362}{2015 discussion}.}
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\bibitem{friedman} H. Friedman, \href{https://fomarchive.ugent.be/2006-March/010279.html}{FOM 273, Sigma01/optimal/size}, 2006.
+\bibitem{goucher} A. P. Goucher, \href{https://cp4space.hatsya.com/2020/07/24/fast-growing-functions-revisited/}{Fast-growing functions revisited}, Theorem 1, 2020.
+\bibitem{deedlit} Deedlit, \href{https://math.stackexchange.com/a/320162}{Why is TREE(3) so big?}, Mathematics Stack Exchange, 2013.
+\bibitem{earlier} The tree-3 project, \href{https://github.com/donutdan4114/tree-3/releases/tag/v0.1.0}{Two marker depths in a lower bound for TREE(3)}, 2026.
+\bibitem{barstein} G. Barstein, \href{https://hexagonmath.org/2612.03285v1}{The Arithmetic Structure of Friedman's TREE Function}, preprint, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
