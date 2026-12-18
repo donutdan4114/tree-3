@@ -1,4 +1,4 @@
-import TreeThree.SpineBound
+import TreeThree.SpineGap
 import TreeThree.Surplus
 import TreeThree.Transition
 import TreeThree.SortedPairs

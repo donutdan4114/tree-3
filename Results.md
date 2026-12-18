@@ -4,7 +4,7 @@
 
 ## Repeated diagonal iteration
 
-[Spine.comparison](TreeThree/SpineBound.lean) proves that the first diagonal step in the [new construction](Spines.md) exceeds both the entire two-depth bound below and the expression in [Deedlit's 2013 answer](https://math.stackexchange.com/a/320162). Decreasing the long-arm count lets the new construction apply that step repeatedly. The [four-page draft](paper/spines.pdf) includes the proof and review status.
+[Spine.comparison](TreeThree/SpineBound.lean) proves that the first diagonal step in the [new construction](Spines.md) exceeds both the entire two-depth bound below and the expression in [Deedlit's 2013 answer](https://math.stackexchange.com/a/320162). Decreasing the long-arm count lets the new construction apply that step repeatedly. For $B$ the larger of these benchmarks, [Spine.factor and Spine.gap](TreeThree/SpineGap.lean) show that the new guarantee exceeds both $B\cdot2^B$ and the result of applying the tower-of-twos operation $B$ times starting from $B$. The [six-page manuscript](paper/spines.pdf) includes the proof and review status.
 
 ## A comparison with Goucher's lower bound
 

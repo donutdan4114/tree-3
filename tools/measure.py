@@ -33,7 +33,7 @@ def visit(m):
     imports.add(m)
     for child in re.findall(r'^import\s+(\S+)',code[m],re.M):
         visit(child)
-visit('TreeThree.SpineBound')
+visit('TreeThree.SpineGap')
 row('Local transitive imports incl. main',imports)
 deps={}
 for line in (base/'deps.log').read_text().splitlines():
@@ -41,7 +41,7 @@ for line in (base/'deps.log').read_text().splitlines():
         _,md,total,thms=line.split()
         assert md not in deps
         deps[md]=int(total),int(thms)
-assert {'TreeThree.Goucher', 'TreeThree.SpineBound'} <= deps.keys() and (module.keys() & deps.keys()) <= imports
+assert {'TreeThree.Goucher', 'TreeThree.SpineGap'} <= deps.keys() and (module.keys() & deps.keys()) <= imports
 print('\nLean axiom traversal                Files    Decls  Thm info')
 def used(label,keys):
     keys = set(keys) & deps.keys()

@@ -96,6 +96,11 @@ TREE(3) remains unevaluated. At this checkpoint the full verification transcript
 - The [new files](tools/counts.txt) add 874 Lean source lines and 59 explicitly declared theorems or lemmas. A fresh project build with the pinned dependencies passed 130 distinct axiom checks and 12 small Lean tests. [Independent finite checks](check_spine.py) examined 97,344 ordered pairs and 7,488 fork exclusions. The [transcript](verification.txt) includes the precise result.
 - Codex agents generated this work. Dan Pepin initiated the project and is the contact only. No independent human verification, journal acceptance, overall priority or exact evaluation is claimed. The original release remains a snapshot of the earlier result.
 
+## Verified checkpoint 12 · size of the improvement (local draft)
+
+- The earlier checkpoint gives the score. [SpineGap](TreeThree/SpineGap.lean) measures how much it exceeds the larger earlier benchmark $B$. Both $B\cdot 2^B$ and $T^{[B]}(B)$ are strictly smaller than the checkpoint 11 guarantee, where $T(n)$ is a tower of $n$ twos. The score itself is unchanged.
+- The [revised paper](paper/spines.pdf) leads with the comparison, explains iteration with a toy example, and includes two diagrams and the verification details. The [full run](verification.txt) passed 137 distinct axiom checks and 12 small Lean tests. No public release or journal submission has been made for either local checkpoint.
+
 ## Open work
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.

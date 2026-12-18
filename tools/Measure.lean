@@ -1,8 +1,12 @@
-import TreeThree.SpineBound
+import TreeThree.SpineGap
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
 open Lean
+#check TreeThree.Spine.factor
+#print axioms TreeThree.Spine.factor
+#check TreeThree.Spine.gap
+#print axioms TreeThree.Spine.gap
 #check TreeThree.Spine.comparison
 #print axioms TreeThree.Spine.comparison
 #check TreeThree.Surplus.comparison
@@ -15,6 +19,8 @@ set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
   let (_, s) := ((do
+    CollectAxioms.collect ``TreeThree.Spine.factor
+    CollectAxioms.collect ``TreeThree.Spine.gap
     CollectAxioms.collect ``TreeThree.Spine.comparison
     CollectAxioms.collect ``TreeThree.Goucher.comparison
     CollectAxioms.collect ``TreeThree.Surplus.comparison : CollectAxioms.M Unit).run env).run {}

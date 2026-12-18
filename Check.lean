@@ -201,3 +201,16 @@ import TreeThree
 #print axioms TreeThree.Spine.colour
 #print axioms TreeThree.Spine.lower
 #print axioms TreeThree.Spine.comparison
+
+-- Repeated power towers measured from the larger previous expression.
+#print TreeThree.Spine.prior
+#print TreeThree.Spine.twos
+#check TreeThree.Spine.gap
+#print axioms TreeThree.Spine.weakExp
+#print axioms TreeThree.Spine.taller
+#print axioms TreeThree.Spine.towerBelow
+#print axioms TreeThree.Spine.repeated
+#print axioms TreeThree.Spine.gap
+#check TreeThree.Spine.factor
+#print axioms TreeThree.Spine.doubling
+#print axioms TreeThree.Spine.factor

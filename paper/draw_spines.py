@@ -66,3 +66,36 @@ text(419, 87, "0 leaves", 8.5, ink=gray)
 text(389, 15, "Spine with two rows", 10, "Helvetica-Bold")
 c.showPage()
 c.save()
+
+# A worked example of the same body beneath two different counter vectors.
+c = Canvas(str(Path(__file__).with_name("row-example.pdf")),
+           pagesize=(472, 116), invariant=True)
+c.setTitle("A decrease at the first row rules out a forward embedding")
+c.setAuthor("The tree-3 project")
+c.setFillColor(HexColor("#F2F6F6"))
+c.roundRect(0, 0, 472, 116, 7, stroke=0, fill=1)
+
+
+def example(x, first, second, label):
+    line(x, 93, x, 44)
+    for y, count in [(93, first), (68, second)]:
+        for i in range(count):
+            u = x-22-i*17
+            line(x, y, u, y-14)
+            node(u, y-14, True)
+        node(x, y)
+        text(x+29, y-3, str(count) + (" leaf" if count == 1 else " leaves"), 9, ink=gray)
+    c.setStrokeColor(green)
+    c.setFillColor(HexColor("#FFFFFF"))
+    c.roundRect(x-17, 31, 34, 15, 3, fill=1, stroke=1)
+    text(x, 35, "body", 9, ink=green)
+    text(x, 10, label, 10, "Helvetica-Bold")
+
+
+example(99, 2, 0, "Earlier tree   (2, 0)")
+example(370, 1, 4, "Later tree   (1, 4)")
+text(234, 77, "First row", 10, "Helvetica-Bold")
+text(234, 60, "Two leaves cannot fit", 10, ink=gray)
+text(234, 47, "into one position.", 10, ink=gray)
+c.showPage()
+c.save()

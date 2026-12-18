@@ -31,7 +31,7 @@ private theorem atLeastTwice (t : Nat) : 2*t ≤ Cascade.close t := by
   have h : t ≤ run 1 (top t) t := run_more 1 t (Nat.zero_le _)
   omega
 
-private theorem closePow {t : Nat} (ht : 4 ≤ t) : 2^t ≤ Cascade.close t := by
+theorem closePow {t : Nat} (ht : 4 ≤ t) : 2^t ≤ Cascade.close t := by
   have enough : 1 ≤ top t := by unfold top; omega
   have lev : step 1 t ≤ run 1 (top t) t := run_more 1 t enough
   have clock : step 1 t = 2^(t-1) := by
