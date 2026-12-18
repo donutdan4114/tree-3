@@ -1,3 +1,5 @@
+import TreeThree.Transition
+import TreeThree.SortedPairs
 import TreeThree.Goucher
 import TreeThree.OpeningLift
 import TreeThree.MarkerBound

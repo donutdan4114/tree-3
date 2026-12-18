@@ -137,3 +137,29 @@ import TreeThree
 #print axioms TreeThree.Goucher.strict
 #print axioms TreeThree.Goucher.colour
 #print axioms TreeThree.Goucher.comparison
+
+-- End-to-end reduction and the input bound for the comb theorem.
+#check TreeThree.Optimum.tree
+#print axioms TreeThree.Optimum.large
+#print axioms TreeThree.Optimum.height
+#print axioms TreeThree.Optimum.tree
+
+-- Fixed-family scheduling and the constraints on missing extensions.
+#check TreeThree.Profile.schedule
+#check TreeThree.ProfileTrees.transition
+#print axioms TreeThree.Profile.schedule
+#print axioms TreeThree.Profile.insert
+#print axioms TreeThree.Profile.Maxed.downward
+#print axioms TreeThree.Profile.Maxed.layer
+#print axioms TreeThree.ProfileTrees.identity
+#print axioms TreeThree.ProfileTrees.reduction
+#print axioms TreeThree.ProfileTrees.rigid
+#print axioms TreeThree.ProfileTrees.transition
+
+-- The sorted-pair game. The triple case remains a paper argument.
+#check TreeThree.Sorted.pairLower
+#check TreeThree.Sorted.pairUpper
+#print axioms TreeThree.Sorted.rowsLower
+#print axioms TreeThree.Sorted.rowsUpper
+#print axioms TreeThree.Sorted.pairLower
+#print axioms TreeThree.Sorted.pairUpper
