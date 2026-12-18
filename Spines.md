@@ -4,7 +4,7 @@
 
 **What changed?** The [earlier proof](Goucher.md) kept the blue markers at two possible depths. The new proof chooses the number of levels using moves already earned. Each level has its own count of blue leaves. When a count drops, the counts below it can start over. A second kind of marker lets us replace the whole path with a longer one. The first such round already passes two earlier formulas.
 
-The mathematics, Lean extension and exposition were developed by OpenAI Codex agents. Dan Pepin initiated the project and is the contact only. Independent human verification and assessment of priority are pending.
+The mathematics, Lean extension and exposition were developed by OpenAI Codex agents. Independent human verification and assessment of priority are pending.
 
 ## Exact statement
 
@@ -71,4 +71,4 @@ The written proof counts long blue arms directly. Lean instead shows that a long
 
 Use [the pinned build instructions](README.md#reproduce-the-verification) and run `./verify.sh`. The newly added Python check uses the direct unordered embedding test in [check_opening.py](check_opening.py). It enumerates 312 spines with up to two rows and nonempty bottom markers, tests all ordered pairs, and checks 24 opening forks against all 312 spines. A hit is a pair admitting at least one embedding. These finite checks supplement the general proof.
 
-Independent reviewers can help most by checking that the definitions capture the intended game, checking the estimates in the PDF against the corresponding Lean statements, or identifying a prior construction that subsumes the variable-depth iteration. Please include a source and specify the embedding convention in any [review comment](https://github.com/donutdan4114/tree-3/issues).
+Independent reviewers can help most by checking that the definitions capture the intended game, checking the estimates in the PDF against the corresponding Lean statements, or identifying a prior construction that subsumes the variable-depth iteration. If you report a comparison, give the source, the embedding convention and the indexing of the one-colour game. See [Continuing the work](README.md#continuing-the-work) for the handoff policy.

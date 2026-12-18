@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="272" viewBox="0 0 880 272" role="img" aria-labelledby="title desc">
+  <title id="title">The same blue branches at two different depths</title>
+  <desc id="desc">On the left the blue squares are two edges below the root. On the right the blue squares are one edge below the root despite a larger green subtree. The earlier tree cannot fit in the later tree.</desc>
+  <rect width="880" height="272" rx="16" fill="#f4f7fa"/>
+  <path d="M440 22v228" stroke="#d1dce5"/>
+  <g font-family="system-ui, sans-serif" fill="#193349" text-anchor="middle">
+    <g font-size="22" font-weight="650">
+      <text x="220" y="40">Earlier tree</text>
+      <text x="660" y="40">Later tree</text>
+    </g>
+    <g font-size="19" fill="#3b5669">
+      <text x="220" y="248">Blue is two edges below the root</text>
+      <text x="660" y="248">Blue is one edge below the root</text>
+    </g>
+    <g fill="none" stroke="#536c7c" stroke-width="3.2" stroke-linecap="round">
+      <path d="M220 74v43l-72 43v43m72-86v43m0-43 72 43"/>
+      <path d="M660 74l-72 43v43m72-86v43m0-43 72 43M732 117l-36 43m36-43v43m0-43 36 43"/>
+    </g>
+    <g fill="none" stroke="#aec0cc" stroke-dasharray="4 5" stroke-width="1.6">
+      <path d="M54 160h191M494 117h191"/>
+    </g>
+    <g fill="#08745b" stroke="#f4f7fa" stroke-width="2">
+      <circle cx="220" cy="74" r="10"/><circle cx="220" cy="117" r="10"/>
+      <circle cx="292" cy="160" r="10"/><circle cx="148" cy="203" r="10"/>
+      <circle cx="660" cy="74" r="10"/><circle cx="732" cy="117" r="10"/>
+      <circle cx="588" cy="160" r="10"/>
+      <circle cx="696" cy="160" r="10"/><circle cx="732" cy="160" r="10"/><circle cx="768" cy="160" r="10"/>
+    </g>
+    <g fill="#2854ca" stroke="#f4f7fa" stroke-width="2">
+      <rect x="137" y="149" width="22" height="22" rx="2"/>
+      <rect x="209" y="149" width="22" height="22" rx="2"/>
+      <rect x="577" y="106" width="22" height="22" rx="2"/>
+      <rect x="649" y="106" width="22" height="22" rx="2"/>
+    </g>
+    <g font-size="17" text-anchor="start" fill="#3b5669">
+      <text x="240" y="80">root</text><text x="680" y="80">root</text>
+    </g>
+  </g>
+</svg>

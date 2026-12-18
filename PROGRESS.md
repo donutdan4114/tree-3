@@ -94,7 +94,7 @@ TREE(3) remains unevaluated. At this checkpoint the full verification transcript
 
 - [Spine.comparison](TreeThree/SpineBound.lean) proves that one diagonal step beats the full checkpoint 10 expression and the formula from [Deedlit, 2013](https://math.stackexchange.com/a/320162). [The construction](Spines.md) then iterates this step, starting with $N+1$ long arms and ending at zero. See [the illustrated proof](paper/spines.pdf).
 - The [new files](tools/counts.txt) add 874 Lean source lines and 59 explicitly declared theorems or lemmas. A fresh project build with the pinned dependencies passed 130 distinct axiom checks and 12 small Lean tests. [Independent finite checks](check_spine.py) examined 97,344 ordered pairs and 7,488 fork exclusions. The [transcript](verification.txt) includes the precise result.
-- Codex agents generated this work. Dan Pepin initiated the project and is the contact only. No independent human verification, journal acceptance, overall priority or exact evaluation is claimed. The original release remains a snapshot of the earlier result.
+- Codex agents generated this work. No independent human verification, journal acceptance, overall priority or exact evaluation is claimed. The original release remains a snapshot of the earlier result.
 
 ## Verified checkpoint 12 · size of the improvement (local draft)
 
