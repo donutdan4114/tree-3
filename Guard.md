@@ -1,6 +1,6 @@
 # Guarded repetitions for TREE(3)
 
-Private research note. Let $P$ be the complete lower bound from [AfterBand](TreeThree/AfterBand.lean). [Guard.distance](TreeThree/Guard.lean) proves that the new bound exceeds $P\,2^P$. It also gives a much stronger comparison using repeated power towers.
+Let $P$ be the complete lower bound from [AfterBand](TreeThree/AfterBand.lean). [Guard.distance](TreeThree/Guard.lean) proves that the new bound exceeds $P\,2^P$. It also gives a much stronger comparison using repeated power towers.
 
 Write $w(x)$ for the maximum length of a legal one-colour sequence with first size budget $x+1$, and $g^{[m]}(x)$ for $m$ iterations of $g$ starting at $x$. Set $f(m)=w^{[m]}(7)$ and $T(0)=1,\ T(n+1)=2^{T(n)}$. Thus $T^{[s]}(s)$ starts with height $s$, builds a tower of twos, then uses that result as the next height, for $s$ towers in all.
 

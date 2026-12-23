@@ -1,6 +1,6 @@
 # A new level above the fan widths
 
-Private research note. Let $w(x)$ be the maximum length of a one-colour bad sequence starting at turn $x+1$, and let $P=A+w(A)$ for $A=$ `FanGuard.count`. Write $T(0)=1$, $T(n+1)=2^{T(n)}$, and use $g^{[r]}$ for $r$ applications of a function. The lower bound $C+w(C)$ in [HighFan.distance](TreeThree/HighFan.lean) satisfies
+Let $w(x)$ be the maximum length of a one-colour bad sequence starting at turn $x+1$, and let $P=A+w(A)$ for $A=$ `FanGuard.count`. Write $T(0)=1$, $T(n+1)=2^{T(n)}$, and use $g^{[r]}$ for $r$ applications of a function. The lower bound $C+w(C)$ in [HighFan.distance](TreeThree/HighFan.lean) satisfies
 
 $$
 P\,2^P<T^{[P]}(P)\le H_d(P)\le J_0(P)\le J_D(P)<C<C+w(C)\le \mathrm{TREE}(3).

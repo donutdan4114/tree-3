@@ -225,7 +225,7 @@ TREE(3) remains unevaluated. At this checkpoint the full verification transcript
 
 - [FourLabels.bounded](TreeThree/FourLabels.lean) shows that each blue payload has at most three green vertices after the forced fifth move. The new upper calculation represents each possibility with a distinct terminal label. [FourLabels.bounds](TreeThree/FourInterval.lean) intersects this turn-six estimate with the previous ceiling. No strict reduction of the upper endpoint has been proved.
 - [An extra turn](ExtraCap.md) can be reserved inside several specific residual calculations, including [interleaving of terminal roots with singleton bags](TreeThree/ExtraCapSum.lean). The proof does not yet transport that gain through every initial grammar.
-- The working and isolated runs produced identical [verification transcripts](verification.txt) and [measurements](tools/counts.txt). The 616 distinct axiom checks, 12 Lean smoke tests and three Python regressions passed. The extension has 42,611 Lean lines in 342 files. Of these, 92 dedicated lower-bound files have 10,043 lines. The [index](RESEARCH.md) now records 69 routes. The work is private and lacks independent human review.
+- The working and isolated runs produced identical [verification transcripts](verification.txt) and [measurements](tools/counts.txt). The 616 distinct axiom checks, 12 Lean smoke tests and three Python regressions passed. The extension has 42,611 Lean lines in 342 files. Of these, 92 dedicated lower-bound files have 10,043 lines. The [index](RESEARCH.md) now records 69 routes. At this checkpoint the work was private and awaiting independent review.
 
 ## Verified checkpoint 37 · the forced sixth move
 
@@ -251,7 +251,7 @@ TREE(3) remains unevaluated. At this checkpoint the full verification transcript
 ## Verified checkpoint 41 · isolating the difference between the last two orders
 
 - [Spare.opposite](TreeThree/Spare.lean) verifies opposite comparisons for two possible eight-vertex sources and the nine-vertex double tag. [Spare.criterion and paid](Seven.md#why-exchanging-the-two-patterns-fails) remove the difference for arbitrary pure side forests at a cost of three extra source vertices. This leaves the timing and the other classes of trees unresolved.
-- The extension has 50,042 physical Lean lines in 394 files. The 99 dedicated modules for the direct lower bound have 10,949 lines. See the [scope of measurement](tools/counts.txt). The [index](RESEARCH.md) now records 81 routes. The work remains private and lacks independent human review.
+- The extension has 50,042 physical Lean lines in 394 files. The 99 dedicated modules for the direct lower bound have 10,949 lines. See the [scope of measurement](tools/counts.txt). The [index](RESEARCH.md) now records 81 routes. At this checkpoint the work was private and awaiting independent review.
 - The working checkout and an isolated source build produced identical [proof transcripts](verification.txt) and [measurements](tools/counts.txt). Both passed 793 axiom checks, 12 Lean smoke tests and three regression programs. Seven additional exploratory programs passed separately.
 
 ## Verified checkpoint 42 · one extra vertex per move

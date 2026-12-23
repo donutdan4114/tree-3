@@ -1,6 +1,6 @@
 # How much does one extra vertex change?
 
-The two [seven-move openings](Seven.md) give two different continuation games. Start both with the usual allowance of eight vertices. Either one can beat **every** continuation of the other if we raise its allowance by one on every turn. Lean verifies a much larger separation than a single move. A finite check gives an obstruction to removing the extra vertex by any fixed substitution.
+The two [seven-move openings](Seven.md) give two different continuation games. Start both with the usual allowance of eight vertices. Either one can beat **every** continuation of the other if we raise its allowance by one on every turn. Lean verifies a much larger separation than a single move. A finite check gives an obstruction to removing the extra vertex by a single substitution between different rows applied to each tree independently of the turn and history.
 
 ## Three starting allowances
 
@@ -36,7 +36,7 @@ The [classification](TreeThree/ShiftClass.lean) gives the following possibilitie
 
 **Why this preserves legal play.** Any embedding between translated trees gives an embedding between the originals. For two marked roots, cancel one common copy of $z'$. In the remaining arms the distinguished blue-containing arm has to enter the only such arm on the other side. A bare blue leaf can use any of the three choices. A green parent over a clean $X$ cannot enter a blue leaf or the second tag, which has only green descendants. When both distinguished arms have a green parent the parents cancel. A second tag cannot enter a clean side. [ShiftOrder](TreeThree/ShiftOrder.lean) and [ShiftBonus](TreeThree/ShiftBonus.lean) check the possibilities.
 
-An unmarked tree can precede a marked one. Its image $G(X)$ requires $X$ to enter a blue-containing arm. If that arm is the tag, [Shift.exchange](TreeThree/ShiftExchange.lean) shows the original tag also accepts $X$. If the arm is $G(Y)$, that tree already embeds in the old frame with side $Y$. The reverse comparison is impossible because the unmarked image avoids both tags. See [the cross comparisons](TreeThree/ShiftCross.lean) and [legality checks](TreeThree/ShiftGood.lean).
+An unmarked tree can precede a marked one. Its image $G(X)$ requires $X$ to enter a blue-containing arm. If the arm is a bare blue leaf, $X$ also fits in the tag. If that arm is the tag, [Shift.exchange](TreeThree/ShiftExchange.lean) shows the original tag also accepts $X$. If the arm is $G(Y)$, that tree already embeds in the old frame with side $Y$. The reverse comparison is impossible because the unmarked image avoids both tags. See [the cross comparisons](TreeThree/ShiftCross.lean) and [legality checks](TreeThree/ShiftGood.lean).
 
 The earlier [three-vertex construction](TreeThree/ShiftReplay.lean) also works over complete histories and preserves the clean mixed sides as they are. The table describes the stronger [one-vertex version](TreeThree/ShiftOne.lean). Neither argument sorts the sequence.
 

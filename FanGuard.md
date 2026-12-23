@@ -1,6 +1,6 @@
 # Reusing the construction at each fan width
 
-Private research note. Write $G$ for `Guard.count` and $w(x)$ for the maximum one-colour length from turn $x+1$. The previous complete lower bound was $P=G+w(G)$. [FanGuard.distance](TreeThree/FanGuard.lean) proves that the new bound exceeds $P\,2^P$ and gives a stronger comparison using the entire previous guard construction at a larger input.
+Write $G$ for `Guard.count` and $w(x)$ for the maximum one-colour length from turn $x+1$. The previous complete lower bound was $P=G+w(G)$. [FanGuard.distance](TreeThree/FanGuard.lean) proves that the new bound exceeds $P\,2^P$ and gives a stronger comparison using the entire previous guard construction at a larger input.
 
 ## What a fan buys
 

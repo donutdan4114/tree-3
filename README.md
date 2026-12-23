@@ -1,22 +1,26 @@
 # TREE(3) bounds in Lean 4
 
-**Every longest TREE(3) game starts with one of two seven-move histories**, up to renaming colours and vertices. The first three moves are a red singleton, a blue edge, then a blue vertex with two green children. [The choice on turn four](Forced.md) determines the next three trees. In both cases turn six adds two green ancestors to the unused four-vertex pattern. Turn seven puts that pattern under a green root beside **two blue leaves**. [See the two histories and the proof](Seven.md). We do not know which wins or whether they tie. **The exact length remains unknown.**
+**The exact value of TREE(3) remains open.** Lean verifies a higher lower bound and a lower upper bound than this project previously had. It also narrows the beginning of every longest game to two possibilities. [See the combined inequality](TreeThree/CapFinal.lean) or [read how much the bounds improved](#how-much-did-the-bounds-improve).
+
+In Friedman's game you draw a tree on each turn, using three colours. On turn $i$ you can use at most $i$ vertices. No earlier tree may fit inside a later tree. The greatest possible number of turns is TREE(3). A **lower bound** guarantees you can play that long. An **upper bound** guarantees you cannot play longer.
+
+> **Research in progress.** OpenAI Codex agents developed the new arguments, Lean code and write-up. The formal proofs pass the [recorded checks](verification.txt). Independent human review and comparisons with prior work are incomplete. We make no claim of priority.
+
+[Research index and failed approaches](RESEARCH.md) · [Latest lower bound](DiagonalNext.md) · [Upper bound](Inversion.md) · [Reproduce the checks](#reproduce-the-verification)
+
+## What does a longest game look like?
+
+**Every longest TREE(3) game starts with one of two seven-move histories**, up to renaming colours and vertices. The first three moves are a red singleton, a blue edge, then a blue vertex with two green children. [The choice on turn four](Forced.md) determines the next three trees. In both cases turn six adds two green ancestors to the unused four-vertex pattern. Turn seven puts that pattern under a green root beside **two blue leaves**. [See the two histories and the proof](Seven.md). We do not know which wins or whether they tie.
 
 ![Both openings through turn seven. A fork or a path on turn four fixes the next three trees.](paper/openings.svg)
 
 **There are exactly two ways to play the last $3(N+1)/4$ turns**, counting tree shapes for a fixed final colour, where $N=\mathrm{TREE}(3)$. [The count is verified in Lean](TwoCoordinates.md). On turn $(N-1)/2$ the tree is a root with two leaves. The last $(N+1)/2$ trees are paths of the same colour. They start at $(N+1)/2$ vertices and lose exactly one vertex each turn, ending with a singleton. [Why the ending is forced](Phases.md).
 
-On turn $i$ use at most $i$ vertices, and never let an earlier tree fit inside a later one. TREE(3) is the greatest number of moves possible with three colours.
-
-[**Research index and failed approaches**](RESEARCH.md) · [Opening proof](Seven.md) · [Lower bounds](DiagonalNext.md) · [Upper bounds](Inversion.md) · [Lean interval](TreeThree/CapFinal.lean) · [Reproduce the checks](#reproduce-the-verification)
-
-> **Unpublished research snapshot.** OpenAI Codex agents developed the new arguments, Lean code and write-up. Lean checked the formal proofs. Independent human review is pending. There is no ongoing support commitment.
-
 ## How much did the bounds improve?
 
-**Both ends of our previous interval moved inward.** Let $L$ be the previous lower bound after the exact endgame calculation. Start at $L$. If the number in hand is $n$, replace it with a power tower of $n+1$ twos. Repeat for a total of $L$ rounds. The [new lower bound](DiagonalNext.md) exceeds the result.
+**The new lower bound clears a repeated tower calculation.** Let $L$ be the [previous lower bound](Interval.md) after accounting for the endgame. Start at $L$. If the number in hand is $n$, replace it with a power tower of $n+1$ twos. Do this $L$ times. The [new lower bound](DiagonalNext.md) exceeds the result.
 
-Call the entire calculation above one round, including the instruction to use the starting number as the repetition count. Start with the [latest upper bound](Inversion.md). Even after a number of rounds equal to **a power tower of 65,538 twos**, the output is below the [preceding upper bound](ExtraCap.md). Lean proves the [combined comparison](TreeThree/CapFinal.lean) symbolically. We cannot estimate the fraction of TREE(3) reached.
+**The upper bound also fell.** Call the whole calculation above one round, using the starting number as the repetition count each time. Start with the [new upper bound](Inversion.md). Even after a number of rounds equal to **a power tower of 65,538 twos**, the result is below the [preceding upper bound](ExtraCap.md). Lean proves the [combined comparison](TreeThree/CapFinal.lean) symbolically. We cannot estimate the fraction of TREE(3) reached.
 
 **Why a single vertex matters.** For either opening, allow nine vertices on the next move, ten on the following move and so on. Lean shows that this relaxed game can continue longer than the result of a whole round starting at TREE(3) itself. A [finite check and the proof](OpeningShift.md) explain why comparing the two openings at the real allowance of eight remains difficult.
 
