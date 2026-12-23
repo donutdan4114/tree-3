@@ -1,5 +1,7 @@
 # An upper bound from repeated endgame inversion
 
+> [Nested replays](Hyper.md) have since raised the lower endpoint from $L_1$ to a new value. [HyperFinal.interval](TreeThree/HyperFinal.lean) keeps the upper endpoint $U_2$ proved here.
+
 **The upper endpoint has fallen again.** Let $T(n)$ be a tower of $n+1$ twos. Starting at $x$, apply $T$ successively $x$ times. Call this whole calculation $D(x)$. A second application $D(D(x))$ uses the much larger input $D(x)$ as its repetition count.
 
 Let $K=T(65537)$, a tower with 65,538 twos. Starting with the new upper bound, repeat the entire calculation $D$ for $K$ rounds. Even that result lies below the preceding project upper bound.

@@ -14,7 +14,9 @@
 
 ## Latest lower estimate
 
-The [second diagonal](DiagonalNext.md) reuses the first hierarchy at a variable level. [ScoreGrowth.lower](TreeThree/ScoreGrowth.lean) quantifies the increase in the final score. Take the entire previous projected lower bound as the argument and number of iterations of the tower function. The resulting number is smaller than the new lower endpoint.
+[Nested replays](Hyper.md) increase the depth with the size of the seed. Start with a function that builds a tower of one more two than its input. Four times, replace the function by a rule that applies it to the input as many times as the value of that input. [HyperFinal.interval](TreeThree/HyperFinal.lean) proves that applying the resulting rule to the previous projected lower endpoint still falls strictly below the new guarantee. [HyperBound.lowerAt](TreeThree/HyperBound.lean) also proves a family of direct bounds for every depth up to the seed.
+
+The earlier [second diagonal](DiagonalNext.md) reuses the first hierarchy at a variable level. [ScoreGrowth.lower](TreeThree/ScoreGrowth.lean) quantifies the increase in the final score. Take the entire previous projected lower bound as the argument and number of iterations of the tower function. The resulting number is smaller than the new lower endpoint.
 
 [BoostNext](BoostNext.md) proves that the previous SafeBoost guarantee $P$ can be used as a level, iteration count and argument simultaneously, with $J_P^{[P]}(P)$ still below the new result. [BoostWindow.strictScore](TreeThree/BoostWindow.lean) proves a strict increase even after projection through the endgame.
 

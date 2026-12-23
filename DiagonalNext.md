@@ -1,5 +1,7 @@
 # A second diagonal for the TREE(3) lower bound
 
+> The [new hierarchy](Hyper.md) extends this construction through level three and beyond using different markers. The specific 97-vertex proposal at the end of this note remains open.
+
 Let $P$ be the **full direct guarantee from [BoostNext](BoostNext.md)**, including its one-colour ending. The new hierarchy starts with a one-colour replay. Its **first** step already recovers the entire diagonal replay in BoostNext. At step $P$, apply that step's function $P$ times starting at $P$. Even this is below the new direct guarantee.
 
 $$

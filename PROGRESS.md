@@ -264,9 +264,21 @@ TREE(3) remains unevaluated. At this checkpoint the full verification transcript
 
 - [CapPeel](TreeThree/CapPeel.lean) and [CapIter](TreeThree/CapIter.lean) replace the fixed subtraction by repeated inversions. The older eight-turn increase already pays for two. [CapWindow](TreeThree/CapWindow.lean) proves the comparison for any verified number of repetitions of at least two.
 - [Four](TreeThree/HighInsert.lean), [five](TreeThree/HighTriple.lean) and [seven](TreeThree/HighExtra.lean) preliminary trees increase the available binary allowance to five, six and eight. At eight the [exact gain calculation](TreeThree/CapHeight.lean) permits one inversion for each unit of a tower of 65,538 twos.
-- The [latest interval](Inversion.md) combines [CapFinal.interval](TreeThree/CapFinal.lean) with checkpoint 39. It tightens the upper endpoint again with the same lower endpoint as checkpoint 40. No equal-budget winner, exact value or literature priority is established.
+- The [interval at this checkpoint](Inversion.md) combines [CapFinal.interval](TreeThree/CapFinal.lean) with checkpoint 39. It tightens the upper endpoint again with the same lower endpoint as checkpoint 40. No equal-budget winner, exact value or literature priority is established.
 - The audit driver now recognizes Lean's explicit report of an empty axiom set as well as the standard allowlist. It rejects missing and duplicate reports. The arithmetic lemma for a tower of four twos uses no axioms.
 - Both the working checkout and the isolated build passed 888 axiom checks and 12 Lean smoke tests. Their [verification transcripts](verification.txt) and [measurements](tools/counts.txt) agree byte for byte. The extension now contains 52,820 physical Lean lines in 418 files, including 3,693 explicit theorem and lemma statements by the line-based count. All three regression programs and the eight exploratory programs passed. The research index covers 90 routes.
+
+## Verified checkpoint 44 · variable-depth replays
+
+- [Hyper.outer and Hyper.store](TreeThree/HyperTag.lean) keep earlier exclusions valid while replacing the marker at an inner level. This proves a form of the proposed third diagonal, with a 131-vertex charge instead of the conjectured 97. The cheaper version still requires a different proof.
+- A fixed multiplier of 65,536 handles the allowance up to depth 144, where the charge is 64,991. The [variable estimate](TreeThree/HyperCost.lean) only needs to hold at arguments at least the seed $n$. This allows a multiplier of $2^n$ and [every depth up to $n$](TreeThree/HyperPlay.lean).
+- [HyperBound.comparison](TreeThree/HyperBound.lean) verifies three strict improvements in the direct count, through levels 3, 144 and the full seed. Each count exceeds the preceding direct bound with its one-colour ending. The [guide](Hyper.md) gives the formulas and maps the symbols to Lean.
+
+## Verified checkpoint 45 · a four-level comparison with the preceding full score
+
+- [HyperWindow](TreeThree/HyperWindow.lean) raises all three phase floors. The [previous score](TreeThree/HyperBridge.lean) can itself serve as the repetition count for full diagonal jumps. Six extra units of the ternary allowance pay for [another level of repetition](TreeThree/HyperCycles.lean).
+- The [numerical spread](TreeThree/HyperSpread.lean) is strong enough to repeat the previous step twice more in the comparison. [HyperFinal.interval](TreeThree/HyperFinal.lean) proves $R_4(L)<L_{\rm new}\le\mathrm{TREE}(3)\le U_2$ for the previous projected lower bound $L$ and the ceiling from checkpoint 43. The exact value, the winner on turn four and priority remain open.
+- A direct conversion of two very large expressions hit Lean's recursion limit. Keeping the repetition count as a parameter until the last application avoids expanding it. All [996 axiom checks](verification.txt), 12 Lean smoke tests and three Python regression programs passed in both the working and isolated builds. Their transcripts and [measurements](tools/counts.txt) match byte for byte. There are 54,199 lines in the 430 extension files, with 11,843 lines in 107 dedicated lower-bound files. The index now covers 94 routes.
 
 ## Parallel investigations · drafts and finite tests
 
@@ -279,7 +291,7 @@ TREE(3) remains unevaluated. At this checkpoint the full verification transcript
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.
 2. After the forced seventh move compare the two turn-eight games. Only one additional side can contain blue, and a second large tag leaves pure green arms. Test a history-dependent translation at allowance eight. [The one-vertex comparison](OpeningShift.md) covers all interleavings with additional budget. [Layered](Layered.md) records why a plain multiset substitution can fail.
-3. Test the [third diagonal](DiagonalNext.md#possible-third-diagonal-unproved) and the possibility of replacing the extra leaf in [HighExtra](TreeThree/HighExtra.lean) by a longer branch without creating a comparison. Compare the resulting upper formula to the distinct variant in [UpperResearch.md](UpperResearch.md).
+3. Try increasing the depth during a replay while protecting the outer marker. Test the possibility of replacing the extra leaf in [HighExtra](TreeThree/HighExtra.lean) by a longer branch without creating a comparison. Compare the resulting upper formula to the distinct variant in [UpperResearch.md](UpperResearch.md).
 4. Investigate how much of the product calculation can be eliminated analytically. Compare with other work before claiming priority.
 
 The source snapshot excludes downloaded tools, dependency caches and build products.

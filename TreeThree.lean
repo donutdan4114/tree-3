@@ -1,3 +1,4 @@
+import TreeThree.HyperFinal
 import TreeThree.CapFinal
 import TreeThree.ShiftBounds
 import TreeThree.Spare

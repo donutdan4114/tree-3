@@ -21,7 +21,9 @@ highfans = {m for m in local if m.startswith('TreeThree.HighFan')}
 safe = {m for m in local if m.startswith(('TreeThree.Safe','TreeThree.T5')) and not m.startswith('TreeThree.T5Short')}
 boost = {m for m in local if m.startswith('TreeThree.BoostNext')}
 second = {m for m in local if m.startswith('TreeThree.DiagonalNext') and m not in {'TreeThree.DiagonalNextMarker','TreeThree.DiagonalNextWindow'}}
-dedicated |= second | boost | highfans | safe | fans | spines | segments | bands | sweeps | guards
+hyper = {m for m in local if m.startswith('TreeThree.Hyper')
+         and m not in {'TreeThree.HyperWindow', 'TreeThree.HyperBridge', 'TreeThree.HyperFinal', 'TreeThree.HyperCycles'}}
+dedicated |= hyper | second | boost | highfans | safe | fans | spines | segments | bands | sweeps | guards
 def row(label, keys):
     text = ''.join(code[k]+'\n' for k in keys)
     lines = sum(len(code[k].splitlines()) for k in keys)
@@ -40,6 +42,7 @@ row('Outer fans',highfans)
 row('Common continuations',safe)
 row('Diagonal replay',boost)
 row('Second diagonal',second)
+row('Nested replays',hyper)
 row('Lower bound, dedicated',dedicated)
 row('Project extension',local)
 row('Verification and measurement',['Check','Measure'])
@@ -51,7 +54,8 @@ def visit(m):
     imports.add(m)
     for child in re.findall(r'^import\s+(\S+)',code[m],re.M):
         visit(child)
-visit('TreeThree.DiagonalNext')
+visit('TreeThree.HyperBound')
+visit('TreeThree.HyperSpread')
 row('Local transitive imports incl. main',imports)
 deps={}
 for line in (base/'deps.log').read_text().splitlines():
@@ -59,7 +63,7 @@ for line in (base/'deps.log').read_text().splitlines():
         _,md,total,thms=line.split()
         assert md not in deps
         deps[md]=int(total),int(thms)
-assert {'TreeThree.Goucher', 'TreeThree.SpineGap','TreeThree.BandTail','TreeThree.AfterBand','TreeThree.Guard','TreeThree.FanGuard','TreeThree.SafeBoost','TreeThree.HighFan','TreeThree.BoostNext','TreeThree.DiagonalNext'} <= deps.keys() and (module.keys() & deps.keys()) <= imports
+assert {'TreeThree.Goucher', 'TreeThree.SpineGap','TreeThree.BandTail','TreeThree.AfterBand','TreeThree.Guard','TreeThree.FanGuard','TreeThree.SafeBoost','TreeThree.HighFan','TreeThree.BoostNext','TreeThree.DiagonalNext','TreeThree.HyperBound','TreeThree.HyperSpread'} <= deps.keys() and (module.keys() & deps.keys()) <= imports
 print('\nLean axiom traversal                Files    Decls  Thm info')
 def used(label,keys):
     keys = set(keys) & deps.keys()

@@ -62,6 +62,14 @@ TreeThree.HighFanOrder                 1      111        99        8
 TreeThree.HighFanPlay                  1       70        60        5
 TreeThree.HighFanPower                 1       75        65        6
 TreeThree.HighFanStart                 1       60        51        5
+TreeThree.HyperBound                   1       82        68       11
+TreeThree.HyperBudget                  1       94        81       10
+TreeThree.HyperComparison              1      154       138       13
+TreeThree.HyperCost                    1       75        67        4
+TreeThree.HyperMath                    1      132       112       14
+TreeThree.HyperPlay                    1      123       114        5
+TreeThree.HyperSpread                  1      125       115        8
+TreeThree.HyperTag                     1      109        87       14
 TreeThree.SafeBoost                    1      117       101       13
 TreeThree.SafeBound                    1       88        74       11
 TreeThree.SafeCompare                  1       74        63        9
@@ -108,19 +116,20 @@ Outer fans                             8      728       634       53
 Common continuations                  18    1,984     1,748      160
 Diagonal replay                       10      942       817       81
 Second diagonal                        7      906       787       81
-Lower bound, dedicated                99   10,949     9,635      845
-Project extension                    418   52,820    46,973    3,693
-Verification and measurement           2    1,331     1,263        0
+Nested replays                         8      894       782       79
+Lower bound, dedicated               107   11,843    10,417      924
+Project extension                    430   54,199    48,178    3,820
+Verification and measurement           2    1,456     1,387        0
 Imported Barstein source             169   19,275    17,196    1,530
-Total repository                     589   73,426    65,432    5,223
-Local transitive imports incl. main  425   52,024    46,122    3,842
+Total repository                     601   74,930    66,761    5,350
+Local transitive imports incl. main  433   52,918    46,904    3,921
 
 Lean axiom traversal                Files    Decls  Thm info
-Lower bound, dedicated                99    2,371     2,023
+Lower bound, dedicated               107    2,549     2,182
 Other extension files                104    2,377     1,807
 Imported Barstein source              34      616       431
-Library dependencies                 207    4,746     2,871
-Total incl. libraries                444   10,110     7,132
+Library dependencies                 207    4,749     2,873
+Total incl. libraries                452   10,291     7,293
 
 Physical source lines include whitespace and comments. Theorem/lemma counts
 are line-based estimates, including private declarations. The dependency

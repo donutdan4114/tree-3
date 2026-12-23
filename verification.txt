@@ -1870,7 +1870,154 @@ TreeThree.CapFinal.interval :
             TreeThree.Bracket.score TreeThree.ExtraCap.refined ∧
           TreeThree.Bracket.score TreeThree.ExtraCap.refined < TreeThree.Bracket.score TreeThree.FourLabels.top
 'TreeThree.CapFinal.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 888 axiom checks.
+'TreeThree.Hyper.gateLimited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Hyper.stopLimited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Hyper.toGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Hyper.gateStop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Hyper.toStop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Hyper.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Hyper.gateAvoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Hyper.stopAvoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Hyper.gateAllowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Hyper.stopAllowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Hyper.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Hyper.noSelf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Hyper.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Hyper.store' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Hyper.cheapWide' depends on axioms: [propext, Quot.sound]
+'TreeThree.Hyper.cheap' depends on axioms: [propext, Quot.sound]
+'TreeThree.Hyper.roomy' depends on axioms: [propext, Quot.sound]
+'TreeThree.Hyper.smallTax' depends on axioms: [propext, Quot.sound]
+'TreeThree.Hyper.atSeed' depends on axioms: [propext, Quot.sound]
+'TreeThree.Hyper.scalable' depends on axioms: [propext, Quot.sound]
+'TreeThree.Hyper.seedCap' depends on axioms: [propext, Quot.sound]
+'TreeThree.Hyper.seedPos' depends on axioms: [propext, Quot.sound]
+'TreeThree.Hyper.bigFee' depends on axioms: [propext, Quot.sound]
+'TreeThree.Hyper.strong' depends on axioms: [propext, Quot.sound]
+'TreeThree.Hyper.seedRich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Hyper.richUp' depends on axioms: [propext, Quot.sound]
+'TreeThree.Hyper.fast' depends on axioms: [propext, Quot.sound]
+'TreeThree.Hyper.advances' depends on axioms: [propext, Quot.sound]
+'TreeThree.Hyper.sound' depends on axioms: [propext, Quot.sound]
+'TreeThree.Hyper.eqRow' depends on axioms: [Quot.sound]
+'TreeThree.Hyper.eqFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Hyper.eqSuper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Hyper.gainFast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Hyper.higher' depends on axioms: [propext, Quot.sound]
+'TreeThree.Hyper.compare' depends on axioms: [propext, Quot.sound]
+'TreeThree.Hyper.superFast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Hyper.superOffset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Hyper.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Hyper.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Hyper.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Hyper.promote' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Hyper.realize {n e d : ℕ} {t : FundingShapes.Bi} {P : TreeThree.Small.Bi → Prop} {g : ℕ → ℕ} (lo : 20 ≤ n)
+  (cut : d ≤ n) (h : TreeThree.Hyper.Plan n d P g t e) :
+  TreeThree.DiagonalNext.Can (TreeThree.Hyper.Layer P (TreeThree.Hyper.stop d t)) (TreeThree.Hyper.tax d t e)
+    (TreeThree.Hyper.op n d g)
+'TreeThree.Hyper.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Hyper.global {n d : ℕ} (lo : 20 ≤ n) (base : n ≤ GlobalExchange.peak 8 TreeThree.SafeGrowth.Low) (cut : d ≤ n)
+  (r : ℕ) :
+  TreeThree.MarkerGrowth.iterate (TreeThree.Hyper.op n d TreeThree.SafeGrowth.gain) r n ≤
+    GlobalExchange.peak (8 + TreeThree.Hyper.tax d (TreeThree.EChain.tag 2) 3 * r) TreeThree.DGoal.Safe
+'TreeThree.Hyper.global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperCompare.thirdMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperCompare.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperCompare.promote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperCompare.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperCompare.creditLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperCompare.thirdOffset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperCompare.beatsThird' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperCompare.wider' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperCompare.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperCompare.wideOffset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperCompare.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperCompare.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperCompare.variableDepth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperCompare.spreadBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperCompare.firstSpread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperCompare.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperCompare.spend' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.HyperCompare.spreadTo {e r : ℕ} (pos : 1 ≤ e) (cap : e ≤ 2 ^ TreeThree.SafeBound.base)
+  (amt : r ≤ TreeThree.HyperCompare.count 144 64991) :
+  4 *
+      TreeThree.MarkerGrowth.iterate (fun x => x + TreeThree.GoucherRuns.weak x + 10) r
+        (TreeThree.HyperCompare.count 144 64991) ≤
+    TreeThree.HyperCompare.count TreeThree.SafeBound.base e
+'TreeThree.HyperCompare.spreadTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperBound.price' depends on axioms: [propext, Quot.sound]
+'TreeThree.HyperBound.fits' depends on axioms: [propext, Quot.sound]
+'TreeThree.HyperBound.play' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperBound.bothAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.HyperBound.lowerAt {d : ℕ} (cut : d ≤ TreeThree.SafeBound.base) :
+  TreeThree.HyperCompare.count d (TreeThree.HyperBound.cost d) +
+      TreeThree.GoucherRuns.weak (TreeThree.HyperCompare.count d (TreeThree.HyperBound.cost d)) ≤
+    FriedmanOrderBridge.TREE 3
+'TreeThree.HyperBound.lowerAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperBound.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperBound.colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperBound.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.HyperBound.comparison :
+  TreeThree.DiagonalNext.count + TreeThree.GoucherRuns.weak TreeThree.DiagonalNext.count <
+      TreeThree.HyperCompare.count 3 131 ∧
+    TreeThree.HyperCompare.count 3 131 + TreeThree.GoucherRuns.weak (TreeThree.HyperCompare.count 3 131) <
+        TreeThree.HyperCompare.count 144 64991 ∧
+      TreeThree.HyperCompare.count 144 64991 + TreeThree.GoucherRuns.weak (TreeThree.HyperCompare.count 144 64991) <
+          TreeThree.HyperBound.count ∧
+        TreeThree.HyperBound.count + TreeThree.GoucherRuns.weak TreeThree.HyperBound.count ≤ FriedmanOrderBridge.TREE 3
+'TreeThree.HyperBound.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperBound.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperBound.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperWindow.gainW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperWindow.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperWindow.gainV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperWindow.noncomb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperWindow.previous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperWindow.prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperWindow.previousAtV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperWindow.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperWindow.nextBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperWindow.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperWindow.iterateBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperWindow.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperWindow.rounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperBridge.oldBinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperBridge.priorBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperBridge.scoreWeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperBridge.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperBridge.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperCycles.tierMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperCycles.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperCycles.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperCycles.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperCycles.space' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.HyperCycles.climbsSix {x y : ℕ} (lo : 10 ≤ y) (fit : x ≤ TreeThree.HyperCycles.tier y) :
+  TreeThree.HyperCycles.second x < TreeThree.HyperCycles.tier (y + 6)
+'TreeThree.HyperCycles.climbsSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperCycles.climbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperFinal.rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperFinal.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperFinal.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperFinal.repeatThird' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperFinal.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperFinal.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.HyperFinal.direct :
+  TreeThree.HyperFinal.fourth (TreeThree.Bracket.score TreeThree.DiagonalNext.uLow) <
+    TreeThree.HyperBound.count + TreeThree.GoucherRuns.weak TreeThree.HyperBound.count
+'TreeThree.HyperFinal.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperFinal.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperFinal.secondBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.HyperFinal.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.HyperFinal.interval :
+  TreeThree.HyperFinal.fourth (TreeThree.Bracket.score TreeThree.DiagonalNext.uLow) < TreeThree.HyperFinal.current ∧
+    TreeThree.HyperFinal.current ≤ FriedmanOrderBridge.TREE 3 ∧
+      FriedmanOrderBridge.TREE 3 ≤ TreeThree.CapIter.ceiling TreeThree.CapHeight.rounds ∧
+        TreeThree.MarkerGrowth.iterate TreeThree.CapIter.diagonal TreeThree.CapHeight.rounds
+              (TreeThree.CapIter.ceiling TreeThree.CapHeight.rounds) <
+            TreeThree.Bracket.score TreeThree.ExtraCap.refined ∧
+          TreeThree.Bracket.score TreeThree.ExtraCap.refined < TreeThree.Bracket.score TreeThree.FourLabels.top
+'TreeThree.HyperFinal.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 996 axiom checks.
 00 {'1(0,0)': 5, '1(0,1)': 8, '0(1,1)': 3, '110': 6, '101': 5, '011': 4} 31
 10 {'0(0,0)': 5, '0(0,1)': 7, '0(1,1)': 5, '000': 6, '001': 6, '011': 5} 34
 01 {'0(0,0)': 4, '1(0,0)': 5, '1(0,1)': 7, '000': 4, '100': 5, '110': 6} 31

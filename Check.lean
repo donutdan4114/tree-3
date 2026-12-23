@@ -1218,3 +1218,121 @@ import TreeThree
 #print axioms TreeThree.CapFinal.upper
 #check TreeThree.CapFinal.interval
 #print axioms TreeThree.CapFinal.interval
+
+-- Variable-depth replays and four successive tower diagonals
+#print axioms TreeThree.Hyper.gateLimited
+#print axioms TreeThree.Hyper.stopLimited
+#print axioms TreeThree.Hyper.toGate
+#print axioms TreeThree.Hyper.gateStop
+#print axioms TreeThree.Hyper.toStop
+#print axioms TreeThree.Hyper.initial
+#print axioms TreeThree.Hyper.gateAvoid
+#print axioms TreeThree.Hyper.stopAvoid
+#print axioms TreeThree.Hyper.gateAllowed
+#print axioms TreeThree.Hyper.stopAllowed
+#print axioms TreeThree.Hyper.move
+#print axioms TreeThree.Hyper.noSelf
+#print axioms TreeThree.Hyper.outer
+#print axioms TreeThree.Hyper.store
+#print axioms TreeThree.Hyper.cheapWide
+#print axioms TreeThree.Hyper.cheap
+#print axioms TreeThree.Hyper.roomy
+#print axioms TreeThree.Hyper.smallTax
+#print axioms TreeThree.Hyper.atSeed
+#print axioms TreeThree.Hyper.scalable
+#print axioms TreeThree.Hyper.seedCap
+#print axioms TreeThree.Hyper.seedPos
+#print axioms TreeThree.Hyper.bigFee
+#print axioms TreeThree.Hyper.strong
+#print axioms TreeThree.Hyper.seedRich
+#print axioms TreeThree.Hyper.richUp
+#print axioms TreeThree.Hyper.fast
+#print axioms TreeThree.Hyper.advances
+#print axioms TreeThree.Hyper.sound
+#print axioms TreeThree.Hyper.eqRow
+#print axioms TreeThree.Hyper.eqFamily
+#print axioms TreeThree.Hyper.eqSuper
+#print axioms TreeThree.Hyper.gainFast
+#print axioms TreeThree.Hyper.higher
+#print axioms TreeThree.Hyper.compare
+#print axioms TreeThree.Hyper.superFast
+#print axioms TreeThree.Hyper.superOffset
+#print axioms TreeThree.Hyper.margin
+#print axioms TreeThree.Hyper.first
+#print axioms TreeThree.Hyper.restrict
+#print axioms TreeThree.Hyper.promote
+#check TreeThree.Hyper.realize
+#print axioms TreeThree.Hyper.realize
+#check TreeThree.Hyper.global
+#print axioms TreeThree.Hyper.global
+#print axioms TreeThree.HyperCompare.thirdMargin
+#print axioms TreeThree.HyperCompare.third
+#print axioms TreeThree.HyperCompare.promote
+#print axioms TreeThree.HyperCompare.monotone
+#print axioms TreeThree.HyperCompare.creditLarge
+#print axioms TreeThree.HyperCompare.thirdOffset
+#print axioms TreeThree.HyperCompare.beatsThird
+#print axioms TreeThree.HyperCompare.wider
+#print axioms TreeThree.HyperCompare.wide
+#print axioms TreeThree.HyperCompare.wideOffset
+#print axioms TreeThree.HyperCompare.capacity
+#print axioms TreeThree.HyperCompare.steps
+#print axioms TreeThree.HyperCompare.variableDepth
+#print axioms TreeThree.HyperCompare.spreadBound
+#print axioms TreeThree.HyperCompare.firstSpread
+#print axioms TreeThree.HyperCompare.twice
+#print axioms TreeThree.HyperCompare.spend
+#check TreeThree.HyperCompare.spreadTo
+#print axioms TreeThree.HyperCompare.spreadTo
+#print axioms TreeThree.HyperBound.price
+#print axioms TreeThree.HyperBound.fits
+#print axioms TreeThree.HyperBound.play
+#print axioms TreeThree.HyperBound.bothAt
+#check TreeThree.HyperBound.lowerAt
+#print axioms TreeThree.HyperBound.lowerAt
+#print axioms TreeThree.HyperBound.both
+#print axioms TreeThree.HyperBound.colour
+#print axioms TreeThree.HyperBound.lower
+#check TreeThree.HyperBound.comparison
+#print axioms TreeThree.HyperBound.comparison
+#print axioms TreeThree.HyperBound.gap
+#print axioms TreeThree.HyperBound.large
+#print axioms TreeThree.HyperWindow.gainW
+#print axioms TreeThree.HyperWindow.reserve
+#print axioms TreeThree.HyperWindow.gainV
+#print axioms TreeThree.HyperWindow.noncomb
+#print axioms TreeThree.HyperWindow.previous
+#print axioms TreeThree.HyperWindow.prior
+#print axioms TreeThree.HyperWindow.previousAtV
+#print axioms TreeThree.HyperWindow.initial
+#print axioms TreeThree.HyperWindow.nextBudget
+#print axioms TreeThree.HyperWindow.project
+#print axioms TreeThree.HyperWindow.iterateBound
+#print axioms TreeThree.HyperWindow.many
+#print axioms TreeThree.HyperWindow.rounds
+#print axioms TreeThree.HyperBridge.oldBinary
+#print axioms TreeThree.HyperBridge.priorBudget
+#print axioms TreeThree.HyperBridge.scoreWeak
+#print axioms TreeThree.HyperBridge.single
+#print axioms TreeThree.HyperBridge.covers
+#print axioms TreeThree.HyperCycles.tierMono
+#print axioms TreeThree.HyperCycles.start
+#print axioms TreeThree.HyperCycles.cap
+#print axioms TreeThree.HyperCycles.next
+#print axioms TreeThree.HyperCycles.space
+#check TreeThree.HyperCycles.climbsSix
+#print axioms TreeThree.HyperCycles.climbsSix
+#print axioms TreeThree.HyperCycles.climbs
+#print axioms TreeThree.HyperFinal.rise
+#print axioms TreeThree.HyperFinal.step
+#print axioms TreeThree.HyperFinal.move
+#print axioms TreeThree.HyperFinal.repeatThird
+#print axioms TreeThree.HyperFinal.room
+#print axioms TreeThree.HyperFinal.spread
+#check TreeThree.HyperFinal.direct
+#print axioms TreeThree.HyperFinal.direct
+#print axioms TreeThree.HyperFinal.projection
+#print axioms TreeThree.HyperFinal.secondBound
+#print axioms TreeThree.HyperFinal.many
+#check TreeThree.HyperFinal.interval
+#print axioms TreeThree.HyperFinal.interval
