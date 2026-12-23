@@ -1,10 +1,10 @@
 # Two candidate fourth moves after D
 
-**Status.** [Lean verifies the 15-row table](TreeThree/DFour.lean), [pairwise incomparability and the loss from a short move](TreeThree/DFourStrict.lean), and [the transfer of a winning row to the full game](TreeThree/DFourLift.lean). The reduction from 15 to two below is a paper argument with finite tests. These comparisons concern the colour game, where every term must still contain a 0. The argument leaves two continuation lengths unknown.
+**Status.** [DTwo.gap and DTwo.tree](TreeThree/DTwo.lean) prove the reduction to two, and [Forced.three](TreeThree/Forced.lean) covers every optimal play. [The proof guide](Forced.md#what-happened-to-the-thirteen-alternatives) distinguishes the verified codes from the original proposals below. These finite experiments remain useful as an independent check of the earlier designs.
 
 After $00$ and $0(1,1)$, the zeros are pairwise incomparable and each has at most one child. Thus every nonterminal zero has one child carrying an arbitrary all-1 tree. Call such a zero a **mark** and call vertices of colour 1 green. Write $L(X)$ for the maximum number of moves from turn 5 avoiding the two opening patterns and $X$. Set $F=01(1,1)$.
 
-The proposed reduction is
+The verified reduction is
 
 $$
 P_4(D) = 1+\max\{L(F),L(0111)\},
@@ -44,6 +44,8 @@ For an original term of size $n$ the codes below cost at most $22n$ before paddi
 The arguments use two elementary facts. When the root matches, distinct source arms have to use distinct target arms because their meet is the root. Also, if a marker has a prescribed number of strict ancestors on both sides, the entire chain of ancestors must match in order. Roots may move unless forced by such an argument.
 
 ## Short tails
+
+The remaining construction sections preserve the original drafts. See [DShort](TreeThree/DShort.lean), [DSib](TreeThree/DSib.lean) and [DBin](TreeThree/DBin.lean) for the formal variants.
 
 After $1011$, a green-rooted tree $T$ has at most one vertex below any zero. Give it a new green root with $T$ as one child and 22 terminal zeros as other children. For a zero-rooted tree $0(A)$ use $1(U,A)$, omitting $A$ for a singleton input. Here and below $A$ is all green.
 

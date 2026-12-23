@@ -11,6 +11,16 @@ TreeThree.BandRank                     1      114       102        8
 TreeThree.BandShape                    1      174       153       14
 TreeThree.BandStack                    1       92        78        7
 TreeThree.BandTail                     1      275       254       16
+TreeThree.FanGuard                     1      102        93        6
+TreeThree.FanGuardBase                 1      163       148        8
+TreeThree.FanGuardCode                 1      135       122        9
+TreeThree.FanGuardCore                 1      183       160       16
+TreeThree.FanGuardGrowth               1      111        91       11
+TreeThree.FanGuardLimit                1       90        79        8
+TreeThree.FanGuardPlay                 1       74        61        8
+TreeThree.FanGuardPower                1       56        47        5
+TreeThree.FanGuardStart                1       78        66        8
+TreeThree.FanGuardWave                 1      105        92        8
 TreeThree.Goucher                      1       69        62        4
 TreeThree.GoucherPre                   1      121       103       10
 TreeThree.GoucherReflect               1      136       121       11
@@ -50,19 +60,20 @@ Segment extension                      7      734       654       53
 Ranked bands and final counters        8    1,147     1,015       87
 Repeated sweeps                        4      458       400       38
 Guards                                 9    1,087       958       79
-Lower bound, dedicated                46    5,292     4,690      383
-Project extension                    222   28,140    24,907    1,998
-Verification and measurement           2      560       531        0
+Fan widths                            10    1,097       959       87
+Lower bound, dedicated                56    6,389     5,649      470
+Project extension                    262   32,601    28,857    2,315
+Verification and measurement           2      645       612        0
 Imported Barstein source             169   19,275    17,196    1,530
-Total repository                     393   47,975    42,634    3,528
-Local transitive imports incl. main  188   23,080    20,541    1,741
+Total repository                     433   52,521    46,665    3,845
+Local transitive imports incl. main  198   24,177    21,500    1,828
 
 Lean axiom traversal                Files    Decls  Thm info
-Lower bound, dedicated                46    1,170     1,007
+Lower bound, dedicated                56    1,398     1,192
 Other extension files                  8      137       111
 Imported Barstein source              26      533       365
-Library dependencies                 115    3,243     1,771
-Total incl. libraries                195    5,083     3,254
+Library dependencies                 115    3,256     1,781
+Total incl. libraries                205    5,324     3,449
 
 Physical source lines include whitespace and comments. Theorem/lemma counts
 are line-based estimates, including private declarations. The dependency

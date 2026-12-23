@@ -1,8 +1,12 @@
-import TreeThree.Guard
+import TreeThree.FanGuard
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
 open Lean
+#check TreeThree.FanGuard.distance
+#print axioms TreeThree.FanGuard.distance
+#check TreeThree.FanGuard.comparison
+#print axioms TreeThree.FanGuard.comparison
 #check TreeThree.Guard.distance
 #print axioms TreeThree.Guard.distance
 #check TreeThree.Guard.comparison
@@ -37,6 +41,8 @@ set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
   let (_, s) := ((do
+    CollectAxioms.collect ``TreeThree.FanGuard.comparison
+    CollectAxioms.collect ``TreeThree.FanGuard.distance
     CollectAxioms.collect ``TreeThree.Guard.comparison
     CollectAxioms.collect ``TreeThree.Guard.distance
     CollectAxioms.collect ``TreeThree.AfterBand.comparison

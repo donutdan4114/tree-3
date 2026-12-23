@@ -1,16 +1,16 @@
 # TREE(3) bounds in Lean 4
 
-**A longest TREE(3) game can begin with these three moves.** Draw a single red vertex. Next draw a blue vertex with a blue child. Then draw a blue vertex with two green children. [Lean verifies this opening](Single.md). We can now focus on turn 4 onward. **The exact length remains unknown.**
+**Every longest TREE(3) game has the same first three moves**, up to renaming colours and vertices. Draw a single red vertex, then a blue vertex with a blue child, then a blue vertex with two green children. There are just two candidates for turn 4. Both start with a blue root and a green child. The last two green vertices either branch from that child or extend the path. [See the drawings and proof](Forced.md). **The exact length remains unknown.**
 
 On turn $i$ use at most $i$ vertices, and never let an earlier tree fit inside a later one. TREE(3) is the greatest number of moves possible with three colours.
 
-[**Research index and failed approaches**](RESEARCH.md) · [Opening proof](Single.md) · [Lower bounds](Guard.md) · [Upper bound](Joint.md#keeping-successful-comparisons) · [Lean interval](TreeThree/GuardWindow.lean) · [Reproduce the checks](#reproduce-the-verification)
+[**Research index and failed approaches**](RESEARCH.md) · [Opening proof](Forced.md) · [Lower bounds](FanGuard.md) · [Upper bound](Forced.md#what-is-left-to-calculate) · [Lean interval](TreeThree/PayloadBound.lean) · [Reproduce the checks](#reproduce-the-verification)
 
 > **Unpublished research snapshot.** OpenAI Codex agents developed the new arguments, Lean code and write-up. Lean checked the formal proofs. Independent human review is pending. There is no ongoing support commitment.
 
 ## How much larger is the guarantee?
 
-Start with the entire [previous guarantee](Ranks.md#repeating-a-full-descent-through-the-ranks), including its last one-colour phase. Increase it by the opening credit defined in the [new construction](Guard.md), and call the result $s$. Build a tower of $s$ twos. Use its value as the height of another tower, and keep going until you’ve built $s$ towers in total. **The new guarantee exceeds that result.** [Guard.distance](TreeThree/Guard.lean) proves it. [GuardWindow.bounds](TreeThree/GuardWindow.lean) incorporates it into the interval for the unknown endgame input.
+Let $P$ be the entire [previous guarantee](Guard.md), including its final one-colour phase. **The new guarantee exceeds $P$ multiplied by $2^P$.** The [stronger comparison](TreeThree/FanGuard.lean) builds a tower of $P$ twos, then uses its value as the height of the next tower. Even after $P$ towers in total the result is below the [new lower bound](FanGuard.md). This comparison is between two constructions in this repository. It does not measure how close either comes to TREE(3).
 
 The [three earlier ranked guarantees](Ranks.md) already exceed the one in the [six-page paper](paper/spines.pdf). That paper compares the older proof to [Deedlit’s 2013 expression](https://math.stackexchange.com/a/320162) and [our two-depth bound](Goucher.md). The new formulas use a one-colour game maximum. Priority relative to other work remains unresolved.
 
@@ -22,11 +22,11 @@ Suppose the first vertex is red. Any later red vertex would contain the first tr
 
 The [earlier construction](paper/markers.pdf) moved blue vertices closer to the root. A path can stretch in an embedding, but it cannot shrink. That lets the larger tree on the right avoid the smaller one.
 
-The [spine construction](Spines.md) puts counters along a path. Removing a blue leaf at the top lets lower levels start over. The [ranked construction](Ranks.md) gives each level two counters. One counts leaves and the other counts longer branches. Lowering the second lets an entire group of levels start over with a larger budget. The [latest construction](Guard.md) adds branches whose heights allow many independent restarts. In the formal game, children are unordered, the root may move, and embeddings preserve colours, distinct vertices and lowest common ancestors. See [Friedman’s definition](https://fomarchive.ugent.be/2006-March/010279.html) and the [Lean model](src/FriedmanOrderBridge.lean).
+The [spine construction](Spines.md) puts counters along a path. Removing a blue leaf at the top lets lower levels start over. The [ranked construction](Ranks.md) gives each level two counters. One counts leaves and the other counts longer branches. Lowering the second lets an entire group of levels start over with a larger budget. The [guard construction](Guard.md) adds branches whose heights allow many independent restarts. The [fan construction](FanGuard.md) varies the number of blue leaves at their ends. Reducing that number permits the whole earlier process to restart. In the formal game, children are unordered, the root may move, and embeddings preserve colours, distinct vertices and lowest common ancestors. See [Friedman’s definition](https://fomarchive.ugent.be/2006-March/010279.html) and the [Lean model](src/FriedmanOrderBridge.lean).
 
 ## Continuing the work
 
-The [research index](RESEARCH.md) lists each approach, result, evidence and next test. The [log](PROGRESS.md) records milestones in order. After the optimal opening every blue vertex has at most one child and no blue descendant. Green vertices can still branch arbitrarily. [Lean reduces the fourth move to 15 candidates](TreeThree/DFourLift.lean). A [proposed further reduction](AfterD.md) leaves two, with finite tests so far.
+The [research index](RESEARCH.md) lists each approach, result, evidence and next test. The [log](PROGRESS.md) records milestones in order. [Lean rules out 13 of the 15 fourth moves](TreeThree/DTwo.lean) in the restricted colour game. [Every full optimum](TreeThree/Forced.lean) attains that restricted maximum before turning permanently green. The main open comparison concerns the path and the fork on turn 4. Even identifying a winner would leave the continuation length to calculate.
 
 **You’re welcome to fork this repository, check the arguments and publish your own findings.** Please maintain follow-up work in your own fork. There’s no need to contact the repository owner or wait for a pull request to be merged.
 
@@ -89,7 +89,7 @@ lake exe cache get
 ./verify.sh
 ```
 
-The [recorded run](verification.txt) reports `Passed 337 axiom checks.` and `Opening counts match through size 7.` The [driver](verify.sh) builds the Lean extension, runs [Check.lean](Check.lean) and checks the axioms of 337 distinct declarations. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. An [independent Python enumeration](check_opening.py) checks small opening cases. The [spine test](check_spine.py) also checks 97,344 ordered pairs of small trees and 7,488 fork exclusions. The [ranked test](check_band.py) checks 179,776 ordered pairs with 36,799 embeddings.
+The [recorded run](verification.txt) reports `Passed 400 axiom checks.` and `Opening counts match through size 7.` The [driver](verify.sh) builds the Lean extension, runs [Check.lean](Check.lean) and checks the axioms of 400 distinct declarations. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. An [independent Python enumeration](check_opening.py) checks small opening cases. The [spine test](check_spine.py) also checks 97,344 ordered pairs of small trees and 7,488 fork exclusions. The [ranked test](check_band.py) checks 179,776 ordered pairs with 36,799 embeddings.
 
 The [research index](RESEARCH.md) also links exploratory tests. Run them and check local links with `python3 -B tools/check_research.py` using Python 3.10 or newer. Their results are separate from the Lean proof.
 
@@ -112,13 +112,13 @@ These commands measure the lower-bound proofs and their shared dependencies.
 
 ```sh
 mkdir -p work
-lake build TreeThree.Guard
+lake build TreeThree.FanGuard
 lake env lean tools/Measure.lean > work/deps.log
 head -n 24 work/deps.log
 python3 tools/measure.py
 ```
 
-The 46 dedicated lower-bound files contain 5,292 physical lines and 383 explicit theorems or lemmas, including private helpers. They rely on shared results and imported libraries. The [measurement report](tools/counts.txt) separates those categories. Counting lines or generated declarations does not measure mathematical significance.
+The 56 dedicated lower-bound files contain 6,389 physical lines and 470 explicit theorems or lemmas, including private helpers. They rely on shared results and imported libraries. The [measurement report](tools/counts.txt) separates those categories. Counting lines or generated declarations does not measure mathematical significance.
 
 </details>
 
@@ -144,10 +144,10 @@ Start on turn 2. Allow every tree containing blue. Allow a green-only tree if it
 | Question | Lean declarations and notes |
 | --- | --- |
 | Can nonbinary one-colour trees be played before binary noncombs? | [BinarySplit.exchange](TreeThree/BinarySplit.lean) for starts at least $2^{999}$ · [proof outline](Noncomb.md) |
-| How many opening pairs need consideration? | [OpeningOne.joint](TreeThree/OpeningOne.lean) reduces 18 to one, with a common optimum for all stages. The continuation length remains unknown. |
+| How many opening pairs need consideration? | [Forced.three](TreeThree/Forced.lean) forces one pair on turns 2 and 3 and leaves two possible shapes on turn 4. |
 | Can a fixed family of moves be put in legal order? | [Profile.schedule](TreeThree/Profile.lean), [Profile.insert](TreeThree/Insertion.lean) and [ProfileTrees.transition](TreeThree/Transition.lean) |
 | How long can the tuple and sorted-pair games last? | [GeneralLex.tupleEndpoint](TreeThree/Tuples.lean) and [Sorted.pairLower and pairUpper](TreeThree/SortedPairs.lean) |
-| Are there explicit upper bounds? | [OpeningOne.bounds](TreeThree/OpeningOne.lean) uses a [single fork case and restrictions on comparisons](Joint.md#one-branch-after-the-optimal-opening). |
+| Are there explicit upper bounds? | [PayloadBound.bounds](TreeThree/PayloadBound.lean) includes both the [fork case](Joint.md#one-branch-after-the-optimal-opening) and a new turn-5 expression. |
 | What can we say about the digits? | [Agreement.threeFour](TreeThree/Agreement.lean) and [Agreement.hundredCommon](TreeThree/Hundred.lean) concern the **number of matching trailing digits** of TREE(3) and TREE(4) |
 
 [OpeningFour.split](TreeThree/OpeningFour.lean) reduces the comparison of D with E to 14 cases after E. [OpeningOne.gap](TreeThree/OpeningOne.lean) proves D wins that comparison in the colour game. The [two-colour upper calculation](Joint.md#one-branch-after-the-optimal-opening) now uses just one of 27 entries, counted with repeats. Strict numerical improvement of the TREE(3) ceiling remains open.

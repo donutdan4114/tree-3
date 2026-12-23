@@ -15,7 +15,8 @@ NOTES = ["RESEARCH.md", "AGENTS.md", "README.md", "PROGRESS.md", "Joint.md",
          "Opening.md", "WOpening.md", "WCompare.md", "Results.md",
          "ResearchProfiles.md", "ResearchAutomata.md", "ResearchChains.md",
          "ResearchPackages.md", "Single.md", "Ranks.md", "DSkeleton.md",
-         "Guard.md", "AfterD.md", "Payload.md"]
+         "Guard.md", "AfterD.md", "Payload.md", "Forced.md", "FanGuard.md",
+         "Decomposition.md", "Layered.md"]
 
 
 def heading_ids(path):
@@ -27,7 +28,7 @@ def heading_ids(path):
 def routes():
     """Catch lost entries, duplicated identifiers, and missing evidence."""
     note = (ROOT / "RESEARCH.md").read_text()
-    sections = {"E": 6, "O": 9, "L": 7, "U": 7, "P": 10}
+    sections = {"E": 8, "O": 12, "L": 8, "U": 8, "P": 10}
     existing = {f"{k}{n}" for k, last in sections.items() for n in range(1, last + 1)}
     found = set()
     section = None
@@ -72,7 +73,7 @@ def main():
     routes()
     links()
     for name in ["profile_experiment", "automata_experiment", "packages_experiment",
-                 "d_skeleton", "after_d", "d_payload"]:
+                 "d_skeleton", "after_d", "d_payload", "tuple_words"]:
         program = ROOT / "tools" / f"{name}.py"
         print(f"Running {program.name}", flush=True)
         subprocess.run([sys.executable, "-B", str(program)], cwd=ROOT, check=True)

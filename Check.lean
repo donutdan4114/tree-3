@@ -495,3 +495,82 @@ import TreeThree
 #print axioms TreeThree.GuardWindow.interval
 #check TreeThree.GuardWindow.bounds
 #print axioms TreeThree.GuardWindow.bounds
+
+-- The two surviving fourth moves
+#print axioms TreeThree.DGoal.partition
+#print axioms TreeThree.DModel.general
+#print axioms TreeThree.DModel.original
+#print axioms TreeThree.DModel.size
+#print axioms TreeThree.DModel.mark
+#print axioms TreeThree.DPrelude.ready
+#print axioms TreeThree.DShort.works
+#print axioms TreeThree.DSib.reflection
+#print axioms TreeThree.DSib.works
+#print axioms TreeThree.DBin.reflect
+#print axioms TreeThree.DBin.works
+#print axioms TreeThree.DGoal.common
+#print axioms TreeThree.DGoal.inside
+#print axioms TreeThree.DGoal.transfer
+#print axioms TreeThree.DGoal.shortBound
+#check TreeThree.DTwo.gap
+#print axioms TreeThree.DTwo.gap
+#print axioms TreeThree.DTwo.winner
+#print axioms TreeThree.DTwo.colour
+#print axioms TreeThree.DTwo.F_wins
+#print axioms TreeThree.DTwo.L_wins
+#print axioms TreeThree.DTwo.joint
+#check TreeThree.DTwo.tree
+#print axioms TreeThree.DTwo.tree
+
+-- Every optimal history
+#print axioms TreeThree.DUnique.reverse
+#print axioms TreeThree.DUnique.canonical
+#print axioms TreeThree.DUnique.prefix
+#print axioms TreeThree.Oriented.orient
+#print axioms TreeThree.Oriented.early
+#print axioms TreeThree.Plant.full
+#print axioms TreeThree.Plant.positive
+#print axioms TreeThree.Blocks.boundary
+#check TreeThree.Blocks.all
+#print axioms TreeThree.Blocks.all
+#print axioms TreeThree.Forced.colour
+#print axioms TreeThree.Forced.two
+#check TreeThree.Forced.three
+#print axioms TreeThree.Forced.three
+
+-- Independent counters at each fan width
+#print axioms TreeThree.FanGuard.Code.compare
+#print axioms TreeThree.FanGuard.Code.noNarrow
+#print axioms TreeThree.FanGuard.Limit.six
+#print axioms TreeThree.FanGuard.quartic
+#print axioms TreeThree.FanGuard.room
+#print axioms TreeThree.FanGuard.stack
+#print axioms TreeThree.FanGuard.wavePlay
+#print axioms TreeThree.FanGuard.paid
+#print axioms TreeThree.FanGuard.powerPlay
+#print axioms TreeThree.FanGuard.restart
+#print axioms TreeThree.FanGuard.sizes
+#print axioms TreeThree.FanGuard.finish
+#print axioms TreeThree.FanGuard.colour
+#print axioms TreeThree.FanGuard.lower
+#check TreeThree.FanGuard.distance
+#print axioms TreeThree.FanGuard.distance
+#check TreeThree.FanGuard.comparison
+#print axioms TreeThree.FanGuard.comparison
+#print axioms TreeThree.FanWindow.stronger
+#print axioms TreeThree.FanWindow.interval
+#print axioms TreeThree.FanWindow.bounds
+
+-- Terminal payloads reduce to a single integer
+#print axioms TreeThree.PayloadOrder.reflect
+#print axioms TreeThree.PayloadCode.valid
+#print axioms TreeThree.PayloadCode.size
+#print axioms TreeThree.PayloadCode.reflect
+#print axioms TreeThree.PayloadBound.sequence
+#check TreeThree.PayloadBound.cap
+#print axioms TreeThree.PayloadBound.cap
+#print axioms TreeThree.PayloadBound.upper
+#print axioms TreeThree.PayloadBound.interval
+#check TreeThree.PayloadBound.bounds
+#print axioms TreeThree.PayloadBound.bounds
+#print axioms TreeThree.PayloadBound.packed

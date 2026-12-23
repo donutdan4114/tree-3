@@ -60,4 +60,4 @@ From the repository root, run `. ./env.sh` followed by `LEAN_NUM_THREADS=2 lake 
 
 ## Next test
 
-A proposed extension ends each green guard in a fan of $\ell\ge1$ blue leaves. The original case has $\ell=1$. If a decrease in width can pay to restart the guard count, a new iteration becomes possible. A proof must show that an earlier ordinary body cannot enter a widened guard, that each comparison still forces both height and width, and that the initial size budget covers all new leaves. The one-leaf proof cannot simply be applied to a multi-leaf arm. This extension has no verified bound.
+[The verified extension](FanGuard.md) ends each green guard in a fan of blue leaves. Width, multiplicity and height can now be reset separately. A further proposal would put another branching vertex above the variable-width construction. Its initial budget and crossing comparisons still need proof.

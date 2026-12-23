@@ -16,7 +16,7 @@ $$
 \mathrm{TREE}(3)=3+\operatorname{score}(\mathrm{anyTree},D).
 $$
 
-The right side still involves an unknown maximum. The theorem gives existence of an optimum with this opening. Uniqueness is open. We have no independent human review or priority determination.
+The right side still involves an unknown maximum. This theorem gives existence. The later [forced opening proof](Forced.md) rules out every different opening through turn 3. We have no independent human review or priority determination.
 
 ## Why it suffices to compare two openings in a simpler game
 
@@ -60,4 +60,4 @@ The last three cases use [361 preliminary moves containing the path 101](TreeThr
 
 ## What to try next
 
-The proof fixes the first three moves. The [next comparison](AfterD.md) is between 15 possible fourth moves **after D**. [DFour.joint](TreeThree/DFourLift.lean) verifies that a common winner exists for the five objectives. Reducing the 15 to two remains a draft. The 14-row calculation concerned E and cannot be reused as a list of D moves. The [upper calculation](Joint.md#keeping-successful-comparisons) can already omit the alternate opening. Earlier proposals in [WCompare](WCompare.md), [ResearchChains](ResearchChains.md) and [ResearchPackages](ResearchPackages.md) remain useful for design history. Their particular schedules and encodings differ from the formal proof.
+The proof fixes the first three moves. The [next comparison](AfterD.md) is between 15 possible fourth moves **after D**. [DFour.joint](TreeThree/DFourLift.lean) verifies that a common winner exists for the five objectives. [DTwo.gap](TreeThree/DTwo.lean) reduces the 15 to two. The remaining path and fork have different embedding relations even at small sizes. The 14-row calculation concerned E and cannot be reused as a list of D moves. The [upper calculation](Joint.md#keeping-successful-comparisons) can already omit the alternate opening. Earlier proposals in [WCompare](WCompare.md), [ResearchChains](ResearchChains.md) and [ResearchPackages](ResearchPackages.md) remain useful for design history. Their particular schedules and encodings differ from the formal proof.

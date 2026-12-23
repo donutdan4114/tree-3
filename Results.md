@@ -1,12 +1,14 @@
 # TREE(3) · Verified results and the remaining problem
 
-**The exact integer remains unknown.** Lean verifies an optimal three-move start, successive lower and upper estimates, the exact comb endpoint, and a product identity. The product encodes a search that has not been evaluated at the full horizon. Priority relative to earlier work is unresolved.
+**The exact integer remains unknown.** Lean verifies a forced three-move start, successive lower and upper estimates, the exact comb endpoint, and a product identity. The product encodes a search that has not been evaluated at the full horizon. Priority relative to earlier work is unresolved.
 
 ## Which opening wins?
 
-[OpeningOne.joint](TreeThree/OpeningOne.lean) proves a longest game can start with a red singleton, a blue edge and a blue root with two green leaves. The [proof guide](Single.md) explains the strict comparison in the colour game. One of [15 fourth moves](TreeThree/DFourLift.lean) can be chosen in a longest game. The remaining length is unknown.
+[Forced.three](TreeThree/Forced.lean) proves that every optimum starts with a singleton, a same-colour edge in a second colour, and a fork whose root has the second colour and whose two leaves have the third. [The fourth move](Forced.md) is either a path or a fork with a single edge above it. [Blocks.all](TreeThree/Blocks.lean) forces an uninterrupted final colour block in every optimum for every alphabet with at least three colours.
 
 ## Latest lower estimate
+
+[FanGuard.distance](TreeThree/FanGuard.lean) uses the entire preceding Guard lower bound $P$ as both the starting height and the iteration count for a tower of twos. Its result still falls short of the new [variable-width construction](FanGuard.md). [FanWindow.bounds](TreeThree/FanWindow.lean) retains the earlier lower endpoints.
 
 [AfterBand.distance](TreeThree/AfterBand.lean) beats the full [BandTail bound](Ranks.md) even after using that earlier guarantee as both the starting value and the number of iterations of a tower of twos. [Guard.distance](TreeThree/Guard.lean) improves the result again. [GuardWindow.bounds](TreeThree/GuardWindow.lean) combines the [guard construction](Guard.md) with the endgame calculation.
 
@@ -35,6 +37,8 @@ $$
 The [research note](paper/markers.pdf) shows how one extra short branch changes the next budget. Switching from depth two to depth one then permits $R+3$ passes. The last term in the bound comes from the all-green sequence that can still follow. We have not shown this schedule is optimal.
 
 ## Arithmetic upper bounds
+
+[PayloadBound.cap](TreeThree/PayloadBound.lean) uses the same integer label for the two candidates on turn 4. It records the number of green vertices under a blue vertex. Within each family an embedding of codes lifts to a tree embedding. [The new interval](TreeThree/PayloadBound.lean) uses the minimum of this upper estimate and the earlier one. Strict improvement of the ceiling remains open.
 
 [OpeningOne.bounds](TreeThree/OpeningOne.lean) uses the known opening to eliminate the path option in the [upper calculation](Joint.md#one-branch-after-the-optimal-opening). The new rule is exact on finite sums and products of singleton and empty codes. The projected TREE(3) ceiling is no larger than before. A strict numerical improvement remains open.
 

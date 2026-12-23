@@ -168,6 +168,22 @@ TREE(3) remains unevaluated. At this checkpoint the full verification transcript
 - [Guard.wavePlay](TreeThree/GuardWave.lean) permits independent restarts by decreasing height differences among additional branches. [Guard.distance](TreeThree/Guard.lean) strictly improves the complete checkpoint 23 guarantee, including its tail. [GuardWindow.bounds](TreeThree/GuardWindow.lean) retains all earlier interval constraints. The exact input and literature priority remain unknown.
 - A fresh build of the staged sources and the working checkout gave identical [transcripts](verification.txt). Both passed 337 distinct axiom checks and 12 Lean smoke tests, plus the three original Python checks. The [extension](tools/counts.txt) now has 28,140 Lean source lines across 222 files, excluding the upstream source. The six exploratory programs run separately.
 
+## Verified checkpoint 26 · two candidates for turn four
+
+- [DPrelude.ready](TreeThree/DPrelude.lean) supplies turns 5 through 130. [DTransfer](TreeThree/DTransfer.lean) combines that play with the [short](TreeThree/DShort.lean), [sibling](TreeThree/DSib.lean) and [binary](TreeThree/DBin.lean) codes. [DTwo.gap](TreeThree/DTwo.lean) eliminates thirteen candidates. The 22-fold comparison applies to restricted continuations.
+- [DTwo.tree](TreeThree/DTwo.lean) expresses the full maximum via the fork with a stem or the path. Their relative lengths are unknown. [The new draft](Layered.md) explores later moves, including a failed exchange.
+
+## Verified checkpoint 27 · every optimum has the same first three moves
+
+- [Blocks.all](TreeThree/Blocks.lean) strengthens the imported endpoint argument for all alphabets of size at least three. A strict replay rules out an early change. Preserving the first pure tree through an exchange forces its original turn to equal the separated endpoint.
+- [DUnique](TreeThree/DUnique.lean) treats smaller representatives and all original pairs. [Forced.three](TreeThree/Forced.lean) puts both results together. See [the drawings](Forced.md). Further phase and tuple claims in [Decomposition](Decomposition.md) remain on paper, with [small tuple experiments](tools/tuple_words.py).
+
+## Verified checkpoint 28 · variable fan widths and turn-five upper bound
+
+- [FanGuard.distance](TreeThree/FanGuard.lean) strictly beats the full checkpoint 25 construction even after applying the tower of twos to that bound as many times as its value. [FanGuard](FanGuard.md) gives the formulas. [FanWindow.bounds](TreeThree/FanWindow.lean) retains the existing interval constraints.
+- [PayloadBound.bounds](TreeThree/PayloadBound.lean) intersects the preceding ceiling with a common expression at turn 5. [PayloadCode](TreeThree/PayloadCode.lean) reflects comparisons from the simplified language. It need not preserve all real comparisons. Strict numerical improvement of the upper endpoint remains open.
+- Fresh and working builds produced byte-identical [transcripts](verification.txt) with 400 distinct axiom checks, 12 Lean smoke tests and three Python regressions. The [measurement](tools/counts.txt) records 32,601 extension lines in 262 files. The 56 dedicated lower-bound files contain 6,389 lines. This checkpoint is local and unreviewed.
+
 ## Parallel investigations · drafts and finite tests
 
 - [Profiles](ResearchProfiles.md) tests scheduling, averaging and the growth of trees between consecutive sizes. A particular capped game provides a counterexample to choosing the fewest immediate losses. [Automata](ResearchAutomata.md) uses a count of available extensions, with a 196-digit conditional jump after a particular reachable prefix. Optimality of the prefix is unknown.
@@ -176,7 +192,7 @@ TREE(3) remains unevaluated. At this checkpoint the full verification transcript
 ## Open work
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.
-2. Check the three proposed transfers after D in [AfterD.md](AfterD.md). Use [Payload.md](Payload.md) to avoid a failed strategy for comparing the two remaining candidates.
+2. Test the proposed fifth-move arguments in [Layered.md](Layered.md). Use [Payload.md](Payload.md) to avoid a failed strategy for comparing the two remaining candidates.
 3. Tighten the upper recursion and compare its magnitude with known upper bounds. The numerical expression in [UpperResearch.md](UpperResearch.md) differs from the verified variant.
 4. Investigate how much of the product calculation can be eliminated analytically. Compare with other work before claiming priority.
 
