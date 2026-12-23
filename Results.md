@@ -1,18 +1,20 @@
 # TREE(3) · Verified results and the remaining problem
 
-**The exact integer remains unknown.** Lean verifies a forced three-move start, successive lower and upper estimates, the exact comb endpoint, and a product identity. The product encodes a search that has not been evaluated at the full horizon. Priority relative to earlier work is unresolved.
+**The exact integer remains unknown.** Lean verifies two candidates through turn seven, strictly tighter bounds on both sides, the exact comb endpoint, and a product identity. The product encodes a search that has not been evaluated at the full horizon. Priority relative to earlier work is unresolved.
 
 ## Which opening wins?
 
 [Forced.three](TreeThree/Forced.lean) proves that every optimum starts with a singleton, a same-colour edge in a second colour, and a fork whose root has the second colour and whose two leaves have the third. [The fourth move](Forced.md) is either a path or a fork with a single edge above it. [Blocks.all](TreeThree/Blocks.lean) forces an uninterrupted final colour block in every optimum for every alphabet with at least three colours.
 
-[Fifth.three](TreeThree/FifthFull.lean) forces the next tree given the fourth. [Fifth.tie](TreeThree/FifthClocks.lean) proves that a tie in the restricted game is equivalent to a tie in the unrestricted game. The [delay theorem](Fifth.md) limits the first possible turn for each other four-vertex alternative.
+[Fifth.three](TreeThree/FifthFull.lean) forces the next tree given the fourth. [Fifth.tie](TreeThree/FifthClocks.lean) proves that a tie in the restricted game is equivalent to a tie in the unrestricted game. The [delay theorem](Fifth.md) limits the first possible turn for each other four-vertex alternative. [Seventh.three](TreeThree/Seventh.lean) forces the sixth and seventh moves as well. The [opening guide](Seven.md) explains both strict comparisons. Seven plus the larger of the two unrestricted continuation lengths from turn 8 is the exact length. These continuation lengths remain unknown.
 
 ## Which turns are fixed?
 
-[Phases](Phases.md) proves that every optimum has the same phase boundaries and ends with exactly $(N+1)/2$ single-colour paths of consecutive decreasing sizes. [PhaseBounds](PhaseBounds.md) gives lower and upper estimates for the three unknown starting turns $W,v,u$. The upper estimates for $W$ and $v$ lie strictly below the inherited ceiling for $u$. [FourInterval](TreeThree/FourInterval.lean) adds a new ceiling from turn 6. Strictness of that improvement is open. The [one-fork classification](TwoCoordinates.md) gives exactly two possible histories for the last $3(N+1)/4$ trees at fixed final colour.
+[Phases](Phases.md) proves that every optimum has the same phase boundaries and ends with exactly $(N+1)/2$ single-colour paths of consecutive decreasing sizes. [PhaseBounds](PhaseBounds.md) gives lower and upper estimates for the three unknown starting turns $W,v,u$. The upper estimates for $W$ and $v$ lie strictly below the inherited ceiling for $u$. [FourInterval](TreeThree/FourInterval.lean) adds a new ceiling from turn 6. The [new interval](Interval.md) gives strictly better bounds on both sides of all three phase starts relative to that estimate. The [one-fork classification](TwoCoordinates.md) gives exactly two possible histories for the last $3(N+1)/4$ trees at fixed final colour.
 
 ## Latest lower estimate
+
+The [second diagonal](DiagonalNext.md) reuses the first hierarchy at a variable level. [ScoreGrowth.lower](TreeThree/ScoreGrowth.lean) quantifies the increase in the final score. Take the entire previous projected lower bound as the argument and number of iterations of the tower function. The resulting number is smaller than the new lower endpoint.
 
 [BoostNext](BoostNext.md) proves that the previous SafeBoost guarantee $P$ can be used as a level, iteration count and argument simultaneously, with $J_P^{[P]}(P)$ still below the new result. [BoostWindow.strictScore](TreeThree/BoostWindow.lean) proves a strict increase even after projection through the endgame.
 
@@ -50,9 +52,11 @@ The [research note](paper/markers.pdf) shows how one extra short branch changes 
 
 ## Arithmetic upper bounds
 
-[PayloadBound.cap](TreeThree/PayloadBound.lean) uses the same integer label for the two candidates on turn 4. It records the number of green vertices under a blue vertex. Within each family an embedding of codes lifts to a tree embedding. [The new interval](TreeThree/PayloadBound.lean) uses the minimum of this upper estimate and the earlier one. Strict improvement of the ceiling remains open.
+The [latest upper calculation](ExtraCap.md) reserves an extra turn under four different estimates and propagates the extra budget through the one-colour phases. [Narrow.upperJump](TreeThree/Narrow.lean) compares the decrease by repeated applications of the tower function.
 
-[OpeningOne.bounds](TreeThree/OpeningOne.lean) uses the known opening to eliminate the path option in the [upper calculation](Joint.md#one-branch-after-the-optimal-opening). The new rule is exact on finite sums and products of singleton and empty codes. The projected TREE(3) ceiling is no larger than before. A strict numerical improvement remains open.
+[PayloadBound.cap](TreeThree/PayloadBound.lean) uses the same integer label for the two candidates on turn 4. It records the number of green vertices under a blue vertex. Within each family an embedding of codes lifts to a tree embedding. [This intermediate interval](TreeThree/PayloadBound.lean) uses the minimum of this upper estimate and the earlier one. That step alone does not establish strictness.
+
+[OpeningOne.bounds](TreeThree/OpeningOne.lean) uses the known opening to eliminate the path option in the [upper calculation](Joint.md#one-branch-after-the-optimal-opening). The new rule is exact on finite sums and products of singleton and empty codes. The projected TREE(3) ceiling is no larger than before. This earlier calculation leaves strictness open.
 
 [Horizon.upper](TreeThree/Horizon.lean) proves $\mathrm{TREE}(3)\le\min(B(P_3,1),B(D,3))-1$. The [full arithmetic definitions](UpperVerified.md) do not use a tree-game maximum. The first estimate starts from the three-colour game. The second exploits the exclusion created on turn 2. [The product identity](Product.md) uses the smaller bound to give an unconditional finite expression. Its expansion still counts whole plays.
 

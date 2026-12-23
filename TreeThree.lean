@@ -1,3 +1,6 @@
+import TreeThree.Spare
+import TreeThree.Narrow
+import TreeThree.Seventh
 import TreeThree.FifthDelay
 import TreeThree.TwoCoordWindow
 import TreeThree.FourInterval

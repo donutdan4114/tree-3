@@ -227,6 +227,33 @@ TREE(3) remains unevaluated. At this checkpoint the full verification transcript
 - [An extra turn](ExtraCap.md) can be reserved inside several specific residual calculations, including [interleaving of terminal roots with singleton bags](TreeThree/ExtraCapSum.lean). The proof does not yet transport that gain through every initial grammar.
 - The working and isolated runs produced identical [verification transcripts](verification.txt) and [measurements](tools/counts.txt). The 616 distinct axiom checks, 12 Lean smoke tests and three Python regressions passed. The extension has 42,611 Lean lines in 342 files. Of these, 92 dedicated lower-bound files have 10,043 lines. The [index](RESEARCH.md) now records 69 routes. The work is private and lacks independent human review.
 
+## Verified checkpoint 37 · the forced sixth move
+
+- [Shortening the large tag](TreeThree/SixThin.lean) treats both branched sixth moves at once. Each costs at least eight moves within the restricted block. [SixClass.three](TreeThree/SixClassHistory.lean) forces a green double stem over the unplayed four-vertex pattern in every optimum. [The sixth-move guide](SixClass.md) gives both histories.
+- [Prefix.iff](TreeThree/SixClassPrefix.lean) identifies the same winning prefixes at all five endpoints for any legal blue-containing prefix beginning with an all-blue tree. It makes no claim about the ranking of losing prefixes.
+
+## Verified checkpoint 38 · two histories through turn seven
+
+- [SevenReplay](TreeThree/SevenReplay.lean) rules out a single two-vertex side by at least seven restricted moves, leaving the three unordered pairs of leaf colours. The comparison even works for a green root over a blue leaf, which cannot itself enter the blue-rooted tag.
+- [LeafReplay](TreeThree/LeafReplay.lean) allows arbitrary interleaving of terms containing the tag with terms avoiding it. The mixed-leaf case moves the one possible double tag forward and adds three blue leaves to each unmarked term. The green-green case uses one additional blue leaf and treats a second tag as a distinguished side. The proposed general sorting lemmas remain open and were unnecessary.
+- [Seventh.margin](TreeThree/Seventh.lean) gives losses of at least five and two moves respectively in the blue-containing game for each fourth choice. [The two openings](Seven.md) have the same ordering and ties in the restricted and full games. Turn seven has two blue leaves in every optimum. Either unrestricted residual from turn eight could still be larger.
+
+## Verified checkpoint 39 · iterating the diagonal
+
+- [DiagonalNext.growth](TreeThree/DiagonalNext.lean) uses a second diagonal with overhead 69. The previous full direct guarantee fits as level, iteration count and input in the comparison. The [third diagonal](DiagonalNext.md#possible-third-diagonal-unproved) is still a proposal.
+- [ScoreGrowth.lower](TreeThree/ScoreGrowth.lean) compares projected endpoints. Repeatedly applying the tower function to the previous projected floor, with iteration count equal to that entire floor, falls strictly short of the new one.
+
+## Verified checkpoint 40 · a strict gain at both ends
+
+- [ExtraCap.pureRoom](TreeThree/ExtraCapGain.lean) transports the extra turn through all four upper estimates. [Increasing the nonbinary start by one](TreeThree/ExtraCapGainRoot.lean) buys at least eight turns at the next phase. [Repeated binary blocks](TreeThree/ExtraCapGainPair.lean) convert these into a reduction of $c_7$ before the endgame, as defined in [ExtraCap](ExtraCap.md).
+- [Narrow.windows and bounds](TreeThree/Narrow.lean) show strictly tighter lower and upper endpoints for $W,v,u$ and TREE(3). [Interval](Interval.md) defines the exact old and new expressions. The verified comparisons are internal to this project. No independent priority claim is made.
+
+## Verified checkpoint 41 · isolating the difference between the last two orders
+
+- [Spare.opposite](TreeThree/Spare.lean) verifies opposite comparisons for two possible eight-vertex sources and the nine-vertex double tag. [Spare.criterion and paid](Seven.md#why-exchanging-the-two-patterns-fails) remove the difference for arbitrary pure side forests at a cost of three extra source vertices. This leaves the timing and the other classes of trees unresolved.
+- The extension has 50,042 physical Lean lines in 394 files. The 99 dedicated modules for the direct lower bound have 10,949 lines. See the [scope of measurement](tools/counts.txt). The [index](RESEARCH.md) now records 81 routes. The work remains private and lacks independent human review.
+- The working checkout and an isolated source build produced identical [proof transcripts](verification.txt) and [measurements](tools/counts.txt). Both passed 793 axiom checks, 12 Lean smoke tests and three regression programs. Seven additional exploratory programs passed separately.
+
 ## Parallel investigations · drafts and finite tests
 
 - [Equal-dimensional independent labels](Decomposition.md#equal-dimensions-and-independent-labels) reduce on paper to a labelled antichain theorem of León Sánchez and Ovchinnikov. The greedy list projects because a first offending vector could be improved by moving one unit from slack. Arbitrary antichains need not project. The resulting existence argument does not yet show every optimum is separated.
@@ -237,8 +264,8 @@ TREE(3) remains unevaluated. At this checkpoint the full verification transcript
 ## Open work
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.
-2. Test the two proposed sixth-move exclusions in [Layered.md](Layered.md), using the verified delay to guarantee a large tag. Use [Payload.md](Payload.md) to avoid a failed strategy for comparing the two remaining candidates.
-3. Transport the [extra turn](ExtraCap.md) through all four starting grammars, then compare the numerical ceiling with other upper bounds. The numerical expression in [UpperResearch.md](UpperResearch.md) differs from the verified variant.
+2. After the forced seventh move compare the two turn-eight games. Only one additional side can contain blue, and a second large tag leaves pure green arms. Test how to fund the local three-vertex correction or delay the first comparison that needs it. [Layered](Layered.md) records why a plain multiset substitution can fail.
+3. Test the [third diagonal](DiagonalNext.md#possible-third-diagonal-unproved) and the possibility of spending the last binary allowance on a series of unary ancestors. Compare the resulting upper formula to the distinct variant in [UpperResearch.md](UpperResearch.md).
 4. Investigate how much of the product calculation can be eliminated analytically. Compare with other work before claiming priority.
 
 The source snapshot excludes downloaded tools, dependency caches and build products.

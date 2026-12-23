@@ -862,3 +862,242 @@ import TreeThree
 #print axioms TreeThree.ExtraCap.sumSpare
 #check TreeThree.ExtraCap.interleave
 #print axioms TreeThree.ExtraCap.interleave
+
+-- Recovering the long tag after either branched choice
+#print axioms TreeThree.SixThin.uniform
+#print axioms TreeThree.SixThin.reflect
+#print axioms TreeThree.SixCode.recover
+#print axioms TreeThree.SixCode.good
+#print axioms TreeThree.SixCode.separate
+#print axioms TreeThree.SixReplay.reflect
+#print axioms TreeThree.SixReplay.replay
+#print axioms TreeThree.SixReplay.gain
+#print axioms TreeThree.SixReplay.both
+#check TreeThree.SixReplay.margin
+#print axioms TreeThree.SixReplay.margin
+#check TreeThree.SixReplay.strict
+#print axioms TreeThree.SixReplay.strict
+#print axioms TreeThree.SixReplay.seventh
+
+-- Turn six in both optimal histories
+#print axioms TreeThree.SixClass.cover
+#print axioms TreeThree.SixClass.doubleAllowed
+#print axioms TreeThree.SixClass.choice
+#print axioms TreeThree.SixClass.afterSix
+#print axioms TreeThree.SixClass.split
+#print axioms TreeThree.SixClass.exactResidual
+#check TreeThree.SixClass.Prefix.iff
+#print axioms TreeThree.SixClass.Prefix.iff
+#print axioms TreeThree.SixClass.sixth
+#print axioms TreeThree.SixClass.prependSix
+#check TreeThree.SixClass.three
+#print axioms TreeThree.SixClass.three
+#print axioms TreeThree.SixClass.colour
+#print axioms TreeThree.SixClass.clock
+#print axioms TreeThree.SixClass.allIff
+#print axioms TreeThree.SixClass.branchStrict
+#print axioms TreeThree.SixClass.joint
+#print axioms TreeThree.SixClass.endpoints
+#check TreeThree.SixClass.tree
+#print axioms TreeThree.SixClass.tree
+#print axioms TreeThree.SixClass.compare
+#print axioms TreeThree.SixClass.tie
+
+-- Encoding the remaining side choices
+#print axioms TreeThree.SevenArms.order
+#print axioms TreeThree.SevenArms.make
+#print axioms TreeThree.SevenArms.reflect
+#print axioms TreeThree.SevenCode.good
+#print axioms TreeThree.SevenCode.size
+#print axioms TreeThree.SevenCode.recover
+#print axioms TreeThree.SevenCode.separate
+
+-- The second diagonal hierarchy
+#print axioms TreeThree.DiagonalNext.old
+#print axioms TreeThree.DiagonalNext.global
+#print axioms TreeThree.DiagonalNext.diagonal
+#print axioms TreeThree.DiagonalNext.can
+#print axioms TreeThree.DiagonalNext.play
+#print axioms TreeThree.DiagonalNext.both
+#print axioms TreeThree.DiagonalNext.colour
+#print axioms TreeThree.DiagonalNext.lower
+#print axioms TreeThree.DiagonalNext.steps
+#check TreeThree.DiagonalNext.growth
+#print axioms TreeThree.DiagonalNext.growth
+#check TreeThree.DiagonalNext.comparison
+#print axioms TreeThree.DiagonalNext.comparison
+
+-- Ordering the upper estimates
+#print axioms TreeThree.ExtraCap.Syntax.mono
+#print axioms TreeThree.ExtraCap.Syntax.two
+#print axioms TreeThree.ExtraCap.Syntax.fork
+#print axioms TreeThree.ExtraCap.four
+#print axioms TreeThree.ExtraCap.payload
+#print axioms TreeThree.ExtraCap.fork
+#print axioms TreeThree.ExtraCap.three
+
+-- Turn seven, including sides that do not embed into the large tag
+#print axioms TreeThree.SixClass.seven
+#print axioms TreeThree.SevenReplay.replay
+#check TreeThree.SevenReplay.margin
+#print axioms TreeThree.SevenReplay.margin
+#print axioms TreeThree.SevenReplay.skip
+#print axioms TreeThree.Seven.choice
+#print axioms TreeThree.Seven.valid
+#print axioms TreeThree.Seven.seventh
+#check TreeThree.Seven.three
+#print axioms TreeThree.Seven.three
+
+-- Six canonical histories through turn seven
+#print axioms TreeThree.SixClass.Prefix.Ready.snoc
+#print axioms TreeThree.SevenClocks.split
+#print axioms TreeThree.SevenClocks.colour
+#print axioms TreeThree.SevenClocks.allIff
+#print axioms TreeThree.SevenClocks.winsIff
+#print axioms TreeThree.SevenClocks.joint
+#print axioms TreeThree.SevenClocks.endpoints
+#check TreeThree.SevenClocks.tree
+#print axioms TreeThree.SevenClocks.tree
+#check TreeThree.SevenClocks.sameWinners
+#print axioms TreeThree.SevenClocks.sameWinners
+
+-- Phase bounds after the second diagonal
+#print axioms TreeThree.DiagonalNext.oldFloor
+#print axioms TreeThree.DiagonalNext.gainW
+#print axioms TreeThree.DiagonalNext.gainV
+#print axioms TreeThree.DiagonalNext.recursiveGain
+#print axioms TreeThree.DiagonalNext.previousAtV
+#print axioms TreeThree.DiagonalNext.strictU
+#print axioms TreeThree.DiagonalNext.strictScore
+#print axioms TreeThree.DiagonalNext.windows
+#check TreeThree.DiagonalNext.bounds
+#print axioms TreeThree.DiagonalNext.bounds
+
+-- An extra turn under all four upper estimates
+#print axioms TreeThree.ExtraCap.repaint
+#print axioms TreeThree.ExtraCap.unary
+#print axioms TreeThree.ExtraCap.history
+#print axioms TreeThree.ExtraCap.raw
+#print axioms TreeThree.ExtraCap.scoreClose
+#print axioms TreeThree.ExtraCap.ending
+#print axioms TreeThree.ExtraCap.Pool.writeReflect
+#print axioms TreeThree.ExtraCap.Pool.wide
+#print axioms TreeThree.ExtraCap.Pool.colourBlock
+#print axioms TreeThree.ExtraCap.reserve
+#print axioms TreeThree.ExtraCap.extra
+#print axioms TreeThree.ExtraCap.room
+#check TreeThree.ExtraCap.bounds
+#print axioms TreeThree.ExtraCap.bounds
+#print axioms TreeThree.ExtraCap.packed
+
+-- Quantifying the two changes to the interval
+#print axioms TreeThree.ScoreGrowth.separation
+#check TreeThree.ScoreGrowth.doubleJump
+#print axioms TreeThree.ScoreGrowth.doubleJump
+#print axioms TreeThree.ScoreGrowth.jump
+#print axioms TreeThree.ScoreGrowth.many
+#print axioms TreeThree.ScoreGrowth.nextBudget
+#check TreeThree.ScoreGrowth.lower
+#print axioms TreeThree.ScoreGrowth.lower
+#check TreeThree.ScoreGrowth.both
+#print axioms TreeThree.ScoreGrowth.both
+
+-- Spending the extra turn across both pure phases
+#print axioms TreeThree.ExtraCap.Gain.moreHigh
+#print axioms TreeThree.ExtraCap.Gain.moreLow
+#print axioms TreeThree.ExtraCap.shifted
+#print axioms TreeThree.ExtraCap.amplifiedRoom
+#print axioms TreeThree.ExtraCap.pureRoom
+#print axioms TreeThree.ExtraCap.amplified
+#print axioms TreeThree.ExtraCap.shiftedLimit
+#print axioms TreeThree.ExtraCap.margin
+#check TreeThree.ExtraCap.refinedBounds
+#print axioms TreeThree.ExtraCap.refinedBounds
+#print axioms TreeThree.ExtraCap.refinedPacked
+
+-- Strict improvements to all three clocks and to the endgame score
+#print axioms TreeThree.Narrow.shiftedLimit
+#print axioms TreeThree.Narrow.margin
+#print axioms TreeThree.Narrow.ceilings
+#check TreeThree.Narrow.windows
+#print axioms TreeThree.Narrow.windows
+#check TreeThree.Narrow.upperJump
+#print axioms TreeThree.Narrow.upperJump
+#check TreeThree.Narrow.bounds
+#print axioms TreeThree.Narrow.bounds
+
+-- Optimal completions of canonical histories
+#print axioms TreeThree.SevenClocks.completionIff
+#print axioms TreeThree.SevenClocks.attained
+#print axioms TreeThree.SevenClocks.forced
+
+-- Mixed leaves, including one tree moved into the prefix
+#print axioms TreeThree.MixedShape.forest
+#print axioms TreeThree.MixedShape.classify
+#print axioms TreeThree.MixedOrder.cancel
+#print axioms TreeThree.MixedOrder.frameMatch
+#print axioms TreeThree.MixedOrder.reflect
+#print axioms TreeThree.MixedLow.size
+#print axioms TreeThree.MixedLow.avoid
+#print axioms TreeThree.MixedLow.good
+#print axioms TreeThree.MixedLow.reflect
+#print axioms TreeThree.MixedLow.cross
+#print axioms TreeThree.MixedFront.play
+#print axioms TreeThree.MixedFront.casesFront
+#print axioms TreeThree.MixedFront.separate
+
+-- Two green leaves and the possibility of a repeated tag
+#print axioms TreeThree.GreensShape.forest
+#print axioms TreeThree.GreensShape.classify
+#print axioms TreeThree.GreensFront.play
+#print axioms TreeThree.GreensFront.casesFront
+#print axioms TreeThree.GreensFront.separate
+#print axioms TreeThree.GreensOrder.compare
+#print axioms TreeThree.GreensOrder.reflect
+#print axioms TreeThree.GreensLow.size
+#print axioms TreeThree.GreensLow.avoid
+#print axioms TreeThree.GreensLow.good
+#print axioms TreeThree.GreensLow.reflect
+#print axioms TreeThree.GreensLow.cross
+#print axioms TreeThree.GreensLow.mark
+#print axioms TreeThree.GreensLow.eligible
+#print axioms TreeThree.GreensLow.fee
+
+-- Replaying interleaved trees, with both strict losses
+#print axioms TreeThree.LeafReplay.trim
+#print axioms TreeThree.LeafReplay.represent
+#print axioms TreeThree.LeafReplay.reflect
+#print axioms TreeThree.LeafReplay.valid
+#print axioms TreeThree.LeafReplay.replay
+#print axioms TreeThree.LeafReplay.bound
+#print axioms TreeThree.LeafLoss.mixed
+#print axioms TreeThree.LeafLoss.greens
+#print axioms TreeThree.LeafLoss.losses
+#print axioms TreeThree.LeafLoss.both
+
+-- The seventh move has two blue leaves in every optimum
+#print axioms TreeThree.Seventh.gaps
+#check TreeThree.Seventh.margin
+#print axioms TreeThree.Seventh.margin
+#print axioms TreeThree.Seventh.exactResidual
+#print axioms TreeThree.Seventh.seventh
+#check TreeThree.Seventh.three
+#print axioms TreeThree.Seventh.three
+#print axioms TreeThree.Seventh.wins
+#print axioms TreeThree.Seventh.attained
+#print axioms TreeThree.Seventh.endpoints
+#check TreeThree.Seventh.tree
+#print axioms TreeThree.Seventh.tree
+#print axioms TreeThree.Seventh.strict
+#print axioms TreeThree.Seventh.compare
+#print axioms TreeThree.Seventh.tie
+
+-- How a spare tag changes comparisons between the two residual games
+#check TreeThree.Spare.criterion
+#print axioms TreeThree.Spare.criterion
+#check TreeThree.Spare.paid
+#print axioms TreeThree.Spare.paid
+#print axioms TreeThree.Spare.price
+#print axioms TreeThree.Spare.one
+#check TreeThree.Spare.opposite
+#print axioms TreeThree.Spare.opposite

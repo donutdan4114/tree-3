@@ -1,6 +1,6 @@
 # Later choices after the fork or the chain
 
-**Status.** Lean has verified [the forced fifth choice and a stronger delay theorem](Fifth.md), using a version of the layered code below with variable width and no artificial roots. The suggested sixth move and later exchanges remain paper arguments. See also the [alternative preliminary sequence](T5Ideas.md).
+**Status.** Lean has verified [the forced fifth choice and a stronger delay theorem](Fifth.md), using a version of the layered code below with variable width and no artificial roots. Lean now verifies the [sixth move](SixClass.md) and [the forced blue leaves on turn seven](Seven.md) using different replays. The proposed general exchanges below remain paper arguments. See also the [alternative preliminary sequence](T5Ideas.md).
 The [binary comparison](TreeThree/DBin.lean) checks a related, simpler
 one-level construction. A proposed exchange of arbitrary tag counts fails
 at a specific step described below. Equality of the two games is open.
