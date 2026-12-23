@@ -51,8 +51,15 @@ private inductive PairRel (r s : Raw → Raw → Prop) : Raw → Raw → Prop wh
   | left {x y z} (h : r x z) : PairRel r s (.pair x y) (.left (.pair z y))
   | right {x y z} (h : s y z) : PairRel r s (.pair x y) (.right (.pair x z))
 
-theorem Covers.prod {a b c d x y} (l : Covers a c x) (h : Covers b d y) :
-    Covers (.prod a b) (.sum (.prod c b) (.prod a d)) (.pair x y) := by
+/-- During a first-successful-coordinate step, retain only a code
+known to hold all possible matches of this one value. -/
+def Keeps (a u : Code) (x : Raw) :=
+  ∀ y, Valid a y → Emb x y → Valid u y
+
+theorem Keeps.full {a x} : Keeps a a x := fun _ h _ => h
+
+theorem Covers.guardedProd {a b c d u x y} (g : Keeps a u x) (l : Covers a c x) (h : Covers b d y) :
+    Covers (.prod a b) (.sum (.prod c b) (.prod u d)) (.pair x y) := by
   obtain ⟨r,ri,rt⟩ := l
   obtain ⟨s,si,st⟩ := h
   refine ⟨PairRel r s,?_,?_⟩
@@ -69,17 +76,21 @@ theorem Covers.prod {a b c d x y} (l : Covers a c x) (h : Covers b d y) :
     | @pair _ _ u v hu hv =>
       by_cases ok : Emb x u
       · obtain ⟨w,m,vw,le⟩ := st _ hv (fun bad => avoid (.pair ok bad))
-        exact ⟨_,.right m,.right (.pair hu vw),by simp only [cost]; omega⟩
+        exact ⟨_,.right m,.right (.pair (g _ hu ok) vw),by simp only [cost]; omega⟩
       · obtain ⟨w,m,vw,le⟩ := rt _ hu ok
         exact ⟨_,.left m,.left (.pair vw hv),by simp only [cost]; omega⟩
+
+theorem Covers.prod {a b c d x y} (l : Covers a c x) (h : Covers b d y) :
+    Covers (.prod a b) (.sum (.prod c b) (.prod a d)) (.pair x y) :=
+  guardedProd Keeps.full l h
 
 private inductive BagRel (r s : Raw → Raw → Prop) : Raw → Raw → Prop where
   | miss {xs ys} (each : Across r xs ys) : BagRel r s (.bag xs) (.left (.bag ys))
   | found {xs a rest y} (split : xs.Perm (a::rest)) (tail : s (.bag rest) y) :
       BagRel r s (.bag xs) (.right (.pair a y))
 
-private theorem bag_step {a b c x xs} (l : Covers a b x) (h : Covers (.bag a) c (.bag xs)) :
-    Covers (.bag a) (.sum (.bag b) (.prod a c)) (.bag (x::xs)) := by
+theorem Covers.guardedBag {a b c u x xs} (g : Keeps a u x) (l : Covers a b x) (h : Covers (.bag a) c (.bag xs)) :
+    Covers (.bag a) (.sum (.bag b) (.prod u c)) (.bag (x::xs)) := by
   classical
   obtain ⟨r,ri,rt⟩ := l
   obtain ⟨s,si,st⟩ := h
@@ -107,7 +118,7 @@ private theorem bag_step {a b c x xs} (l : Covers a b x) (h : Covers (.bag a) c 
         have no : ¬Emb (.bag xs) (.bag (ys.erase y)) := fun e =>
           avoid (Emb.bag_iff.mpr (Match.reorder .rfl p (.cons m (Emb.bag_iff.mp e))))
         obtain ⟨w,rw_,vw,le⟩ := st _ good no
-        refine ⟨_,.found p rw_,.right (.pair (all y hy) vw),?_⟩
+        refine ⟨_,.found p rw_,.right (.pair (g _ (all y hy) m) vw),?_⟩
         simp only [cost] at le ⊢
         rw [perm_sum p,List.map_cons,List.sum_cons]
         omega
@@ -126,7 +137,7 @@ theorem Covers.bag {a xs vs} (all : Across (fun x v => Covers a v x) xs vs) :
     intro z valid avoid
     cases valid
     exact (avoid (Emb.bag_iff.mpr (Match.nil ..))).elim
-  | cons h _ ih => exact bag_step h ih
+  | cons h _ ih => exact Covers.guardedBag Keeps.full h ih
 
 end TreeThree.Upper
 

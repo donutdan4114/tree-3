@@ -145,7 +145,7 @@ private theorem treeCap {Y : Bit} {S : Bi} {xs : List Bi} {p : Code}
     (cov : Covers D p (code 0 S)) (hs : Avoid 0 Y S)
     (law : TreeLegal 4 xs)
     (rest : ∀ T ∈ xs, Avoid 0 Y T ∧ ¬E S T) :
-    4 + xs.length ≤ Joint.bound p 4 := by
+    Sequence p 4 xs.length := by
   have leg {n : Nat} {ts : List Bi} (h : TreeLegal n ts)
       (good : ∀ T ∈ ts, Avoid 0 Y T) : Legal Emb cost n (ts.map (code 0)) := by
     induction ts generalizing n with
@@ -161,14 +161,19 @@ private theorem treeCap {Y : Bit} {S : Bi} {xs : List Bi} {p : Code}
     obtain ⟨ok,no⟩ := rest T k
     exact rep _ (packValid 0 _) (fun e => no (Upper.Collapse.reflect hs ok e))
   obtain ⟨ys,ok,v,len,_⟩ := Upper.lift (leg law (fun T k => (rest T k).1)) refl all
-  exact Joint.cap ⟨ys,ok,v,len.trans (List.length_map _)⟩
+  exact ⟨ys,ok,v,len.trans (List.length_map _)⟩
 
-def branch := max (Joint.bound fork 4) (Joint.bound pathCode 4)
+def fromBranches (f : Code → Nat → Nat) := max (f fork 4) (f pathCode 4)
 
-private theorem compare {y : Bit} {T : Bi} (size : T.n = 3)
+def branch := fromBranches Joint.bound
+
+def Controls (f : Code → Nat → Nat) :=
+  ∀ {p n k}, Sequence p n k → n + k ≤ f p n
+
+private theorem compare {f} (pay : Controls f) {y : Bit} {T : Bi} (size : T.n = 3)
     (zero : ∀ i, T.meet i ⟨0,T.nonempty⟩ = ⟨0,T.nonempty⟩)
     (label : T.colour ⟨0,T.nonempty⟩ = 0) (h : ¬ E (edge 0 y) T) :
-    4 + score OpeningLift.anyTree (edge 0 y,T) ≤ branch := by
+    4 + score OpeningLift.anyTree (edge 0 y,T) ≤ fromBranches f := by
   have zr : NativeAddresses.root T = ⟨0,T.nonempty⟩ :=
     (NativeAddresses.above T _).symm.trans (zero _)
   obtain ⟨xs,ok,all,len⟩ := (peakSpec 4 (after OpeningLift.anyTree (edge 0 y,T))).1
@@ -176,19 +181,22 @@ private theorem compare {y : Bit} {T : Bi} (size : T.n = 3)
     ⟨avoid (all S k).2.1,(all S k).2.2⟩
   rw [score,←len]
   rcases coded (T:=T) (by rwa [zr]) size with c|c
-  · exact (treeCap c (avoid h) ok good).trans (Nat.le_max_left _ _)
-  · exact (treeCap c (avoid h) ok good).trans (Nat.le_max_right _ _)
+  · exact (pay (treeCap c (avoid h) ok good)).trans (Nat.le_max_left _ _)
+  · exact (pay (treeCap c (avoid h) ok good)).trans (Nat.le_max_right _ _)
 
 /-- Only these two cuts, both at turn 4, are required for the collapsed bound. -/
-theorem restricted : TREE 3 + 1 ≤ branch := by
-  have d : 4 + score OpeningLift.anyTree OpeningHC.D ≤ branch :=
-    compare rfl (by decide) rfl (Pairs.valid (OpeningTwo.sub (p:=OpeningHC.D)
+theorem restrictedBy {f} (pay : Controls f) : TREE 3 + 1 ≤ fromBranches f := by
+  have d : 4 + score OpeningLift.anyTree OpeningHC.D ≤ fromBranches f :=
+    compare pay rfl (by decide) rfl (Pairs.valid (OpeningTwo.sub (p:=OpeningHC.D)
       (by simp [OpeningTwo.two]))).2.2.2.2
-  have e : 4 + score OpeningLift.anyTree OpeningHC.E₀ ≤ branch :=
-    compare rfl (by decide) rfl (Pairs.valid (OpeningTwo.sub (p:=OpeningHC.E₀)
+  have e : 4 + score OpeningLift.anyTree OpeningHC.E₀ ≤ fromBranches f :=
+    compare pay rfl (by decide) rfl (Pairs.valid (OpeningTwo.sub (p:=OpeningHC.E₀)
       (by simp [OpeningTwo.two]))).2.2.2.2
   rw [OpeningTwo.exactTwo.1]
   omega
+
+theorem restricted : TREE 3 + 1 ≤ branch :=
+  restrictedBy (f:=Joint.bound) (fun h => Joint.cap h)
 
 def limit := min (Joint.bound three 1) branch - 1
 

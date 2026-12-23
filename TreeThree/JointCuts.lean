@@ -10,7 +10,7 @@ open TreeThree.Upper
 
 /-- A forest may stop at any point. A nonempty one first spends i+1
 units on its head, then uses the remaining budget on the tail. -/
-def pool (f : Nat → List Code) : Nat → List (List Code)
+def pool {α : Type} (f : Nat → List α) : Nat → List (List α)
   | 0 => [[]]
   | n+1 => [] :: (List.range (n+1)).flatMap (fun i =>
       (f (i+1)).flatMap (fun c => (pool f (n+1-(i+1))).map (c :: ·)))
@@ -41,10 +41,10 @@ def cuts : Code → Nat → List Code
 termination_by p n => (n, sizeOf p)
 decreasing_by all_goals simp_wf <;> omega
 
-theorem nil_mem (f : Nat → List Code) (n : Nat) : [] ∈ pool f n := by
+theorem nil_mem {α : Type} (f : Nat → List α) (n : Nat) : [] ∈ pool f n := by
   cases n <;> rw [pool] <;> exact .head _
 
-theorem cons_mem {f : Nat → List Code} {n : Nat} {v : Code} {vs : List Code} :
+theorem cons_mem {α : Type} {f : Nat → List α} {n : Nat} {v : α} {vs : List α} :
     v::vs ∈ pool f n ↔
       ∃ j, 0 < j ∧ j ≤ n ∧ v ∈ f j ∧ vs ∈ pool f (n-j) := by
   cases n with

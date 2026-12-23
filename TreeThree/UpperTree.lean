@@ -1,3 +1,4 @@
+import TreeThree.UpperParts
 import TreeThree.UpperLift
 import TreeThree.UpperSlots
 
@@ -74,8 +75,9 @@ private theorem rewrite_reflect {t r} {m : Nat} {rs : Fin m → Raw → Raw → 
     exact ⟨rfl,sub,Across.lift a b (Emb.bag_iff.mp forest)
       (fun _ _ _ _ _ _ h k => each i h k)⟩
 
-theorem Covers.tree {a slots t x ps c vs b ys}
-    (chg : Changes a slots t c vs b ys) (label : Covers (rootType a slots t) c x)
+theorem Covers.guardedTree {a slots t x ps c vs b ys g}
+    (guard : Keeps (rootType a slots t) g x)
+    (chg : ChangesWith g a slots t c vs b ys) (label : Covers (rootType a slots t) c x)
     (children : Across (fun p v => Covers (.tree a slots) v p) ps vs) :
     Covers (.tree a slots) (.tree b ys) (.node t x ps) := by
   obtain ⟨r,reflect,total⟩ := label
@@ -103,7 +105,7 @@ theorem Covers.tree {a slots t x ps c vs b ys}
         · have at_i : vs[i.val]? = some V := List.getElem?_eq_getElem (i.cast children.len).isLt
           rw [chg]
           simp only [expanded,at_i]
-          exact .right (.pair vy (.bag good))
+          exact .right (.pair (guard _ vy accepted) (.bag good))
         · simp only [cost]
           exact Nat.add_le_add_left small _
       · obtain ⟨w,rep,vw,cheap⟩ := total y vy accepted
@@ -115,6 +117,12 @@ theorem Covers.tree {a slots t x ps c vs b ys}
       · rw [chg, if_neg same]
         exact wrap_valid children.len vy
       · simp [wrap_cost]
+
+theorem Covers.tree {a slots t x ps c vs b ys}
+    (chg : Changes a slots t c vs b ys) (label : Covers (rootType a slots t) c x)
+    (children : Across (fun p v => Covers (.tree a slots) v p) ps vs) :
+    Covers (.tree a slots) (.tree b ys) (.node t x ps) :=
+  guardedTree Keeps.full chg label children
 
 end TreeThree.Upper
 

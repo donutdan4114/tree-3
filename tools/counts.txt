@@ -1,4 +1,8 @@
 Source scope                        Files    Lines  Nonblank   Thm/lem
+TreeThree.AfterBand                    1      141       124       11
+TreeThree.AfterBandGrowth              1      110        93       12
+TreeThree.AfterBandStart               1      108        95        8
+TreeThree.AfterBandSweep               1       99        88        7
 TreeThree.BandBound                    1      156       141       10
 TreeThree.BandCompare                  1      227       195       25
 TreeThree.BandGrowth                   1       16        12        0
@@ -35,19 +39,20 @@ TreeThree.Surplus                      1      142       131        8
 Variable-depth extension              10      994       885       69
 Segment extension                      7      734       654       53
 Ranked bands and final counters        8    1,147     1,015       87
-Lower bound, dedicated                33    3,747     3,332      266
-Project extension                    148   19,288    17,129    1,329
-Verification and measurement           2      423       400        0
+Repeated sweeps                        4      458       400       38
+Lower bound, dedicated                37    4,205     3,732      304
+Project extension                    208   26,708    23,653    1,890
+Verification and measurement           2      517       490        0
 Imported Barstein source             169   19,275    17,196    1,530
-Total repository                     319   38,986    34,725    2,859
-Local transitive imports incl. main  175   21,535    19,183    1,624
+Total repository                     379   46,500    41,339    3,420
+Local transitive imports incl. main  179   21,993    19,583    1,662
 
 Lean axiom traversal                Files    Decls  Thm info
-Lower bound, dedicated                33      806       698
+Lower bound, dedicated                37      924       804
 Other extension files                  8      137       111
 Imported Barstein source              26      533       365
-Library dependencies                 103    2,966     1,592
-Total incl. libraries                170    4,442     2,766
+Library dependencies                 103    2,969     1,595
+Total incl. libraries                174    4,563     2,875
 
 Physical source lines include whitespace and comments. Theorem/lemma counts
 are line-based estimates, including private declarations. The dependency

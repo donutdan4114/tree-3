@@ -69,3 +69,19 @@ The first and last ranks are distinct. The earlier count used only the last rank
 ## What remains unknown
 
 The formulas are symbolic. Knowing that one legal construction is longer than another does not rule out much longer constructions. The [joint upper bound and interval](Joint.md) constrain the remaining optimization. We have not proved that either endpoint of that interval is attained.
+
+## Repeating a full descent through the ranks
+
+[AfterBand](TreeThree/AfterBand.lean) improves on the last bound here. Let $P$ denote that **entire** earlier guarantee including its one-colour tail. Recall $w$ is the weak one-colour maximum and $f(6)$ applies $w$ six times to 7. Choose
+
+$$
+d=\lfloor(f(6)-5)/2\rfloor,\qquad m=(f(6)-5)\bmod 2.
+$$
+
+A sweep $S_d$ applies the existing [rank operations](TreeThree/BandGrowth.lean) in order $d+1,d,\dots,1$ to its input. The input to each operation pays for repetitions at that rank. Define $a=S_d^{[m+1]}(P)$ and $b=S_d(a)$. The [verified new count](TreeThree/AfterBand.lean) is
+
+$$
+C=7+f(6)+2w(a)+2w(b),\qquad C+w(C)\le\mathrm{TREE}(3).
+$$
+
+With $T(x)$ the tower of $x$ twos, [AfterBand.distance](TreeThree/AfterBand.lean) proves $P\,2^P<T^{[P]}(P)\le b<C$. Even before adding its final monochrome phase, the new construction exceeds the result of applying that tower operation once for every move formerly guaranteed. The warmup costs $2d+m+13$ at turn $8+f(6)$. This maximizes $d$ under that particular cost rule. The theorem [AfterBand.many](TreeThree/AfterBand.lean) gives another choice with more sweeps at a lower rank. We have no proof that these parameters give the best possible guarantee.

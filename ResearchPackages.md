@@ -1,6 +1,6 @@
 # Smaller candidate constructions for the D versus E comparison
 
-**Status.** These are research notes. The proposed replacements for the six package cases of [WCompare.md](WCompare.md) have no Lean verification or independent review. The arithmetic below is for these particular constructions. The notes give no new numerical bound on TREE(3).
+**Status.** These are earlier proposals. The [verified result](Single.md) uses a different set of codes. In particular, the Lean proof uses 61 copies for three cases and five for the other three. The estimates and 64-copy option below are preserved for comparison and have no independent verification.
 
 D avoids $00$ and $0(1,1)$. E avoids $01$ and $000$. Every term has a zero. An E component rooted at a zero is a star of size $k\ge1$, possibly a singleton. All embeddings preserve meets, so distinct arms at a vertex have to use distinct arms at its image. Write $X$ for the discarded first E move of size four.
 

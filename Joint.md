@@ -65,3 +65,29 @@ a\le u\le c_*\le c,\qquad S(a)\le\mathrm{TREE}(3)\le S(c_*)\le\min\{b_*,S(c)\}.
 $$
 
 The two branches above concern the two-colour estimate. The independent three-colour estimate is still included. The proof also supplies a smaller or equal cutoff for the finite product.
+
+## Keeping successful comparisons
+
+A surviving pair can fail in both coordinates. The first shared-budget rule represents it twice. On a grid of two rows and two columns, every point is incomparable with every other point, so only four moves exist. The old rule permits five.
+
+For a test $x$ inside a code $A$, [Trim.cuts](TreeThree/TrimCuts.lean) returns a description $A^-$ covering failures and a restriction $A^+$ covering successes. For a sum, success keeps the tag and empties the other side. For a product, both successes are necessary. For bags and trees the current success restriction keeps the whole original code. Consequently a product failure after testing $(x,y)$ is covered by
+
+$$
+(A^-\times B)\;+\;(A^+\times B^-).
+$$
+
+The same principle restricts the successful choices in a greedy bag comparison and the hidden child positions in the tree calculation. [Descent](TreeThree/TrimDescent.lean) proves that an actual continuation survives this change without increased cost. [Projection](TreeThree/TrimProjection.lean) forgets the restrictions. [Trim.simulation](TreeThree/TrimBound.lean) then bounds the new recursion by the old one on every code.
+
+**A sharp test.** On codes built solely from empty, unit, sum and product, [Trim.sharp](TreeThree/TrimExact.lean) proves equality with ordinary finite counting. [Trim.previous](TreeThree/TrimGap.lean) evaluates the earlier rule on the same fragment. At each product the earlier rule combines counts $m,k$ as $\binom{m+k}{m}-1$. For a grid of two rows and $k$ columns the exact number of moves is $2k$ and the excess is $\binom{k}{2}$. This proves an unbounded family of discrepancies. It does not prove a strict change at the starting TREE(3) code.
+
+## One branch after the optimal opening
+
+The [single-opening proof](Single.md) selects D. [SingleCeiling.packedFork](TreeThree/SingleCeiling.lean) checks that its third move corresponds to a bag containing two singleton trees. Let $T$ be the new recursion and $F$ the fork code above. We can now take
+
+$$
+b_*=\min(T(P_3,1),T(F,4))-1,\qquad u_{\max}=\mathrm{last}(b_*).
+$$
+
+[OpeningOne.bounds](TreeThree/OpeningOne.lean) and [Window.bounds](TreeThree/Window.lean) give the projected ceiling and its comparison with the earlier one. A numerical gain could be lost in a maximum over alternatives, the minimum of the two independent bounds or the final projection onto endgame scores.
+
+A new colour-game guarantee of $n+1$ for the first unused turn gives two lower tests on $u$. One appends the explicit [noncomb construction](TreeThree/Bootstrap.lean) to the colour stage. The other requires the endgame score to reach at least $n+w(n)$, where $w$ is the weak one-colour maximum. [Window.exactTests](TreeThree/Window.lean) intersects these tests with the earlier lower endpoint and the new ceiling. Neither a strict increase of the projected lower endpoint nor equality of the two endpoints is claimed.

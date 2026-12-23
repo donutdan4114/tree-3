@@ -542,7 +542,132 @@ TreeThree.OpeningCeiling.bounds :
 'TreeThree.OpeningCeiling.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.OpeningCeiling.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.OpeningCeiling.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 240 axiom checks.
+'TreeThree.Capacity.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Capacity.stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Capacity.Rectangle.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Capacity.rectangleJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Capacity.digits' depends on axioms: [propext]
+TreeThree.Capacity.certified :
+  GlobalExchange.peak 365 (TreeThree.Capacity.Region 3 5 2 10) =
+    TreeThree.Capacity.shift + GlobalExchange.peak (365 + TreeThree.Capacity.shift) TreeThree.Capacity.Leaves
+'TreeThree.Capacity.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Capacity.funding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Capacity.mixedPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Capacity.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Capacity.concrete :
+  361 + (TreeThree.Capacity.shift + GlobalExchange.peak (365 + TreeThree.Capacity.shift) TreeThree.Capacity.Leaves) ≤
+    TreeThree.Opening.score TreeThree.Small.hit TreeThree.OpeningOffset.D
+'TreeThree.Capacity.concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EPrelude.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EChain.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.ESix.discard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.ESix.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.ESix.colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.ECopies.replay' depends on axioms: [propext, Quot.sound]
+'TreeThree.EJPrelude.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EJ.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EThree.discard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EThree.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EFunded.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EKOne.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.ELOne.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EKTwo.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EKTwo.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EKTwo.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningOne.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.OpeningOne.gap :
+  6 + 3 * TreeThree.Opening.score TreeThree.Small.hit TreeThree.OpeningHC.E₀ ≤
+    TreeThree.Opening.score TreeThree.Small.hit TreeThree.OpeningHC.D
+'TreeThree.OpeningOne.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningOne.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningOne.colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.OpeningOne.joint :
+  MultiOrder.W 0 = 4 + TreeThree.Opening.score TreeThree.Small.hit TreeThree.OpeningHC.D ∧
+    TreeThree.BinarySplit.v 0 = 4 + TreeThree.Opening.score (TreeThree.OpeningLift.wide 0) TreeThree.OpeningHC.D ∧
+      TREEn.u 0 = 4 + TreeThree.Opening.score (TreeThree.Front.allow 0) TreeThree.OpeningHC.D ∧
+        TREEn.w 0 = 4 + TreeThree.Opening.score (Collapse.external 0) TreeThree.OpeningHC.D ∧
+          FriedmanOrderBridge.TREE 3 = 3 + TreeThree.Opening.score TreeThree.OpeningLift.anyTree TreeThree.OpeningHC.D
+'TreeThree.OpeningOne.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.OpeningOne.tree :
+  FriedmanOrderBridge.TREE 3 = 3 + TreeThree.Opening.score TreeThree.OpeningLift.anyTree TreeThree.OpeningHC.D
+'TreeThree.OpeningOne.tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trim.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trim.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trim.wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trim.simulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trim.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trim.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trim.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trim.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Trim.sharp {p : TreeThree.Upper.Code} {k : ℕ} (h : TreeThree.Trim.Exact p k) (n : ℕ) :
+  TreeThree.Upper.Sequence p n k ∧ TreeThree.Trim.bound p n = n + k
+'TreeThree.Trim.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trim.previous' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Trim.gridFormula (m k n : ℕ) :
+  TreeThree.Upper.Sequence (TreeThree.Trim.grid m k) n (m * k) ∧
+    TreeThree.Trim.bound (TreeThree.Trim.grid m k) n = n + m * k ∧
+      TreeThree.Joint.bound (TreeThree.Trim.grid m k) n = n + ((m + k).choose m - 1)
+'TreeThree.Trim.gridFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trim.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trim.triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trim.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.SingleCeiling.packedFork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.SingleCeiling.sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.SingleCeiling.scoreCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.SingleCeiling.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningOne.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningOne.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.OpeningOne.bounds :
+  TreeThree.Bracket.score TreeThree.Bracket.low ≤ FriedmanOrderBridge.TREE 3 ∧
+    FriedmanOrderBridge.TREE 3 ≤ TreeThree.Bracket.score TreeThree.SingleCeiling.high ∧
+      TreeThree.Bracket.score TreeThree.SingleCeiling.high ≤ TreeThree.Bracket.score TreeThree.Trim.high ∧
+        TreeThree.Bracket.score TreeThree.SingleCeiling.high ≤ TreeThree.SingleCeiling.limit ∧
+          TreeThree.SingleCeiling.limit ≤ TreeThree.Trim.limit
+'TreeThree.OpeningOne.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningOne.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterBand.colourAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterBand.lowerAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterBand.distanceAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterBand.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterBand.colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterBand.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.AfterBand.distance :
+  TreeThree.AfterBand.prior * 2 ^ TreeThree.AfterBand.prior <
+      TreeThree.MarkerGrowth.iterate TreeThree.Spine.twos TreeThree.AfterBand.prior TreeThree.AfterBand.prior ∧
+    TreeThree.MarkerGrowth.iterate TreeThree.Spine.twos TreeThree.AfterBand.prior TreeThree.AfterBand.prior ≤
+        TreeThree.MarkerGrowth.iterate (TreeThree.Band.op TreeThree.AfterBand.rank TreeThree.GoucherRuns.weak)
+          TreeThree.AfterBand.prior TreeThree.AfterBand.prior ∧
+      TreeThree.MarkerGrowth.iterate (TreeThree.Band.op TreeThree.AfterBand.rank TreeThree.GoucherRuns.weak)
+            TreeThree.AfterBand.prior TreeThree.AfterBand.prior ≤
+          TreeThree.MarkerGrowth.iterate (TreeThree.AfterBand.sweep TreeThree.AfterBand.rank)
+            (TreeThree.AfterBand.spare + 2) TreeThree.AfterBand.prior ∧
+        TreeThree.MarkerGrowth.iterate (TreeThree.AfterBand.sweep TreeThree.AfterBand.rank)
+              (TreeThree.AfterBand.spare + 2) TreeThree.AfterBand.prior <
+            TreeThree.AfterBand.count ∧
+          TreeThree.AfterBand.count < TreeThree.AfterBand.count + TreeThree.GoucherRuns.weak TreeThree.AfterBand.count ∧
+            TreeThree.AfterBand.count + TreeThree.GoucherRuns.weak TreeThree.AfterBand.count ≤
+              FriedmanOrderBridge.TREE 3
+'TreeThree.AfterBand.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.AfterBand.comparison :
+  TreeThree.BandTail.count + TreeThree.GoucherRuns.weak TreeThree.BandTail.count <
+      TreeThree.AfterBand.count + TreeThree.GoucherRuns.weak TreeThree.AfterBand.count ∧
+    TreeThree.AfterBand.count + TreeThree.GoucherRuns.weak TreeThree.AfterBand.count ≤ FriedmanOrderBridge.TREE 3
+'TreeThree.AfterBand.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Window.exactTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Window.fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Window.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Window.largeCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Window.interval : TreeThree.Window.raised ≤ TREEn.u 0 ∧ TREEn.u 0 ≤ TreeThree.Window.top
+'TreeThree.Window.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Window.bounds :
+  TreeThree.Bracket.low ≤ TreeThree.Window.raised ∧
+    TreeThree.AfterBand.count + TreeThree.GoucherRuns.weak TreeThree.AfterBand.count ≤
+        TreeThree.Bracket.score TreeThree.Window.raised ∧
+      TreeThree.Bracket.score TreeThree.Window.raised ≤ FriedmanOrderBridge.TREE 3 ∧
+        FriedmanOrderBridge.TREE 3 ≤ TreeThree.Bracket.score TreeThree.Window.top ∧
+          TreeThree.Bracket.score TreeThree.Window.top ≤ TreeThree.Bracket.score TreeThree.OpeningCeiling.high
+'TreeThree.Window.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 308 axiom checks.
 00 {'1(0,0)': 5, '1(0,1)': 8, '0(1,1)': 3, '110': 6, '101': 5, '011': 4} 31
 10 {'0(0,0)': 5, '0(0,1)': 7, '0(1,1)': 5, '000': 6, '001': 6, '011': 5} 34
 01 {'0(0,0)': 4, '1(0,0)': 5, '1(0,1)': 7, '000': 4, '100': 5, '110': 6} 31

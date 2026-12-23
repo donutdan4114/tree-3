@@ -1,6 +1,6 @@
 # A candidate proof that one opening suffices for W
 
-**Status.** [OpeningTwo](TreeThree/OpeningTwo.lean) verifies the reduction to D and E. [OpeningFour.split](TreeThree/OpeningFour.lean) verifies that the 14 cases below suffice, including coverage of every smaller legal fourth move. The comparison between D and E remains a paper argument, with no Lean proof or independent review. See [alternate packages](ResearchPackages.md) and [a shorter J argument](ResearchChains.md). It concerns only the first colour game, in which every tree contains a 0.
+**Status.** The conclusion is now a [Lean theorem](TreeThree/OpeningOne.lean). The [proof guide](Single.md) explains the 14 comparisons and how the result transfers to the full game. This historical draft concerns the colour game. Several encodings and schedules here differ from the ones verified in Lean.
 
 Let $D$ be the class avoiding $00$ and $0(1,1)$, and $E$ the class avoiding $01$ and $000$. In both classes require at least one 0. Write $P_t$ for the maximum number of moves from turn $t$. I obtain
 

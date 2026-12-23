@@ -11,10 +11,14 @@ def expanded (base a : Code) (vs : List Code) : Option Nat → Code
     | none => base
     | some v => .sum base (.prod a (.bag v))
 
-def Changes (a : Code) (slots : List Code) (t : Option Nat) (c : Code)
+def ChangesWith (guard a : Code) (slots : List Code) (t : Option Nat) (c : Code)
     (vs : List Code) (b : Code) (ys : List Code) :=
   ∀ u, rootType b ys u =
-    expanded (if u=t then c else rootType a slots u) (rootType a slots t) vs u
+    expanded (if u=t then c else rootType a slots u) guard vs u
+
+def Changes (a : Code) (slots : List Code) (t : Option Nat) (c : Code)
+    (vs : List Code) (b : Code) (ys : List Code) :=
+  ChangesWith (rootType a slots t) a slots t c vs b ys
 
 private theorem filled (a : Code) (xs vs : List Code) (i : Nat) :
     (fill a xs vs)[i]?.getD .empty =
@@ -27,12 +31,15 @@ private theorem filled (a : Code) (xs vs : List Code) (i : Nat) :
   have a3 : vs[i]? = none := List.getElem?_eq_none (by omega)
   simp [a1,a2,a3,expanded]
 
-theorem starChange (a c : Code) (slots vs : List Code) :
-    Changes a slots none c vs c (fill a slots vs) := by
+theorem starGuard (g a c : Code) (slots vs : List Code) :
+    ChangesWith g a slots none c vs c (fill g slots vs) := by
   intro u
   cases u with
   | none => rfl
-  | some i => simpa only [rootType,reduceCtorEq,if_false] using filled a slots vs i
+  | some i => simpa only [rootType,reduceCtorEq,if_false] using filled g slots vs i
+
+theorem starChange (a c : Code) (slots vs : List Code) :
+    Changes a slots none c vs c (fill a slots vs) := starGuard a a c slots vs
 
 theorem locate {i : Nat} {xs : List Code} {b : Code} (get : xs[i]? = some b) :
     ∃ lo hi, xs=lo++b::hi ∧ lo.length=i := by
@@ -54,19 +61,18 @@ theorem atSlot (a b : Code) (lo hi : List Code) :
     rootType a (lo++b::hi) (some lo.length) = b := by
   simp [rootType]
 
-theorem finiteChange (a b c : Code) (lo hi vs : List Code)
+theorem finiteGuard (g a b c : Code) (lo hi vs : List Code)
     (same : vs.length=lo.length) :
-    Changes a (lo++b::hi) (some lo.length) c vs a (fill b lo vs++c::hi) := by
+    ChangesWith g a (lo++b::hi) (some lo.length) c vs a (fill g lo vs++c::hi) := by
   intro u
-  rw [atSlot]
-  have len : (fill b lo vs).length=lo.length := by rw [length_fill,same,Nat.max_self]
+  have len : (fill g lo vs).length=lo.length := by rw [length_fill,same,Nat.max_self]
   cases u with
   | none => simp [rootType,expanded]
   | some i =>
     by_cases lt : i < lo.length
     · have ne : some i ≠ some lo.length := fun e => (Nat.ne_of_lt lt) (Option.some.inj e)
       rw [if_neg ne,rootType,rootType,List.getElem?_append_left (by omega :
-          i < (fill b lo vs).length),List.getElem?_append_left lt]
+          i < (fill g lo vs).length),List.getElem?_append_left lt]
       exact filled _ _ _ _
     have out : vs[i]?=none := List.getElem?_eq_none (by omega)
     rw [expanded,out]
@@ -74,11 +80,18 @@ theorem finiteChange (a b c : Code) (lo hi vs : List Code)
     · subst i
       rw [if_pos rfl,←len,atSlot]
     · rw [if_neg (fun e => eq (Option.some.inj e)),rootType,rootType,
-        List.getElem?_append_right (by omega : (fill b lo vs).length ≤ i),
+        List.getElem?_append_right (by omega : (fill g lo vs).length ≤ i),
         List.getElem?_append_right (by omega : lo.length ≤ i),len]
       obtain ⟨j,e⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : i-lo.length ≠ 0)
       rw [e]
       rfl
+
+theorem finiteChange (a b c : Code) (lo hi vs : List Code)
+    (same : vs.length=lo.length) :
+    Changes a (lo++b::hi) (some lo.length) c vs a (fill b lo vs++c::hi) := by
+  unfold Changes
+  rw [atSlot]
+  exact finiteGuard b a b c lo hi vs same
 
 theorem treeChoice {a slots t c} {vs : List Code} {n : Nat}
     (non : rootType a slots t ≠ .empty) (arity : t = none ∨ t = some vs.length)

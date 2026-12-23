@@ -1,6 +1,6 @@
 # Counting a whole stretch of optimal play at once
 
-**Status.** This is a paper argument with [finite checks](tools/automata_experiment.py), without a Lean proof. It concerns the optimization remaining in [ProfileResearch.md](ProfileResearch.md). One reachable position has an exact jump of 196 decimal digits before the next choice. Optimal play from turn 4 might never visit that position. This gives neither an exact evaluation of TREE(3) nor a claim of a new record bound.
+**Status.** The [formal proof](#what-lean-has-certified) covers the finite families, an exact jump of a 196-digit number of moves in the restricted game and a way to reach a position allowing that game. The automaton and the stronger residual claim for the particular prefix below remain a paper argument with [finite checks](tools/automata_experiment.py). No proof says an optimizer visits the position.
 
 ## Background and conventions
 
@@ -127,3 +127,15 @@ For general $1\le h<H$ the unwanted payloads have a four-way fork, a path of $H+
 Run `python3 tools/automata_experiment.py` from the repository root with assertions enabled. The script checks the 361-move prefix, tests 12,188 payload and parameter combinations, verifies a complete small histogram and compares two optimizers in 21 capped games using 227 types of size at most six. The capped game from turn 4 gives length 207. The script also checks the two J constructions in [ResearchChains.md](ResearchChains.md).
 
 The conditional jump uses a fixed finite union of bounded families. It does not show that optimal play enters this union. Finding a useful rule for which *new* prohibition to choose remains the main obstacle.
+
+## What Lean has certified
+
+[Capacity.stages](TreeThree/Capacity.lean) uses the schedule of a finite family to put whole groups before the remaining game. [Capacity.rectangleJump](TreeThree/CapacityBox.lean) applies it to two families of trees. Each has one 0 at the root with one entirely green child tree. Bound the degree and edge height of that tree by $(3,5)$ or $(2,10)$. First play the part of the first family outside the second, then the second family, then trees whose zeros are all leaves.
+
+The kernel checks the exact count $s=C(3,5)-C(2,5)+C(2,10)$ and $10^{195}\le s<10^{196}$. [Capacity.certified](TreeThree/CapacityJump.lean) proves the equality
+$$
+P_{365}(\mathrm{Region})=s+P_{365+s}(\mathrm{Leaves}).
+$$
+Here Region is exactly the union of the two finite families and Leaves. The counting recurrence works with unordered children, and a falling factorial evaluates the binomials with small lower argument.
+
+[Capacity.concrete](TreeThree/CapacityPrefix.lean) supplies a legal prefix from D by a different construction from the experiment. Every preliminary move contains 101, which is absent from the entire region. Thus $361+s+P_{365+s}(\mathrm{Leaves})\le L(D)$. The verified prefix can leave **additional** legal moves. The stronger claim that the full residual after the experimental prefix equals Region is still a paper argument with finite checks. No proof says that an optimum must pass through either prefix.

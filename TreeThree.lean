@@ -1,3 +1,5 @@
+import TreeThree.Window
+import TreeThree.TrimGap
 import TreeThree.OpeningCeiling
 import TreeThree.OpeningFour
 import TreeThree.Bracket

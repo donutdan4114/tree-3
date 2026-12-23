@@ -1,10 +1,14 @@
 # TREE(3) · Verified results and the remaining problem
 
-**The exact integer is still unknown in this project.** Lean verifies strict improvements over two specific lower bounds, two arithmetic upper bounds, the exact comb endpoint, and a product identity. The product encodes the search and has not been evaluated at the full horizon. Originality relative to all other work is unestablished.
+**The exact integer remains unknown.** Lean verifies an optimal three-move start, successive lower and upper estimates, the exact comb endpoint, and a product identity. The product encodes a search that has not been evaluated at the full horizon. Priority relative to earlier work is unresolved.
 
 ## Which opening wins?
 
-[OpeningTwo.joint](TreeThree/OpeningTwo.lean) shows that one of the two pairs in [WOpening](WOpening.md) works for every remaining stage, including the full game. [OpeningTwo.exactTwo](TreeThree/OpeningTwo.lean) writes the answer as three initial moves plus the longer continuation. Neither remaining length is known. See [the index](RESEARCH.md) for routes toward resolving them.
+[OpeningOne.joint](TreeThree/OpeningOne.lean) proves a longest game can start with a red singleton, a blue edge and a blue root with two green leaves. The [proof guide](Single.md) explains the strict comparison in the colour game. The remaining full-game length after the three moves is unknown.
+
+## Latest lower estimate
+
+[AfterBand.distance](TreeThree/AfterBand.lean) beats the full [BandTail bound](Ranks.md) even after using that earlier guarantee as both the starting value and the number of iterations of a tower of twos. [Window.bounds](TreeThree/Window.lean) combines the result with the endgame calculation.
 
 ## Repeated diagonal iteration
 
@@ -32,7 +36,7 @@ The [research note](paper/markers.pdf) shows how one extra short branch changes 
 
 ## Arithmetic upper bounds
 
-[OpeningCeiling.bounds](TreeThree/OpeningCeiling.lean) uses the two remaining openings to refine the [shared-budget method](Joint.md) and the earlier estimates below. The projected ceiling is no larger than before. A strict numerical improvement remains open.
+[OpeningOne.bounds](TreeThree/OpeningOne.lean) uses the known opening to eliminate the path option in the [upper calculation](Joint.md#one-branch-after-the-optimal-opening). The new rule is exact on finite sums and products of singleton and empty codes. The projected TREE(3) ceiling is no larger than before. A strict numerical improvement remains open.
 
 [Horizon.upper](TreeThree/Horizon.lean) proves $\mathrm{TREE}(3)\le\min(B(P_3,1),B(D,3))-1$. The [full arithmetic definitions](UpperVerified.md) do not use a tree-game maximum. The first estimate starts from the three-colour game. The second exploits the exclusion created on turn 2. [The product identity](Product.md) uses the smaller bound to give an unconditional finite expression. Its expansion still counts whole plays.
 
@@ -127,4 +131,4 @@ There are [18 certified pairs](TreeThree/Pairs.lean) to consider for turns 2 and
 
 One can specify $u$ by a single smaller game. At turn 2 allow any red and blue tree with a blue vertex, or an all-red tree containing either a three-leaf star or a fork with two arms of length two. If $P$ is its longest legal length, then $u=2+P$. This excludes all red combs. [Front.three](TreeThree/Front.lean) provides a terminating search for $P$ and connects its result to TREE(3). The search is computationally infeasible. Evaluating $P$, or otherwise evaluating $u$, remains the central problem.
 
-The results also hold with the corresponding clocks for any number of colours at least three. See [the research log](PROGRESS.md) and [verification transcript](verification.txt).
+The earlier phase formulas have versions for larger alphabets. The specific D opening comparison here is for three colours. See [the research log](PROGRESS.md) and [verification transcript](verification.txt).

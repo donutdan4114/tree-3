@@ -5,7 +5,7 @@ for \(W\) and \(u\), including all under-budget moves in the proof of
 coverage. [OpeningLift.lean](TreeThree/OpeningLift.lean) proves that any
 of these pairs maximizing \(W\) also attains the endpoints \(v,u,h\)
 and the full TREE(3) length. Thus opening comparisons for \(W\) suffice
-to select an optimal opening in all these problems. The intermediate reductions to 15 and 9 below are paper arguments. Lean now reaches the [two pairs](WOpening.md) by a different route through [ten](TreeThree/OpeningHC.lean) and [five](TreeThree/OpeningFive.lean). See [OpeningTwo.exactTwo](TreeThree/OpeningTwo.lean) for the remaining maxima.
+to select an optimal opening in all these problems. The intermediate reductions to 15 and 9 below are paper arguments. Lean now reaches the [two pairs](WOpening.md) by a different route through [ten](TreeThree/OpeningHC.lean) and [five](TreeThree/OpeningFive.lean). The later [single-opening proof](Single.md) selects D.
 
 Write \(S\preceq T\) for an injection preserving labels and binary meets.
 The root may move. A play from turn \(t\) uses at most \(t+j\) vertices at

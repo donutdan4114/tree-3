@@ -132,22 +132,41 @@ TREE(3) remains unevaluated. At this checkpoint the full verification transcript
 ## Verified checkpoint 18 · fourteen cases after E
 
 - [OpeningRename.listed](TreeThree/OpeningRename.lean) renumbers a tree with its root first while preserving embeddings in both directions. [OpeningTable](TreeThree/OpeningTable.lean) uses proposed maps to speed up enumeration. The kernel checks each witness and the entire table. An earlier exhaustive run checked the same coverage by directly searching every injection.
-- [OpeningFour.cover and split](TreeThree/OpeningFour.lean) prove that all legal fourth moves after E, including smaller ones, are covered by the 14 cases of [WCompare](WCompare.md). Proving the 14 inequalities against D would select D as an optimal opening. This second step is open.
+- [OpeningFour.cover and split](TreeThree/OpeningFour.lean) prove that all legal fourth moves after E, including smaller ones, are covered by the 14 cases of [WCompare](WCompare.md). Proving the 14 inequalities against D would select D as an optimal opening. Checkpoint 21 completes the second step.
 
 ## Verified checkpoint 19 · use the opening in the ceiling
 
 - [OpeningCeiling.oldLength and discarded](TreeThree/OpeningCeiling.lean) identify 27 entries including repeats at the start of the two-colour upper calculation and exhibit an entry that can be omitted. OpeningCeiling.restricted proves two entries suffice. OpeningCeiling.bounds compares both the raw and the projected ceilings. See [the formulas](Joint.md#use-an-optimal-opening-before-taking-the-upper-bound). No strict inequality for the full game is claimed.
 - A fresh build using the pinned dependency cache matched the working checkout byte for byte in the [verification transcript](verification.txt). The run passed 240 distinct axiom checks, 12 Lean smoke tests and the three original Python checks. The extension now has [19,288 source lines](tools/counts.txt), including comments and whitespace. This count excludes the imported Barstein sources.
 
+## Verified checkpoint 20 · counting two finite regions
+
+- [Capacity.rectangleJump](TreeThree/CapacityBox.lean) exactly solves the finite part of a restricted continuation. [Capacity.certified](TreeThree/CapacityJump.lean) checks a 196-digit displacement of its budget. [Capacity.concrete](TreeThree/CapacityPrefix.lean) reaches a prefix in D where that continuation is legal. Other moves may also remain legal. See [the scope of the proof](ResearchAutomata.md#what-lean-has-certified).
+
+## Verified checkpoint 21 · D is optimal
+
+- [ESix.discard](TreeThree/ESix.lean) settles eight fourth moves after E. [EThree.discard](TreeThree/EThree.lean) settles J₁, J₂ and L₂. The remaining K₁, K₂ and L₁ use 61 copies per original move after 361 preliminary moves from D.
+- [OpeningOne.gap](TreeThree/OpeningOne.lean) proves the D continuation in the colour game is at least three times the E continuation plus six moves. [OpeningOne.joint](TreeThree/OpeningOne.lean) selects D for all five objectives. See the [guide](Single.md) for the distinctions between this proof and the drafts. Optimality of D is an existence result for the full game.
+
+## Verified checkpoint 22 · retaining successful comparisons
+
+- [Trim.simulation](TreeThree/TrimBound.lean) proves the updated upper bound never exceeds the previous recursion. [Trim.sharp](TreeThree/TrimExact.lean) proves exactness on finite sums and products built from unit and empty. The [old excess](TreeThree/TrimGap.lean) on a two-row grid of width $k$ is exactly $\binom{k}{2}$.
+- [SingleCeiling.packedFork](TreeThree/SingleCeiling.lean) and [OpeningOne.bounds](TreeThree/OpeningOne.lean) reduce the two-colour branch to the fork alone. The new raw and projected ceilings are no larger. Strict change at the actual input is open.
+
+## Verified checkpoint 23 · repeated descents through the ranks
+
+- [AfterBand.distance](TreeThree/AfterBand.lean) proves the new construction exceeds a repeated tower calculation starting from the full checkpoint 15 guarantee. [Window.bounds](TreeThree/Window.lean) integrates it with the earlier floor and the single-opening ceiling. [Formulas](Ranks.md#repeating-a-full-descent-through-the-ranks) explain the parameter choices.
+- A fresh build from the staged sources matched the working checkout byte for byte in the [transcript](verification.txt). Both passed 308 distinct axiom checks, 12 Lean smoke tests and the three original Python checks. The extension had 26,708 physical Lean lines at this checkpoint, excluding the imported Barstein sources.
+
 ## Parallel investigations · drafts and finite tests
 
 - [Profiles](ResearchProfiles.md) tests scheduling, averaging and the growth of trees between consecutive sizes. A particular capped game provides a counterexample to choosing the fewest immediate losses. [Automata](ResearchAutomata.md) uses a count of available extensions, with a 196-digit conditional jump after a particular reachable prefix. Optimality of the prefix is unknown.
-- [Packages](ResearchPackages.md) and [chains](ResearchChains.md) explore two ways to prove parts of the remaining comparison. [The research checks](tools/check_research.py) reproduce the finite cases. These notes are outside the Lean verification. See the [index](RESEARCH.md) for the failed attempts and what would justify another try.
+- [Packages](ResearchPackages.md) and [chains](ResearchChains.md) preserve alternative arguments for the comparison now settled in checkpoint 21. [The research checks](tools/check_research.py) reproduce the finite cases. These notes are outside the Lean verification. See the [index](RESEARCH.md) for the failed attempts and what would justify another try.
 
 ## Open work
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.
-2. Check the proposed final reduction from two pairs to one in [WCompare.md](WCompare.md). A first version of the last transfer failed because a grouped branch could enter a deeper target branch, displacing a meet. The revised argument uses extra degree tests and separate cases. It still needs verification.
+2. Determine which fourth move after D can achieve an optimum. [Single.md](Single.md) describes the completed opening comparison and why the E table does not apply to D.
 3. Tighten the upper recursion and compare its magnitude with known upper bounds. The numerical expression in [UpperResearch.md](UpperResearch.md) differs from the verified variant.
 4. Investigate how much of the product calculation can be eliminated analytically. Compare with other work before claiming priority.
 

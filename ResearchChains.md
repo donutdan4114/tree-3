@@ -1,6 +1,6 @@
 # A shared short construction for the two J openings
 
-**Status.** This is a paper argument and [a finite experiment](tools/automata_experiment.py). It supplies an alternative for two cases in [WCompare.md](WCompare.md). It makes no claim about the other twelve cases or which opening actually maximizes the game.
+**Status.** This proposal has [finite checks](tools/automata_experiment.py). The [verified version](TreeThree/EThree.lean) covers J₁, J₂ and L₂ with one 26-move prefix. See the [proof guide](Single.md) for the completed comparison. The particular argument below remains a draft.
 
 In $D$ each tree has a 0, zeros are incomparable, and every zero has at most one child. In $E$ each tree has a 0 and avoids $01$ and $000$. The latter condition on the two patterns means that every maximal 0-component is a star with its centre above its leaves, possibly a singleton, and has no 1 below it. Use strings for paths and parentheses for unordered children. All embeddings preserve labels and binary meets and allow root movement.
 

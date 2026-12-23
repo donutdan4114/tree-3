@@ -370,3 +370,91 @@ import TreeThree
 #print axioms TreeThree.OpeningCeiling.interval
 #print axioms TreeThree.OpeningCeiling.bounds
 #print axioms TreeThree.OpeningCeiling.packed
+
+-- Staging and the two finite regions
+#print axioms TreeThree.Capacity.jump
+#print axioms TreeThree.Capacity.stages
+#print axioms TreeThree.Capacity.Rectangle.size
+#print axioms TreeThree.Capacity.rectangleJump
+#print axioms TreeThree.Capacity.digits
+#check TreeThree.Capacity.certified
+#print axioms TreeThree.Capacity.certified
+#print axioms TreeThree.Capacity.funding
+#print axioms TreeThree.Capacity.mixedPrefix
+#print axioms TreeThree.Capacity.available
+#check TreeThree.Capacity.concrete
+#print axioms TreeThree.Capacity.concrete
+
+-- Fourteen comparisons and an optimal opening
+#print axioms TreeThree.EPrelude.extend
+#print axioms TreeThree.EChain.reflection
+#print axioms TreeThree.ESix.discard
+#print axioms TreeThree.ESix.remaining
+#print axioms TreeThree.ESix.colour
+#print axioms TreeThree.ECopies.replay
+#print axioms TreeThree.EJPrelude.extend
+#print axioms TreeThree.EJ.reflection
+#print axioms TreeThree.EThree.discard
+#print axioms TreeThree.EThree.remaining
+#print axioms TreeThree.EFunded.transfer
+#print axioms TreeThree.EKOne.bound
+#print axioms TreeThree.ELOne.transfer
+#print axioms TreeThree.EKTwo.reflect
+#print axioms TreeThree.EKTwo.reverse
+#print axioms TreeThree.EKTwo.bound
+#print axioms TreeThree.OpeningOne.all
+#check TreeThree.OpeningOne.gap
+#print axioms TreeThree.OpeningOne.gap
+#print axioms TreeThree.OpeningOne.strict
+#print axioms TreeThree.OpeningOne.colour
+#check TreeThree.OpeningOne.joint
+#print axioms TreeThree.OpeningOne.joint
+#check TreeThree.OpeningOne.tree
+#print axioms TreeThree.OpeningOne.tree
+
+-- Restrict successful matches and retain only the fork
+#print axioms TreeThree.Trim.descent
+#print axioms TreeThree.Trim.project
+#print axioms TreeThree.Trim.wf
+#print axioms TreeThree.Trim.simulation
+#print axioms TreeThree.Trim.cap
+#print axioms TreeThree.Trim.comparison
+#print axioms TreeThree.Trim.bounds
+#print axioms TreeThree.Trim.packed
+#check TreeThree.Trim.sharp
+#print axioms TreeThree.Trim.sharp
+#print axioms TreeThree.Trim.previous
+#check TreeThree.Trim.gridFormula
+#print axioms TreeThree.Trim.gridFormula
+#print axioms TreeThree.Trim.square
+#print axioms TreeThree.Trim.triangular
+#print axioms TreeThree.Trim.unbounded
+#print axioms TreeThree.SingleCeiling.packedFork
+#print axioms TreeThree.SingleCeiling.sequence
+#print axioms TreeThree.SingleCeiling.scoreCap
+#print axioms TreeThree.SingleCeiling.comparison
+#print axioms TreeThree.OpeningOne.upper
+#print axioms TreeThree.OpeningOne.interval
+#check TreeThree.OpeningOne.bounds
+#print axioms TreeThree.OpeningOne.bounds
+#print axioms TreeThree.OpeningOne.packed
+
+-- Complete sweeps and improved input interval
+#print axioms TreeThree.AfterBand.colourAt
+#print axioms TreeThree.AfterBand.lowerAt
+#print axioms TreeThree.AfterBand.distanceAt
+#print axioms TreeThree.AfterBand.many
+#print axioms TreeThree.AfterBand.colour
+#print axioms TreeThree.AfterBand.lower
+#check TreeThree.AfterBand.distance
+#print axioms TreeThree.AfterBand.distance
+#check TreeThree.AfterBand.comparison
+#print axioms TreeThree.AfterBand.comparison
+#print axioms TreeThree.Window.exactTests
+#print axioms TreeThree.Window.fit
+#print axioms TreeThree.Window.sandwich
+#print axioms TreeThree.Window.largeCount
+#check TreeThree.Window.interval
+#print axioms TreeThree.Window.interval
+#check TreeThree.Window.bounds
+#print axioms TreeThree.Window.bounds
