@@ -574,3 +574,147 @@ import TreeThree
 #check TreeThree.PayloadBound.bounds
 #print axioms TreeThree.PayloadBound.bounds
 #print axioms TreeThree.PayloadBound.packed
+
+-- Forced phases and the terminal countdown
+#print axioms TreeThree.Phase.separate
+#print axioms TreeThree.Phase.boundaries
+#check TreeThree.Phase.combIff
+#print axioms TreeThree.Phase.combIff
+#print axioms TreeThree.Phase.layerAt
+#print axioms TreeThree.Phase.all
+#check TreeThree.Phase.three
+#print axioms TreeThree.Phase.three
+#print axioms TreeThree.Phase.assemble
+#print axioms TreeThree.Phase.finalLayer
+#check TreeThree.Phase.last
+#print axioms TreeThree.Phase.last
+
+-- The fifth turn and shared continuations
+#print axioms TreeThree.T5.ready
+#print axioms TreeThree.T5.common
+#check TreeThree.T5.both
+#print axioms TreeThree.T5.both
+#print axioms TreeThree.T5.transfer
+#print axioms TreeThree.T5Short.gain
+#print axioms TreeThree.T5Short.chain
+#print axioms TreeThree.T5Short.stars
+#check TreeThree.T5Short.strict
+#print axioms TreeThree.T5Short.strict
+#print axioms TreeThree.T5Wide.wide
+#print axioms TreeThree.T5Wide.both
+#check TreeThree.T5Wide.openGame
+#print axioms TreeThree.T5Wide.openGame
+
+-- Outer fans
+#print axioms TreeThree.HighFan.opening
+#print axioms TreeThree.HighFan.paid
+#print axioms TreeThree.HighFan.powerPlay
+#print axioms TreeThree.HighFan.finish
+#print axioms TreeThree.HighFan.tail
+#print axioms TreeThree.HighFan.colour
+#print axioms TreeThree.HighFan.lower
+#check TreeThree.HighFan.distance
+#print axioms TreeThree.HighFan.distance
+#print axioms TreeThree.HighFan.comparison
+
+-- Replaying common continuations
+#print axioms TreeThree.SafePair.represent
+#print axioms TreeThree.SafePair.good
+#print axioms TreeThree.SafePair.order
+#print axioms TreeThree.SafeGrowth.replay
+#check TreeThree.SafeGrowth.step
+#print axioms TreeThree.SafeGrowth.step
+#print axioms TreeThree.SafeGrowth.repeatGain
+#print axioms TreeThree.SafeGrowth.both
+#print axioms TreeThree.SafeGrowth.lowWrap
+#print axioms TreeThree.SafeGrowth.ramp
+#print axioms TreeThree.SafeGrowth.funds
+#print axioms TreeThree.SafeGrowth.paid
+#print axioms TreeThree.SafeMark.reflect
+#print axioms TreeThree.SafeMark.fee
+#print axioms TreeThree.SafeMark.good
+#print axioms TreeThree.SafeMark.order
+#print axioms TreeThree.SafeGrowth.blocks
+#check TreeThree.SafeGrowth.jumpStep
+#print axioms TreeThree.SafeGrowth.jumpStep
+#print axioms TreeThree.SafeGrowth.jumps
+#print axioms TreeThree.SafeGrowth.jumpMany
+#print axioms TreeThree.SafeGrowth.jumpGrowth
+#print axioms TreeThree.SafeGrowth.jumpLt
+#print axioms TreeThree.SafeSeed.seed
+#print axioms TreeThree.SafeSeed.large
+#print axioms TreeThree.SafeBound.held
+#print axioms TreeThree.SafeBound.play
+#print axioms TreeThree.SafeBound.both
+#print axioms TreeThree.SafeBound.colour
+#print axioms TreeThree.SafeBound.lower
+#check TreeThree.SafeBound.growth
+#print axioms TreeThree.SafeBound.growth
+#print axioms TreeThree.SafeBound.comparison
+#print axioms TreeThree.SafeLead.triple
+#print axioms TreeThree.SafeLead.lead
+#print axioms TreeThree.SafeCredit.extend
+#print axioms TreeThree.SafeCredit.credit
+#print axioms TreeThree.SafeBoost.loaded
+#print axioms TreeThree.SafeBoost.both
+#check TreeThree.SafeBoost.steps
+#print axioms TreeThree.SafeBoost.steps
+#print axioms TreeThree.SafeBoost.colour
+#check TreeThree.SafeBoost.lower
+#print axioms TreeThree.SafeBoost.lower
+#check TreeThree.SafeBoost.growth
+#print axioms TreeThree.SafeBoost.growth
+#check TreeThree.SafeBoost.comparison
+#print axioms TreeThree.SafeBoost.comparison
+
+-- Bounds on intermediate turns
+#print axioms TreeThree.Ternary.floor
+#print axioms TreeThree.Ternary.bound
+#check TreeThree.Ternary.step
+#print axioms TreeThree.Ternary.step
+#print axioms TreeThree.LowFork.lift
+#check TreeThree.LowFork.step
+#print axioms TreeThree.LowFork.step
+#print axioms TreeThree.LowFork.atV
+#print axioms TreeThree.ClockMath.binaryMono
+#print axioms TreeThree.ClockMath.ternaryMono
+#print axioms TreeThree.ClockMath.inverse
+#print axioms TreeThree.PhaseBounds.forward
+#print axioms TreeThree.PhaseBounds.backward
+#check TreeThree.PhaseBounds.windows
+#print axioms TreeThree.PhaseBounds.windows
+#check TreeThree.PhaseBounds.ceilings
+#print axioms TreeThree.PhaseBounds.ceilings
+#check TreeThree.PhaseBounds.bounds
+#print axioms TreeThree.PhaseBounds.bounds
+
+-- The final trees of the individual phases
+#print axioms TreeThree.LastStar.least
+#print axioms TreeThree.LastStar.ofBlock
+#print axioms TreeThree.LastStar.starLeast
+#print axioms TreeThree.LastStar.forkLeast
+#check TreeThree.LastStar.high
+#print axioms TreeThree.LastStar.high
+#check TreeThree.LastStar.low
+#print axioms TreeThree.LastStar.low
+#print axioms TreeThree.LastBlue.terminal
+#print axioms TreeThree.LastBlue.colour
+#print axioms TreeThree.LastBlue.blue
+#print axioms TreeThree.LastBlue.two
+#check TreeThree.LastBlue.three
+#print axioms TreeThree.LastBlue.three
+#check TreeThree.Phase.lastLayer
+#print axioms TreeThree.Phase.lastLayer
+#check TreeThree.Phase.lastCherry
+#print axioms TreeThree.Phase.lastCherry
+
+-- Every affordable alternative must appear
+#print axioms TreeThree.MustPlay.suffix
+#print axioms TreeThree.MustPlay.initial
+#check TreeThree.MustPlay.chronological
+#print axioms TreeThree.MustPlay.chronological
+#print axioms TreeThree.MustPlay.menu
+#print axioms TreeThree.MustPlay.both
+#print axioms TreeThree.MustPlay.colour
+#check TreeThree.MustPlay.three
+#print axioms TreeThree.MustPlay.three

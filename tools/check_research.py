@@ -16,7 +16,9 @@ NOTES = ["RESEARCH.md", "AGENTS.md", "README.md", "PROGRESS.md", "Joint.md",
          "ResearchProfiles.md", "ResearchAutomata.md", "ResearchChains.md",
          "ResearchPackages.md", "Single.md", "Ranks.md", "DSkeleton.md",
          "Guard.md", "AfterD.md", "Payload.md", "Forced.md", "FanGuard.md",
-         "Decomposition.md", "Layered.md"]
+         "Decomposition.md", "Layered.md", "Phases.md", "TwoCoordinates.md",
+         "HighFan.md", "Safe.md", "SafeBoost.md", "T5.md", "T5Ideas.md",
+         "PhaseBounds.md"]
 
 
 def heading_ids(path):
@@ -28,7 +30,7 @@ def heading_ids(path):
 def routes():
     """Catch lost entries, duplicated identifiers, and missing evidence."""
     note = (ROOT / "RESEARCH.md").read_text()
-    sections = {"E": 8, "O": 12, "L": 8, "U": 8, "P": 10}
+    sections = {"E": 12, "O": 16, "L": 11, "U": 9, "P": 10}
     existing = {f"{k}{n}" for k, last in sections.items() for n in range(1, last + 1)}
     found = set()
     section = None

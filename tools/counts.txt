@@ -37,6 +37,26 @@ TreeThree.GuardSafe                    1       92        84        5
 TreeThree.GuardStart                   1      112       103        6
 TreeThree.GuardSweep                   1       95        84        7
 TreeThree.GuardWave                    1      114        98        8
+TreeThree.HighFan                      1       90        82        5
+TreeThree.HighFanFrame                 1      117        99        9
+TreeThree.HighFanGrowth                1       83        69        8
+TreeThree.HighFanOpening               1      122       109        7
+TreeThree.HighFanOrder                 1      111        99        8
+TreeThree.HighFanPlay                  1       70        60        5
+TreeThree.HighFanPower                 1       75        65        6
+TreeThree.HighFanStart                 1       60        51        5
+TreeThree.SafeBoost                    1      117       101       13
+TreeThree.SafeBound                    1       88        74       11
+TreeThree.SafeCompare                  1       74        63        9
+TreeThree.SafeCredit                   1       41        37        2
+TreeThree.SafeGrowth                   1      112       101        7
+TreeThree.SafeJump                     1       97        89        6
+TreeThree.SafeLead                     1      178       160       13
+TreeThree.SafeLow                      1        9         6        0
+TreeThree.SafeMark                     1      174       146       22
+TreeThree.SafePair                     1      107        95        7
+TreeThree.SafeRamp                     1       94        83        8
+TreeThree.SafeSeed                     1       40        35        3
 TreeThree.SegmentBound                 1      107        98        5
 TreeThree.SegmentCompare               1      131       110       17
 TreeThree.SegmentGrowth                1       21        16        0
@@ -55,25 +75,33 @@ TreeThree.SpineSchedule                1       76        70        3
 TreeThree.SpineShape                   1      113        99        8
 TreeThree.SpineStart                   1       73        68        3
 TreeThree.Surplus                      1      142       131        8
+TreeThree.T5                           1      109        98        8
+TreeThree.T5Frame                      1      145       126       10
+TreeThree.T5Front                      1      122       107       11
+TreeThree.T5Rows                       1      180       160       11
+TreeThree.T5Wide                       1      159       145        9
+TreeThree.T5WideFront                  1      138       122       10
 Variable-depth extension              10      994       885       69
 Segment extension                      7      734       654       53
 Ranked bands and final counters        8    1,147     1,015       87
 Repeated sweeps                        4      458       400       38
 Guards                                 9    1,087       958       79
 Fan widths                            10    1,097       959       87
-Lower bound, dedicated                56    6,389     5,649      470
-Project extension                    262   32,601    28,857    2,315
-Verification and measurement           2      645       612        0
+Outer fans                             8      728       634       53
+Common continuations                  18    1,984     1,748      160
+Lower bound, dedicated                82    9,101     8,031      683
+Project extension                    305   37,447    33,146    2,683
+Verification and measurement           2      810       770        0
 Imported Barstein source             169   19,275    17,196    1,530
-Total repository                     433   52,521    46,665    3,845
-Local transitive imports incl. main  198   24,177    21,500    1,828
+Total repository                     476   57,532    51,112    4,213
+Local transitive imports incl. main  408   50,176    44,518    3,680
 
 Lean axiom traversal                Files    Decls  Thm info
-Lower bound, dedicated                56    1,398     1,192
-Other extension files                  8      137       111
-Imported Barstein source              26      533       365
-Library dependencies                 115    3,256     1,781
-Total incl. libraries                205    5,324     3,449
+Lower bound, dedicated                82    1,958     1,670
+Other extension files                104    2,377     1,807
+Imported Barstein source              34      616       431
+Library dependencies                 207    4,738     2,864
+Total incl. libraries                427    9,689     6,772
 
 Physical source lines include whitespace and comments. Theorem/lemma counts
 are line-based estimates, including private declarations. The dependency

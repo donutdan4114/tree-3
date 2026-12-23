@@ -1,6 +1,10 @@
 # How every longest TREE(3) game begins
 
-**The first three moves are forced, up to the names of the colours and the numbering of vertices. Two shapes remain possible on the fourth turn.** At least one of those two occurs in a longest game. Whether one wins outright or both can win is open. The exact length is unknown.
+**The first three moves are forced, up to the names of the colours and the numbering of vertices. Two shapes remain possible on the fourth turn.** Whether one wins outright on turn four or both can win is open. The exact length is unknown.
+
+**Both fourth-move candidates must eventually appear.** In fact [MustPlay.three](TreeThree/MustPlay.lean) proves that every optimum uses all [15 four-vertex shapes in the restricted game](TreeThree/DFour.lean) on turns 4 through $W-1$. Thirteen are too costly to play first. The distinction is about timing.
+
+Here is the argument. Suppose $X$ is an affordable legal choice right now. If no later tree including the current one embeds into $X$, append $X$ at the end to improve the play. Otherwise take the first tree $Y$ in the remaining play that embeds into $X$. We can insert $X$ just before $Y$ unless $X$ also embeds into $Y$. No earlier tree forbids the insertion, and if $X$ entered a later tree, $Y$ would enter it too. This would contradict legality. Thus in an optimum the two trees must embed into one another. The argument applies within an optimal colour block by [MustPlay.chronological](TreeThree/MustPlay.lean), using the [insertion theorem](TreeThree/Insertion.lean).
 
 Read each tree from top to bottom. The same colour names apply to the entire play.
 

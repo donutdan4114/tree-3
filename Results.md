@@ -6,7 +6,15 @@
 
 [Forced.three](TreeThree/Forced.lean) proves that every optimum starts with a singleton, a same-colour edge in a second colour, and a fork whose root has the second colour and whose two leaves have the third. [The fourth move](Forced.md) is either a path or a fork with a single edge above it. [Blocks.all](TreeThree/Blocks.lean) forces an uninterrupted final colour block in every optimum for every alphabet with at least three colours.
 
+## Which turns are fixed?
+
+[Phases](Phases.md) proves that every optimum has the same phase boundaries and ends with exactly $(N+1)/2$ single-colour paths of consecutive decreasing sizes. [PhaseBounds](PhaseBounds.md) gives lower and upper estimates for the three unknown starting turns $W,v,u$. The upper estimates for $W$ and $v$ lie strictly below the inherited ceiling for $u$. The projected upper estimate for TREE(3) is unchanged.
+
 ## Latest lower estimate
+
+[SafeBoost](SafeBoost.md) buys enough starting allowance for at least $2^P$ replays, where $P$ is the entire [HighFan](HighFan.md) guarantee. [SafeBoost.growth](TreeThree/SafeBoost.lean) strictly beats the later [452,101,820-replay bound](Safe.md) including its ending. [PhaseBounds.bounds](TreeThree/PhaseBounds.lean) keeps this estimate and the preceding projected floor. The same construction works after either fourth move. [One fifth move loses at least four turns](T5.md) in the restricted game after either choice.
+
+## Earlier estimates
 
 [FanGuard.distance](TreeThree/FanGuard.lean) uses the entire preceding Guard lower bound $P$ as both the starting height and the iteration count for a tower of twos. Its result still falls short of the new [variable-width construction](FanGuard.md). [FanWindow.bounds](TreeThree/FanWindow.lean) retains the earlier lower endpoints.
 

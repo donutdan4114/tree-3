@@ -1,8 +1,22 @@
-import TreeThree.FanGuard
+import TreeThree.SafeBoost
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
 open Lean
+#check TreeThree.SafeBoost.comparison
+#print axioms TreeThree.SafeBoost.comparison
+#check TreeThree.SafeBoost.steps
+#print axioms TreeThree.SafeBoost.steps
+#check TreeThree.SafeBoost.growth
+#print axioms TreeThree.SafeBoost.growth
+#check TreeThree.SafeBound.comparison
+#print axioms TreeThree.SafeBound.comparison
+#check TreeThree.SafeBound.growth
+#print axioms TreeThree.SafeBound.growth
+#check TreeThree.HighFan.comparison
+#print axioms TreeThree.HighFan.comparison
+#check TreeThree.HighFan.distance
+#print axioms TreeThree.HighFan.distance
 #check TreeThree.FanGuard.distance
 #print axioms TreeThree.FanGuard.distance
 #check TreeThree.FanGuard.comparison
@@ -41,6 +55,13 @@ set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
   let (_, s) := ((do
+    CollectAxioms.collect ``TreeThree.SafeBoost.comparison
+    CollectAxioms.collect ``TreeThree.SafeBoost.steps
+    CollectAxioms.collect ``TreeThree.SafeBoost.growth
+    CollectAxioms.collect ``TreeThree.SafeBound.comparison
+    CollectAxioms.collect ``TreeThree.SafeBound.growth
+    CollectAxioms.collect ``TreeThree.HighFan.comparison
+    CollectAxioms.collect ``TreeThree.HighFan.distance
     CollectAxioms.collect ``TreeThree.FanGuard.comparison
     CollectAxioms.collect ``TreeThree.FanGuard.distance
     CollectAxioms.collect ``TreeThree.Guard.comparison
