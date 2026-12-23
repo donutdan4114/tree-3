@@ -4,7 +4,7 @@ The [HighFan construction](HighFan.md) gave one very long sequence starting at t
 
 This note concerns a lower bound for Friedman's uppercase $\mathrm{TREE}(3)$. It gives no exact evaluation or claim of priority.
 
-Lean verifies the bound and the strict comparisons in [SafeBound](TreeThree/SafeBound.lean). The two possible extensions at the end remain conjectural.
+Lean verifies the bound and the strict comparisons in [SafeBound](TreeThree/SafeBound.lean). The [later hierarchy](BoostNext.md) verifies both extensions with modified costs.
 
 ## The bound
 
@@ -124,9 +124,11 @@ allows $d$ replays from turn 8 and leaves six turns of unused starting allowance
 
 ## Possible extensions
 
+The following proposals are retained for comparison with the verified [diagonal replay](BoostNext.md). Its markers use odd numbers of tags and satisfy a stronger invariant.
+
 ### A smaller marker
 
-Using only one copy of $\tau$ in the marker would reduce the initial allowance from 19 to 16. The lemma `SafeMark.cancel` in [SafeMark](TreeThree/SafeMark.lean) covers one tag. The corresponding complete replay and lower bound are unproved here. The current marker has arity three, distinguishing it from binary vertices for possible later constructions.
+Using only one copy of $\tau$ in the marker would reduce the initial allowance from 19 to 16. The lemma `SafeMark.cancel` in [SafeMark](TreeThree/SafeMark.lean) covers one tag. The [16-vertex replay](TreeThree/BoostNextCheap.lean) is now verified on the unrestricted Safe family. The current marker has arity three, distinguishing it from binary vertices for possible later constructions.
 
 ### A hierarchy indexed by the number of tags
 

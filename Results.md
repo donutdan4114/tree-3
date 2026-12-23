@@ -6,13 +6,17 @@
 
 [Forced.three](TreeThree/Forced.lean) proves that every optimum starts with a singleton, a same-colour edge in a second colour, and a fork whose root has the second colour and whose two leaves have the third. [The fourth move](Forced.md) is either a path or a fork with a single edge above it. [Blocks.all](TreeThree/Blocks.lean) forces an uninterrupted final colour block in every optimum for every alphabet with at least three colours.
 
+[Fifth.three](TreeThree/FifthFull.lean) forces the next tree given the fourth. [Fifth.tie](TreeThree/FifthClocks.lean) proves that a tie in the restricted game is equivalent to a tie in the unrestricted game. The [delay theorem](Fifth.md) limits the first possible turn for each other four-vertex alternative.
+
 ## Which turns are fixed?
 
-[Phases](Phases.md) proves that every optimum has the same phase boundaries and ends with exactly $(N+1)/2$ single-colour paths of consecutive decreasing sizes. [PhaseBounds](PhaseBounds.md) gives lower and upper estimates for the three unknown starting turns $W,v,u$. The upper estimates for $W$ and $v$ lie strictly below the inherited ceiling for $u$. The projected upper estimate for TREE(3) is unchanged.
+[Phases](Phases.md) proves that every optimum has the same phase boundaries and ends with exactly $(N+1)/2$ single-colour paths of consecutive decreasing sizes. [PhaseBounds](PhaseBounds.md) gives lower and upper estimates for the three unknown starting turns $W,v,u$. The upper estimates for $W$ and $v$ lie strictly below the inherited ceiling for $u$. [FourInterval](TreeThree/FourInterval.lean) adds a new ceiling from turn 6. Strictness of that improvement is open. The [one-fork classification](TwoCoordinates.md) gives exactly two possible histories for the last $3(N+1)/4$ trees at fixed final colour.
 
 ## Latest lower estimate
 
-[SafeBoost](SafeBoost.md) buys enough starting allowance for at least $2^P$ replays, where $P$ is the entire [HighFan](HighFan.md) guarantee. [SafeBoost.growth](TreeThree/SafeBoost.lean) strictly beats the later [452,101,820-replay bound](Safe.md) including its ending. [PhaseBounds.bounds](TreeThree/PhaseBounds.lean) keeps this estimate and the preceding projected floor. The same construction works after either fourth move. [One fifth move loses at least four turns](T5.md) in the restricted game after either choice.
+[BoostNext](BoostNext.md) proves that the previous SafeBoost guarantee $P$ can be used as a level, iteration count and argument simultaneously, with $J_P^{[P]}(P)$ still below the new result. [BoostWindow.strictScore](TreeThree/BoostWindow.lean) proves a strict increase even after projection through the endgame.
+
+[SafeBoost](SafeBoost.md) buys enough starting allowance for at least $2^P$ replays, where $P$ is the entire [HighFan](HighFan.md) guarantee. [SafeBoost.growth](TreeThree/SafeBoost.lean) strictly beats the later [452,101,820-replay bound](Safe.md) including its ending. [PhaseBounds.bounds](TreeThree/PhaseBounds.lean) keeps this estimate and the preceding projected floor. The same construction works after either fourth move. [A strict comparison](T5.md) was one ingredient of the full fifth-move theorem.
 
 ## Earlier estimates
 

@@ -718,3 +718,147 @@ import TreeThree
 #print axioms TreeThree.MustPlay.colour
 #check TreeThree.MustPlay.three
 #print axioms TreeThree.MustPlay.three
+
+-- Layered coding and the forced fifth move
+#print axioms TreeThree.Ladder.shellCases
+#print axioms TreeThree.Ladder.protect
+#print axioms TreeThree.Ladder.reflect
+#print axioms TreeThree.Ladder.buildCost
+#print axioms TreeThree.Ladder.replay
+#print axioms TreeThree.Ladder.covers
+#check TreeThree.Ladder.price
+#print axioms TreeThree.Ladder.price
+#print axioms TreeThree.Ladder.early
+#print axioms TreeThree.Ladder.billBound
+#print axioms TreeThree.Ladder.payable
+#print axioms TreeThree.Ladder.penalty
+#print axioms TreeThree.Ladder.delay
+#check TreeThree.Ladder.delayed
+#print axioms TreeThree.Ladder.delayed
+#print axioms TreeThree.Fifth.hasOther
+#print axioms TreeThree.Fifth.unique
+#check TreeThree.Fifth.choice
+#print axioms TreeThree.Fifth.choice
+#print axioms TreeThree.Fifth.fromFour
+#print axioms TreeThree.Fifth.afterFive
+#print axioms TreeThree.Fifth.exactResidual
+#print axioms TreeThree.Fifth.colour
+#check TreeThree.Fifth.three
+#print axioms TreeThree.Fifth.three
+#print axioms TreeThree.Fifth.span
+#print axioms TreeThree.Fifth.length
+#print axioms TreeThree.Fifth.occurs
+#print axioms TreeThree.Fifth.bigger
+#print axioms TreeThree.Fifth.late
+#print axioms TreeThree.Fifth.other
+#print axioms TreeThree.Fifth.longStart
+#check TreeThree.Fifth.delayThree
+#print axioms TreeThree.Fifth.delayThree
+
+-- Counting actual endings in two coordinates
+#print axioms TreeThree.TwoCoord.cutEq
+#print axioms TreeThree.TwoCoord.drain
+#print axioms TreeThree.TwoCoord.classify
+#print axioms TreeThree.TwoCoord.achieve
+#print axioms TreeThree.TwoCoord.unique
+#print axioms TreeThree.TwoCoord.count
+#print axioms TreeThree.TwoCoord.blockCount
+#print axioms TreeThree.TwoCoord.shapeUnique
+#print axioms TreeThree.TwoCoord.every
+#print axioms TreeThree.TwoCoord.common
+#check TreeThree.TwoCoord.suffixCount
+#print axioms TreeThree.TwoCoord.suffixCount
+#print axioms TreeThree.TwoCoord.everyTail
+#print axioms TreeThree.TwoCoord.endCount
+#print axioms TreeThree.TwoCoord.totalWidth
+#print axioms TreeThree.TwoCoord.fixedSizes
+#print axioms TreeThree.TwoCoord.finalLines
+#print axioms TreeThree.TwoCoord.windowCount
+#print axioms TreeThree.TwoCoord.widthStep
+#check TreeThree.TwoCoord.intervalCount
+#print axioms TreeThree.TwoCoord.intervalCount
+#check TreeThree.TwoCoord.twoEndings
+#print axioms TreeThree.TwoCoord.twoEndings
+
+-- Marker hierarchies and the diagonal lower bound
+#print axioms TreeThree.BoostNext.Scheme.blocks
+#print axioms TreeThree.BoostNext.Scheme.step
+#print axioms TreeThree.BoostNext.good
+#print axioms TreeThree.BoostNext.order
+#print axioms TreeThree.BoostNext.sound
+#print axioms TreeThree.BoostNext.scale
+#print axioms TreeThree.BoostNext.can
+#print axioms TreeThree.BoostNext.replay
+#print axioms TreeThree.BoostNext.unmark
+#print axioms TreeThree.BoostNext.topOrder
+#print axioms TreeThree.BoostNext.compare
+#print axioms TreeThree.BoostNext.highLevel
+#print axioms TreeThree.BoostNext.paid
+#print axioms TreeThree.BoostNext.diagonal
+#print axioms TreeThree.BoostNext.global
+#print axioms TreeThree.BoostNext.around
+#print axioms TreeThree.BoostNext.margin
+#check TreeThree.BoostNext.cheap
+#print axioms TreeThree.BoostNext.cheap
+#print axioms TreeThree.BoostNext.play
+#print axioms TreeThree.BoostNext.both
+#print axioms TreeThree.BoostNext.colour
+#print axioms TreeThree.BoostNext.lower
+#print axioms TreeThree.BoostNext.steps
+#check TreeThree.BoostNext.growth
+#print axioms TreeThree.BoostNext.growth
+#check TreeThree.BoostNext.comparison
+#print axioms TreeThree.BoostNext.comparison
+#print axioms TreeThree.BoostWindow.windows
+#print axioms TreeThree.BoostWindow.gainW
+#print axioms TreeThree.BoostWindow.gainV
+#print axioms TreeThree.BoostWindow.recursiveGain
+#print axioms TreeThree.BoostWindow.retain
+#check TreeThree.BoostWindow.bounds
+#print axioms TreeThree.BoostWindow.bounds
+
+-- Conditions for an additional turn in the upper bound
+#print axioms TreeThree.ExtraCap.jump
+#print axioms TreeThree.ExtraCap.forest
+#print axioms TreeThree.ExtraCap.branching
+#print axioms TreeThree.ExtraCap.chain
+#print axioms TreeThree.ExtraCap.rootOne
+
+-- Strict lower projection and transfer of the fifth-move decision
+#print axioms TreeThree.BoostWindow.previousAtV
+#check TreeThree.BoostWindow.strictU
+#print axioms TreeThree.BoostWindow.strictU
+#check TreeThree.BoostWindow.strictScore
+#print axioms TreeThree.BoostWindow.strictScore
+#print axioms TreeThree.Fifth.atWideIff
+#print axioms TreeThree.Fifth.atFrontIff
+#print axioms TreeThree.Fifth.atHeightIff
+#print axioms TreeThree.Fifth.fourIff
+#print axioms TreeThree.Fifth.atTreeIff
+#print axioms TreeThree.Fifth.compare
+#check TreeThree.Fifth.tie
+#print axioms TreeThree.Fifth.tie
+#print axioms TreeThree.Fifth.joint
+#print axioms TreeThree.Fifth.endpoints
+#check TreeThree.Fifth.tree
+#print axioms TreeThree.Fifth.tree
+
+-- Four terminal labels from turn six
+#print axioms TreeThree.FourLabels.bounded
+#print axioms TreeThree.FourLabels.valid
+#print axioms TreeThree.FourLabels.size
+#print axioms TreeThree.FourLabels.reflect
+#print axioms TreeThree.FourLabels.sequence
+#print axioms TreeThree.FourLabels.cap
+#print axioms TreeThree.FourLabels.interval
+#print axioms TreeThree.FourLabels.windows
+#check TreeThree.FourLabels.bounds
+#print axioms TreeThree.FourLabels.bounds
+#print axioms TreeThree.FourLabels.packed
+
+-- Receiving the extra turn under interleaved sum cuts
+#print axioms TreeThree.ExtraCap.eraseRight
+#print axioms TreeThree.ExtraCap.eraseUnit
+#print axioms TreeThree.ExtraCap.sumSpare
+#check TreeThree.ExtraCap.interleave
+#print axioms TreeThree.ExtraCap.interleave

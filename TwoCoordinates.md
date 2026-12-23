@@ -1,6 +1,8 @@
 # Every longest one-fork history is encoded by a binary word
 
-**Status.** This is a paper argument pending Lean verification. The optimal length is already proved in [OrdinaryQuadrant.exactClock](src/OrdinaryQuadrant.lean). The argument below tracks equality in the strip estimate to classify every optimum in two coordinates. It does not settle the [higher-dimensional conjecture](Decomposition.md#2-proposed-classification-of-every-optimal-tuple-play) or evaluate TREE(3).
+**Lean result.** If $N=\mathrm{TREE}(r+3)$ and $N+1=2^z$, the suffix starting at turn $z$ has exactly **$(N+1)/8$ possible shape sequences** for each fixed final colour. Every such suffix has the same sequence of vertex counts. The [count for shorter suffixes](#how-many-shapes-can-a-shorter-ending-have) doubles at explicit thresholds. The [higher-dimensional conjecture](Decomposition.md#2-proposed-classification-of-every-optimal-tuple-play) and the value of TREE(3) remain open.
+
+The proof classifies the equality cases of the length estimate in [OrdinaryQuadrant.exactClock](src/OrdinaryQuadrant.lean). It applies to Friedman's uppercase game with moving roots and unordered branches. It does not establish priority.
 
 ## The game and the result
 
@@ -82,9 +84,15 @@ Each drop starts with $g=0$. A drop in the first coordinate creates exactly one 
 
 Conversely, each prescribed line is legal because it sets a new minimum in one coordinate and descends in the other. Its first move spends the full budget and the remaining moves clear the finite strip one point at a time. The potential is preserved until $k=g=0$. Thus every word attains equality.
 
-## A shorter route to a Lean check
+## How Lean checks the equality case
 
-One can instead count, with multiplicity, just the pairs of the **unplayed suffix** whose coordinates are at least the current minima. For a legal list they are all distinct. A move that preserves the minima reduces this count by exactly one. A move that lowers one minimum can add at most the cardinality of the same finite strip. A simultaneous drop leaves the count zero. This approach works with finite lists throughout and gives the same numerical inequalities. Equality in a unit strip forces all its points into the suffix. The next drop requires zero remaining points above the current minima, so badness forces the descending line before that drop. This is a proposed formalization strategy.
+In the code the clock is $w=t+1$, since a pair costs $1+x+y$. Lean works with a finite list covering all remaining plays above the current minima. The length of the list plays the role of $g$. It suffices to bound the unplayed suffix of a particular legal history.
+
+1. [TwoCoord.cutEq](TreeThree/TwoCoordCut.lean) applies the existing upper bound to the suffix after a drop. A drop of two or more units loses strictly. Equality forces a single unit, an empty covering list and a full-budget move.
+2. [TwoCoord.drain](TreeThree/TwoCoordDrain.lean) starts with the newly opened line as the covering list. Choosing index $j$ leaves only indices below $j$ on that line. Applying the bound again forces the largest available index, then each of its predecessors.
+3. [TwoCoord.classify](TreeThree/TwoCoordWord.lean) reconstructs the word. In the code $X$ is `true` and $Y$ is `false`. [TwoCoord.achieve, unique and count](TreeThree/TwoCoordCount.lean) prove that all words succeed, no histories coincide and the duplicate-free list covers exactly the optima.
+
+An alternative is to count just the pairs of the unplayed suffix above the current minima. A legal list has no repetitions, so the same strip bounds apply. The verified proof uses the covering-list formulation.
 
 ## Consequence for the end of TREE
 
@@ -92,6 +100,31 @@ Fix the last colour and write $z$ for the first turn of the one-fork block. By [
 
 A one-fork comb has $x$ unary vertices above its fork, one leaf branch and a second branch with $y$ unary vertices ending in a leaf. Its size is $3+x+y$. The [one-fork order](src/OneFork.lean) and [comb representation](src/CombLevels.lean) give precisely coordinatewise comparison, so $d=z-3$. The endpoint in tree turns is $T+3=2^{z-1}$. By [Phase.combIff](TreeThree/PhaseComb.lean) and [Phase.assemble](TreeThree/PhaseAll.lean), each choice can follow the same earlier optimal blocks.
 
-The paper argument therefore gives **exactly $2^{z-3}=(N+1)/8$ suffixes from turn $z$**, counting trees up to isomorphism with the final colour fixed. All have identical vertex counts at every turn. To see this, the first line starts with $t-k=1$ before its drop. A line has $t-k+2$ moves and sends $t-k$ to $2(t-k)+3$. Thus line $j$ has $2^{j+1}-1$ moves, and the sums descend by one from $t$ to the updated minimum sum $d-j$.
+[TwoCoord.shapeUnique and blockCount](TreeThree/TwoCoordTree.lean) identify equality of coordinates with mutual embedding for one-fork trees. [TwoCoord.every, common and suffixCount](TreeThree/TwoCoordSuffix.lean) establish that every longest history has a listed ending, and that one earlier prefix permits every listed ending for a prescribed final colour.
 
-The final line alone has $2^{z-2}-1$ moves along a single coordinate axis. Either axis is possible. Including the paths, the last $3\cdot2^{z-2}-1$ trees have exactly two possible histories. Their common three-vertex cherry immediately before the paths is already separately verified in [Phase.lastCherry](TreeThree/LastCherry.lean).
+This gives **exactly $2^{z-3}=(N+1)/8$ suffixes from turn $z$**, counting trees up to vertex renaming with the final colour fixed. Indeed mutual embeddings of finite trees force equal sizes, so each embedding is a bijection preserving the labels and meet. All have [identical vertex counts from turn $z$ onward](TreeThree/TwoCoordSizes.lean). To see this, the first line starts with $t-k=1$ before its drop. A line has $t-k+2$ moves and sends $t-k$ to $2(t-k)+3$. Thus line $j$ has $2^{j+1}-1$ moves, and the sums descend by one from $t$ to the updated minimum sum $d-j$.
+
+The final line alone has $2^{z-2}-1$ moves along a single coordinate axis. Either axis is possible. Both end with the three-vertex cherry immediately before the paths, also verified in [Phase.lastCherry](TreeThree/LastCherry.lean).
+
+## How many shapes can a shorter ending have?
+
+Let $P=2^{z-1}$ be the number of final paths. Keep all $P$ paths and the $m$ one-fork trees immediately before them. Write $d=z-3$ and define
+
+$$
+W_k=P-2^{z-k-1}-k,\qquad 0\le k\le d.
+$$
+
+Here $W_k$ counts the moves of the last $k$ complete lines. In particular $W_0=0$ and $W_d+1=P-z$ is the entire one-fork block. For a fixed final colour, [TwoCoord.intervalCount](TreeThree/TwoCoordWindow.lean) gives the following exact counts.
+
+| Number $m$ of one-fork trees retained | Possible endings |
+| --- | --- |
+| $0$ or $1$ | $1$ |
+| $W_{k-1}+2\le m\le W_k+1$ for $1\le k\le d$ | $2^k$ |
+
+The last two points of a line show which coordinate changed. One point alone is just the count vector of the unread word, already determined by the later lines. This explains why each interval reaches one move beyond the last $k$ complete lines. [TwoCoord.endCount and totalWidth](TreeThree/TwoCoordEnd.lean) also give the count at the complete-line boundaries directly.
+
+For instance $W_1=2^{z-2}-1$. The two [possible final lines](TreeThree/TwoCoordSizes.lean) can still be distinguished when only their last two trees remain. Going back one term before the start of the final line adds no new choice. Thus [TwoCoord.twoEndings](TreeThree/TwoCoordWindow.lean) shows that every suffix length from $P+2$ through $3\cdot2^{z-2}$ has exactly two possible shape sequences.
+
+## Verification
+
+Run `lake build TreeThree.TwoCoordWindow` from the repository after sourcing `env.sh`. This imports all nine modules of the argument. The printed axiom checks use only `propext`, `Classical.choice` and `Quot.sound`. The proofs count a symbolic list of histories without evaluating TREE(3) or enumerating an actual play at the full horizon.

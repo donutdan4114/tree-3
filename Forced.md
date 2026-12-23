@@ -72,7 +72,7 @@ $$
 W=5+\max(r(F),r(L)).
 $$
 
-The four continuation lengths are unknown. Determining which fourth move wins would still leave a length to calculate.
+[The fifth move](Fifth.md) is now forced for each candidate, giving a reduction to turn 6 and a tower-sized lower estimate on the waiting time for the other fourth move. The four continuation lengths are unknown. Determining which fourth move wins would still leave a length to calculate.
 
 **A common upper bound.** Within either family the size of the green subtree carried by a blue vertex determines how it compares with other such subtrees. [PayloadOrder.reflect](TreeThree/PayloadOrder.lean) proves this for both paths and stars. Replace each blue vertex and its descendants by a terminal labelled by the number of removed green vertices. Keep every other green vertex. A terminal label $k$ costs $k$ in addition to its vertex, so [the code](TreeThree/PayloadCode.lean) preserves the size. A match of codes lifts to a real embedding. The converse can fail when an independent green branch would enter a removed subtree. Thus the coded game can last longer.
 

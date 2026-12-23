@@ -19,7 +19,8 @@ guards = {m for m in local if m.startswith('TreeThree.Guard') and m != 'TreeThre
 fans = {m for m in local if m.startswith('TreeThree.FanGuard')}
 highfans = {m for m in local if m.startswith('TreeThree.HighFan')}
 safe = {m for m in local if m.startswith(('TreeThree.Safe','TreeThree.T5')) and not m.startswith('TreeThree.T5Short')}
-dedicated |= highfans | safe | fans | spines | segments | bands | sweeps | guards
+boost = {m for m in local if m.startswith('TreeThree.BoostNext')}
+dedicated |= boost | highfans | safe | fans | spines | segments | bands | sweeps | guards
 def row(label, keys):
     text = ''.join(code[k]+'\n' for k in keys)
     lines = sum(len(code[k].splitlines()) for k in keys)
@@ -36,6 +37,7 @@ row('Guards',guards)
 row('Fan widths',fans)
 row('Outer fans',highfans)
 row('Common continuations',safe)
+row('Diagonal replay',boost)
 row('Lower bound, dedicated',dedicated)
 row('Project extension',local)
 row('Verification and measurement',['Check','Measure'])
@@ -47,7 +49,7 @@ def visit(m):
     imports.add(m)
     for child in re.findall(r'^import\s+(\S+)',code[m],re.M):
         visit(child)
-visit('TreeThree.SafeBoost')
+visit('TreeThree.BoostNext')
 row('Local transitive imports incl. main',imports)
 deps={}
 for line in (base/'deps.log').read_text().splitlines():
@@ -55,7 +57,7 @@ for line in (base/'deps.log').read_text().splitlines():
         _,md,total,thms=line.split()
         assert md not in deps
         deps[md]=int(total),int(thms)
-assert {'TreeThree.Goucher', 'TreeThree.SpineGap','TreeThree.BandTail','TreeThree.AfterBand','TreeThree.Guard','TreeThree.FanGuard','TreeThree.SafeBoost','TreeThree.HighFan'} <= deps.keys() and (module.keys() & deps.keys()) <= imports
+assert {'TreeThree.Goucher', 'TreeThree.SpineGap','TreeThree.BandTail','TreeThree.AfterBand','TreeThree.Guard','TreeThree.FanGuard','TreeThree.SafeBoost','TreeThree.HighFan','TreeThree.BoostNext'} <= deps.keys() and (module.keys() & deps.keys()) <= imports
 print('\nLean axiom traversal                Files    Decls  Thm info')
 def used(label,keys):
     keys = set(keys) & deps.keys()

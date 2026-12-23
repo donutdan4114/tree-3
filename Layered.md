@@ -1,7 +1,6 @@
 # Later choices after the fork or the chain
 
-**Status.** This is a paper argument for the colour game. It is unverified.
-Lean [rules out one fifth move after each candidate](T5.md) and [verifies a longer construction](T5Ideas.md). The proposed forced choices on turns 5 and 6 remain open.
+**Status.** Lean has verified [the forced fifth choice and a stronger delay theorem](Fifth.md), using a version of the layered code below with variable width and no artificial roots. The suggested sixth move and later exchanges remain paper arguments. See also the [alternative preliminary sequence](T5Ideas.md).
 The [binary comparison](TreeThree/DBin.lean) checks a related, simpler
 one-level construction. A proposed exchange of arbitrary tag counts fails
 at a specific step described below. Equality of the two games is open.

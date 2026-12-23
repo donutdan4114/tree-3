@@ -59,6 +59,6 @@ Move later outsiders ahead of the first insider, preserving the two internal ord
 - [Phase.all and Phase.assemble](TreeThree/PhaseAll.lean) give the decomposition and converse assembly. Independent choices of optimal blocks at these clocks produce a longest history with an arbitrary first colour.
 - [Phase.finalLayer and Phase.last](TreeThree/PhasePaths.lean) verify the path countdown and the final two blocks.
 
-The layer theorem leaves the internal optimal histories of each positive fork count unspecified. It does not prove the proposed enumeration of one-fork histories or the stronger size-sequence conjecture from [Decomposition](Decomposition.md). Evaluating TREE(3) still requires determining $u$ or an equivalent missing quantity.
+The layer theorem leaves the internal optimal histories of each positive fork count unspecified. A [separate proof](TwoCoordinates.md) now counts all one-fork histories. The stronger size-sequence conjecture for earlier layers in [Decomposition](Decomposition.md) remains open. Evaluating TREE(3) still requires determining $u$ or an equivalent missing quantity.
 
 The individual modules build with `lake build TreeThree.LastBlue TreeThree.LastCherry`. The printed axiom checks report only `propext`, `Classical.choice` and `Quot.sound`.

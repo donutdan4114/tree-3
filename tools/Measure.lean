@@ -1,8 +1,16 @@
-import TreeThree.SafeBoost
+import TreeThree.BoostNext
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
 open Lean
+#check TreeThree.BoostNext.comparison
+#print axioms TreeThree.BoostNext.comparison
+#check TreeThree.BoostNext.growth
+#print axioms TreeThree.BoostNext.growth
+#check TreeThree.BoostNext.steps
+#print axioms TreeThree.BoostNext.steps
+#check TreeThree.BoostNext.cheap
+#print axioms TreeThree.BoostNext.cheap
 #check TreeThree.SafeBoost.comparison
 #print axioms TreeThree.SafeBoost.comparison
 #check TreeThree.SafeBoost.steps
@@ -55,6 +63,10 @@ set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
   let (_, s) := ((do
+    CollectAxioms.collect ``TreeThree.BoostNext.comparison
+    CollectAxioms.collect ``TreeThree.BoostNext.growth
+    CollectAxioms.collect ``TreeThree.BoostNext.steps
+    CollectAxioms.collect ``TreeThree.BoostNext.cheap
     CollectAxioms.collect ``TreeThree.SafeBoost.comparison
     CollectAxioms.collect ``TreeThree.SafeBoost.steps
     CollectAxioms.collect ``TreeThree.SafeBoost.growth

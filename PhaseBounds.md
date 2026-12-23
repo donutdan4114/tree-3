@@ -12,6 +12,8 @@ A longer opening buys more vertices for every later turn. This forces a quantita
 
 A comb is a binary tree in which every branching vertex has at least one leaf child. A path is a comb with no forks. Write $C(t)$ for the first unused turn after playing all affordable comb levels from turn $t$, as given by [Cascade.close](TreeThree/Cascade.lean). This is an arithmetic function, with $C(t)\ge 2t$. For the actual comb start we know $\mathrm{TREE}(3)=C(u)-1$ by the [endgame formula](TreeThree/Bracket.lean). The unsolved problem is to evaluate $u$.
 
+The [later interval](TreeThree/FourInterval.lean) strengthens the lower endpoint strictly and adds a [four-label upper estimate](Fifth.md#consequences-for-the-unsolved-length) after turn 5. The derivation below describes the preceding interval and the arithmetic used in both.
+
 ## Two ways to force many turns
 
 Use $L(t)$ for the first unused turn after a longest binary noncomb sequence from $t$, and $H(t)$ for the analogous nonbinary sequence. Thus $v=H(W)$ and $u=L(v)$.

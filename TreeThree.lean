@@ -1,3 +1,7 @@
+import TreeThree.FifthDelay
+import TreeThree.TwoCoordWindow
+import TreeThree.FourInterval
+import TreeThree.ExtraCapSum
 import TreeThree.MustPlay
 import TreeThree.LastBlue
 import TreeThree.LastCherry

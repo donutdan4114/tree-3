@@ -206,9 +206,30 @@ TREE(3) remains unevaluated. At this checkpoint the full verification transcript
 - [LowFork.step](TreeThree/LowFork.lean) and [Ternary.step](TreeThree/Ternary.lean) convert extra allowance into complete phase replays. [PhaseBounds](PhaseBounds.md) propagates the latest floor forward and the turn-5 ceiling backward. The earlier phases receive strictly smaller caps than the inherited ceiling for the start of the combs. The projected ceiling for TREE(3) is unchanged.
 - Working and isolated builds produced byte-identical [transcripts](verification.txt) with 504 distinct axiom checks, 12 Lean smoke tests and three Python regressions. The [measurements](tools/counts.txt) report 37,447 lines of project Lean in 305 files, with 9,101 lines in 82 dedicated lower-bound files. The proofs are local, with no independent human review.
 
+## Verified checkpoint 33 · exact counts of endings
+
+- The two-coordinate argument from checkpoint 32 is now formalized. Equality in the [strip estimate](TreeThree/TwoCoordCut.lean) forces each new minimum to decrease by exactly one. A descending row or column must be exhausted before the next decrease. [Binary words](TreeThree/TwoCoordCount.lean) give a bijection with all optimal pair histories.
+- [TwoCoord.suffixCount](TreeThree/TwoCoordSuffix.lean) counts exactly $(N+1)/8$ shape histories starting at turn $z$, where $N+1=2^z$ and the last colour is fixed. The earlier blocks may be held fixed. [The sizes](TreeThree/TwoCoordSizes.lean) are independent of the word, and [twoEndings](TreeThree/TwoCoordWindow.lean) gives exactly two histories for each suffix length from $(N+1)/2+2$ to $3(N+1)/4$ inclusive. See [the proof guide](TwoCoordinates.md). The analogous higher-dimensional argument is still open.
+
+## Verified checkpoint 34 · the next forced move and its consequences
+
+- [Fifth.choice](TreeThree/Fifth.lean) handles both residual games. The fifth move is a five-vertex path after F and a blue vertex above a green three-leaf star after L. [Fifth.three](TreeThree/FifthFull.lean) applies the statement to every longest original game. [FifthClocks](TreeThree/FifthClocks.lean) propagates the decision and any tie through every earlier endpoint.
+- A layered code into the common Safe game excludes early Safe choices. [The initial bound](TreeThree/LadderSmall.lean) pays for 950,000,000 copies per source term. [The general estimate](TreeThree/LadderDelay.lean) varies both marker width and recursion depth. If $M$ is the Safe maximum at turn 10, every tree on turns 5 through the tower of $M+6$ twos must contain the other fourth pattern. [Fifth.delayThree](TreeThree/FifthDelay.lean) gives the literal chronology and the required late appearances. See [the drawings and estimates](Fifth.md).
+
+## Verified checkpoint 35 · diagonal replay and strict lower endpoint
+
+- [BoostNext.cheap](TreeThree/BoostNextCheap.lean) lowers the unrestricted replay cost from 19 vertices to 16. For higher levels the cost is quadratic in the level. [The diagonal construction](BoostNext.md) can increase its level after each move on a branch. [BoostNext.growth](TreeThree/BoostNext.lean) places the entire SafeBoost bound $P$ in all three positions of the benchmark $J_P^{[P]}(P)$ and strictly beats that benchmark.
+- [BoostWindow](TreeThree/BoostWindow.lean) bounds the older independent lower tests to show strict increases in the floors for $W,v,u$ and in the projected score. This last comparison does not follow from increasing just one of the inputs to a maximum.
+
+## Verified checkpoint 36 · four terminal labels and an upper-bound strategy
+
+- [FourLabels.bounded](TreeThree/FourLabels.lean) shows that each blue payload has at most three green vertices after the forced fifth move. The new upper calculation represents each possibility with a distinct terminal label. [FourLabels.bounds](TreeThree/FourInterval.lean) intersects this turn-six estimate with the previous ceiling. No strict reduction of the upper endpoint has been proved.
+- [An extra turn](ExtraCap.md) can be reserved inside several specific residual calculations, including [interleaving of terminal roots with singleton bags](TreeThree/ExtraCapSum.lean). The proof does not yet transport that gain through every initial grammar.
+- The working and isolated runs produced identical [verification transcripts](verification.txt) and [measurements](tools/counts.txt). The 616 distinct axiom checks, 12 Lean smoke tests and three Python regressions passed. The extension has 42,611 Lean lines in 342 files. Of these, 92 dedicated lower-bound files have 10,043 lines. The [index](RESEARCH.md) now records 69 routes. The work is private and lacks independent human review.
+
 ## Parallel investigations · drafts and finite tests
 
-- [Two coordinates](TwoCoordinates.md) gives a paper argument counting the optimal one-fork histories using equality in a strip estimate. Check the proposed finite-suffix method in Lean before treating the count as verified.
+- [Equal-dimensional independent labels](Decomposition.md#equal-dimensions-and-independent-labels) reduce on paper to a labelled antichain theorem of León Sánchez and Ovchinnikov. The greedy list projects because a first offending vector could be improved by moving one unit from slack. Arbitrary antichains need not project. The resulting existence argument does not yet show every optimum is separated.
 
 - [Profiles](ResearchProfiles.md) tests scheduling, averaging and the growth of trees between consecutive sizes. A particular capped game provides a counterexample to choosing the fewest immediate losses. [Automata](ResearchAutomata.md) uses a count of available extensions, with a 196-digit conditional jump after a particular reachable prefix. Optimality of the prefix is unknown.
 - [Packages](ResearchPackages.md) and [chains](ResearchChains.md) preserve alternative arguments for the comparison now settled in checkpoint 21. [The research checks](tools/check_research.py) reproduce the finite cases. These notes are outside the Lean verification. See the [index](RESEARCH.md) for the failed attempts and what would justify another try.
@@ -216,8 +237,8 @@ TREE(3) remains unevaluated. At this checkpoint the full verification transcript
 ## Open work
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.
-2. Test the remaining fifth-move arguments in [Layered.md](Layered.md). Use [Payload.md](Payload.md) to avoid a failed strategy for comparing the two remaining candidates.
-3. Tighten the upper recursion and compare its magnitude with known upper bounds. The numerical expression in [UpperResearch.md](UpperResearch.md) differs from the verified variant.
+2. Test the two proposed sixth-move exclusions in [Layered.md](Layered.md), using the verified delay to guarantee a large tag. Use [Payload.md](Payload.md) to avoid a failed strategy for comparing the two remaining candidates.
+3. Transport the [extra turn](ExtraCap.md) through all four starting grammars, then compare the numerical ceiling with other upper bounds. The numerical expression in [UpperResearch.md](UpperResearch.md) differs from the verified variant.
 4. Investigate how much of the product calculation can be eliminated analytically. Compare with other work before claiming priority.
 
 The source snapshot excludes downloaded tools, dependency caches and build products.

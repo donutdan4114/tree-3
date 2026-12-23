@@ -48,7 +48,7 @@ private theorem narrow {k l} (cmp : Emb (units k) (units l)) : k ≤ l := by
   obtain ⟨f,h,_⟩ := Emb.bag_iff.mp cmp
   simpa using NativeChildren.finiteInjection f h
 
-private theorem decode {n m} {f : Fin n → Raw} {g : Fin m → Raw}
+theorem decode {n m} {f : Fin n → Raw} {g : Fin m → Raw}
     (h : Match Emb (List.ofFn f) (List.ofFn g)) :
     ∃ j : Fin n → Fin m, (∀ i k, j i = j k → i = k) ∧ ∀ i, Emb (f i) (g (j i)) := by
   obtain ⟨d,inj,ok⟩ := h
@@ -67,7 +67,7 @@ private theorem decode {n m} {f : Fin n → Raw} {g : Fin m → Raw}
 
 def Free (p : Small.Bi) (x : Obj) := ¬ E p (real (raw x))
 
-private theorem childFree {p : Small.Bi} {n : Nat} {xs : Fin n → Obj}
+theorem childFree {p : Small.Bi} {n : Nat} {xs : Fin n → Obj}
     (no : Free p (.one xs)) (i : Fin n) : Free p (xs i) := by
   rintro ⟨f⟩
   obtain ⟨g⟩ := (NativeBranches.exact ..).mp (rootChild (a:=fun j => raw (xs j)) i)
