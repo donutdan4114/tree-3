@@ -1,5 +1,7 @@
 # A strictly smaller upper bound for TREE(3)
 
+> The [next refinement](Inversion.md) reuses this spare turn and supersedes the upper endpoint below.
+
 Let $B$ be the previous [turn-six upper endpoint](TreeThree/FourInterval.lean) for the start of the comb phase. Set $c_0=1$ and $c_{j+1}=1+\operatorname{close}(c_j)$, where [close](TreeThree/Cascade.lean) gives the first unused turn after playing all initially affordable comb layers in descending order. The new bound subtracts $c_7$ from $B$ **before** applying the endgame score function $S$.
 
 $$

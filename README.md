@@ -8,7 +8,7 @@
 
 On turn $i$ use at most $i$ vertices, and never let an earlier tree fit inside a later one. TREE(3) is the greatest number of moves possible with three colours.
 
-[**Research index and failed approaches**](RESEARCH.md) · [Opening proof](Seven.md) · [Lower bounds](DiagonalNext.md) · [Upper bounds](ExtraCap.md) · [Lean interval](TreeThree/Narrow.lean) · [Reproduce the checks](#reproduce-the-verification)
+[**Research index and failed approaches**](RESEARCH.md) · [Opening proof](Seven.md) · [Lower bounds](DiagonalNext.md) · [Upper bounds](Inversion.md) · [Lean interval](TreeThree/CapFinal.lean) · [Reproduce the checks](#reproduce-the-verification)
 
 > **Unpublished research snapshot.** OpenAI Codex agents developed the new arguments, Lean code and write-up. Lean checked the formal proofs. Independent human review is pending. There is no ongoing support commitment.
 
@@ -16,7 +16,9 @@ On turn $i$ use at most $i$ vertices, and never let an earlier tree fit inside a
 
 **Both ends of our previous interval moved inward.** Let $L$ be the previous lower bound after the exact endgame calculation. Start at $L$. If the number in hand is $n$, replace it with a power tower of $n+1$ twos. Repeat for a total of $L$ rounds. The [new lower bound](DiagonalNext.md) exceeds the result.
 
-Starting instead at the [new upper bound](ExtraCap.md), even repeating that tower operation eight times leaves the result below the old upper bound. The [verified comparison](Interval.md) gives a larger repetition count and strict improvements to both ends of all three phase intervals. Lean proves these inequalities symbolically. We cannot estimate the fraction of TREE(3) reached or claim priority in the literature.
+Call the entire calculation above one round, including the instruction to use the starting number as the repetition count. Start with the [latest upper bound](Inversion.md). Even after a number of rounds equal to **a power tower of 65,538 twos**, the output is below the [preceding upper bound](ExtraCap.md). Lean proves the [combined comparison](TreeThree/CapFinal.lean) symbolically. We cannot estimate the fraction of TREE(3) reached.
+
+**Why a single vertex matters.** For either opening, allow nine vertices on the next move, ten on the following move and so on. Lean shows that this relaxed game can continue longer than the result of a whole round starting at TREE(3) itself. A [finite check and the proof](OpeningShift.md) explain why comparing the two openings at the real allowance of eight remains difficult.
 
 The [three earlier ranked guarantees](Ranks.md) already exceed the one in the [six-page paper](paper/spines.pdf). That paper compares the older proof to [Deedlit’s 2013 expression](https://math.stackexchange.com/a/320162) and [our two-depth bound](Goucher.md). The new formulas use a one-colour game maximum. Priority relative to other work remains unresolved.
 
@@ -97,7 +99,7 @@ lake exe cache get
 ./verify.sh
 ```
 
-The [recorded run](verification.txt) reports `Passed 793 axiom checks.` and `Opening counts match through size 7.` The [driver](verify.sh) builds the Lean extension, runs [Check.lean](Check.lean) and checks the axioms of 793 distinct declarations. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. An [independent Python enumeration](check_opening.py) checks small opening cases. The [spine test](check_spine.py) also checks 97,344 ordered pairs of small trees and 7,488 fork exclusions. The [ranked test](check_band.py) checks 179,776 ordered pairs with 36,799 embeddings.
+The [recorded run](verification.txt) reports `Passed 888 axiom checks.` and `Opening counts match through size 7.` The [driver](verify.sh) builds the Lean extension, runs [Check.lean](Check.lean) and checks the axioms of 888 distinct declarations. The driver also checks for an explicit report when Lean uses no axioms. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. An [independent Python enumeration](check_opening.py) checks small opening cases. The [spine test](check_spine.py) also checks 97,344 ordered pairs of small trees and 7,488 fork exclusions. The [ranked test](check_band.py) checks 179,776 ordered pairs with 36,799 embeddings.
 
 The [research index](RESEARCH.md) also links exploratory tests. Run them and check local links with `python3 -B tools/check_research.py` using Python 3.10 or newer. Their results are separate from the Lean proof.
 
@@ -155,7 +157,7 @@ Start on turn 2. Allow every tree containing blue. Allow a green-only tree if it
 | How many opening pairs need consideration? | [Forced.three](TreeThree/Forced.lean) forces one pair on turns 2 and 3 and leaves two possible shapes on turn 4. |
 | Can a fixed family of moves be put in legal order? | [Profile.schedule](TreeThree/Profile.lean), [Profile.insert](TreeThree/Insertion.lean) and [ProfileTrees.transition](TreeThree/Transition.lean) |
 | How long can the tuple and sorted-pair games last? | [GeneralLex.tupleEndpoint](TreeThree/Tuples.lean) and [Sorted.pairLower and pairUpper](TreeThree/SortedPairs.lean) |
-| Are there explicit upper bounds? | [Narrow.bounds](TreeThree/Narrow.lean) lowers the four-label ceiling and compares the results by repeated towers. |
+| Are there explicit upper bounds? | [CapFinal.interval](TreeThree/CapFinal.lean) lowers the preceding ceiling by [inverting complete endgames](Inversion.md). |
 | What can we say about the digits? | [Agreement.threeFour](TreeThree/Agreement.lean) and [Agreement.hundredCommon](TreeThree/Hundred.lean) concern the **number of matching trailing digits** of TREE(3) and TREE(4) |
 
 [OpeningFour.split](TreeThree/OpeningFour.lean) reduces the comparison of D with E to 14 cases after E. [OpeningOne.gap](TreeThree/OpeningOne.lean) proves D wins that comparison in the colour game. The [two-colour upper calculation](Joint.md#one-branch-after-the-optimal-opening) now uses just one of 27 entries, counted with repeats. The [spare-turn proof](ExtraCap.md) gives a strict reduction compared with the later four-label estimate.

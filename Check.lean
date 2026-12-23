@@ -1101,3 +1101,120 @@ import TreeThree
 #print axioms TreeThree.Spare.one
 #check TreeThree.Spare.opposite
 #print axioms TreeThree.Spare.opposite
+
+-- Comparing the two openings with one extra vertex per turn
+#print axioms TreeThree.Shift.Order.row
+#print axioms TreeThree.Shift.Clean.avoid
+#print axioms TreeThree.Shift.tag
+#print axioms TreeThree.Shift.exchange
+#print axioms TreeThree.Shift.unitTag
+#check TreeThree.ShiftClass.classify
+#print axioms TreeThree.ShiftClass.classify
+#print axioms TreeThree.ShiftGood.valid
+#print axioms TreeThree.ShiftGood.low
+#print axioms TreeThree.ShiftGood.unitValid
+#print axioms TreeThree.ShiftGood.unitLow
+#print axioms TreeThree.ShiftGood.unitLowIff
+#print axioms TreeThree.ShiftOrder.changeSide
+#print axioms TreeThree.ShiftOrder.reflect
+#print axioms TreeThree.ShiftOrder.unitReflectAll
+#check TreeThree.ShiftOrder.unitReflect
+#print axioms TreeThree.ShiftOrder.unitReflect
+#print axioms TreeThree.ShiftCross.cross
+#print axioms TreeThree.ShiftCross.paidCross
+#print axioms TreeThree.ShiftReplay.reflect
+#print axioms TreeThree.ShiftReplay.encode
+#print axioms TreeThree.ShiftReplay.replay
+#print axioms TreeThree.ShiftReplay.paidRules
+#check TreeThree.ShiftReplay.paid
+#print axioms TreeThree.ShiftReplay.paid
+#print axioms TreeThree.ShiftBonus.contains
+#print axioms TreeThree.ShiftBonus.green
+#print axioms TreeThree.ShiftBonus.reflect
+#print axioms TreeThree.ShiftBonus.cross
+#print axioms TreeThree.ShiftTail.tail
+#print axioms TreeThree.ShiftOne.fee
+#print axioms TreeThree.ShiftOne.valid
+#print axioms TreeThree.ShiftOne.rules
+#check TreeThree.ShiftOne.extend
+#print axioms TreeThree.ShiftOne.extend
+#check TreeThree.ShiftOne.step
+#print axioms TreeThree.ShiftOne.step
+#print axioms TreeThree.ShiftPhase.capital
+#check TreeThree.ShiftPhase.phase
+#print axioms TreeThree.ShiftPhase.phase
+#print axioms TreeThree.ShiftPhase.full
+#print axioms TreeThree.ShiftPhase.amplify
+#print axioms TreeThree.ShiftPhase.amplified
+#print axioms TreeThree.ShiftPhase.exponential
+#print axioms TreeThree.ShiftBounds.full
+#check TreeThree.ShiftBounds.amplified
+#print axioms TreeThree.ShiftBounds.amplified
+#print axioms TreeThree.ShiftBounds.exponential
+#print axioms TreeThree.ShiftBounds.winner
+#print axioms TreeThree.ShiftBounds.bound8
+#print axioms TreeThree.ShiftBounds.bound7
+#print axioms TreeThree.ShiftBounds.exp7
+#print axioms TreeThree.ShiftBounds.score9
+#print axioms TreeThree.ShiftBounds.jumpMany
+#check TreeThree.ShiftBounds.jumpBinary
+#print axioms TreeThree.ShiftBounds.jumpBinary
+#check TreeThree.ShiftBounds.jump
+#print axioms TreeThree.ShiftBounds.jump
+
+-- Invert a full endgame for each four extra turns
+#print axioms TreeThree.CapPeel.step
+#print axioms TreeThree.CapPeel.twice
+#print axioms TreeThree.CapPeel.shifted
+#check TreeThree.CapPeel.raw
+#print axioms TreeThree.CapPeel.raw
+#print axioms TreeThree.CapPeel.credit_le
+#print axioms TreeThree.CapIter.inverse
+#print axioms TreeThree.CapIter.recover
+#print axioms TreeThree.CapIter.paid
+#print axioms TreeThree.CapIter.diagonalMono
+#print axioms TreeThree.CapIter.diagonalUp
+#print axioms TreeThree.CapIter.jump
+#check TreeThree.CapIter.compare
+#print axioms TreeThree.CapIter.compare
+#print axioms TreeThree.CapIter.twice
+#print axioms TreeThree.CapWindow.reserve
+#print axioms TreeThree.CapWindow.phases
+#check TreeThree.CapWindow.interval
+#print axioms TreeThree.CapWindow.interval
+#print axioms TreeThree.CapWindow.reduced
+#print axioms TreeThree.CapHeight.ready
+#print axioms TreeThree.CapHeight.small
+#print axioms TreeThree.CapHeight.six
+#print axioms TreeThree.CapHeight.height
+#print axioms TreeThree.CapHeight.eight
+#print axioms TreeThree.CapHeight.plenty
+#print axioms TreeThree.HighInsert.onePatch
+#print axioms TreeThree.HighInsert.branchCase
+#print axioms TreeThree.HighInsert.leavesCase
+#print axioms TreeThree.HighInsert.patches
+#print axioms TreeThree.HighInsert.binaryRoom
+#print axioms TreeThree.HighInsert.highBlock
+#print axioms TreeThree.HighInsert.saturated
+#print axioms TreeThree.HighInsert.moreHigh
+#print axioms TreeThree.HighInsert.tripleLeaf
+#print axioms TreeThree.HighInsert.tripleBranch
+#print axioms TreeThree.HighInsert.triplePatches
+#print axioms TreeThree.HighInsert.fullRoom
+#print axioms TreeThree.HighInsert.tripleBlock
+#check TreeThree.HighInsert.tripleHigh
+#print axioms TreeThree.HighInsert.tripleHigh
+
+-- Upper endpoint after the sequence of inversions
+#print axioms TreeThree.HighInsert.discardLeaf
+#print axioms TreeThree.HighInsert.extraBlock
+#check TreeThree.HighInsert.extraHigh
+#print axioms TreeThree.HighInsert.extraHigh
+#print axioms TreeThree.CapFinal.firstStage
+#print axioms TreeThree.CapFinal.secondStage
+#print axioms TreeThree.CapFinal.gain
+#check TreeThree.CapFinal.phases
+#print axioms TreeThree.CapFinal.phases
+#print axioms TreeThree.CapFinal.upper
+#check TreeThree.CapFinal.interval
+#print axioms TreeThree.CapFinal.interval

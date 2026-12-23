@@ -6,11 +6,11 @@
 
 [Forced.three](TreeThree/Forced.lean) proves that every optimum starts with a singleton, a same-colour edge in a second colour, and a fork whose root has the second colour and whose two leaves have the third. [The fourth move](Forced.md) is either a path or a fork with a single edge above it. [Blocks.all](TreeThree/Blocks.lean) forces an uninterrupted final colour block in every optimum for every alphabet with at least three colours.
 
-[Fifth.three](TreeThree/FifthFull.lean) forces the next tree given the fourth. [Fifth.tie](TreeThree/FifthClocks.lean) proves that a tie in the restricted game is equivalent to a tie in the unrestricted game. The [delay theorem](Fifth.md) limits the first possible turn for each other four-vertex alternative. [Seventh.three](TreeThree/Seventh.lean) forces the sixth and seventh moves as well. The [opening guide](Seven.md) explains both strict comparisons. Seven plus the larger of the two unrestricted continuation lengths from turn 8 is the exact length. These continuation lengths remain unknown.
+[Fifth.three](TreeThree/FifthFull.lean) forces the next tree given the fourth. [Fifth.tie](TreeThree/FifthClocks.lean) proves that a tie in the restricted game is equivalent to a tie in the unrestricted game. The [delay theorem](Fifth.md) limits the first possible turn for each other four-vertex alternative. [Seventh.three](TreeThree/Seventh.lean) forces the sixth and seventh moves as well. The [opening guide](Seven.md) explains both strict comparisons. Seven plus the larger of the two unrestricted continuation lengths from turn 8 is the exact length. These continuation lengths remain unknown. [Changing the starting allowance by one](OpeningShift.md) suffices to compare the two games in either direction. [ShiftBounds.jump](TreeThree/ShiftBounds.lean) quantifies the effect relative to TREE(3).
 
 ## Which turns are fixed?
 
-[Phases](Phases.md) proves that every optimum has the same phase boundaries and ends with exactly $(N+1)/2$ single-colour paths of consecutive decreasing sizes. [PhaseBounds](PhaseBounds.md) gives lower and upper estimates for the three unknown starting turns $W,v,u$. The upper estimates for $W$ and $v$ lie strictly below the inherited ceiling for $u$. [FourInterval](TreeThree/FourInterval.lean) adds a new ceiling from turn 6. The [new interval](Interval.md) gives strictly better bounds on both sides of all three phase starts relative to that estimate. The [one-fork classification](TwoCoordinates.md) gives exactly two possible histories for the last $3(N+1)/4$ trees at fixed final colour.
+[Phases](Phases.md) proves that every optimum has the same phase boundaries and ends with exactly $(N+1)/2$ single-colour paths of consecutive decreasing sizes. [PhaseBounds](PhaseBounds.md) gives lower and upper estimates for the three unknown starting turns $W,v,u$. The upper estimates for $W$ and $v$ lie strictly below the inherited ceiling for $u$. [FourInterval](TreeThree/FourInterval.lean) adds a new ceiling from turn 6. The [first refinement](Interval.md) gives strictly better bounds on both sides of all three phase starts relative to that estimate. The [one-fork classification](TwoCoordinates.md) gives exactly two possible histories for the last $3(N+1)/4$ trees at fixed final colour.
 
 ## Latest lower estimate
 
@@ -52,7 +52,7 @@ The [research note](paper/markers.pdf) shows how one extra short branch changes 
 
 ## Arithmetic upper bounds
 
-The [latest upper calculation](ExtraCap.md) reserves an extra turn under four different estimates and propagates the extra budget through the one-colour phases. [Narrow.upperJump](TreeThree/Narrow.lean) compares the decrease by repeated applications of the tower function.
+The [spare turn](ExtraCap.md) is available under four different estimates. The [latest upper calculation](Inversion.md) uses it to insert seven trees and then a binary game with initial allowance eight. [CapFinal.interval](TreeThree/CapFinal.lean) compares the new ceiling with the two previous ones.
 
 [PayloadBound.cap](TreeThree/PayloadBound.lean) uses the same integer label for the two candidates on turn 4. It records the number of green vertices under a blue vertex. Within each family an embedding of codes lifts to a tree embedding. [This intermediate interval](TreeThree/PayloadBound.lean) uses the minimum of this upper estimate and the earlier one. That step alone does not establish strictness.
 

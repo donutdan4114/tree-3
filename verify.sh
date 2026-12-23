@@ -22,8 +22,16 @@ names = re.findall(r"^#print axioms (\S+)$", Path('Check.lean').read_text(), re.
 if not names or len(set(names)) != len(names):
     raise SystemExit('Check.lean needs a nonempty list of distinct axiom checks')
 for name in names:
-    m = re.search(re.escape("'" + name + "' depends on axioms: [") + r"([^\]]*)\]", log)
-    if not m or set(m.group(1).split(', ')) - {'propext','Classical.choice','Quot.sound'}:
+    # Lean uses a distinct sentence when the dependency set is empty.
+    prefix = re.escape("'" + name + "' ")
+    reports = re.findall("^" + prefix +
+        r"(does not depend on any axioms|depends on axioms: \[([^\]]+)\])$", log, re.M)
+    if len(reports) != 1:
+        raise SystemExit(f'Expected exactly one axiom report for {name}')
+    sentence, labels = reports[0]
+    if sentence == 'does not depend on any axioms':
+        continue
+    if {x.strip() for x in labels.split(',')} - {'propext','Classical.choice','Quot.sound'}:
         raise SystemExit(f'Unexpected or missing axiom report for {name}')
 print(f'Passed {len(names)} axiom checks.')
 PY

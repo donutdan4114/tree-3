@@ -254,6 +254,20 @@ TREE(3) remains unevaluated. At this checkpoint the full verification transcript
 - The extension has 50,042 physical Lean lines in 394 files. The 99 dedicated modules for the direct lower bound have 10,949 lines. See the [scope of measurement](tools/counts.txt). The [index](RESEARCH.md) now records 81 routes. The work remains private and lacks independent human review.
 - The working checkout and an isolated source build produced identical [proof transcripts](verification.txt) and [measurements](tools/counts.txt). Both passed 793 axiom checks, 12 Lean smoke tests and three regression programs. Seven additional exploratory programs passed separately.
 
+## Verified checkpoint 42 · one extra vertex per move
+
+- After the two seventh moves, [ShiftReplay.paid](TreeThree/ShiftReplay.lean) handles arbitrary interleavings with three extra vertices. [ShiftOne.extend](TreeThree/ShiftOne.lean) brings that cost down to one extra vertex on every turn, with four more moves at the end, for the blue-containing game.
+- [ShiftPhase.phase](TreeThree/ShiftPhase.lean) factors both continuations at any starting allowance of at least four. [ShiftBounds](TreeThree/ShiftBounds.lean) transfers the shift to the full game. With allowance nine, either continuation exceeds a tower operation applied to TREE(3) as many times as TREE(3) itself. The actual game starts these continuations with eight vertices.
+- **Finite check.** A fixed substitution even on just one or two moves fails at eight. [The counts](OpeningShift.md#a-fixed-substitution-cannot-do-this-at-the-real-allowance) rule out both directions despite equal pools. This remains a Python calculation. The exact comparison is open.
+
+## Verified checkpoint 43 · spend every four extra turns on an endgame
+
+- [CapPeel](TreeThree/CapPeel.lean) and [CapIter](TreeThree/CapIter.lean) replace the fixed subtraction by repeated inversions. The older eight-turn increase already pays for two. [CapWindow](TreeThree/CapWindow.lean) proves the comparison for any verified number of repetitions of at least two.
+- [Four](TreeThree/HighInsert.lean), [five](TreeThree/HighTriple.lean) and [seven](TreeThree/HighExtra.lean) preliminary trees increase the available binary allowance to five, six and eight. At eight the [exact gain calculation](TreeThree/CapHeight.lean) permits one inversion for each unit of a tower of 65,538 twos.
+- The [latest interval](Inversion.md) combines [CapFinal.interval](TreeThree/CapFinal.lean) with checkpoint 39. It tightens the upper endpoint again with the same lower endpoint as checkpoint 40. No equal-budget winner, exact value or literature priority is established.
+- The audit driver now recognizes Lean's explicit report of an empty axiom set as well as the standard allowlist. It rejects missing and duplicate reports. The arithmetic lemma for a tower of four twos uses no axioms.
+- Both the working checkout and the isolated build passed 888 axiom checks and 12 Lean smoke tests. Their [verification transcripts](verification.txt) and [measurements](tools/counts.txt) agree byte for byte. The extension now contains 52,820 physical Lean lines in 418 files, including 3,693 explicit theorem and lemma statements by the line-based count. All three regression programs and the eight exploratory programs passed. The research index covers 90 routes.
+
 ## Parallel investigations · drafts and finite tests
 
 - [Equal-dimensional independent labels](Decomposition.md#equal-dimensions-and-independent-labels) reduce on paper to a labelled antichain theorem of León Sánchez and Ovchinnikov. The greedy list projects because a first offending vector could be improved by moving one unit from slack. Arbitrary antichains need not project. The resulting existence argument does not yet show every optimum is separated.
@@ -264,8 +278,8 @@ TREE(3) remains unevaluated. At this checkpoint the full verification transcript
 ## Open work
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.
-2. After the forced seventh move compare the two turn-eight games. Only one additional side can contain blue, and a second large tag leaves pure green arms. Test how to fund the local three-vertex correction or delay the first comparison that needs it. [Layered](Layered.md) records why a plain multiset substitution can fail.
-3. Test the [third diagonal](DiagonalNext.md#possible-third-diagonal-unproved) and the possibility of spending the last binary allowance on a series of unary ancestors. Compare the resulting upper formula to the distinct variant in [UpperResearch.md](UpperResearch.md).
+2. After the forced seventh move compare the two turn-eight games. Only one additional side can contain blue, and a second large tag leaves pure green arms. Test a history-dependent translation at allowance eight. [The one-vertex comparison](OpeningShift.md) covers all interleavings with additional budget. [Layered](Layered.md) records why a plain multiset substitution can fail.
+3. Test the [third diagonal](DiagonalNext.md#possible-third-diagonal-unproved) and the possibility of replacing the extra leaf in [HighExtra](TreeThree/HighExtra.lean) by a longer branch without creating a comparison. Compare the resulting upper formula to the distinct variant in [UpperResearch.md](UpperResearch.md).
 4. Investigate how much of the product calculation can be eliminated analytically. Compare with other work before claiming priority.
 
 The source snapshot excludes downloaded tools, dependency caches and build products.

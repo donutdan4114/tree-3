@@ -1,5 +1,7 @@
 # How far did the two ends move?
 
+> This comparison records the first improvement over the four-label ceiling. [Repeated inversion](Inversion.md) lowers the upper endpoint again while retaining the lower endpoint proved here.
+
 **Lean checks a higher lower bound and a lower upper bound for TREE(3).** The comparison here is against the preceding project interval. The exact length, the fraction of it reached by the construction and priority in the literature remain unknown.
 
 Let $T(0)=2$ and $T(n+1)=2^{T(n)}$. For example $T(3)=65,536$. The tower has $n+1$ twos. Write $T^{[k]}(x)$ for $k$ successive applications of this function starting from $x$.

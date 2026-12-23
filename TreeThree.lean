@@ -1,3 +1,5 @@
+import TreeThree.CapFinal
+import TreeThree.ShiftBounds
 import TreeThree.Spare
 import TreeThree.Narrow
 import TreeThree.Seventh

@@ -109,10 +109,10 @@ Common continuations                  18    1,984     1,748      160
 Diagonal replay                       10      942       817       81
 Second diagonal                        7      906       787       81
 Lower bound, dedicated                99   10,949     9,635      845
-Project extension                    394   50,042    44,442    3,531
-Verification and measurement           2    1,214     1,149        0
+Project extension                    418   52,820    46,973    3,693
+Verification and measurement           2    1,331     1,263        0
 Imported Barstein source             169   19,275    17,196    1,530
-Total repository                     565   70,531    62,787    5,061
+Total repository                     589   73,426    65,432    5,223
 Local transitive imports incl. main  425   52,024    46,122    3,842
 
 Lean axiom traversal                Files    Decls  Thm info
