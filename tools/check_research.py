@@ -14,13 +14,37 @@ ROOT = Path(__file__).resolve().parents[1]
 NOTES = ["RESEARCH.md", "AGENTS.md", "README.md", "PROGRESS.md", "Joint.md",
          "Opening.md", "WOpening.md", "WCompare.md", "Results.md",
          "ResearchProfiles.md", "ResearchAutomata.md", "ResearchChains.md",
-         "ResearchPackages.md", "Single.md", "Ranks.md", "DSkeleton.md"]
+         "ResearchPackages.md", "Single.md", "Ranks.md", "DSkeleton.md",
+         "Guard.md", "AfterD.md", "Payload.md"]
 
 
 def heading_ids(path):
     """Simple GitHub heading forms referenced by the index."""
     titles = re.findall(r"^#+ +(.+)$", path.read_text(), re.M)
     return {re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-") for title in titles}
+
+
+def routes():
+    """Catch lost entries, duplicated identifiers, and missing evidence."""
+    note = (ROOT / "RESEARCH.md").read_text()
+    sections = {"E": 6, "O": 9, "L": 7, "U": 7, "P": 10}
+    existing = {f"{k}{n}" for k, last in sections.items() for n in range(1, last + 1)}
+    found = set()
+    section = None
+    for line in note.splitlines():
+        if line.startswith("## "):
+            section = line[3:4]
+        if not re.match(r"^\| [A-Z]\d+ \|", line):
+            continue
+        _, key, result, evidence, _ = (part.strip() for part in line.split("|"))
+        if key in found or not key.startswith(section):
+            raise SystemExit(f"Duplicate or misplaced entry {key}")
+        if not result or not evidence or "](" not in line:
+            raise SystemExit(f"Missing result or evidence for {key}")
+        found.add(key)
+    if existing - found:
+        raise SystemExit(f"Missing research entries {sorted(existing - found)}")
+    print(f"Checked {len(found)} research entries.", flush=True)
 
 
 def links():
@@ -45,12 +69,13 @@ def links():
 def main():
     if not __debug__:
         raise SystemExit("Run without -O so the experiments can use assertions.")
+    routes()
     links()
-    for name in ["profile", "automata", "packages"]:
-        program = ROOT / "tools" / f"{name}_experiment.py"
+    for name in ["profile_experiment", "automata_experiment", "packages_experiment",
+                 "d_skeleton", "after_d", "d_payload"]:
+        program = ROOT / "tools" / f"{name}.py"
         print(f"Running {program.name}", flush=True)
         subprocess.run([sys.executable, "-B", str(program)], cwd=ROOT, check=True)
-    subprocess.run([sys.executable, "-B", str(ROOT / "tools/d_skeleton.py")], cwd=ROOT, check=True)
     print("Research checks passed. These are finite tests.")
 
 

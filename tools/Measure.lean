@@ -1,8 +1,12 @@
-import TreeThree.AfterBand
+import TreeThree.Guard
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
 open Lean
+#check TreeThree.Guard.distance
+#print axioms TreeThree.Guard.distance
+#check TreeThree.Guard.comparison
+#print axioms TreeThree.Guard.comparison
 #check TreeThree.AfterBand.distance
 #print axioms TreeThree.AfterBand.distance
 #check TreeThree.AfterBand.comparison
@@ -33,6 +37,8 @@ set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
   let (_, s) := ((do
+    CollectAxioms.collect ``TreeThree.Guard.comparison
+    CollectAxioms.collect ``TreeThree.Guard.distance
     CollectAxioms.collect ``TreeThree.AfterBand.comparison
     CollectAxioms.collect ``TreeThree.AfterBand.distance
     CollectAxioms.collect ``TreeThree.Segment.comparison

@@ -1,6 +1,6 @@
 # TREE(3) research index
 
-**Start here when resuming the search.** The exact value remains open. [One specific opening](Single.md) now suffices. A longest game can begin with a red singleton, then a blue edge, then a blue root with two green leaves. Evaluate the remaining maximum from turn 4, or determine the single unknown input $u$ to the known endgame. The [latest interval](TreeThree/Window.lean) incorporates both the [higher guarantee](Ranks.md#repeating-a-full-descent-through-the-ranks) and the [one-branch ceiling](Joint.md#one-branch-after-the-optimal-opening).
+**Start here when resuming the search.** The exact value remains open. [One specific opening](Single.md) now suffices. A longest game can begin with a red singleton, then a blue edge, then a blue root with two green leaves. [Fifteen fourth moves](TreeThree/DFourLift.lean) suffice. Evaluate the remaining maximum from turn 4, or determine the single unknown input $u$ to the known endgame. The [latest interval](TreeThree/GuardWindow.lean) incorporates both the [higher guarantee](Guard.md) and the [one-branch ceiling](Joint.md#one-branch-after-the-optimal-opening).
 
 [Checking the proofs](README.md#reproduce-the-verification) · [Chronological log](PROGRESS.md) · [Proof transcript](verification.txt) · [Result overview](Results.md)
 
@@ -11,10 +11,10 @@ This index groups attempts by question. The log records when results changed. **
 | If the aim is… | Start with | A useful next result would be… |
 |---|---|---|
 | Determine the answer | [E1, E3 and E4](#e--can-the-endgame-be-solved-separately) | Evaluate the remaining maximum, or prove matching bounds on $u$. |
-| Go beyond the opening | [O3 and O7](#o--which-opening-can-attain-the-optimum) | Classify fourth moves **after D**. The 14 cases in O5 concern E, which has already been eliminated. |
-| Improve the guaranteed length | [L5](#l--how-much-play-can-we-guarantee) | Keep a new set of counters above the old sweeps. Prove that they cannot enter later sweeps and that they fit the budget before the first restart. |
+| Go beyond the opening | [O8, O9 and P10](#o--which-opening-can-attain-the-optimum) | Verify the proposed reduction from 15 to two. The 14 cases in O5 concern E, which has already been eliminated. |
+| Improve the guaranteed length | [L6 and L7](#l--how-much-play-can-we-guarantee) | Try several widths of blue-leaf fans. Check all new cross-comparisons and the opening budget before claiming an increase. |
 | Limit how long a game can last | [U3, U6 and U7](#u--what-prevents-the-upper-bound-from-being-sharp) | Preserve more information in the bag and tree parts. Test strictness at the real opening. |
-| Look for a different method | [P1–P9](#p--can-another-area-of-mathematics-bypass-individual-moves) and the [failed shortcuts](#failed-shortcuts-worth-remembering) | Test it on reachable positions. Distinguish statements about a fixed prefix from statements about an optimum starting with no moves. |
+| Look for a different method | [P1–P10](#p--can-another-area-of-mathematics-bypass-individual-moves) and the [failed shortcuts](#failed-shortcuts-worth-remembering) | Test it on reachable positions. Distinguish statements about a fixed prefix from statements about an optimum starting with no moves. |
 
 ### Conventions to check before comparing results
 
@@ -44,6 +44,8 @@ A pair records turns 2 and 3. For example, $00$ is a root with one child of the 
 | O5 | **Lean.** After E it suffices to handle 14 particular fourth moves. The test includes all smaller legal moves. A bound on E is equivalent to 14 inequalities from turn 5. | [Table](TreeThree/OpeningTable.lean), [renumbering](TreeThree/OpeningRename.lean), [OpeningFour.split](TreeThree/OpeningFour.lean). None of the 14 continuation lengths has been evaluated. |
 | O6 | **Lean and separate drafts.** Fifteen preliminary moves and up to three copies per term settle eight rows. The same 26 preliminary moves with five copies per term work for J₁, J₂ and L₂. | [ESix](TreeThree/ESix.lean), [EThree](TreeThree/EThree.lean). The [earlier J proposal](ResearchChains.md) and [579,620 tested package pairs](ResearchPackages.md) have different hypotheses. |
 | O7 | **Lean.** For K₁, K₂ and L₁ a 361-move prefix pays for 61 copies per remaining term. A common restriction separates the prefix from every code. | [K₁](TreeThree/EKOne.lean), [K₂](TreeThree/EKTwo.lean), [L₁](TreeThree/ELOne.lean), [transfer](TreeThree/EFunded.lean). Reuse K₂'s unchanged side trees when the forbidden pattern forces only one continuing marked branch. |
+| O8 | **Lean.** After D, exactly 15 pairwise incomparable four-vertex rows cover every legal fourth move in the colour game. A shorter fourth move loses strictly. At least one row works for all phases including the full game. | [DFour](TreeThree/DFour.lean), [strictness](TreeThree/DFourStrict.lean), [DFour.joint](TreeThree/DFourLift.lean). A proof that a row maximizes the colour continuation is sufficient. |
+| O9 | **Draft and test.** Three encodings suggest that 13 of those 15 rows lose to $01(1,1)$. Each uses 127 preliminary moves starting on turn 4, then 22 copies per remaining move. | [Proposal](AfterD.md), [140,370 ordered comparisons](tools/after_d.py). Prove the short-tail, sibling and binary transfers separately. The two candidates $01(1,1)$ and $0111$ require an additional argument. |
 
 ## L · How much play can we guarantee?
 
@@ -54,6 +56,8 @@ A pair records turns 2 and 3. For example, $00$ is a root with one child of the 
 | L3 | **Lean.** Counters on a spine exceed the earlier two-depth and Deedlit expressions. Grouped counters then exceed the spine result including its last one-colour game. | [Spines](Spines.md), [size of the gap](TreeThree/SpineGap.lean), [grouped counters](TreeThree/SegmentBound.lean). The [spine paper](paper/spines.pdf) predates the next advances. |
 | L4 | **Lean.** Use rows of arbitrary finite rank, then retain two final countdowns. Each of these advances exceeds repeated towers starting at the preceding bound. | [Formulas and clocks](Ranks.md), [Band.distance](TreeThree/BandBound.lean), [BandTail.distance](TreeThree/BandTail.lean). |
 | L5 | **Lean.** Start with the full L4 score $P$. Sweep all ranks in descending order more than once. The new guarantee exceeds $P$ iterations of the tower operation starting at $P$. | [AfterBand.distance and many](TreeThree/AfterBand.lean). The allowed start rank is limited by a specific warmup cost. Test a higher rank after the first sweep has paid for it. |
+| L6 | **Lean.** Extra branches of varying heights make independently resettable counters. A single sweep now chooses its rank from the current input. Starting from a value larger than the full L5 guarantee, even a repeated tower calculation falls short. | [Guard construction](Guard.md), [Guard.distance](TreeThree/Guard.lean), [interval](TreeThree/GuardWindow.lean). This is a strict gain in the weak-function lower bound. Strict change after projecting both earlier and current bounds onto endgame scores remains open. |
+| L7 | **Open.** End each guard in several blue leaves instead of a single leaf. A decrease in width could reset the number of guarded branches before reusing L6. | [Proposed generalization](Guard.md#next-test). Establish exclusions for the enlarged arms, comparison by width and height, and the additional cost at the initial turn. |
 
 ## U · What prevents the upper bound from being sharp?
 
@@ -80,11 +84,13 @@ A pair records turns 2 and 3. For example, $00$ is a root with one child of the 
 | P7 | **Draft and test.** A tree automaton counts how many moves can be played safely before a genuine choice arises. A finite signature records which forbidden patterns can occur. | [Counting method](ResearchAutomata.md), [experiment](tools/automata_experiment.py). The automaton changes with the prohibitions. Look for a way to compare the next two states without reconstructing either in full. |
 | P8 | **Lean for a restricted continuation.** A 361-move D prefix permits a game with an exact 196-digit shift followed by the terminal-zero game. The entire residual may contain more choices. | [Kernel count](TreeThree/CapacityJump.lean), [reachable lower bound](TreeThree/CapacityPrefix.lean), [distinction from experimental prefix](ResearchAutomata.md#what-lean-has-certified). Try to force such a region in an optimal play. |
 | P9 | **Draft and test.** For D compare equal numbers of zeros using their branching skeletons. For unequal counts first project to a subset of target zeros. A single deletion at a time is enough for testing closure. | [Skeleton argument](DSkeleton.md), [finite checks](tools/d_skeleton.py). Test the projection on a fixed skeleton in Lean, then look for a recurrence for its decorations. |
+| P10 | **Draft and test.** In the two families from O9 the downward neighbour counts agree at every adjacent pair of sizes. The difference of upward counts is given by counts of vertex orbits. It is unbounded in both directions. | [Proof on paper](Payload.md), [direct comparisons](tools/d_payload.py) on 849,805 pairs per family through size eight. Try controlling unions of excluded sets across several sizes, since single-source degrees ignore overlaps. |
 
 ## Failed shortcuts worth remembering
 
 | Attempt | What went wrong | What would justify trying again |
 |---|---|---|
+| Compare the two O9 candidates by a uniform size-nonincreasing map | In each direction, reflection and equal counts would force an isomorphism of the size-five to size-six graphs. Both have 418 edges, but the degrees differ. [Obstruction](AfterD.md#why-the-remaining-pair-needs-a-different-idea) | Allow a preliminary sequence, condition on a later move, or transform entire schedules together. |
 | Treat every blue vertex in D as an opaque label | A spare zero can be skipped to match a green side branch. The tree $1(0,1)$ enters $1(0,01)$. [Example](DSkeleton.md) | Require equal zero counts or delete unused zeros and reconnect their green children. |
 | Always eliminate the fewest next moves | [Seven choices after a fixed prefix](ResearchProfiles.md#4-losing-the-fewest-immediate-extensions-can-be-suboptimal) in the one-colour game capped at size 12. The unique smallest loss leads to 74 moves, while two other choices reach 75. | Track which trees survive. The uncapped game remains open. |
 | Use one missing five-vertex pattern to pay for all later copies | Playing it immediately also forbids its extensions. [Five cases](ResearchChains.md#a-partial-observation-about-simpler-chains) lack an adequate budget argument. | Supply a legal sequence of preliminary moves and check the very first block before relying on growth later. |
@@ -101,7 +107,7 @@ These are selected starting points. The project has no comprehensive priority su
 
 | Topic | Source and relevance |
 |---|---|
-| Which function? | [Friedman](https://fomarchive.ugent.be/2006-March/010279.html) gives the coloured convention. [Giroux](https://arxiv.org/abs/2601.19658) analyzes the unlabelled weak function. Keep their budgets and arguments separate when comparing L2–L4. |
+| Which function? | [Friedman](https://fomarchive.ugent.be/2006-March/010279.html) gives the coloured convention. [Giroux](https://arxiv.org/abs/2601.19658) analyzes the unlabelled weak function. Keep their budgets and arguments separate when comparing L2–L6. |
 | Exact arithmetic | [Barstein](https://hexagonmath.org/2612.03285v1) derives the tower identity and identifies an unknown height. The [imported proof](src/TREEn.lean) supplies the starting point for E1. |
 | Controlled sequences | [Figueira, Figueira, Schmitz and Schnoebelen](https://lsv.ens-paris-saclay.fr/Publis/PAPERS/PDF/FFSS-lics11.pdf) bound bad sequences of tuples. [Schmitz and Schnoebelen](https://www.lsv.fr/Publis/PAPERS/PDF/SS-icalp11.pdf) study sequences of words. For E2 and U1, check the norm and the budget spent by each part. |
 | Termination and residuals | [Goubault-Larrecq](https://lsv.ens-paris-saclay.fr/Publis/PAPERS/PDF/JGL-mfcs13.pdf) uses recursive expressions and path orders for a topological form of Kruskal. [The upper-bound note](Joint.md#context-from-other-fields) gives further references for U1–U3. A terminating recursion can still overestimate the game. |
@@ -110,9 +116,9 @@ These are selected starting points. The project has no comprehensive priority su
 
 ## Reproducing the evidence
 
-Run `./verify.sh` from the checkout for [the Lean results and small regression tests](verification.txt). The additional [research checks](tools/check_research.py) run with `python3 -B tools/check_research.py` on Python 3.10 or newer. They check local links and rerun the three exploratory programs. A successful experiment has the limited scope specified in its note.
+Run `./verify.sh` from the checkout for [the Lean results and small regression tests](verification.txt). The additional [research checks](tools/check_research.py) run with `python3 -B tools/check_research.py` on Python 3.10 or newer. They check the route IDs and local links and rerun the six exploratory programs. A successful experiment has the limited scope specified in its note.
 
-**Verification detail.** Testing all possible maps for the table of 14 possible fourth moves was slow and memory intensive. The current [table checker](TreeThree/OpeningTable.lean) first suggests one suitable map for each enumerated tree and then verifies it in the Lean kernel. A bad suggestion fails verification. The earlier exhaustive version reached the same conclusion. Both runs used the same tree model.
+**Verification detail.** Testing all possible maps for the table of 14 possible fourth moves was slow and memory intensive. The current [table checker](TreeThree/Fourth.lean) first suggests one suitable map for each enumerated tree and then verifies it in the Lean kernel. A bad suggestion fails verification. The earlier exhaustive version reached the same conclusion. Both runs used the same tree model.
 
 ## Updating this index
 

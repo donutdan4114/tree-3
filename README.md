@@ -4,13 +4,13 @@
 
 On turn $i$ use at most $i$ vertices, and never let an earlier tree fit inside a later one. TREE(3) is the greatest number of moves possible with three colours.
 
-[**Research index and failed approaches**](RESEARCH.md) · [Opening proof](Single.md) · [Lower bounds](Ranks.md#repeating-a-full-descent-through-the-ranks) · [Upper bound](Joint.md#keeping-successful-comparisons) · [Lean interval](TreeThree/Window.lean) · [Reproduce the checks](#reproduce-the-verification)
+[**Research index and failed approaches**](RESEARCH.md) · [Opening proof](Single.md) · [Lower bounds](Guard.md) · [Upper bound](Joint.md#keeping-successful-comparisons) · [Lean interval](TreeThree/GuardWindow.lean) · [Reproduce the checks](#reproduce-the-verification)
 
 > **Unpublished research snapshot.** OpenAI Codex agents developed the new arguments, Lean code and write-up. Lean checked the formal proofs. Independent human review is pending. There is no ongoing support commitment.
 
 ## How much larger is the guarantee?
 
-Take the entire previous guarantee and call it $P$. Build a tower of $P$ twos. Use its value as the height of another tower, and keep going until you’ve built $P$ towers in total. **The new guarantee exceeds that result.** [AfterBand.distance](TreeThree/AfterBand.lean) proves it. The same comparison also holds for two earlier increases in [Band.distance](TreeThree/BandBound.lean) and [BandTail.distance](TreeThree/BandTail.lean).
+Start with the entire [previous guarantee](Ranks.md#repeating-a-full-descent-through-the-ranks), including its last one-colour phase. Increase it by the opening credit defined in the [new construction](Guard.md), and call the result $s$. Build a tower of $s$ twos. Use its value as the height of another tower, and keep going until you’ve built $s$ towers in total. **The new guarantee exceeds that result.** [Guard.distance](TreeThree/Guard.lean) proves it. [GuardWindow.bounds](TreeThree/GuardWindow.lean) incorporates it into the interval for the unknown endgame input.
 
 The [three earlier ranked guarantees](Ranks.md) already exceed the one in the [six-page paper](paper/spines.pdf). That paper compares the older proof to [Deedlit’s 2013 expression](https://math.stackexchange.com/a/320162) and [our two-depth bound](Goucher.md). The new formulas use a one-colour game maximum. Priority relative to other work remains unresolved.
 
@@ -22,11 +22,11 @@ Suppose the first vertex is red. Any later red vertex would contain the first tr
 
 The [earlier construction](paper/markers.pdf) moved blue vertices closer to the root. A path can stretch in an embedding, but it cannot shrink. That lets the larger tree on the right avoid the smaller one.
 
-The [spine construction](Spines.md) puts counters along a path. Removing a blue leaf at the top lets lower levels start over. The [newest construction](Ranks.md) gives each level two counters. One counts leaves and the other counts longer branches. Lowering the second lets an entire group of levels start over with a larger budget. In the formal game, children are unordered, the root may move, and embeddings preserve colours, distinct vertices and lowest common ancestors. See [Friedman’s definition](https://fomarchive.ugent.be/2006-March/010279.html) and the [Lean model](src/FriedmanOrderBridge.lean).
+The [spine construction](Spines.md) puts counters along a path. Removing a blue leaf at the top lets lower levels start over. The [ranked construction](Ranks.md) gives each level two counters. One counts leaves and the other counts longer branches. Lowering the second lets an entire group of levels start over with a larger budget. The [latest construction](Guard.md) adds branches whose heights allow many independent restarts. In the formal game, children are unordered, the root may move, and embeddings preserve colours, distinct vertices and lowest common ancestors. See [Friedman’s definition](https://fomarchive.ugent.be/2006-March/010279.html) and the [Lean model](src/FriedmanOrderBridge.lean).
 
 ## Continuing the work
 
-The [research index](RESEARCH.md) lists each approach, result, evidence and next test. The [log](PROGRESS.md) records milestones in order. After the optimal opening every blue vertex has at most one child and no blue descendant. Green vertices can still branch arbitrarily. A central challenge is to compare legal fourth moves without searching every continuation.
+The [research index](RESEARCH.md) lists each approach, result, evidence and next test. The [log](PROGRESS.md) records milestones in order. After the optimal opening every blue vertex has at most one child and no blue descendant. Green vertices can still branch arbitrarily. [Lean reduces the fourth move to 15 candidates](TreeThree/DFourLift.lean). A [proposed further reduction](AfterD.md) leaves two, with finite tests so far.
 
 **You’re welcome to fork this repository, check the arguments and publish your own findings.** Please maintain follow-up work in your own fork. There’s no need to contact the repository owner or wait for a pull request to be merged.
 
@@ -89,7 +89,7 @@ lake exe cache get
 ./verify.sh
 ```
 
-The [recorded run](verification.txt) reports `Passed 308 axiom checks.` and `Opening counts match through size 7.` The [driver](verify.sh) builds the Lean extension, runs [Check.lean](Check.lean) and checks the axioms of 308 distinct declarations. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. An [independent Python enumeration](check_opening.py) checks small opening cases. The [spine test](check_spine.py) also checks 97,344 ordered pairs of small trees and 7,488 fork exclusions. The [ranked test](check_band.py) checks 179,776 ordered pairs with 36,799 embeddings.
+The [recorded run](verification.txt) reports `Passed 337 axiom checks.` and `Opening counts match through size 7.` The [driver](verify.sh) builds the Lean extension, runs [Check.lean](Check.lean) and checks the axioms of 337 distinct declarations. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. An [independent Python enumeration](check_opening.py) checks small opening cases. The [spine test](check_spine.py) also checks 97,344 ordered pairs of small trees and 7,488 fork exclusions. The [ranked test](check_band.py) checks 179,776 ordered pairs with 36,799 embeddings.
 
 The [research index](RESEARCH.md) also links exploratory tests. Run them and check local links with `python3 -B tools/check_research.py` using Python 3.10 or newer. Their results are separate from the Lean proof.
 
@@ -112,13 +112,13 @@ These commands measure the lower-bound proofs and their shared dependencies.
 
 ```sh
 mkdir -p work
-lake build TreeThree.AfterBand
+lake build TreeThree.Guard
 lake env lean tools/Measure.lean > work/deps.log
 head -n 24 work/deps.log
 python3 tools/measure.py
 ```
 
-The 37 dedicated lower-bound files contain 4,205 physical lines and 304 explicit theorems or lemmas, including private helpers. They rely on shared results and imported libraries. The [measurement report](tools/counts.txt) separates those categories. Counting lines or generated declarations does not measure mathematical significance.
+The 46 dedicated lower-bound files contain 5,292 physical lines and 383 explicit theorems or lemmas, including private helpers. They rely on shared results and imported libraries. The [measurement report](tools/counts.txt) separates those categories. Counting lines or generated declarations does not measure mathematical significance.
 
 </details>
 

@@ -4,11 +4,11 @@
 
 ## Which opening wins?
 
-[OpeningOne.joint](TreeThree/OpeningOne.lean) proves a longest game can start with a red singleton, a blue edge and a blue root with two green leaves. The [proof guide](Single.md) explains the strict comparison in the colour game. The remaining full-game length after the three moves is unknown.
+[OpeningOne.joint](TreeThree/OpeningOne.lean) proves a longest game can start with a red singleton, a blue edge and a blue root with two green leaves. The [proof guide](Single.md) explains the strict comparison in the colour game. One of [15 fourth moves](TreeThree/DFourLift.lean) can be chosen in a longest game. The remaining length is unknown.
 
 ## Latest lower estimate
 
-[AfterBand.distance](TreeThree/AfterBand.lean) beats the full [BandTail bound](Ranks.md) even after using that earlier guarantee as both the starting value and the number of iterations of a tower of twos. [Window.bounds](TreeThree/Window.lean) combines the result with the endgame calculation.
+[AfterBand.distance](TreeThree/AfterBand.lean) beats the full [BandTail bound](Ranks.md) even after using that earlier guarantee as both the starting value and the number of iterations of a tower of twos. [Guard.distance](TreeThree/Guard.lean) improves the result again. [GuardWindow.bounds](TreeThree/GuardWindow.lean) combines the [guard construction](Guard.md) with the endgame calculation.
 
 ## Repeated diagonal iteration
 

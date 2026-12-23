@@ -1,3 +1,5 @@
+import TreeThree.DFourStrict
+import TreeThree.GuardWindow
 import TreeThree.Window
 import TreeThree.TrimGap
 import TreeThree.OpeningCeiling

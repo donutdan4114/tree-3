@@ -158,6 +158,16 @@ TREE(3) remains unevaluated. At this checkpoint the full verification transcript
 - [AfterBand.distance](TreeThree/AfterBand.lean) proves the new construction exceeds a repeated tower calculation starting from the full checkpoint 15 guarantee. [Window.bounds](TreeThree/Window.lean) integrates it with the earlier floor and the single-opening ceiling. [Formulas](Ranks.md#repeating-a-full-descent-through-the-ranks) explain the parameter choices.
 - A fresh build from the staged sources matched the working checkout byte for byte in the [transcript](verification.txt). Both passed 308 distinct axiom checks, 12 Lean smoke tests and the three original Python checks. The extension had 26,708 physical Lean lines at this checkpoint, excluding the imported Barstein sources.
 
+## Verified checkpoint 24 · the fourth move after D
+
+- [Fourth](TreeThree/Fourth.lean) unifies the two coverage arguments. The kernel checks the D and E hints against their respective full lists. [DFour](TreeThree/DFour.lean) covers 15 D rows, and [DFourStrict](TreeThree/DFourStrict.lean) verifies pairwise incomparability and strict loss from any smaller fourth move in the colour game.
+- [DFour.joint](TreeThree/DFourLift.lean) proves the existence of a common fourth move for all five objectives. The [15-to-two reduction](AfterD.md) has finite evidence only. The [skeleton](DSkeleton.md) and [adjacent-size comparison](Payload.md) are paper arguments with tests, including counterexamples to direct shortcuts.
+
+## Verified checkpoint 25 · independent counters on guard branches
+
+- [Guard.wavePlay](TreeThree/GuardWave.lean) permits independent restarts by decreasing height differences among additional branches. [Guard.distance](TreeThree/Guard.lean) strictly improves the complete checkpoint 23 guarantee, including its tail. [GuardWindow.bounds](TreeThree/GuardWindow.lean) retains all earlier interval constraints. The exact input and literature priority remain unknown.
+- A fresh build of the staged sources and the working checkout gave identical [transcripts](verification.txt). Both passed 337 distinct axiom checks and 12 Lean smoke tests, plus the three original Python checks. The [extension](tools/counts.txt) now has 28,140 Lean source lines across 222 files, excluding the upstream source. The six exploratory programs run separately.
+
 ## Parallel investigations · drafts and finite tests
 
 - [Profiles](ResearchProfiles.md) tests scheduling, averaging and the growth of trees between consecutive sizes. A particular capped game provides a counterexample to choosing the fewest immediate losses. [Automata](ResearchAutomata.md) uses a count of available extensions, with a 196-digit conditional jump after a particular reachable prefix. Optimality of the prefix is unknown.
@@ -166,7 +176,7 @@ TREE(3) remains unevaluated. At this checkpoint the full verification transcript
 ## Open work
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.
-2. Determine which fourth move after D can achieve an optimum. [Single.md](Single.md) describes the completed opening comparison and why the E table does not apply to D.
+2. Check the three proposed transfers after D in [AfterD.md](AfterD.md). Use [Payload.md](Payload.md) to avoid a failed strategy for comparing the two remaining candidates.
 3. Tighten the upper recursion and compare its magnitude with known upper bounds. The numerical expression in [UpperResearch.md](UpperResearch.md) differs from the verified variant.
 4. Investigate how much of the product calculation can be eliminated analytically. Compare with other work before claiming priority.
 

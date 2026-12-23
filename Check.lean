@@ -458,3 +458,40 @@ import TreeThree
 #print axioms TreeThree.Window.interval
 #check TreeThree.Window.bounds
 #print axioms TreeThree.Window.bounds
+
+-- The next move after D and the full-game transfer
+#print axioms TreeThree.Fourth.audited
+#print axioms TreeThree.Fourth.cover
+#print axioms TreeThree.Fourth.split
+#print axioms TreeThree.DFour.valid
+#print axioms TreeThree.DFour.cover
+#print axioms TreeThree.DFour.split
+#print axioms TreeThree.DFour.short
+#print axioms TreeThree.DFour.antichain
+#print axioms TreeThree.DFour.best_iff
+#print axioms TreeThree.DFour.someWinner
+#print axioms TreeThree.DFour.atTree
+#check TreeThree.DFour.joint
+#print axioms TreeThree.DFour.joint
+
+-- Guarded repetitions at a changing rank
+#print axioms TreeThree.Guard.baseOrder
+#print axioms TreeThree.Guard.Code.compare
+#print axioms TreeThree.Guard.Code.noOrdinary
+#print axioms TreeThree.Guard.Code.avoidSix
+#print axioms TreeThree.Guard.Code.avoidSplit
+#print axioms TreeThree.Guard.opening
+#print axioms TreeThree.Guard.roomL
+#print axioms TreeThree.Guard.room
+#print axioms TreeThree.Guard.wavePlay
+#print axioms TreeThree.Guard.finish
+#print axioms TreeThree.Guard.colour
+#print axioms TreeThree.Guard.lower
+#check TreeThree.Guard.distance
+#print axioms TreeThree.Guard.distance
+#check TreeThree.Guard.comparison
+#print axioms TreeThree.Guard.comparison
+#print axioms TreeThree.GuardWindow.stronger
+#print axioms TreeThree.GuardWindow.interval
+#check TreeThree.GuardWindow.bounds
+#print axioms TreeThree.GuardWindow.bounds

@@ -18,6 +18,15 @@ TreeThree.GoucherRuns                  1      151       138        8
 TreeThree.GoucherShape                 1       25        19        0
 TreeThree.GoucherSize                  1       77        67        8
 TreeThree.GoucherStart                 1      151       137        8
+TreeThree.Guard                        1      118       105        9
+TreeThree.GuardCompare                 1      215       199       12
+TreeThree.GuardCore                    1      164       138       15
+TreeThree.GuardFinish                  1       93        77        9
+TreeThree.GuardPlay                    1       84        70        8
+TreeThree.GuardSafe                    1       92        84        5
+TreeThree.GuardStart                   1      112       103        6
+TreeThree.GuardSweep                   1       95        84        7
+TreeThree.GuardWave                    1      114        98        8
 TreeThree.SegmentBound                 1      107        98        5
 TreeThree.SegmentCompare               1      131       110       17
 TreeThree.SegmentGrowth                1       21        16        0
@@ -40,19 +49,20 @@ Variable-depth extension              10      994       885       69
 Segment extension                      7      734       654       53
 Ranked bands and final counters        8    1,147     1,015       87
 Repeated sweeps                        4      458       400       38
-Lower bound, dedicated                37    4,205     3,732      304
-Project extension                    208   26,708    23,653    1,890
-Verification and measurement           2      517       490        0
+Guards                                 9    1,087       958       79
+Lower bound, dedicated                46    5,292     4,690      383
+Project extension                    222   28,140    24,907    1,998
+Verification and measurement           2      560       531        0
 Imported Barstein source             169   19,275    17,196    1,530
-Total repository                     379   46,500    41,339    3,420
-Local transitive imports incl. main  179   21,993    19,583    1,662
+Total repository                     393   47,975    42,634    3,528
+Local transitive imports incl. main  188   23,080    20,541    1,741
 
 Lean axiom traversal                Files    Decls  Thm info
-Lower bound, dedicated                37      924       804
+Lower bound, dedicated                46    1,170     1,007
 Other extension files                  8      137       111
 Imported Barstein source              26      533       365
-Library dependencies                 103    2,969     1,595
-Total incl. libraries                174    4,563     2,875
+Library dependencies                 115    3,243     1,771
+Total incl. libraries                195    5,083     3,254
 
 Physical source lines include whitespace and comments. Theorem/lemma counts
 are line-based estimates, including private declarations. The dependency

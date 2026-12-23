@@ -15,7 +15,8 @@ spines = {m for m in local if m.startswith('TreeThree.Spine')}
 segments = {m for m in local if m.startswith('TreeThree.Segment')}
 bands = {m for m in local if m.startswith('TreeThree.Band')}
 sweeps = {m for m in local if m.startswith('TreeThree.AfterBand')}
-dedicated |= spines | segments | bands | sweeps
+guards = {m for m in local if m.startswith('TreeThree.Guard') and m != 'TreeThree.GuardWindow'}
+dedicated |= spines | segments | bands | sweeps | guards
 def row(label, keys):
     text = ''.join(code[k]+'\n' for k in keys)
     lines = sum(len(code[k].splitlines()) for k in keys)
@@ -28,6 +29,7 @@ row('Variable-depth extension',spines)
 row('Segment extension',segments)
 row('Ranked bands and final counters',bands)
 row('Repeated sweeps',sweeps)
+row('Guards',guards)
 row('Lower bound, dedicated',dedicated)
 row('Project extension',local)
 row('Verification and measurement',['Check','Measure'])
@@ -39,7 +41,7 @@ def visit(m):
     imports.add(m)
     for child in re.findall(r'^import\s+(\S+)',code[m],re.M):
         visit(child)
-visit('TreeThree.AfterBand')
+visit('TreeThree.Guard')
 row('Local transitive imports incl. main',imports)
 deps={}
 for line in (base/'deps.log').read_text().splitlines():
@@ -47,7 +49,7 @@ for line in (base/'deps.log').read_text().splitlines():
         _,md,total,thms=line.split()
         assert md not in deps
         deps[md]=int(total),int(thms)
-assert {'TreeThree.Goucher', 'TreeThree.SpineGap','TreeThree.BandTail','TreeThree.AfterBand'} <= deps.keys() and (module.keys() & deps.keys()) <= imports
+assert {'TreeThree.Goucher', 'TreeThree.SpineGap','TreeThree.BandTail','TreeThree.AfterBand','TreeThree.Guard'} <= deps.keys() and (module.keys() & deps.keys()) <= imports
 print('\nLean axiom traversal                Files    Decls  Thm info')
 def used(label,keys):
     keys = set(keys) & deps.keys()
