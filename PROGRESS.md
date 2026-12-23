@@ -101,6 +101,26 @@ TREE(3) remains unevaluated. At this checkpoint the full verification transcript
 - The earlier checkpoint gives the score. [SpineGap](TreeThree/SpineGap.lean) measures how much it exceeds the larger earlier benchmark $B$. Both $B\cdot 2^B$ and $T^{[B]}(B)$ are strictly smaller than the checkpoint 11 guarantee, where $T(n)$ is a tower of $n$ twos. The score itself is unchanged.
 - The [revised paper](paper/spines.pdf) leads with the comparison, explains iteration with a toy example, and includes two diagrams and the verification details. The [full run](verification.txt) passed 137 distinct axiom checks and 12 small Lean tests. No public release or journal submission has been made for either local checkpoint.
 
+## Verified checkpoint 13 · grouped counters
+
+- [Segment.comparison](TreeThree/SegmentBound.lean) strictly exceeds checkpoint 11, including its entire final one-colour game. A blue arm with a green child marks the boundary between two groups. An embedding cannot decrease the number of boundaries.
+- The first section of [Ranks.md](Ranks.md) gives the exact formula and timing convention.
+
+## Verified checkpoint 14 · arbitrary finite ranks
+
+- [Band.engine](TreeThree/BandRank.lean) proves the rule at every finite rank. The rank of a row is its number of long blue arms. At equal counts of the top rank, an embedding of the leading row forces a comparison of the short counters.
+- [Band.distance](TreeThree/BandBound.lean) proves a strict increase even after iterating towers of twos from the checkpoint 13 score once per guaranteed move.
+
+## Verified checkpoint 15 · two remaining countdowns
+
+- [BandTail.reserved](TreeThree/BandTail.lean) retains the lengths from two distinct ranks. A single further row and then a countdown with no rows turn that extra space into a longer play. [BandTail.distance](TreeThree/BandTail.lean) proves the repeated-tower comparison a second time, now starting at the full checkpoint 14 score.
+
+## Verified checkpoint 16 · joint budgets and the remaining interval
+
+- [Joint.comparison](TreeThree/JointHorizon.lean) proves a new ceiling at most as large as the old one. [Joint.strict](TreeThree/JointBound.lean) proves strictness for a small product code. Strictness for TREE(3) itself remains open.
+- [Bracket.admissible and bounds](TreeThree/Bracket.lean) convert the lower bound, both early floors and the refined ceiling into an interval for the input to the known exact endgame. [Joint.md](Joint.md) explains the proof and its limitations.
+- A fresh build from the staged sources using the pinned dependency cache produced the same [transcript](verification.txt) as the working checkout. It passed 204 distinct axiom checks, 12 Lean smoke tests, the opening counts and both tree-pair tests. The 15 new lower-bound modules have 1,881 lines and 140 explicit theorem or lemma declarations. These checkpoints are local, with no claim of priority or external review.
+
 ## Open work
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.

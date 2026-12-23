@@ -12,7 +12,7 @@ def Descent := ∀ {p : Code} {x : Raw} {n : Nat}, Valid p x → cost x ≤ n �
 def Sequence (p : Code) (n k : Nat) :=
   ∃ xs : List Raw, Legal Emb cost n xs ∧ (∀ x ∈ xs, Valid p x) ∧ xs.length=k
 
-private theorem lift {xs : List Raw} {n : Nat} {q : Code} {r : Raw → Raw → Prop}
+theorem lift {xs : List Raw} {n : Nat} {q : Code} {r : Raw → Raw → Prop}
     (h : Legal Emb cost n xs) (reflect : Reflects r)
     (rep : ∀ x∈xs, Represents q r x) :
     ∃ ys, Legal Emb cost n ys ∧ (∀ y ∈ ys, Valid q y) ∧ ys.length=xs.length ∧

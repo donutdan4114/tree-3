@@ -214,3 +214,112 @@ import TreeThree
 #check TreeThree.Spine.factor
 #print axioms TreeThree.Spine.doubling
 #print axioms TreeThree.Spine.factor
+
+-- Segment
+#print TreeThree.Segment.liftRule
+#print TreeThree.Segment.F
+#print TreeThree.Segment.G
+#print TreeThree.Segment.cascade
+#print TreeThree.Segment.count
+#check TreeThree.Segment.realize
+#check TreeThree.Segment.comparison
+#print axioms TreeThree.Segment.order
+#print axioms TreeThree.Segment.reflectRow
+#print axioms TreeThree.Segment.reflectSeal
+#print axioms TreeThree.Segment.Form.mark
+#print axioms TreeThree.Segment.avoidSix
+#print axioms TreeThree.Segment.avoidSplit
+#print axioms TreeThree.Segment.schedule
+#print axioms TreeThree.Segment.realize
+#print axioms TreeThree.Segment.F_ge
+#print axioms TreeThree.Segment.G_ge
+#print axioms TreeThree.Segment.beatsSpine
+#print axioms TreeThree.Segment.resets
+#print axioms TreeThree.Segment.colour
+#print axioms TreeThree.Segment.lower
+#print axioms TreeThree.Segment.comparison
+
+-- Band
+#print TreeThree.Band.times
+#print TreeThree.Band.op
+#print TreeThree.Band.twiceRank
+#print TreeThree.Band.sweep
+#print TreeThree.Band.count
+#check TreeThree.Band.engine
+#check TreeThree.Band.comparison
+#check TreeThree.Band.gap
+#check TreeThree.Band.distance
+#print axioms TreeThree.Band.size
+#print axioms TreeThree.Band.casesBand
+#print axioms TreeThree.Band.avoidBody
+#print axioms TreeThree.Band.Line.mark
+#print axioms TreeThree.Band.avoidSix
+#print axioms TreeThree.Band.avoidSplit
+#print axioms TreeThree.Band.order
+#print axioms TreeThree.Band.topGood
+#print axioms TreeThree.Band.reflect
+#print axioms TreeThree.Band.bottomGood
+#print axioms TreeThree.Band.bottomPlay
+#print axioms TreeThree.Band.reserve
+#print axioms TreeThree.Band.engine
+#print axioms TreeThree.Band.beatsSegment
+#print axioms TreeThree.Band.repeatLe
+#print axioms TreeThree.Band.towersLe
+#print axioms TreeThree.Band.descend
+#print axioms TreeThree.Band.finish
+#print axioms TreeThree.Band.colour
+#print axioms TreeThree.Band.lower
+#print axioms TreeThree.Band.comparison
+#print axioms TreeThree.Band.gap
+#print axioms TreeThree.Band.distance
+
+-- BandTail
+#print TreeThree.BandTail.M
+#print TreeThree.BandTail.I
+#print TreeThree.BandTail.count
+#print TreeThree.BandTail.prior
+#check TreeThree.BandTail.comparison
+#check TreeThree.BandTail.distance
+#print axioms TreeThree.BandTail.reserved
+#print axioms TreeThree.BandTail.singles
+#print axioms TreeThree.BandTail.extra
+#print axioms TreeThree.BandTail.second
+#print axioms TreeThree.BandTail.finish
+#print axioms TreeThree.BandTail.colour
+#print axioms TreeThree.BandTail.lower
+#print axioms TreeThree.BandTail.comparison
+#print axioms TreeThree.BandTail.weakTower
+#print axioms TreeThree.BandTail.distance
+
+-- Joint
+#print TreeThree.Joint.limit
+#check TreeThree.Joint.pairExample
+#check TreeThree.Joint.comparison
+#check TreeThree.Joint.packed
+#print axioms TreeThree.Joint.subset
+#print axioms TreeThree.Joint.mono
+#print axioms TreeThree.Joint.descent
+#print axioms TreeThree.Joint.le
+#print axioms TreeThree.Joint.cap
+#print axioms TreeThree.Joint.pairExample
+#print axioms TreeThree.Joint.strict
+#print axioms TreeThree.Joint.native
+#print axioms TreeThree.Joint.reduced
+#print axioms TreeThree.Joint.upper
+#print axioms TreeThree.Joint.comparison
+#print axioms TreeThree.Joint.packed
+
+-- Bracket
+#print TreeThree.Bracket.score
+#print TreeThree.Bracket.low
+#print TreeThree.Bracket.high
+#check TreeThree.Bracket.interval
+#check TreeThree.Bracket.bounds
+#check TreeThree.Bracket.packed
+#print axioms TreeThree.Bracket.formula
+#print axioms TreeThree.Bracket.strict
+#print axioms TreeThree.Bracket.inverse
+#print axioms TreeThree.Bracket.admissible
+#print axioms TreeThree.Bracket.interval
+#print axioms TreeThree.Bracket.bounds
+#print axioms TreeThree.Bracket.packed

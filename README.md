@@ -1,16 +1,16 @@
 # TREE(3) bounds in Lean 4
 
-**How long can you keep drawing trees before an earlier one fits inside a later one?** On turn one you can draw one vertex, on turn two you can draw up to two, and so on. With three colours, the longest legal game has length TREE(3). This working draft improves two earlier guarantees. The exact maximum remains open here.
+**How long can you keep drawing trees before an earlier one fits inside a later one?** On turn one you can draw one vertex, on turn two you can draw up to two, and so on. With three colours, the longest legal game has length TREE(3). The local draft proves three successive increases in the guaranteed number of moves and a tighter method for bounding the maximum. TREE(3) remains unevaluated.
 
-[Read the six-page paper](paper/spines.pdf) · [Follow the proof](Spines.md) · [Inspect the Lean comparison](TreeThree/SpineGap.lean) · [Reproduce the checks](#reproduce-the-verification)
+[Read the newest lower bounds](Ranks.md) · [See the upper bound](Joint.md) · [Inspect the Lean interval](TreeThree/Bracket.lean) · [Reproduce the checks](#reproduce-the-verification)
 
 > **Unpublished research snapshot.** OpenAI Codex agents developed the new arguments, Lean code and write-up. Lean checked the formal proofs. Independent human review is pending. There is no ongoing support commitment.
 
 ## How much larger is the guarantee?
 
-Take the larger of [Deedlit’s 2013 expression](https://math.stackexchange.com/a/320162) and the [two-depth bound from v0.1.0](Goucher.md). Call it $B$. **Double that number once for every move it already guarantees.** The new score still exceeds the result, $B\cdot 2^B$.
+Take the [first of the three new guarantees](Ranks.md). Build a tower of that many twos. Replace the number with the tower’s value and repeat, once for each move the first guarantee allows. **The second guarantee exceeds the result.** Start over with that second guarantee and the third still beats the result. Lean verifies both comparisons in [Band.distance](TreeThree/BandBound.lean) and [BandTail.distance](TreeThree/BandTail.lean).
 
-There is a stronger comparison. Replace the current number by a tower of that many twos. Start at $B$ and repeat this operation $B$ times. Even that result falls short of the new score. [The paper](paper/spines.pdf) works through a small example on page 1. The comparisons concern these two formulas. Overall priority is unresolved.
+The first already exceeds the one in the [earlier six-page paper](paper/spines.pdf). That paper compares the older proof to [Deedlit’s 2013 expression](https://math.stackexchange.com/a/320162) and [our two-depth bound](Goucher.md). The new formulas use a one-colour game maximum. Priority relative to other work remains unresolved.
 
 ## How the construction works
 
@@ -20,7 +20,7 @@ Suppose the first vertex is red. Any later red vertex would contain the first tr
 
 The [earlier construction](paper/markers.pdf) moved blue vertices closer to the root. A path can stretch in an embedding, but it cannot shrink. That lets the larger tree on the right avoid the smaller one.
 
-The new construction puts a counter at each level of a path. Removing a blue leaf at the top lets lower levels start over. A separate count of long arms lets the entire path start over with more levels. In the formal game, children are unordered, the root may move, and embeddings preserve colours, distinct vertices and lowest common ancestors. See [Friedman’s definition](https://fomarchive.ugent.be/2006-March/010279.html) and the [Lean model](src/FriedmanOrderBridge.lean).
+The [spine construction](Spines.md) puts counters along a path. Removing a blue leaf at the top lets lower levels start over. The [newest construction](Ranks.md) gives each level two counters. One counts leaves and the other counts longer branches. Lowering the second lets an entire group of levels start over with a larger budget. In the formal game, children are unordered, the root may move, and embeddings preserve colours, distinct vertices and lowest common ancestors. See [Friedman’s definition](https://fomarchive.ugent.be/2006-March/010279.html) and the [Lean model](src/FriedmanOrderBridge.lean).
 
 ## Continuing the work
 
@@ -39,7 +39,7 @@ If you build on this work, identify the commit you checked, credit the original 
 
 Write $w(x)$ for the longest **one-colour** game with a budget of $x+i$ vertices on move $i$. This is the weak tree function in [Goucher's definition](https://cp4space.hatsya.com/2012/12/19/fast-growing-2/). Write $g^{[m]}$ for applying $g$ exactly $m$ times and put $f(m)=w^{[m]}(7)$.
 
-For the precise result define
+For the spine result preceding the [latest three improvements](Ranks.md), define
 
 $$
 D_0(x)=w(x),\qquad D_{d+1}(x)=D_d^{[x]}(x),\qquad H(x)=D_x(x).
@@ -71,7 +71,7 @@ $$
 
 The [illustrated note](paper/markers.pdf) proves the inequality in three pages. The [proof guide](Goucher.md) includes the opening moves, turn budgets and corresponding Lean declarations. The bound uses a one-colour maximum. A [separate arithmetic lower bound](LowerDesign.md) uses only explicit recursions. We have not established an ordering between those two project bounds.
 
-The [contribution to the Googology register](https://github.com/yhay81/googology/pull/42) targets **Goucher's original fivefold inequality** in that library's own model. The two new comparisons are in the accompanying draft.
+The [contribution to the Googology register](https://github.com/yhay81/googology/pull/42) targets **Goucher's original fivefold inequality** in that library's own model. The accompanying draft contains the subsequent comparisons.
 
 </details>
 
@@ -85,7 +85,7 @@ lake exe cache get
 ./verify.sh
 ```
 
-The [recorded run](verification.txt) reports `Passed 137 axiom checks.` and `Opening counts match through size 7.` The [driver](verify.sh) builds the Lean extension, runs [Check.lean](Check.lean) and checks the axioms of 137 distinct declarations. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. An [independent Python enumeration](check_opening.py) checks small opening cases. The [spine test](check_spine.py) also checks 97,344 ordered pairs of small trees and 7,488 fork exclusions.
+The [recorded run](verification.txt) reports `Passed 204 axiom checks.` and `Opening counts match through size 7.` The [driver](verify.sh) builds the Lean extension, runs [Check.lean](Check.lean) and checks the axioms of 204 distinct declarations. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. An [independent Python enumeration](check_opening.py) checks small opening cases. The [spine test](check_spine.py) also checks 97,344 ordered pairs of small trees and 7,488 fork exclusions. The [ranked test](check_band.py) checks 179,776 ordered pairs with 36,799 embeddings.
 
 A successful build verifies the formal statements under the definitions in the code. It cannot tell us whether those definitions capture the intended game or whether an earlier paper already proved the result.
 
@@ -106,13 +106,13 @@ These commands measure the lower-bound proofs and their shared dependencies.
 
 ```sh
 mkdir -p work
-lake build TreeThree.SpineGap
+lake build TreeThree.BandTail
 lake env lean tools/Measure.lean > work/deps.log
 head -n 24 work/deps.log
 python3 tools/measure.py
 ```
 
-The ten spine files contain 994 physical lines and 69 explicit theorem declarations. Together with the eight earlier files, the lower-bound proofs span 1,866 physical lines and 126 explicit declarations of theorems or lemmas, including private helpers. They rely on shared results and imported libraries. The [measurement report](tools/counts.txt) separates those categories. Counting lines or generated declarations does not measure mathematical significance.
+The latest three increases add 1,881 Lean source lines and 140 explicit theorems or lemmas. The 33 dedicated lower-bound files contain 3,747 physical lines and 266 such declarations, including private helpers. They rely on shared results and imported libraries. The [measurement report](tools/counts.txt) separates those categories. Counting lines or generated declarations does not measure mathematical significance.
 
 </details>
 
@@ -141,7 +141,7 @@ Start on turn 2. Allow every tree containing blue. Allow a green-only tree if it
 | How many opening pairs need consideration? | [Pairs.cover](TreeThree/Pairs.lean) and [OpeningLift.witness](TreeThree/OpeningLift.lean) give a common optimum among 18 pairs |
 | Can a fixed family of moves be put in legal order? | [Profile.schedule](TreeThree/Profile.lean), [Profile.insert](TreeThree/Insertion.lean) and [ProfileTrees.transition](TreeThree/Transition.lean) |
 | How long can the tuple and sorted-pair games last? | [GeneralLex.tupleEndpoint](TreeThree/Tuples.lean) and [Sorted.pairLower and pairUpper](TreeThree/SortedPairs.lean) |
-| Are there explicit upper bounds? | [Horizon.upper](TreeThree/Horizon.lean) takes the smaller of [two arithmetic ceilings](UpperVerified.md) |
+| Are there explicit upper bounds? | [Bracket.bounds](TreeThree/Bracket.lean) refines the [two arithmetic ceilings](UpperVerified.md) using a [shared budget and the exact endgame](Joint.md) |
 | What can we say about the digits? | [Agreement.threeFour](TreeThree/Agreement.lean) and [Agreement.hundredCommon](TreeThree/Hundred.lean) concern the **number of matching trailing digits** of TREE(3) and TREE(4) |
 
 **Draft arguments.** The proposed [single opening](WCompare.md), [sorted triples](SortedPair.md), [alternative interleaving proof](SortedPairGap.md), [further profile arguments](ProfileResearch.md) and [branching counterexample](BranchSplit.md) require review. See the [research log](PROGRESS.md) for the boundary between verified results and conjectural extensions.

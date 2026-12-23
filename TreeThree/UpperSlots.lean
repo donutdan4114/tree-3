@@ -27,14 +27,14 @@ private theorem filled (a : Code) (xs vs : List Code) (i : Nat) :
   have a3 : vs[i]? = none := List.getElem?_eq_none (by omega)
   simp [a1,a2,a3,expanded]
 
-private theorem starChange (a c : Code) (slots vs : List Code) :
+theorem starChange (a c : Code) (slots vs : List Code) :
     Changes a slots none c vs c (fill a slots vs) := by
   intro u
   cases u with
   | none => rfl
   | some i => simpa only [rootType,reduceCtorEq,if_false] using filled a slots vs i
 
-private theorem locate {i : Nat} {xs : List Code} {b : Code} (get : xs[i]? = some b) :
+theorem locate {i : Nat} {xs : List Code} {b : Code} (get : xs[i]? = some b) :
     ∃ lo hi, xs=lo++b::hi ∧ lo.length=i := by
   induction i generalizing xs with
   | zero =>
@@ -50,11 +50,11 @@ private theorem locate {i : Nat} {xs : List Code} {b : Code} (get : xs[i]? = som
       obtain ⟨lo,hi,e,l⟩ := ih (xs:=xs) get
       exact ⟨x::lo,hi,by rw [e]; rfl,by rw [List.length_cons,l]⟩
 
-private theorem atSlot (a b : Code) (lo hi : List Code) :
+theorem atSlot (a b : Code) (lo hi : List Code) :
     rootType a (lo++b::hi) (some lo.length) = b := by
   simp [rootType]
 
-private theorem finiteChange (a b c : Code) (lo hi vs : List Code)
+theorem finiteChange (a b c : Code) (lo hi vs : List Code)
     (same : vs.length=lo.length) :
     Changes a (lo++b::hi) (some lo.length) c vs a (fill b lo vs++c::hi) := by
   intro u

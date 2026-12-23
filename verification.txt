@@ -271,9 +271,211 @@ TreeThree.Spine.factor :
     TreeThree.Spine.count + TreeThree.GoucherRuns.weak TreeThree.Spine.count
 'TreeThree.Spine.doubling' depends on axioms: [propext, Quot.sound]
 'TreeThree.Spine.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 137 axiom checks.
+def TreeThree.Segment.liftRule : (ℕ → ℕ) → ℕ → ℕ → ℕ :=
+fun g x x_1 =>
+  Nat.brecOn (motive := fun x => ℕ → ℕ) x
+    (fun x f x_2 =>
+      (match (motive := (x : ℕ) → ℕ → Nat.below (motive := fun x => ℕ → ℕ) x → ℕ) x, x_2 with
+        | 0, x => fun x_3 => g x
+        | k.succ, x => fun x_3 => TreeThree.MarkerGrowth.iterate x_3.1 x x)
+        f)
+    x_1
+def TreeThree.Segment.F : ℕ → ℕ → ℕ :=
+fun x =>
+  Nat.brecOn (motive := fun x => ℕ → ℕ) x fun x f =>
+    (match (motive := (x : ℕ) → Nat.below (motive := fun x => ℕ → ℕ) x → ℕ → ℕ) x with
+      | 0 => fun x => TreeThree.GoucherRuns.weak
+      | r.succ => fun x x_1 => TreeThree.Segment.liftRule x.1 x_1 x_1)
+      f
+def TreeThree.Segment.G : ℕ → ℕ → ℕ → ℕ :=
+fun r => TreeThree.Segment.liftRule (TreeThree.Segment.F r)
+def TreeThree.Segment.cascade : ℕ → ℕ → ℕ :=
+fun x x_1 =>
+  Nat.brecOn (motive := fun x => ℕ → ℕ) x
+    (fun x f x_2 =>
+      (match (motive := (x : ℕ) → ℕ → Nat.below (motive := fun x => ℕ → ℕ) x → ℕ) x, x_2 with
+        | 0, x => fun x_3 => TreeThree.Segment.G 0 4 x
+        | r.succ, x => fun x_3 => x_3.1 (TreeThree.Segment.G (r + 1) 4 x))
+        f)
+    x_1
+def TreeThree.Segment.count : ℕ :=
+7 + TreeThree.GoucherRuns.f 6 + 2 * TreeThree.Segment.cascade TreeThree.Spine.N TreeThree.Spine.N
+TreeThree.Segment.realize (r k x t : ℕ) (fit : 2 * x + k + 4 * r + 4 ≤ t) :
+  TreeThree.Segment.Play r k t (2 * TreeThree.Segment.G r k x)
+TreeThree.Segment.comparison :
+  TreeThree.Spine.count + TreeThree.GoucherRuns.weak TreeThree.Spine.count <
+      TreeThree.Segment.F TreeThree.Spine.N TreeThree.Spine.N ∧
+    TreeThree.Segment.F TreeThree.Spine.N TreeThree.Spine.N ≤
+        TreeThree.Segment.cascade TreeThree.Spine.N TreeThree.Spine.N ∧
+      TreeThree.Segment.cascade TreeThree.Spine.N TreeThree.Spine.N <
+          TreeThree.Segment.count + TreeThree.GoucherRuns.weak TreeThree.Segment.count ∧
+        TreeThree.Segment.count + TreeThree.GoucherRuns.weak TreeThree.Segment.count ≤ FriedmanOrderBridge.TREE 3
+'TreeThree.Segment.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Segment.reflectRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Segment.reflectSeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Segment.Form.mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Segment.avoidSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Segment.avoidSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Segment.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Segment.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Segment.F_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Segment.G_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Segment.beatsSpine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Segment.resets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Segment.colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Segment.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Segment.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+def TreeThree.Band.times : ((ℕ → ℕ) → ℕ → ℕ) → (ℕ → ℕ) → ℕ → ℕ → ℕ :=
+fun u g x =>
+  Nat.brecOn (motive := fun x => ℕ → ℕ) x fun x f =>
+    (match (motive := (x : ℕ) → Nat.below (motive := fun x => ℕ → ℕ) x → ℕ → ℕ) x with
+      | 0 => fun x => g
+      | r.succ => fun x => u x.1)
+      f
+def TreeThree.Band.op : ℕ → (ℕ → ℕ) → ℕ → ℕ :=
+fun x =>
+  Nat.brecOn (motive := fun x => (ℕ → ℕ) → ℕ → ℕ) x fun x f =>
+    (match (motive := (x : ℕ) → Nat.below (motive := fun x => (ℕ → ℕ) → ℕ → ℕ) x → (ℕ → ℕ) → ℕ → ℕ) x with
+      | 0 => fun x g x => TreeThree.MarkerGrowth.iterate g x x
+      | r.succ => fun x g x_1 => TreeThree.Band.times x.1 g x_1 x_1)
+      f
+def TreeThree.Band.twiceRank : ℕ → ℕ → ℕ :=
+fun d => TreeThree.Band.op d (TreeThree.Band.op d TreeThree.GoucherRuns.weak)
+def TreeThree.Band.sweep : ℕ → ℕ → ℕ :=
+fun x x_1 =>
+  Nat.brecOn (motive := fun x => ℕ → ℕ) x
+    (fun x f x_2 =>
+      (match (motive := (x : ℕ) → ℕ → Nat.below (motive := fun x => ℕ → ℕ) x → ℕ) x, x_2 with
+        | 0, x => fun x_3 => TreeThree.Band.twiceRank 0 x
+        | d.succ, x => fun x_3 => x_3.1 (TreeThree.Band.twiceRank (d + 1) x))
+        f)
+    x_1
+def TreeThree.Band.count : ℕ :=
+7 + TreeThree.GoucherRuns.f 6 + 2 * TreeThree.Band.sweep TreeThree.Spine.N TreeThree.Spine.N
+TreeThree.Band.engine {A : FundingShapes.Bi → Prop} {g : ℕ → ℕ} {h c d : ℕ} (floor : 9 ≤ h) (depth : d ≤ h)
+  (e : TreeThree.Band.Engine A h c g) (r : ℕ) :
+  TreeThree.Band.Engine (TreeThree.Band.Top A d r) h (c + (2 * d + 2) * r)
+    (TreeThree.Band.times (TreeThree.Band.op d) g r)
+TreeThree.Band.comparison :
+  TreeThree.Spine.count + TreeThree.GoucherRuns.weak TreeThree.Spine.count < TreeThree.Band.prior ∧
+    TreeThree.Band.prior < TreeThree.Band.count + TreeThree.GoucherRuns.weak TreeThree.Band.count ∧
+      TreeThree.Band.count + TreeThree.GoucherRuns.weak TreeThree.Band.count ≤ FriedmanOrderBridge.TREE 3
+TreeThree.Band.gap :
+  TreeThree.Band.prior < TreeThree.Band.op TreeThree.Spine.N TreeThree.GoucherRuns.weak TreeThree.Spine.N ∧
+    TreeThree.Band.op TreeThree.Spine.N TreeThree.GoucherRuns.weak TreeThree.Spine.N ≤
+        TreeThree.Band.twiceRank TreeThree.Spine.N TreeThree.Spine.N ∧
+      TreeThree.MarkerGrowth.iterate (TreeThree.Band.op (TreeThree.Spine.N - 1) TreeThree.GoucherRuns.weak)
+            TreeThree.Band.prior TreeThree.Band.prior ≤
+          TreeThree.Band.sweep TreeThree.Spine.N TreeThree.Spine.N ∧
+        TreeThree.Band.sweep TreeThree.Spine.N TreeThree.Spine.N <
+            TreeThree.Band.count + TreeThree.GoucherRuns.weak TreeThree.Band.count ∧
+          TreeThree.Band.count + TreeThree.GoucherRuns.weak TreeThree.Band.count ≤ FriedmanOrderBridge.TREE 3
+TreeThree.Band.distance :
+  TreeThree.Band.prior * 2 ^ TreeThree.Band.prior <
+      TreeThree.MarkerGrowth.iterate TreeThree.Spine.twos TreeThree.Band.prior TreeThree.Band.prior ∧
+    TreeThree.MarkerGrowth.iterate TreeThree.Spine.twos TreeThree.Band.prior TreeThree.Band.prior <
+        TreeThree.Band.count + TreeThree.GoucherRuns.weak TreeThree.Band.count ∧
+      TreeThree.Band.count + TreeThree.GoucherRuns.weak TreeThree.Band.count ≤ FriedmanOrderBridge.TREE 3
+'TreeThree.Band.size' depends on axioms: [propext, Quot.sound]
+'TreeThree.Band.casesBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Band.avoidBody' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Band.Line.mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Band.avoidSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Band.avoidSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Band.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Band.topGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Band.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Band.bottomGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Band.bottomPlay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Band.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Band.engine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Band.beatsSegment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Band.repeatLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Band.towersLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Band.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Band.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Band.colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Band.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Band.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Band.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Band.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+def TreeThree.BandTail.M : ℕ :=
+TreeThree.Band.twiceRank TreeThree.Spine.N TreeThree.Spine.N
+def TreeThree.BandTail.I : ℕ :=
+TreeThree.MarkerGrowth.iterate TreeThree.GoucherRuns.weak (TreeThree.BandTail.M + 1) TreeThree.Band.count
+def TreeThree.BandTail.count : ℕ :=
+TreeThree.Band.count + 2 * TreeThree.BandTail.M + 2 * TreeThree.BandTail.I +
+  TreeThree.MarkerGrowth.iterate TreeThree.GoucherRuns.weak TreeThree.BandTail.I TreeThree.BandTail.I
+def TreeThree.BandTail.prior : ℕ :=
+TreeThree.Band.count + TreeThree.GoucherRuns.weak TreeThree.Band.count
+TreeThree.BandTail.comparison :
+  TreeThree.Band.count + TreeThree.GoucherRuns.weak TreeThree.Band.count <
+      TreeThree.BandTail.count + TreeThree.GoucherRuns.weak TreeThree.BandTail.count ∧
+    TreeThree.BandTail.count + TreeThree.GoucherRuns.weak TreeThree.BandTail.count ≤ FriedmanOrderBridge.TREE 3
+TreeThree.BandTail.distance :
+  TreeThree.BandTail.prior * 2 ^ TreeThree.BandTail.prior <
+      TreeThree.MarkerGrowth.iterate TreeThree.Spine.twos TreeThree.BandTail.prior TreeThree.BandTail.prior ∧
+    TreeThree.MarkerGrowth.iterate TreeThree.Spine.twos TreeThree.BandTail.prior TreeThree.BandTail.prior <
+        TreeThree.BandTail.count ∧
+      TreeThree.BandTail.count < TreeThree.BandTail.count + TreeThree.GoucherRuns.weak TreeThree.BandTail.count ∧
+        TreeThree.BandTail.count + TreeThree.GoucherRuns.weak TreeThree.BandTail.count ≤ FriedmanOrderBridge.TREE 3
+'TreeThree.BandTail.reserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.BandTail.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.BandTail.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.BandTail.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.BandTail.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.BandTail.colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.BandTail.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.BandTail.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.BandTail.weakTower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.BandTail.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+def TreeThree.Joint.limit : ℕ :=
+min (TreeThree.Joint.bound TreeThree.Upper.three 1) (TreeThree.Joint.bound TreeThree.Upper.D 3) - 1
+TreeThree.Joint.pairExample :
+  TreeThree.Upper.Sequence (TreeThree.Upper.U.prod TreeThree.Upper.U) 2 1 ∧
+    TreeThree.Joint.bound (TreeThree.Upper.U.prod TreeThree.Upper.U) 2 = 3 ∧
+      4 ≤ TreeThree.Upper.B (TreeThree.Upper.U.prod TreeThree.Upper.U) 2
+TreeThree.Joint.comparison :
+  FriedmanOrderBridge.TREE 3 ≤ TreeThree.Joint.limit ∧ TreeThree.Joint.limit ≤ TreeThree.Horizon.limit
+TreeThree.Joint.packed : FriedmanOrderBridge.TREE 3 = TreeThree.Packed.value TreeThree.Joint.limit
+'TreeThree.Joint.subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Joint.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Joint.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Joint.le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Joint.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Joint.pairExample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Joint.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Joint.native' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Joint.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Joint.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Joint.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Joint.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+def TreeThree.Bracket.score : ℕ → ℕ :=
+fun t => 4 * CombReplay.tower (TreeThree.Layers.endpoint t - 3) - 1
+def TreeThree.Bracket.low : ℕ :=
+max TreeThree.Bracket.early (TreeThree.Bracket.last (TreeThree.Bracket.target - 1) + 1)
+def TreeThree.Bracket.high : ℕ :=
+TreeThree.Bracket.last TreeThree.Joint.limit
+TreeThree.Bracket.interval : TreeThree.Bracket.low ≤ TREEn.u 0 ∧ TREEn.u 0 ≤ TreeThree.Bracket.high
+TreeThree.Bracket.bounds :
+  TreeThree.Bracket.target ≤ TreeThree.Bracket.score TreeThree.Bracket.low ∧
+    TreeThree.Bracket.score TreeThree.Bracket.low ≤ FriedmanOrderBridge.TREE 3 ∧
+      FriedmanOrderBridge.TREE 3 ≤ TreeThree.Bracket.score TreeThree.Bracket.high ∧
+        TreeThree.Bracket.score TreeThree.Bracket.high ≤ TreeThree.Joint.limit ∧
+          TreeThree.Joint.limit ≤ TreeThree.Horizon.limit
+TreeThree.Bracket.packed :
+  FriedmanOrderBridge.TREE 3 = TreeThree.Packed.value (TreeThree.Bracket.score TreeThree.Bracket.high)
+'TreeThree.Bracket.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Bracket.strict' depends on axioms: [propext, Quot.sound]
+'TreeThree.Bracket.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Bracket.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Bracket.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Bracket.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Bracket.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 204 axiom checks.
 00 {'1(0,0)': 5, '1(0,1)': 8, '0(1,1)': 3, '110': 6, '101': 5, '011': 4} 31
 10 {'0(0,0)': 5, '0(0,1)': 7, '0(1,1)': 5, '000': 6, '001': 6, '011': 5} 34
 01 {'0(0,0)': 4, '1(0,0)': 5, '1(0,1)': 7, '000': 4, '100': 5, '110': 6} 31
 Opening counts match through size 7.
 Spine checks passed for 97,344 ordered pairs (15,735 embeddings) and 7,488 fork exclusions.
+Band checks passed for 179,776 ordered pairs (36,799 embeddings). Band matches: 21,089 root only, 3,308 dive only, 9,671 both. 3,786 direct and 1,020 nested reflections, 19,369 three-rank matches, 2,664 prefix exclusions and 8,480 split exclusions.

@@ -1,3 +1,4 @@
+import TreeThree.Bracket
 import TreeThree.SpineGap
 import TreeThree.Surplus
 import TreeThree.Transition
