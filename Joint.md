@@ -43,3 +43,25 @@ The ceiling $S(c)$ uses only arithmetic and can also replace the horizon in the 
 ## Context from other fields
 
 The general method of deleting a first move and bounding the remainder by a simpler ordered set appears in [Schmitz and Schnoebelen on Higman's lemma](https://www.lsv.fr/Publis/PAPERS/PDF/SS-icalp11.pdf) and in [The Complexity of Nested Reset Counter Systems, definitions 23–25 and proposition 26](https://drops.dagstuhl.de/storage/00lipics/lipics-vol380-lics2026/html/LIPIcs.LICS.2026.11/LIPIcs.LICS.2026.11.html). The latter explicitly distinguishes the exact residual from its overestimate. Those results do not supply an equality for the tree game here. Shared sizes address one source of overestimation. A reverse construction or a proof that the extra alternatives cannot improve the maximum is still necessary.
+
+## Use an optimal opening before taking the upper bound
+
+[OpeningTwo.joint](TreeThree/OpeningTwo.lean) guarantees a longest game whose second and third moves are one of two pairs. Both begin with an edge whose parent is 0. Both third moves have exactly three vertices and root colour 0. This has a direct consequence for the upper recursion.
+
+The [two-colour encoding](TreeThree/UpperCollapse.lean) packs a vertex of colour 0 together with the forest directly below it into a terminal carrying a multiset. The third move is therefore a terminal with a multiset of total cost two. Its entries are nonempty one-colour trees. Two singletons or a single two-vertex path exhaust the possibilities. [OpeningCeiling.casesTwo](TreeThree/OpeningCeiling.lean) proves that one of two resulting expressions represents every survivor of that third move, with comparisons reflected and cost bounded by the original cost.
+
+For the formula below, $D$ still denotes the earlier two-colour *code*, distinct from the name of one opening. Let $F$ and $P$ be the expressions [fork and pathCode](TreeThree/OpeningCeiling.lean) produced by these two multisets. Both occur in the earlier list of 27 entries at turn 3, counted with repeats. The new ceiling is
+
+$$
+ b_* = \min\bigl\{J(P_3,1),\max\{J(F,4),J(P,4)\}\bigr\}-1.
+$$
+
+[OpeningCeiling.restricted, upper and monotone](TreeThree/OpeningCeiling.lean) give $\mathrm{TREE}(3)\le b_*\le b$. The proof needs one common optimal opening. It makes no assumption on which of the two wins. The theorem `discarded` exhibits an old alternative different from both retained codes. A shorter list of alternatives can have the same maximum, so strict numerical improvement is open.
+
+Write $c_* = L(b_*)$ for the inverse used above. The [updated interval and bounds](TreeThree/OpeningCeiling.lean) give
+
+$$
+a\le u\le c_*\le c,\qquad S(a)\le\mathrm{TREE}(3)\le S(c_*)\le\min\{b_*,S(c)\}.
+$$
+
+The two branches above concern the two-colour estimate. The independent three-colour estimate is still included. The proof also supplies a smaller or equal cutoff for the finite product.

@@ -1,6 +1,6 @@
 # Two openings suffice for the first colour endpoint
 
-This is a paper argument extending [Opening.md](Opening.md). It uses the same turn and embedding conventions. It applies to $W$ only, so every tree contains a 0. It has not been checked in Lean. Two optimization problems remain.
+This is a paper argument extending [Opening.md](Opening.md). It uses the same turn and embedding conventions. It applies to $W$ only, so every tree contains a 0. [OpeningTwo.wPair](TreeThree/OpeningTwo.lean) verifies the displayed result by a partly different route. [OpeningTwo.joint](TreeThree/OpeningTwo.lean) transfers an optimal choice to the full game. The detailed paper constructions below differ in places from the Lean codes. In particular [OpeningGroup](TreeThree/OpeningGroup.lean) proves a gain of five moves for each of F and G into C. Two optimization problems remain.
 
 Write $L(p,q)=P_4(D[p,q])$. Then
 

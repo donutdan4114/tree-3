@@ -472,7 +472,77 @@ TreeThree.Bracket.packed :
 'TreeThree.Bracket.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.Bracket.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.Bracket.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 204 axiom checks.
+TreeThree.OpeningTwo.joint :
+  ∃ p ∈ TreeThree.OpeningTwo.two,
+    MultiOrder.W 0 = 4 + TreeThree.Opening.score TreeThree.Small.hit p ∧
+      TreeThree.BinarySplit.v 0 = 4 + TreeThree.Opening.score (TreeThree.OpeningLift.wide 0) p ∧
+        TREEn.u 0 = 4 + TreeThree.Opening.score (TreeThree.Front.allow 0) p ∧
+          TREEn.w 0 = 4 + TreeThree.Opening.score (Collapse.external 0) p ∧
+            FriedmanOrderBridge.TREE 3 = 3 + TreeThree.Opening.score TreeThree.OpeningLift.anyTree p
+TreeThree.OpeningTwo.exactTwo :
+  FriedmanOrderBridge.TREE 3 =
+      3 +
+        max (TreeThree.Opening.score TreeThree.OpeningLift.anyTree TreeThree.OpeningHC.D)
+          (TreeThree.Opening.score TreeThree.OpeningLift.anyTree TreeThree.OpeningHC.E₀) ∧
+    TREEn.u 0 =
+      4 +
+        max (TreeThree.Opening.score (TreeThree.Front.allow 0) TreeThree.OpeningHC.D)
+          (TreeThree.Opening.score (TreeThree.Front.allow 0) TreeThree.OpeningHC.E₀)
+TreeThree.OpeningFour.split (n : ℕ) :
+  TreeThree.Opening.score TreeThree.Small.hit TreeThree.OpeningHC.E₀ ≤ n ↔
+    ∀ P ∈ TreeThree.OpeningFour.menu, 1 + TreeThree.OpeningFour.residual P ≤ n
+TreeThree.OpeningFour.oneOpening
+  (h :
+    ∀ P ∈ TreeThree.OpeningFour.menu,
+      1 + TreeThree.OpeningFour.residual P ≤ TreeThree.Opening.score TreeThree.Small.hit TreeThree.OpeningHC.D) :
+  FriedmanOrderBridge.TREE 3 = 3 + TreeThree.Opening.score TreeThree.OpeningLift.anyTree TreeThree.OpeningHC.D ∧
+    TREEn.u 0 = 4 + TreeThree.Opening.score (TreeThree.Front.allow 0) TreeThree.OpeningHC.D
+'TreeThree.OpeningOffset.offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningHC.colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningHC.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningCB.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningBD.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningIB.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningStar.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningChain.chainToStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningGroup.fToC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningGroup.gToC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningAD.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningFive.drops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningFive.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningFive.exactFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningTwo.gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningTwo.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningTwo.exactTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningTwo.wPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningTwo.ifD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alphabet.mem_rooted' depends on axioms: [propext, Quot.sound]
+'TreeThree.OpeningRename.listed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningFour.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningFour.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningFour.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningFour.oneOpening' depends on axioms: [propext, Classical.choice, Quot.sound]
+def TreeThree.OpeningCeiling.limit : ℕ :=
+min (TreeThree.Joint.bound TreeThree.Upper.three 1) TreeThree.OpeningCeiling.branch - 1
+TreeThree.OpeningCeiling.oldLength : (TreeThree.Joint.cuts TreeThree.Upper.D 3).length = 27
+TreeThree.OpeningCeiling.bounds :
+  TreeThree.Bracket.score TreeThree.Bracket.low ≤ FriedmanOrderBridge.TREE 3 ∧
+    FriedmanOrderBridge.TREE 3 ≤ TreeThree.Bracket.score TreeThree.OpeningCeiling.high ∧
+      TreeThree.Bracket.score TreeThree.OpeningCeiling.high ≤ TreeThree.Bracket.score TreeThree.Bracket.high ∧
+        TreeThree.Bracket.score TreeThree.OpeningCeiling.high ≤ TreeThree.OpeningCeiling.limit ∧
+          TreeThree.OpeningCeiling.limit ≤ TreeThree.Joint.limit
+'TreeThree.OpeningCeiling.casesTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningCeiling.forkCut' depends on axioms: [propext, Quot.sound]
+'TreeThree.OpeningCeiling.pathCut' depends on axioms: [propext, Quot.sound]
+'TreeThree.OpeningCeiling.oldLength' depends on axioms: [propext, Quot.sound]
+'TreeThree.OpeningCeiling.discarded' depends on axioms: [propext, Quot.sound]
+'TreeThree.OpeningCeiling.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningCeiling.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningCeiling.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningCeiling.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningCeiling.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OpeningCeiling.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 240 axiom checks.
 00 {'1(0,0)': 5, '1(0,1)': 8, '0(1,1)': 3, '110': 6, '101': 5, '011': 4} 31
 10 {'0(0,0)': 5, '0(0,1)': 7, '0(1,1)': 5, '000': 6, '001': 6, '011': 5} 34
 01 {'0(0,0)': 4, '1(0,0)': 5, '1(0,1)': 7, '000': 4, '100': 5, '110': 6} 31

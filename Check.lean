@@ -323,3 +323,50 @@ import TreeThree
 #print axioms TreeThree.Bracket.interval
 #print axioms TreeThree.Bracket.bounds
 #print axioms TreeThree.Bracket.packed
+
+-- Two openings suffice. All four-vertex continuations for E₀.
+#check TreeThree.OpeningTwo.joint
+#check TreeThree.OpeningTwo.exactTwo
+#check TreeThree.OpeningFour.split
+#check TreeThree.OpeningFour.oneOpening
+#print axioms TreeThree.OpeningOffset.offset
+#print axioms TreeThree.OpeningHC.colour
+#print axioms TreeThree.OpeningHC.joint
+#print axioms TreeThree.OpeningCB.transfer
+#print axioms TreeThree.OpeningBD.transfer
+#print axioms TreeThree.OpeningIB.transfer
+#print axioms TreeThree.OpeningStar.transfer
+#print axioms TreeThree.OpeningChain.chainToStar
+#print axioms TreeThree.OpeningGroup.fToC
+#print axioms TreeThree.OpeningGroup.gToC
+#print axioms TreeThree.OpeningAD.transfer
+#print axioms TreeThree.OpeningFive.drops
+#print axioms TreeThree.OpeningFive.joint
+#print axioms TreeThree.OpeningFive.exactFive
+#print axioms TreeThree.OpeningTwo.gaps
+#print axioms TreeThree.OpeningTwo.joint
+#print axioms TreeThree.OpeningTwo.exactTwo
+#print axioms TreeThree.OpeningTwo.wPair
+#print axioms TreeThree.OpeningTwo.ifD
+#print axioms Alphabet.mem_rooted
+#print axioms TreeThree.OpeningRename.listed
+#print axioms TreeThree.OpeningFour.valid
+#print axioms TreeThree.OpeningFour.cover
+#print axioms TreeThree.OpeningFour.split
+#print axioms TreeThree.OpeningFour.oneOpening
+
+-- A two-branch ceiling for play after the optimal opening
+#print TreeThree.OpeningCeiling.limit
+#check TreeThree.OpeningCeiling.oldLength
+#check TreeThree.OpeningCeiling.bounds
+#print axioms TreeThree.OpeningCeiling.casesTwo
+#print axioms TreeThree.OpeningCeiling.forkCut
+#print axioms TreeThree.OpeningCeiling.pathCut
+#print axioms TreeThree.OpeningCeiling.oldLength
+#print axioms TreeThree.OpeningCeiling.discarded
+#print axioms TreeThree.OpeningCeiling.restricted
+#print axioms TreeThree.OpeningCeiling.upper
+#print axioms TreeThree.OpeningCeiling.monotone
+#print axioms TreeThree.OpeningCeiling.interval
+#print axioms TreeThree.OpeningCeiling.bounds
+#print axioms TreeThree.OpeningCeiling.packed

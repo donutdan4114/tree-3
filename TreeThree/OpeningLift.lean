@@ -72,7 +72,7 @@ theorem reduction (r : Nat) : v r = 2 + peak 2 (wide r) := by
   unfold v
   omega
 
-private theorem cap {A : Game} {b : Pair} (m : b ∈ raw) (inc : ∀ X, hit X → A X) :
+theorem cap {A : Game} {b : Pair} (m : b ∈ raw) (inc : ∀ X, hit X → A X) :
     4 + score A b ≤ 2 + peak 2 A := by
   obtain ⟨size,fits,first,next,bad⟩ := valid m
   obtain ⟨xs,ok,perm,len⟩ := (peakSpec 4 (after A b)).1

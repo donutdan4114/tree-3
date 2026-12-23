@@ -1,4 +1,6 @@
-# Research log · 17 December 2026
+# TREE(3) research log
+
+The [research index](RESEARCH.md) groups attempts by question, including failed ideas, their limitations and the next test. This log follows the order of discovery.
 
 ## Status
 
@@ -121,10 +123,31 @@ TREE(3) remains unevaluated. At this checkpoint the full verification transcript
 - [Bracket.admissible and bounds](TreeThree/Bracket.lean) convert the lower bound, both early floors and the refined ceiling into an interval for the input to the known exact endgame. [Joint.md](Joint.md) explains the proof and its limitations.
 - A fresh build from the staged sources using the pinned dependency cache produced the same [transcript](verification.txt) as the working checkout. It passed 204 distinct axiom checks, 12 Lean smoke tests, the opening counts and both tree-pair tests. The 15 new lower-bound modules have 1,881 lines and 140 explicit theorem or lemma declarations. These checkpoints are local, with no claim of priority or external review.
 
+## Verified checkpoint 17 · two openings suffice
+
+- [OpeningHC](TreeThree/OpeningHC.lean), [OpeningFive](TreeThree/OpeningFive.lean) and [OpeningTwo](TreeThree/OpeningTwo.lean) narrow the list from 18 to 10 to five to two. At least one of D and E attains the optimum simultaneously for all five games. This does not exclude a tie or additional optimal openings.
+- [OpeningAD.transfer](TreeThree/OpeningAD.lean) obtains 23 preliminary moves and three copies per term. [OpeningTwo.gaps](TreeThree/OpeningTwo.lean) also proves nine extra moves over F and G in the colour game.
+- The remaining comparison might select one opening. Evaluating the winning continuation is a separate problem.
+
+## Verified checkpoint 18 · fourteen cases after E
+
+- [OpeningRename.listed](TreeThree/OpeningRename.lean) renumbers a tree with its root first while preserving embeddings in both directions. [OpeningTable](TreeThree/OpeningTable.lean) uses proposed maps to speed up enumeration. The kernel checks each witness and the entire table. An earlier exhaustive run checked the same coverage by directly searching every injection.
+- [OpeningFour.cover and split](TreeThree/OpeningFour.lean) prove that all legal fourth moves after E, including smaller ones, are covered by the 14 cases of [WCompare](WCompare.md). Proving the 14 inequalities against D would select D as an optimal opening. This second step is open.
+
+## Verified checkpoint 19 · use the opening in the ceiling
+
+- [OpeningCeiling.oldLength and discarded](TreeThree/OpeningCeiling.lean) identify 27 entries including repeats at the start of the two-colour upper calculation and exhibit an entry that can be omitted. OpeningCeiling.restricted proves two entries suffice. OpeningCeiling.bounds compares both the raw and the projected ceilings. See [the formulas](Joint.md#use-an-optimal-opening-before-taking-the-upper-bound). No strict inequality for the full game is claimed.
+- A fresh build using the pinned dependency cache matched the working checkout byte for byte in the [verification transcript](verification.txt). The run passed 240 distinct axiom checks, 12 Lean smoke tests and the three original Python checks. The extension now has [19,288 source lines](tools/counts.txt), including comments and whitespace. This count excludes the imported Barstein sources.
+
+## Parallel investigations · drafts and finite tests
+
+- [Profiles](ResearchProfiles.md) tests scheduling, averaging and the growth of trees between consecutive sizes. A particular capped game provides a counterexample to choosing the fewest immediate losses. [Automata](ResearchAutomata.md) uses a count of available extensions, with a 196-digit conditional jump after a particular reachable prefix. Optimality of the prefix is unknown.
+- [Packages](ResearchPackages.md) and [chains](ResearchChains.md) explore two ways to prove parts of the remaining comparison. [The research checks](tools/check_research.py) reproduce the finite cases. These notes are outside the Lean verification. See the [index](RESEARCH.md) for the failed attempts and what would justify another try.
+
 ## Open work
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.
-2. Check the proposed reductions from 18 opening pairs to 15, 9, 2 and 1 in [Opening.md](Opening.md), [WOpening.md](WOpening.md) and [WCompare.md](WCompare.md). A first version of the last transfer failed because a grouped branch could enter a deeper target branch, displacing a meet. The revised argument uses extra degree tests and separate cases. It still needs verification.
+2. Check the proposed final reduction from two pairs to one in [WCompare.md](WCompare.md). A first version of the last transfer failed because a grouped branch could enter a deeper target branch, displacing a meet. The revised argument uses extra degree tests and separate cases. It still needs verification.
 3. Tighten the upper recursion and compare its magnitude with known upper bounds. The numerical expression in [UpperResearch.md](UpperResearch.md) differs from the verified variant.
 4. Investigate how much of the product calculation can be eliminated analytically. Compare with other work before claiming priority.
 

@@ -150,4 +150,39 @@ theorem fits_iff {q : Nat} {s t : Tree q} : fits s t = true ↔ Nonempty (Embedd
     rw [values, List.length_ofFn] at bound
     exact ⟨bound, e.f, mem, decide_eq_true ⟨fun _ _ => e.inj, e.label, e.infimum⟩⟩
 
+/-- Fixing the root first reduces the table search at size n+1 from
+(n+1)^(n(n+1)/2) to (n+1)^(n(n-1)/2). -/
+def rooted (q n : Nat) : List (Tree q) :=
+  (tables (values (n+1)) n Fin.succ).flatMap fun a =>
+    let m := extend 0 (fun _ => 0) a
+    if h : Laws m then
+      (vectors (values q) (n+1)).map fun c =>
+        ⟨n+1,Nat.succ_pos _,c,m,h.1,h.2.1,h.2.2.1,h.2.2.2⟩
+    else []
+
+theorem mem_rooted {q n : Nat} (T : Tree q) (size : T.n = n+1)
+    (zero : ∀ x, T.meet ⟨0,T.nonempty⟩ x = ⟨0,T.nonempty⟩) : T ∈ rooted q n := by
+  cases T with
+  | mk m pos c inf idem comm assoc lin =>
+    change m = n+1 at size
+    subst m
+    change ∀ x, inf 0 x = 0 at zero
+    let a (i j : Fin n) := inf i.succ j.succ
+    have eq : extend 0 (fun _ => 0) a = inf := by
+      funext i j
+      cases i using Fin.cases <;> cases j using Fin.cases
+      · exact (zero _).symm
+      · exact (zero _).symm
+      · exact ((comm _ _).trans (zero _)).symm
+      · rfl
+    rw [rooted,List.mem_flatMap]
+    refine ⟨a,mem_tables mem_values Fin.succ a (fun i => idem _) (fun i j => comm _ _),?_⟩
+    dsimp only
+    have law : Laws (extend 0 (fun _ => 0) a) := by
+      rw [eq]
+      exact ⟨idem,comm,assoc,lin⟩
+    rw [dif_pos law]
+    refine List.mem_map.mpr ⟨c,mem_vectors mem_values _,?_⟩
+    congr 1
+
 end Alphabet

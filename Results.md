@@ -2,6 +2,10 @@
 
 **The exact integer is still unknown in this project.** Lean verifies strict improvements over two specific lower bounds, two arithmetic upper bounds, the exact comb endpoint, and a product identity. The product encodes the search and has not been evaluated at the full horizon. Originality relative to all other work is unestablished.
 
+## Which opening wins?
+
+[OpeningTwo.joint](TreeThree/OpeningTwo.lean) shows that one of the two pairs in [WOpening](WOpening.md) works for every remaining stage, including the full game. [OpeningTwo.exactTwo](TreeThree/OpeningTwo.lean) writes the answer as three initial moves plus the longer continuation. Neither remaining length is known. See [the index](RESEARCH.md) for routes toward resolving them.
+
 ## Repeated diagonal iteration
 
 [Spine.comparison](TreeThree/SpineBound.lean) proves that the first diagonal step in the [new construction](Spines.md) exceeds both the entire two-depth bound below and the expression in [Deedlit's 2013 answer](https://math.stackexchange.com/a/320162). Decreasing the long-arm count lets the new construction apply that step repeatedly. For $B$ the larger of these benchmarks, [Spine.factor and Spine.gap](TreeThree/SpineGap.lean) show that the new guarantee exceeds both $B\cdot2^B$ and the result of applying the tower-of-twos operation $B$ times starting from $B$. The [six-page manuscript](paper/spines.pdf) includes the proof and review status.
@@ -26,7 +30,9 @@ $$
 
 The [research note](paper/markers.pdf) shows how one extra short branch changes the next budget. Switching from depth two to depth one then permits $R+3$ passes. The last term in the bound comes from the all-green sequence that can still follow. We have not shown this schedule is optimal.
 
-## Two upper bounds
+## Arithmetic upper bounds
+
+[OpeningCeiling.bounds](TreeThree/OpeningCeiling.lean) uses the two remaining openings to refine the [shared-budget method](Joint.md) and the earlier estimates below. The projected ceiling is no larger than before. A strict numerical improvement remains open.
 
 [Horizon.upper](TreeThree/Horizon.lean) proves $\mathrm{TREE}(3)\le\min(B(P_3,1),B(D,3))-1$. The [full arithmetic definitions](UpperVerified.md) do not use a tree-game maximum. The first estimate starts from the three-colour game. The second exploits the exclusion created on turn 2. [The product identity](Product.md) uses the smaller bound to give an unconditional finite expression. Its expansion still counts whole plays.
 

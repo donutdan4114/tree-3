@@ -36,11 +36,11 @@ Variable-depth extension              10      994       885       69
 Segment extension                      7      734       654       53
 Ranked bands and final counters        8    1,147     1,015       87
 Lower bound, dedicated                33    3,747     3,332      266
-Project extension                    125   15,508    13,771    1,067
-Verification and measurement           2      376       355        0
+Project extension                    148   19,288    17,129    1,329
+Verification and measurement           2      423       400        0
 Imported Barstein source             169   19,275    17,196    1,530
-Total repository                     296   35,159    31,322    2,597
-Local transitive imports incl. main  175   21,500    19,150    1,623
+Total repository                     319   38,986    34,725    2,859
+Local transitive imports incl. main  175   21,535    19,183    1,624
 
 Lean axiom traversal                Files    Decls  Thm info
 Lower bound, dedicated                33      806       698
