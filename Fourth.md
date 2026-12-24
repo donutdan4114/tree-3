@@ -1,6 +1,6 @@
 # The fourth move and recovery of three moves
 
-**Paper argument, 24 December 2026 UTC. No Lean verification of the new steps.**
+**Paper argument, 24 December 2026 UTC.** Lean now checks the [three local extensions](TreeThree/FourthFan.lean) from size eight. The passage to triples and the global exchanges remain unverified.
 
 Use [Three or Pair](Second.md) with unordered rooted unlabelled trees and moving-root injective meet embeddings. Match arms by a permutation and charge total arm size. Three has three arms of size at least three. Pair has two such arms and one fixed singleton. Start at $t\ge30$ and increase the allowance by one per turn. Any fixed subset of the shapes costing **more than** $t+3$ may be excluded.
 

@@ -10,6 +10,8 @@
 
 [The first three costs](TreeThree/SecondThird.lean) are exactly $t,t+1,t+2$, where $t=844424930131967$. [Two-move recovery](Second.md) and [at most ten tests](Probes.md) give recognition criteria. A [three-test argument](ThreeTests.md) is still at paper level. We have not proved which opening maximizes length. If the allowance stops at $t+1$, [OpeningSix.ceilingActual](TreeThree/OpeningSixCap.lean) gives the number of eligible shapes through the cap minus six. [SecondCap.optimalPair](TreeThree/SecondCap.lean) reduces the case of $t+2$ to minimizing omissions. The [proposed count](Shadow.md) and [larger cap](Lookahead.md) need further review. These results leave the global lower and upper endpoints unchanged.
 
+[BinaryDelay.atStart](TreeThree/BinaryDelay.lean) forces every eligible all-binary triple of cost less than a tower of 844,424,930,131,937 twos in every optimum of Three at its actual start. The [delay argument](BinaryDelay.md) rules out such a first move. The [proposed star opening](StarOpening.md) remains a paper argument.
+
 ## Which opening wins?
 
 [Forced.three](TreeThree/Forced.lean) proves that every optimum starts with a singleton, a same-colour edge in a second colour, and a fork whose root has the second colour and whose two leaves have the third. [The fourth move](Forced.md) is either a path or a fork with a single edge above it. [Blocks.all](TreeThree/Blocks.lean) forces an uninterrupted final colour block in every optimum for every alphabet with at least three colours.
@@ -28,7 +30,9 @@ After the one-colour game the triples have [six compulsory blocks](Fusion.md#six
 
 ## Latest lower estimate
 
-[GraftClock.interval and separation](comparison/GraftClock.lean) improve the lower endpoint from Prefix and retain the upper endpoint. [Resetting the number of added leaves](Graft.md) allows an entire Pair game at each count. The two earlier calls of the new growth function needed to cover the old reserve leave $w(281474976710652)-3$ further calls. [Using several counters](GraftVectors.md) is still a draft.
+[VectorClock.interval and separation](comparison/VectorClock.lean) raise the lower bound again, retaining the same upper bound. [VectorPlay.actual](TreeThree/VectorPlay.lean) checks the variable number of counters and [VectorWidth](TreeThree/VectorWidth.lean) checks that the first phase covers the previous reserve. [The remaining 281,474,976,710,642 phases](GraftVectors.md#the-verified-comparison) precede the original rows.
+
+[GraftClock.interval and separation](comparison/GraftClock.lean) improve the lower endpoint from Prefix and retain the upper endpoint. [Resetting the number of added leaves](Graft.md) allows an entire Pair game at each count. The two earlier calls of the new growth function needed to cover the old reserve leave $w(281474976710652)-3$ further calls. The weak-tail alphabet in [Several counters](GraftVectors.md) is still a draft.
 
 [Prefix.interval and separation](comparison/Prefix.lean) improve the full lower endpoint from Fresh while retaining its upper bound. The [preliminary play](Prefix.md) fits a second complete weak game at offset three into a construction for the first unresolved block. Its initial triple saturates the budget. No assertion that it is an optimal triple follows.
 

@@ -225,4 +225,19 @@ TreeBounds.GraftClock.separation :
 'TreeBounds.GraftClock.lowerGap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeBounds.GraftClock.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeBounds.GraftClock.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 160 comparison axiom checks.
+TreeBounds.VectorClock.interval :
+  GraftClock.low < low ∧ low ≤ FriedmanOrderBridge.TREE 3 ∧ FriedmanOrderBridge.TREE 3 ≤ Fresh.high
+TreeBounds.VectorClock.separation :
+  VectorGrowth.diag^[VectorGrowth.phases - 1] GraftWidth.bank < bank ∧
+    score^[bank] GraftClock.low < low ∧ low ≤ FriedmanOrderBridge.TREE 3 ∧ FriedmanOrderBridge.TREE 3 ≤ Fresh.high
+'TreeBounds.VectorClock.funds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.VectorClock.oldCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.VectorClock.possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.VectorClock.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.VectorClock.improves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.VectorClock.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.VectorClock.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.VectorClock.lowerGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.VectorClock.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.VectorClock.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 170 comparison axiom checks.

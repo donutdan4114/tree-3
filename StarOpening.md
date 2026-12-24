@@ -1,0 +1,67 @@
+# A proposed first triple in the uncapped game
+
+**Paper argument for review, 24 December 2026 UTC. No Lean proof of the conclusion yet.** The claim concerns the first unresolved block of uppercase TREE(3). It would determine the first move in that block and the entire next layer of membership. The length would remain unknown. The [verified delay theorem](BinaryDelay.md) already gives part of the membership information.
+
+Use the exact [Three rules](Counting.md). The three arms are unordered rooted trees of at least three vertices. Match by permutation and injective meet-preserving embeddings with moving roots. No earlier move may enter a later move. The allowance for total cost at index $i$ is $t+i$. Put
+
+$$m=281474976710655,\quad t=3m+2=844424930131967,\quad A=S_m,\quad E=S_{m+1},$$
+
+where $S_n$ is the star on $n$ vertices. The proposed unique opening up to shape is
+
+$$\boxed{(A,E,E)}.$$
+
+[Part one](Balance.md) reduces the full-cost opening to $(A,C,D)$, where $C,D$ are one-vertex extensions of $A$. It uses [a mixed replay](OneArm.md), a rank code and a separate exchange when the opening has two arms equal to $A$. Here we eliminate every remaining pair except $E,E$.
+
+## Three types of later moves
+
+Suppose $C\ne E$ after reordering. Call an arm high when it contains $A$. Put $d=m-1$, and let $D_j$ be the complete $d$-ary tree of height $j$ in vertices. Every one-vertex extension of $A$ other than $E$ enters $D_3$. We use $F_M(U)$ for a root on $M,U$ and the degree-$d$ [rank code](Balance.md#the-rank-code-with-the-same-degree-bound) at budget three, **without** the final unary padding. Write $K$ for this code. An input avoiding $D_3$ has rank at most two. Its output has rank six and degree at most $d$.
+
+Classify each move of the original suffix once.
+
+1. If an arm $L$ misses $A$, use $(L,F_E(U),F_E(V))$ for the other arms $U,V$.
+2. If all are high, $D=E$, and none contains $E$, apply $F_A$ to all three. All outputs are strictly larger than $A$ and still miss $E$ by degree.
+3. Otherwise all are high and two arms $U,V$ avoid $D_3$. Indeed, if $D\ne E$, two arms containing $D_3$ would take $C,D$ and leave the third for $A$. If $D=E$, reserve an arm containing $E$ and observe that both others must avoid $C$. Call the remaining arm $W$. Use
+   $$(A,R,F_E(W)),\qquad R=\operatorname{node}[D_7,K(U),K(V)].$$
+
+Each $R$ contains $A$ and avoids $E$ by degree. The three types have respectively two, zero and one arms containing $E$. The first cannot receive a comparison from either other type since one arm is low. The third cannot receive one from the second because its first arm is exactly $A$. In the opposite directions count arms containing $E$.
+
+Within types 1 and 2 cancel the common fork guards. Within type 3 the only arm containing $E$ is forced and $R$ is too large to fit $A$. A comparison of $R$ with $R'$ cannot dive into $D_7$ by size or into either code by rank. The marker must take the marker. The remaining two codes reflect the original pair in some order.
+
+Replace each move by $B=2^{600}$ copies, adding $j=B-1,\ldots,0$ unary parents to one guarded fork. This preserves all the arguments, including cancellation since the forks branch. Within a group total sizes strictly decrease. At original allowance $r$ every copy costs at most $Br+2B$. Indeed $|D_7|<d^7<2^{336}$ and the code uses at most $d$ such markers, a root and one list node on average per vertex. The sum of the two fixed arms' overheads, the guard and the marker is less than $B$.
+
+## A long enough beginning
+
+Write $X$ for adding a unary parent and $H(W)$ for the root on $m-2$ leaves and $W$. For the small-degree inputs below it contains $A$, misses $XA$ and $E$, and reflects comparisons. Begin as follows.
+
+1. $(A,E,E)$.
+2. $(E,XA,XA)$.
+3. $(E,XA,H(W))$ with $W$ successively a two-leaf star and paths on four, three and two vertices. Its allowance starts at three.
+4. $(E,H(P_2),H(U))$ with $P_2$ the path on two vertices. The allowance for $U$ starts at seven.
+
+Every move after the first has exactly one arm containing $E$ and every arm strictly larger than $A$. Between the last three rows the count containing $XA$ strictly decreases. Within a row cancel the common arms. None enters any suffix image. Type 1 lacks a high arm, type 2 lacks $E$, and type 3 has only one arm containing $E$ and one arm of size $m$.
+
+For the final row let $G_k(V)$ add a root on $k-1$ leaves and $V$. It costs $k+|V|$. Use the following sequence of $U$.
+
+| First allowance | Form | Choices |
+|---:|---|---|
+| 7 | $G_6(V)$ | A singleton $V$ |
+| 8 | $G_5(V)$ | A two-leaf star, then paths from four vertices down to one |
+| 13 | $G_4(V)$ | 34 binary combs of size nine |
+| 47 | $G_3(V)$ | $2^{21}$ binary combs of size 43 |
+| $47+2^{21}$ | Binary combs | $2^{1000}$ of size 2001 |
+
+Maximum degree strictly decreases between rows. Within each $G_k$ row the root must align by degree and the leaves cancel. There are 34 compositions of eight into ones and twos. For the last two rows choose independently between two unary parents and a fork with a leaf for each pair of vertices. This gives the stated counts by reading successive root degrees. Equal-size distinct shapes cannot compare.
+
+Thus the preliminary length exceeds $2^{1000}>B(t+3)$. The copied suffix starts with original allowance $t+1$ and each group buys $B$ more units. The result is strictly longer than the alleged optimum. This excludes all pairs except $E,E$.
+
+### One preliminary play suffices
+
+A simplification from the paper review also covers both earlier exchanges in [Balance](Balance.md). After the $G_5$ row, replace all remaining rows by [Layers.blocks](TreeThree/Layers.lean) at parameters $1,2,13$ for $U$. Stop before the zero-fork layer. The initial proposal included that layer and would reach a singleton, making $H(U)=A$ and breaking the strict size test. Every preceding $U$ has degree at least five and the combs have degree at most two. This gives more than $2^{1000t}$ moves by [the earlier calculation](Balance.md#funding-the-replay-with-just-two-spare-vertices). Every move has three high arms with at least two strictly larger than $A$, as required in the two earlier arguments. The stronger conditions for the three types hold as well. One can thus dispense with both earlier preliminary constructions.
+
+## What would follow
+
+After $(A,E,E)$, every eligible shape at cost $t+1$ except those containing that triple is live and affordable. [Insertion](TreeThree/Insertion.lean) forces all live shapes. See [TagPeak.first](TreeThree/TagPeakLayer.lean) and [OpeningSix](TreeThree/OpeningSix.lean), where stars count leaves. Exactly six are omitted. Either extend $A$ by one vertex or extend one copy of $E$. The cost patterns differ and each star has three extensions as in [Balance](Balance.md#splitting-the-two-spare-vertices).
+
+This would agree with the proposed opening at the [two-step cap](Shadow.md) and disagree with the [three-step cap](Lookahead.md). The argument makes no use of either count. It does not determine the next move. The full rank code and both exchanges still need checking in Lean.
+
+[Review and search record](PRIOR_ART.md#the-proposed-star-opening)

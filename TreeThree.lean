@@ -3,6 +3,9 @@ import TreeThree.SecondThird
 import TreeThree.GuardWidth
 import TreeThree.PrefixWidth
 import TreeThree.GraftWidth
+import TreeThree.VectorWidth
+import TreeThree.BinaryDelay
+import TreeThree.FourthFan
 import TreeThree.TaxLeapFinal
 import TreeThree.TagPeakFirst
 import TreeThree.TagExactFinal

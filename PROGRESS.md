@@ -4,7 +4,7 @@ The [research index](RESEARCH.md) groups attempts by question, including failed 
 
 ## Status
 
-**TREE(3) is still unevaluated.** The long-term objective is an exact evaluation with a checked Lean proof. [Turn twelve](Twelve.md) is forced in both optimal rows. It begins a longest one-colour game. [The exact length of that block](WeakOpening.md) is now verified as 844,424,930,131,960. [The transition](TreeThree/WeakBlock.lean) fixes two consecutive sizes in every optimum. [The latest interval](Prefix.md) raises the [previous lower bound](Fresh.md), with [a separate arithmetic upper estimate](TreeThree/TaxLeapFinal.lean).
+**TREE(3) is still unevaluated.** The long-term objective is an exact evaluation with a checked Lean proof. [Turn twelve](Twelve.md) is forced in both optimal rows. It begins a longest one-colour game. [The exact length of that block](WeakOpening.md) is now verified as 844,424,930,131,960. [The transition](TreeThree/WeakBlock.lean) fixes two consecutive sizes in every optimum. [The latest interval](GraftVectors.md) raises the [previous lower bound](Graft.md), with [a separate arithmetic upper estimate](TreeThree/TaxLeapFinal.lean).
 
 **Resumed on the destination Mac on 24 December 2026 UTC.** The earlier pause followed checkpoints 77 and 78. See [checkpoint 79](#verified-checkpoint-79--a-preliminary-game-inside-three) and the [new research entries](RESEARCH.md#o--which-opening-can-attain-the-optimum).
 
@@ -485,11 +485,20 @@ On 24 December 2026 UTC, [GraftTag.order](TreeThree/GraftTag.lean) separated two
 
 The integrated runs passed 2,102 main axiom checks, both focused lowercase statements and 160 comparison checks. [Antecedents and questions](PRIOR_ART.md#resetting-the-leaves) include the earlier star construction and diagonal iteration.
 
+## Verified checkpoint 81 · compulsory triples and a larger lower bound
+
+24 December 2026 UTC. In uncapped Three, [BinaryDelay.actual](TreeThree/BinaryDelay.lean) delays every entirely binary move in every longest play. [Insertion after this delay](BinaryDelay.md) forces all such shapes below a tower of 844,424,930,131,937 twos at the actual start. This answers a family of membership questions. The Lean proof does not settle the first triple.
+
+[Several counters](GraftVectors.md) now have a Lean proof with paths and stars. [VectorClock.separation](comparison/VectorClock.lean) gives a strictly stronger global lower bound. One phase covers the previous reserve and 281,474,976,710,642 further phases fit. The upper endpoint is unchanged. [FourthFan](TreeThree/FourthFan.lean) independently verifies the three local extensions used in the fourth-move draft.
+
+The main and comparison runs passed 2,191 and 170 axiom checks respectively, plus both focused lowercase statements. The unchanged address transcript still matches the local reproduction. See [the searches](PRIOR_ART.md#compulsory-triples) and [fixed-input comparison](PRIOR_ART.md#the-variable-dimension-comparison).
+
 ## Parallel investigations · drafts and finite tests
 
-- [Several counters](GraftVectors.md) would allow resetting the dimension of a vector to the most recent output. The proof must include both unary parents and protect the all-zero vector with a leaf. Neither version is Lean-checked.
+- [One binary arm](OneArm.md) and [larger degree thresholds](DegreeDelay.md) led to a draft [balance theorem](Balance.md) leaving two vertices beyond three stars. A second exchange splits them. A [third exchange](StarOpening.md) proposes the unique uncapped first triple and all six omissions at the next cost. The [rank test](tools/rank_code.py) checks 115,600 ordered pairs including both list orders for trees through size seven. The complete exchanges remain outside Lean.
+- The [alternative alphabet](GraftVectors.md#using-the-optimal-weak-tail) using an optimal weak tail is still a draft.
 
-- [Fourth move](Fourth.md) gives an uncapped paper argument for full fourth cost and recovering three moves in Pair and Three for $t\ge30$. An internal review identified a missing case where a blocker has no exposed arm. Counting exclusive extensions excludes this case. The [local test](tools/fourth_fan.py) covers all 20,214 trees of sizes 8 through 13 and retains failures at sizes 5 through 7. It does not test the exchanges.
+- [Fourth move](Fourth.md) gives an uncapped paper argument for full fourth cost and recovering three moves in Pair and Three for $t\ge30$. An internal review identified a missing case where a blocker has no exposed arm. Counting exclusive extensions excludes this case. The [local test](tools/fourth_fan.py) covers all 20,214 trees of sizes 8 through 13 and retains failures at sizes 5 through 7. The local lemma now passes Lean. Neither test verifies the exchanges.
 
 - [Three tests](ThreeTests.md) would replace the ten at cost $t+2$ when a largest arm has size at least six. The original path choice failed. All corrected pairs passed the independent pruning checks. The actual answers to the membership queries are unknown.
 - [A smaller ordinal code](PRIOR_ART.md#a-possible-change-to-the-independent-ordinal-code) for a different hierarchy needs a repair for fixed points. It supplies no verified change to the interval.
@@ -504,7 +513,7 @@ The integrated runs passed 2,102 main axiom checks, both focused lowercase state
 ## Open work
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.
-2. Resolve the [two remaining triple maxima](Fusion.md#six-compulsory-blocks). Use [the two extension tests](Counting.md#two-tests-for-the-first-move) to decide which shapes costing one vertex more have to occur.
+2. Resolve the [two remaining triple maxima](Fusion.md#six-compulsory-blocks). Verify [the proposed first triple](StarOpening.md) using a common preliminary play and the two rank budgets. Then study the second move.
 3. Find a [prefix meeting the active case](Counting.md) in every longest play, or build a globally optimal exception. The finite grid construction only gives a legal prefix.
 4. Verify [the finite-exponent induction](Normalize.md) and compare the structural and norm-based hierarchies at actual inputs. Check the [prior results](PRIOR_ART.md#other-formalizations) first.
 

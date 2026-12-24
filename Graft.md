@@ -62,4 +62,4 @@ The new comparison uses two candidates. Apply the local width jump $4b$ times to
 
 Finally $L=S(\mathrm{last}(\mathrm{finish}(e))+1)$ as [before](Prefix.md#from-the-block-to-the-final-score). The proof checks $e$ against the actual clock and uses [the rounding theorem](TreeThree/ScoreRun.lean) to get the strict inequality above.
 
-[Further directions using several counters](GraftVectors.md) are paper proposals only.
+[Several counters](GraftVectors.md) now give a further verified increase.

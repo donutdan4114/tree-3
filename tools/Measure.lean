@@ -3,6 +3,9 @@ import TreeThree.SecondThird
 import TreeThree.GuardWidth
 import TreeThree.PrefixWidth
 import TreeThree.GraftWidth
+import TreeThree.VectorWidth
+import TreeThree.BinaryDelay
+import TreeThree.FourthFan
 import TreeThree.TaxLeapFinal
 import TreeThree.TagPeakFirst
 import TreeThree.TagExactFinal
@@ -67,6 +70,34 @@ open Lean
 #print axioms TreeThree.GraftWidth.reserve
 #check TreeThree.GraftWidth.capacity
 #print axioms TreeThree.GraftWidth.capacity
+#check TreeThree.ArmReplay.replay
+#print axioms TreeThree.ArmReplay.replay
+#check TreeThree.BinaryDelay.delay
+#print axioms TreeThree.BinaryDelay.delay
+#check TreeThree.BinaryDelay.forced
+#print axioms TreeThree.BinaryDelay.forced
+#check TreeThree.BinaryDelay.actual
+#print axioms TreeThree.BinaryDelay.actual
+#check TreeThree.BinaryDelay.nextThree
+#print axioms TreeThree.BinaryDelay.nextThree
+#check TreeThree.BinaryDelay.atStart
+#print axioms TreeThree.BinaryDelay.atStart
+#check TreeThree.FourthFan.fan
+#print axioms TreeThree.FourthFan.fan
+#check TreeThree.FourthFan.Fan.avoidTwo
+#print axioms TreeThree.FourthFan.Fan.avoidTwo
+#check TreeThree.VectorRun.vector
+#print axioms TreeThree.VectorRun.vector
+#check TreeThree.VectorPlay.bound
+#print axioms TreeThree.VectorPlay.bound
+#check TreeThree.VectorPlay.actual
+#print axioms TreeThree.VectorPlay.actual
+#check TreeThree.VectorWidth.surplus
+#print axioms TreeThree.VectorWidth.surplus
+#check TreeThree.VectorWidth.reserve
+#print axioms TreeThree.VectorWidth.reserve
+#check TreeThree.VectorWidth.capacity
+#print axioms TreeThree.VectorWidth.capacity
 #check TreeThree.GuardTriple.actual
 #print axioms TreeThree.GuardTriple.actual
 #check TreeThree.GuardWidth.capacity
@@ -254,6 +285,20 @@ run_cmd do
     CollectAxioms.collect ``TreeThree.GraftWidth.surplus
     CollectAxioms.collect ``TreeThree.GraftWidth.reserve
     CollectAxioms.collect ``TreeThree.GraftWidth.capacity
+    CollectAxioms.collect ``TreeThree.ArmReplay.replay
+    CollectAxioms.collect ``TreeThree.BinaryDelay.delay
+    CollectAxioms.collect ``TreeThree.BinaryDelay.forced
+    CollectAxioms.collect ``TreeThree.BinaryDelay.actual
+    CollectAxioms.collect ``TreeThree.BinaryDelay.nextThree
+    CollectAxioms.collect ``TreeThree.BinaryDelay.atStart
+    CollectAxioms.collect ``TreeThree.FourthFan.fan
+    CollectAxioms.collect ``TreeThree.FourthFan.Fan.avoidTwo
+    CollectAxioms.collect ``TreeThree.VectorRun.vector
+    CollectAxioms.collect ``TreeThree.VectorPlay.bound
+    CollectAxioms.collect ``TreeThree.VectorPlay.actual
+    CollectAxioms.collect ``TreeThree.VectorWidth.surplus
+    CollectAxioms.collect ``TreeThree.VectorWidth.reserve
+    CollectAxioms.collect ``TreeThree.VectorWidth.capacity
     CollectAxioms.collect ``TreeThree.GuardTriple.actual
     CollectAxioms.collect ``TreeThree.GuardWidth.capacity
     CollectAxioms.collect ``TreeThree.GuardWidth.advancement

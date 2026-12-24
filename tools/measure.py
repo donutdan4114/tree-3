@@ -15,7 +15,7 @@ spines = {m for m in local if m.startswith('TreeThree.Spine')}
 segments = {m for m in local if m.startswith('TreeThree.Segment')}
 bands = {m for m in local if m.startswith('TreeThree.Band')}
 sweeps = {m for m in local if m.startswith('TreeThree.AfterBand')}
-guarded_rows = {m for m in local if m.startswith(('TreeThree.GuardPair','TreeThree.GuardTriple','TreeThree.GuardWidth','TreeThree.GuardPrefix','TreeThree.PrefixWidth','TreeThree.Graft'))}
+guarded_rows = {m for m in local if m.startswith(('TreeThree.GuardPair','TreeThree.GuardTriple','TreeThree.GuardWidth','TreeThree.GuardPrefix','TreeThree.PrefixWidth','TreeThree.Graft','TreeThree.Vector'))}
 guards = {m for m in local if m.startswith('TreeThree.Guard') and m != 'TreeThree.GuardWindow'} - guarded_rows
 fans = {m for m in local if m.startswith('TreeThree.FanGuard')}
 highfans = {m for m in local if m.startswith('TreeThree.HighFan')}
@@ -66,6 +66,7 @@ row('Residual triple cutoffs', {m for m in local if m.startswith('TreeThree.Trio
 row('Extra rows and score iteration', {'TreeThree.ExtraWidth', 'TreeThree.ScoreRun'})
 row('Repeated upper charge', {'TreeThree.TaxNext'})
 row('Path and star criterion', {m for m in local if m.startswith('TreeThree.Ray') and m != 'TreeThree.RayExtend'})
+row('Forced triples and fourth move', {'TreeThree.'+m for m in ('ArmReplay','BinaryDelay','FourthFan')})
 row('Two moves and capped openings', {m for m in local if m.startswith(('TreeThree.Second','TreeThree.OpeningSix'))})
 row('First move recovery', {m for m in local if m.startswith('TreeThree.TagPeak') or m == 'TreeThree.RayExtend'})
 row('Residual shape counts and order', {m for m in local if m.startswith('TreeThree.TagTail')})
@@ -95,6 +96,9 @@ visit('TreeThree.SecondThird')
 visit('TreeThree.GuardWidth')
 visit('TreeThree.PrefixWidth')
 visit('TreeThree.GraftWidth')
+visit('TreeThree.VectorWidth')
+visit('TreeThree.BinaryDelay')
+visit('TreeThree.FourthFan')
 visit('TreeThree.TaxLeapFinal')
 visit('TreeThree.TagPeakFirst')
 visit('TreeThree.TagExactFinal')

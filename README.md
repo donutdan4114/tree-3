@@ -1,6 +1,6 @@
 # TREE(3) and the exact value of lowercase tree(3) in Lean 4
 
-**The exact value of uppercase TREE(3) remains unknown. Lean verifies a stronger lower bound.** Our [previous strategy](Prefix.md) fit an extra 844,424,930,131,961 moves into the first unresolved block. The [new strategy](Graft.md) uses those extra turns to start a countdown. Each tick plays an entire two-branch game. Each change of the attached tree lets the countdown restart with more leaves. The [combined proof](comparison/GraftClock.lean) shows the increase survives the endgame. The upper bound is unchanged.
+**The exact value of uppercase TREE(3) remains unknown. Lean verifies a stronger lower bound.** Our [previous strategy](Graft.md) ran a two-branch game at each tick of a countdown. The [new strategy](GraftVectors.md) lets a whole set of counters run down, then uses the result to choose how many counters to start next. [Lean verifies the increase](comparison/VectorClock.lean) through the endgame. The upper bound is unchanged.
 
 To see the scale, take the entire lower estimate $Z$ in [*Two bounds for TREE(3)*, 20 December 2026](https://tree3-bounds.ryansim92.chatgpt.site/downloads/Two-Bounds-for-TREE3.pdf#page=2). Apply the growth rule $J=F_{\omega^3}$ below to $Z$. Keep feeding the answer back into the rule until you have done this **$Z$ times**. Even that falls short of our lower bound $L$.
 
@@ -11,7 +11,7 @@ $$
 
 The right side shows the manuscript's main upper bound. The upper bound $U$ also improves **every upper estimate in the family on [page 63](https://tree3-bounds.ryansim92.chatgpt.site/downloads/Two-Bounds-for-TREE3.pdf#page=63)**. The proof keeps the manuscript's two growth hierarchies distinct. The clock uses $F$ and the structural calculation uses $f$ with $D=S_3+S_0$.
 
-[New lower bound](Graft.md) · [Theorems in Lean](comparison/GraftClock.lean) · [Previous bounds and conventions](Fresh.md) · [Verification](comparison/verification.txt) · [What remains to solve](Refinement.md#what-remains-after-the-one-colour-block)
+[New lower bound](GraftVectors.md) · [Theorems in Lean](comparison/VectorClock.lean) · [Previous bounds and conventions](Fresh.md) · [Verification](comparison/verification.txt) · [What remains to solve](Refinement.md#what-remains-after-the-one-colour-block)
 
 **Lowercase tree(3) is exactly 844,424,930,131,960.** Use one colour. Draw a rooted tree with at most four vertices on turn one, five on turn two, six on turn three, and so on. No earlier tree may fit inside a later one, even if its edges stretch into paths. The number counts the most turns you can last.
 
@@ -29,7 +29,7 @@ The right side shows the manuscript's main upper bound. The upper bound $U$ also
 
 > **Research in progress.** OpenAI Codex agents developed the new arguments, Lean code and write-up. The formal proofs pass the [recorded checks](verification.txt). [Prior work and possible reviewers](PRIOR_ART.md) records overlaps and open questions. These comparisons concern specific bounds. Independent human review is pending. We make no claim of priority or a world record.
 
-[One count for the suffix](Counting.md) · [Recovering two moves](Second.md) · [Uppercase bounds](Graft.md) · [Combined Lean theorem](comparison/GraftClock.lean) · [Turn twelve](Twelve.md) · [The one-colour block](Eleven.md) · [Research index and failed approaches](RESEARCH.md) · [Reproduce the checks](#reproduce-the-verification)
+[One count for the suffix](Counting.md) · [Recovering two moves](Second.md) · [Uppercase bounds](GraftVectors.md) · [Combined Lean theorem](comparison/VectorClock.lean) · [Turn twelve](Twelve.md) · [The one-colour block](Eleven.md) · [Research index and failed approaches](RESEARCH.md) · [Reproduce the checks](#reproduce-the-verification)
 
 ## What does a longest game look like?
 
@@ -47,6 +47,8 @@ Read either row from left to right. **The only choice through turn twelve comes 
 
 **What do we know about the first three triples?** [All three use every available vertex](TreeThree/SecondThird.lean). Suppose we change the rules so that after the first increase the size limit stays fixed. Then the longest game uses [every eligible shape except six](TreeThree/OpeningSixCap.lean). In the real game the limit keeps increasing. In [two small tests](Lookahead.md), the best opening when the limit rose twice lost when it rose three times. This is why counting only the next few turns can mislead us.
 
+**Which triples must appear?** In the real game, every eligible triple made of binary trees occurs through the next three allowances and [far beyond](BinaryDelay.md). Here binary means no vertex has more than two children. Lean proves none of these triples can come first. A [separate paper argument](StarOpening.md) proposes a unique first triple of three stars. That stronger conclusion still needs verification.
+
 **Can we tell which move came first?** For any proposed first triple using the full allowance, [build two larger triples](Counting.md#two-tests-for-the-first-move) by changing one of its largest branches. If both are missing from a longest play of the block, the proposal is correct. If either appears, it is wrong. This tells us what evidence would identify the opening. We still have to determine which shapes a longest play omits.
 
 **Why do the two openings tie?** In a longest game the trees containing the unused pattern come first after turn nine. Within that part we can exchange the two patterns without changing how many trees fit. The next part is identical for both openings. [Both rows attain the maximum](TreeThree/TwinFinal.lean).
@@ -59,7 +61,7 @@ Read either row from left to right. **The only choice through turn twelve comes 
 
 Now let the input choose the level. This gives $F_\omega(n)=F_n(n)$. Count that as the first block. The [previous rule](Refinement.md#a-nested-clock) let the input choose how many such blocks to use. The [new rule](Fresh.md#a-clock-with-four-children) lets the input choose how many **groups** of blocks to use. Each time a new group starts, the current number sets its block count. In symbols, $J(n)=F_{\omega^3}(n)=F_{\omega^2 n}(n)$.
 
-**How much did the lower bound increase?** Start with the full [previous lower bound](Prefix.md) and repeatedly apply the [endgame formula](TreeThree/Bracket.lean). Even after one application for every unit of the [new reserve](Graft.md#what-lean-proves), the result falls short of the new lower bound. The reserve itself exceeds the result of applying the new countdown rule to the previous reserve more than 844 trillion times. [GraftClock.separation](comparison/GraftClock.lean) gives the precise inequalities.
+**How much did the lower bound increase?** Start with the [previous lower bound](Graft.md) and repeatedly apply the [endgame formula](TreeThree/Bracket.lean). Even after one application for every unit of the [new reserve](GraftVectors.md#the-verified-comparison), the result falls short of the new lower bound. The reserve itself exceeds the result of applying the new rule to the previous reserve 281,474,976,710,642 times. [VectorClock.separation](comparison/VectorClock.lean) gives the precise inequalities.
 
 **How much did the preceding endpoints move?** Let $S$ be the [endgame formula](TreeThree/Bracket.lean), which converts a particular turn number into a game length. Start at the [earlier lower bound](https://github.com/donutdan4114/tree-3/commit/4a069b9) and apply $S$ repeatedly. Even after [more than 844 trillion repetitions](TreeThree/GuardWidth.lean), the result falls short of the new lower bound. Start at the new upper bound $U$ and apply $S$ to it **$U$ times**. Now use that result as both the starting number and the repetition count and do it again. You still fit under the previous upper bound. [Fresh.separation](comparison/Fresh.lean) proves both comparisons. We cannot estimate how close either bound is to the answer.
 
@@ -98,7 +100,7 @@ The [research index](RESEARCH.md) lists each approach, result, evidence and next
 | Question | Where to start |
 | --- | --- |
 | Do the definitions match the game? | Compare [the embedding relation](src/proofs/Basic.lean) and [the order model](src/FriedmanOrderBridge.lean) with Friedman’s formulation. Check root movement and the first turn. |
-| Does the written argument match Lean? | Compare [the new construction](Graft.md) with [GraftRows](TreeThree/GraftRows.lean) and [GraftClock](comparison/GraftClock.lean). Compare the [earlier guide](Fresh.md) with [Cube](comparison/CubeBuild.lean), [GuardWidth](TreeThree/GuardWidth.lean), [TrimSeed](comparison/TrimSeed.lean), [TaxLeap](TreeThree/TaxLeapFinal.lean) and [Fresh](comparison/Fresh.lean). |
+| Does the written argument match Lean? | Compare [the new construction](GraftVectors.md) with [VectorPlay](TreeThree/VectorPlay.lean) and [VectorClock](comparison/VectorClock.lean). Compare the [earlier guide](Fresh.md) with [Cube](comparison/CubeBuild.lean), [GuardWidth](TreeThree/GuardWidth.lean), [TrimSeed](comparison/TrimSeed.lean), [TaxLeap](TreeThree/TaxLeapFinal.lean) and [Fresh](comparison/Fresh.lean). |
 | Is this construction already known? | Check the [MathOverflow discussion](https://mathoverflow.net/questions/93828/how-large-is-tree3) and related work. State the embedding convention and the size limit on turn one when comparing formulas. |
 
 If you build on this work, identify the commit you checked, credit the original sources and describe any changes. For a paper, verify the mathematics and references independently and disclose the role of AI. Use [The tree-3 project](CITATION.cff) for the software citation. The repository owner initiated the project and makes no claim of mathematical authorship.
@@ -161,9 +163,9 @@ The focused check prints the definitions, `exactWeakThree` and `adjacentSizes` w
 ./verify.sh
 ```
 
-The [recorded run](verification.txt) reports `Passed 2102 axiom checks.` and `Opening counts match through size 7.` The [driver](verify.sh) builds the Lean extension, runs [Check.lean](Check.lean) and checks the axioms of 2,102 distinct declarations, followed by the two statements in [CheckWeak.lean](CheckWeak.lean). The driver also checks for an explicit report when Lean uses no axioms. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. An [independent Python enumeration](check_opening.py) checks small opening cases. The [spine test](check_spine.py) also checks 97,344 ordered pairs of small trees and 7,488 fork exclusions. The [ranked test](check_band.py) checks 179,776 ordered pairs with 36,799 embeddings.
+The [recorded run](verification.txt) reports `Passed 2191 axiom checks.` and `Opening counts match through size 7.` The [driver](verify.sh) builds the Lean extension, runs [Check.lean](Check.lean) and checks the axioms of 2,191 distinct declarations, followed by the two statements in [CheckWeak.lean](CheckWeak.lean). The driver also checks for an explicit report when Lean uses no axioms. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. An [independent Python enumeration](check_opening.py) checks small opening cases. The [spine test](check_spine.py) also checks 97,344 ordered pairs of small trees and 7,488 fork exclusions. The [ranked test](check_band.py) checks 179,776 ordered pairs with 36,799 embeddings.
 
-**For the December comparison**, run `./comparison/verify.sh` after the main build. This downloads a pinned [third-party source archive](https://tree3-bounds.ryansim92.chatgpt.site/review/) and builds it in a temporary directory. [Instructions and checksum](Comparison.md#reproduction) · [160 additional checks](comparison/verification.txt)
+**For the December comparison**, run `./comparison/verify.sh` after the main build. This downloads a pinned [third-party source archive](https://tree3-bounds.ryansim92.chatgpt.site/review/) and builds it in a temporary directory. [Instructions and checksum](Comparison.md#reproduction) · [170 additional checks](comparison/verification.txt)
 
 **For the independent weak premise**, run `./address/verify.sh`. It checks a pinned copy of [Phi/WeakSpec.lean](https://github.com/Phyrion1343/TREE3-Lean/blob/a7ca91738961e9eb0fc6a7e4c9f0a513d912c039/Phi/WeakSpec.lean) and builds [the translation](address/Bridge.lean). You can pass the path of a local copy as the first argument. [Verification transcript](address/verification.txt)
 
@@ -189,7 +191,7 @@ These commands measure the proofs of the interval, opening results, earlier boun
 
 ```sh
 mkdir -p work
-lake build TreeThree.GraftWidth TreeThree.SecondThird TreeThree.OpeningSixCap \
+lake build TreeThree.VectorWidth TreeThree.BinaryDelay TreeThree.FourthFan TreeThree.SecondThird TreeThree.OpeningSixCap \
   TreeThree.TrioNextAdaptive TreeThree.ScoreRun TreeThree.GuardWidth \
   TreeThree.TaxLeapFinal TreeThree.TagPeakFirst TreeThree.TagExactFinal TreeThree.HyperSpread
 lake env lean tools/Measure.lean > work/deps.log
@@ -197,7 +199,7 @@ head -n 24 work/deps.log
 python3 tools/measure.py
 ```
 
-The main project extension has 90,723 lines in 737 Lean files, with 6,319 explicit theorems or lemmas by a line-based count. The 25 files on opening recovery and capped play account for 3,021 lines and 154 theorems or lemmas. The nine modules on guarded plays and nine on the local upper bounds account for 2,659 lines. The [measurement report](tools/counts.txt) separates the core source, imported libraries and verification drivers. The 39 files for lowercase three and its transition account for 4,470 lines and use earlier shared results. The [external comparison](comparison) adds 6,353 lines in 31 separately checked files. The address translation adds 67 lines. Line counts include comments and blank lines.
+The main project extension has 92,117 lines in 745 Lean files, with 6,421 explicit theorems or lemmas by a line-based count. The 25 files on opening recovery and capped play account for 3,021 lines and 154 theorems or lemmas. The three files on forced triples and local extensions add 676 lines. The 14 modules on guarded plays and nine on local upper bounds account for 3,374 lines. The [measurement report](tools/counts.txt) separates the core source, imported libraries and verification drivers. The 39 files for lowercase three and its transition account for 4,470 lines and use earlier shared results. The [external comparison](comparison) adds 6,460 lines in 32 separately checked files. The address translation adds 67 lines. Line counts include comments and blank lines.
 
 </details>
 
@@ -231,7 +233,7 @@ Start on turn 2. Allow every tree containing blue. Allow a green-only tree if it
 
 [OpeningFour.split](TreeThree/OpeningFour.lean) reduces the comparison of D with E to 14 cases after E. [OpeningOne.gap](TreeThree/OpeningOne.lean) proves D wins that comparison in the colour game. The [two-colour upper calculation](Joint.md#one-branch-after-the-optimal-opening) now uses just one of 27 entries, counted with repeats. The [spare-turn proof](ExtraCap.md) gives a strict reduction compared with the later four-label estimate.
 
-**Recovering the first two moves.** [Lean proves](TreeThree/SecondMin.lean) that knowing the shapes used at cost $t+2$ in a longest play of Pair or Three determines its [first two shapes in order](Second.md). At the actual Three start, [at most ten membership tests](Probes.md) suffice for one proposed first move. A [paper argument with finite checks](ThreeTests.md) reduces that number to three. Finding the answers without knowing a longest play remains open. A [separate draft](Fourth.md) argues that the fourth move also uses the full allowance and that the shapes played at that cost determine the first three moves. The new steps await Lean verification.
+**Recovering the first two moves.** [Lean proves](TreeThree/SecondMin.lean) that knowing the shapes used at cost $t+2$ in a longest play of Pair or Three determines its [first two shapes in order](Second.md). At the actual Three start, [at most ten membership tests](Probes.md) suffice for one proposed first move. A [paper argument with finite checks](ThreeTests.md) reduces that number to three. Finding the answers without knowing a longest play remains open. A [separate draft](Fourth.md) argues that the fourth move also uses the full allowance and that the shapes played at that cost determine the first three moves. Lean verifies the [local extension lemma](TreeThree/FourthFan.lean). The exchanges remain open.
 
 **What changes when the size stops growing?** Lean gives [a formula after two increases](TreeThree/SecondCap.lean) in terms of two counts. The [draft count](Shadow.md) predicts 40 total omissions at the actual start under that cap. A [further draft](Lookahead.md) predicts 199 after three increases and a different winning opening. An [independent calculation](tools/compressed.py) checks the reduced boundary cases directly at the actual start. The general counts and a [related obstacle to compression](Macaulay.md) still need formal verification. To reproduce the finite checks separately, run `python3 -B tools/shadow.py`, `python3 -B tools/cross.py` and `python3 -B tools/lookahead.py`.
 

@@ -1,8 +1,8 @@
 # Several counters on one root
 
-**Draft, 24 December 2026 UTC.** These arguments extend the [single leaf countdown](Graft.md). Neither proposal has been checked in Lean. The verified global interval uses only the single countdown.
+**Lean verifies the path and star construction and a stronger global lower bound.** This extends the [single leaf countdown](Graft.md). The alternative using the weak tail as an alphabet remains a paper proposal. See [the quantitative comparison](#the-verified-comparison).
 
-Use the notation and actual starting allowance of [Graft](Graft.md), including the two unary parents above each tag. Write $a=|A|$, $N=w(x)$ and $L=G(10)$ in this note. Start after the preliminary play at allowance $6a+10$. The following rows would precede all the original $N$ rows.
+Use the notation and actual starting allowance of [Graft](Graft.md), including the two unary parents above each tag. Write $a=|A|$, $N=w(x)$ and $L=G(10)$ in this note. Start after the preliminary play at allowance $6a+10$. The following rows precede all the original $N$ rows.
 
 ## A finite bad list as a set of counters
 
@@ -15,6 +15,8 @@ Define $J_0(z)=G(z)$ and $J_{d+1}(z)=J_d^{[z]}(z)$. With no coordinates remainin
 The [Pair construction](TreeThree/GuardPair.lean) at $3z+7$ gives $w^{[w(z)]}(z)=w(G(z))$ moves for $z\ge10$. Retain this last weak call when paying for several counters.
 
 ### Using the optimal weak tail
+
+**Draft only.**
 
 First play one row with tag $H(V_1,0)$ at input 10. Its starting charge is at most $4a+41$. Then use $V_2,\ldots,V_{N-1}$ as the $d=N-2$ letters. The marker $V_1$ misses all these trees, hence it also misses a leaf. Counting children containing $V_1$ excludes any match from the seed row into the vectors.
 
@@ -34,10 +36,20 @@ $$
 3a+11+3r+3z+d^2z \le 3a+9+3k+(4+z^2)z.
 $$
 
-The seed and each subsequent row earn at least $w(u)\ge 2^u\ge (4+u^2)u$ at the updated input $u=G(z)\ge16$, by [Spine.weakExp](TreeThree/SpineGap.lean) and elementary induction. The starting allowance covers the fixed term $3a+9+3k$. This maintains the budget even when the dimension resets to the preceding output. With $K(z)=J_z(z)$ the proposed input before the original rows is $K^{[k]}(L)$. This is a recurrence with specified iteration rules. No identification with an external ordinal hierarchy is assumed.
+The seed and each subsequent row earn at least $w(u)\ge 2^u\ge (4+u^2)u$ at the updated input $u=G(z)\ge16$, by [Spine.weakExp](TreeThree/SpineGap.lean) and elementary induction. The starting allowance covers the fixed term $3a+9+3k$. This maintains the budget even when the dimension resets to the preceding output. With $K(z)=J_z(z)$ the verified input before the original rows is $K^{[k]}(L)$. This is a recurrence with specified iteration rules. No identification with an external ordinal hierarchy is assumed.
 
-## What to verify next
+## The verified comparison
 
-Formalize counting over an arbitrary list of extra children. Then prove a play theorem by induction on the remaining letters with earlier children fixed, tracking the final row's earnings. Compare with the [earlier coloured spines](Spines.md) before implementing a second iteration library. The paper calculation gives no information about whether any optimal opening uses these tags.
+Use $x=281474976710652$, $a=x+1$, $N=w(x)$, $t=844424930131967$ and $k=a-10=281474976710643$. We have $t=3x+11$ and $t+1+w(3)=3a+40+3k$. Thus both the preliminary play and the seed row fit exactly. [VectorTag](TreeThree/VectorTag.lean) checks the counting argument and [VectorRun](TreeThree/VectorRun.lean) preserves an allowance of at least $3a+9+3k+w(z)$ for the vectors. [VectorPlay.actual](TreeThree/VectorPlay.lean) verifies a Three play of length at least $4\ell+6$, where
 
-[Independent searches and reviewer questions](PRIOR_ART.md#several-counters-on-one-root)
+$$\ell=G^{[N]}(K^{[k]}(L)),\qquad r(z)=w^{[w(z)]}(z),\qquad b=w(r(r(\ell))).$$
+
+Let $b_0,L_0$ be the reserve and lower endpoint from [the single countdown](Graft.md). [VectorGrowth.seedTags](TreeThree/VectorGrowth.lean) gives $L=G(10)\ge N+5$. Already $J_2(L)$ covers $b_0$. Its first $L-1$ applications of $J_1$ cover the old $N-1$ countdowns from 10. The last has enough input to run the $N$ original rows and five more calls of $G$, which cover the remaining terms of the old reserve. Since $K(L)\ge J_2(L)$, this leaves $k-1$ entire phases. [VectorWidth.firstPhase and surplus](TreeThree/VectorWidth.lean) check the inequalities.
+
+For the same endgame score $S$ and upper endpoint $U$ as before, the new rounded lower endpoint $L_*$ satisfies
+
+$$K^{[281474976710642]}(b_0)<b,\qquad S^{[b]}(L_0)<L_*\le\mathrm{TREE}(3)\le U.$$
+
+[VectorClock.separation](comparison/VectorClock.lean) applies the same [two-candidate comparison](Graft.md#why-the-gain-survives-the-endgame) with this larger reserve. The proof covers both the old local construction and all the old simulation inputs. The quantities still involve unevaluated weak tree functions. The construction gives no optimality claim for the opening.
+
+[Review of the construction](PRIOR_ART.md#several-counters-on-one-root) · [Review of the quantitative comparison](PRIOR_ART.md#the-variable-dimension-comparison)

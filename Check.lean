@@ -2622,3 +2622,106 @@ import TreeThree
 #print axioms TreeThree.GraftWidth.capacity
 #print axioms TreeThree.GraftWidth.previous
 #print axioms TreeThree.GraftWidth.localGap
+#print axioms TreeThree.ArmReplay.stemSize
+#print axioms TreeThree.ArmReplay.stemIn
+#print axioms TreeThree.ArmReplay.stemCancel
+#print axioms TreeThree.ArmReplay.price
+#print axioms TreeThree.ArmReplay.allow
+#print axioms TreeThree.ArmReplay.reflect
+#print axioms TreeThree.ArmReplay.length
+#print axioms TreeThree.ArmReplay.member
+#print axioms TreeThree.ArmReplay.play
+#print axioms TreeThree.ArmReplay.encode
+#check TreeThree.ArmReplay.replay
+#print axioms TreeThree.ArmReplay.replay
+#print axioms TreeThree.BinaryDelay.closed
+#print axioms TreeThree.BinaryDelay.forkBinary
+#print axioms TreeThree.BinaryDelay.patternSize
+#print axioms TreeThree.BinaryDelay.sub
+#print axioms TreeThree.BinaryDelay.missing
+#print axioms TreeThree.BinaryDelay.code
+#print axioms TreeThree.BinaryDelay.positive
+#print axioms TreeThree.BinaryDelay.warm
+#print axioms TreeThree.BinaryDelay.exactSupply
+#print axioms TreeThree.BinaryDelay.raiseTower
+#print axioms TreeThree.BinaryDelay.reach
+#print axioms TreeThree.BinaryDelay.large
+#print axioms TreeThree.BinaryDelay.pays
+#print axioms TreeThree.BinaryDelay.space
+#check TreeThree.BinaryDelay.delay
+#print axioms TreeThree.BinaryDelay.delay
+#print axioms TreeThree.BinaryDelay.length
+#print axioms TreeThree.BinaryDelay.before
+#check TreeThree.BinaryDelay.forced
+#print axioms TreeThree.BinaryDelay.forced
+#print axioms TreeThree.BinaryDelay.first
+#check TreeThree.BinaryDelay.actual
+#print axioms TreeThree.BinaryDelay.actual
+#check TreeThree.BinaryDelay.nextThree
+#print axioms TreeThree.BinaryDelay.nextThree
+#print axioms TreeThree.BinaryDelay.explicit
+#check TreeThree.BinaryDelay.atStart
+#print axioms TreeThree.BinaryDelay.atStart
+#print axioms TreeThree.FourthFan.Overlap.symm
+#check TreeThree.FourthFan.fan
+#print axioms TreeThree.FourthFan.fan
+#print axioms TreeThree.FourthFan.Fan.atMostOne
+#print axioms TreeThree.FourthFan.Fan.distinct
+#print axioms TreeThree.FourthFan.Fan.exception
+#print axioms TreeThree.FourthFan.Fan.avoidOne
+#check TreeThree.FourthFan.Fan.avoidTwo
+#print axioms TreeThree.FourthFan.Fan.avoidTwo
+#print axioms TreeThree.VectorTag.mass_append
+#print axioms TreeThree.VectorTag.hits_append
+#print axioms TreeThree.VectorTag.mass_replicate
+#print axioms TreeThree.VectorTag.hits_self
+#print axioms TreeThree.VectorTag.hits_zero
+#print axioms TreeThree.VectorTag.size
+#print axioms TreeThree.VectorTag.barrier
+#print axioms TreeThree.VectorTag.counts
+#print axioms TreeThree.VectorTag.last
+#print axioms TreeThree.VectorGrowth.advance
+#print axioms TreeThree.VectorGrowth.grow
+#print axioms TreeThree.VectorGrowth.diagGrow
+#print axioms TreeThree.VectorGrowth.mono
+#print axioms TreeThree.VectorGrowth.depth
+#print axioms TreeThree.VectorGrowth.diagMono
+#print axioms TreeThree.VectorGrowth.seedTags
+#print axioms TreeThree.VectorGrowth.seedLarge
+#print axioms TreeThree.VectorRun.Run.imp
+#print axioms TreeThree.VectorRun.funded
+#print axioms TreeThree.VectorRun.row
+#print axioms TreeThree.VectorRun.Run.follow
+#print axioms TreeThree.VectorRun.countdown
+#print axioms TreeThree.VectorRun.cubic
+#check TreeThree.VectorRun.vector
+#print axioms TreeThree.VectorRun.vector
+#print axioms TreeThree.VectorPlay.marker
+#print axioms TreeThree.VectorPlay.phase
+#print axioms TreeThree.VectorPlay.launch
+#print axioms TreeThree.VectorPlay.insert
+#check TreeThree.VectorPlay.bound
+#print axioms TreeThree.VectorPlay.bound
+#check TreeThree.VectorPlay.actual
+#print axioms TreeThree.VectorPlay.actual
+#print axioms TreeThree.VectorWidth.old
+#print axioms TreeThree.VectorWidth.earlier
+#print axioms TreeThree.VectorWidth.firstPhase
+#print axioms TreeThree.VectorWidth.ahead
+#print axioms TreeThree.VectorWidth.floor
+#print axioms TreeThree.VectorWidth.larger
+#print axioms TreeThree.VectorWidth.large
+#print axioms TreeThree.VectorWidth.firstBig
+#print axioms TreeThree.VectorWidth.secondBig
+#print axioms TreeThree.VectorWidth.budgetGain
+#print axioms TreeThree.VectorWidth.rich
+#check TreeThree.VectorWidth.surplus
+#print axioms TreeThree.VectorWidth.surplus
+#print axioms TreeThree.VectorWidth.firstStage
+#check TreeThree.VectorWidth.reserve
+#print axioms TreeThree.VectorWidth.reserve
+#print axioms TreeThree.VectorWidth.budget
+#check TreeThree.VectorWidth.capacity
+#print axioms TreeThree.VectorWidth.capacity
+#print axioms TreeThree.VectorWidth.previous
+#print axioms TreeThree.VectorWidth.localGap
