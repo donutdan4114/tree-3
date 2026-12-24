@@ -116,4 +116,4 @@ $$
 T(t)=Q(t)+M(t+Q(t)-1),\qquad M(t)+1=P(t)+w(t+P(t)-4).
 $$
 
-For $t\ge27$ put $a=T(t)$ and $b=M(t+a)$. The [full triple length](TreeThree/TrioMoreNatural.lean) is $a+b+w(t+a+b-3)$. The three functions $P,Q,w$ still require evaluation at the relevant arguments. A further split must account for the different embedding behaviour of the two three-vertex trees.
+For $t\ge27$ put $a=T(t)$ and $b=M(t+a)$. The [full triple length](TreeThree/TrioMoreNatural.lean) is $a+b+w(t+a+b-3)$. At the actual first input [a new division](MarkedBlock.md) gives $Q(t)$ as two plus two successive maxima. The three functions $P,Q,w$ still require evaluation at the relevant arguments. A further split must account for the different embedding behaviour of the two three-vertex trees.

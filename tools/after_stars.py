@@ -86,7 +86,7 @@ def check():
         (diag, triple(d, d, star(m+2)))}
     print("After both delays: 13 second rows, 75 third rows, 868 pairs.")
     print("Reduced range: 201 to 264. One pair remains at 201.")
-    print("Attainability in an optimal uncapped play remains open.")
+    print("The later third-move theorem excludes 201 in the uncapped game. See ThirdStar.md.")
 
 
 if __name__ == "__main__":

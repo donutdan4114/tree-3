@@ -2,6 +2,8 @@
 
 **Once the test below succeeds, one finite count and a yes/no question give the exact remaining length.** In the first of the [six compulsory blocks](Fusion.md#six-compulsory-blocks), the test is guaranteed to succeed by roughly one third of the way through. Our [earlier calculation](Refinement.md#what-remains-after-the-one-colour-block) still left a smaller optimization there. The [first three moves](ThirdStar.md) are forced. How to choose the remaining moves and evaluate this count at the actual scale is open.
 
+[A separate division](MarkedBlock.md) now gives two independently optimal parts after the initial two moves. A proposed [extension to multiple chains](Rays.md) would let us count the remainder from about one eighth of the way through. The extension is a paper argument.
+
 ## Which game?
 
 Each move consists of three unordered, rooted, one-colour trees. One move fits in another if we can pair their arms bijectively so that each embeds into its partner. Embeddings are injective and preserve all pairwise lowest common ancestors. The root may move down. An earlier move may never fit into a later one.

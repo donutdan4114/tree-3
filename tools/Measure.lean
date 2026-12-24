@@ -20,6 +20,7 @@ import TreeThree.TwoRows
 import TreeThree.JointBridge
 import TreeThree.DoubleStarLayer
 import TreeThree.DoubleStarBridge
+import TreeThree.MarkedLength
 import TreeThree.TaxLeapFinal
 import TreeThree.ShiftTax
 import TreeThree.TagPeakFirst
@@ -355,6 +356,44 @@ open Lean
 #print axioms TreeThree.DoubleStar.layerThree
 #check TreeThree.DoubleStar.uppercase
 #print axioms TreeThree.DoubleStar.uppercase
+#check TreeThree.TrioCutOpt.cut
+#print axioms TreeThree.TrioCutOpt.cut
+#check TreeThree.MarkedPay.big
+#print axioms TreeThree.MarkedPay.big
+#check TreeThree.MarkedTrim.chain
+#print axioms TreeThree.MarkedTrim.chain
+#check TreeThree.MarkedTrim.reserve
+#print axioms TreeThree.MarkedTrim.reserve
+#check TreeThree.MarkedCut.expand
+#print axioms TreeThree.MarkedCut.expand
+#check TreeThree.MarkedCut.filler
+#print axioms TreeThree.MarkedCut.filler
+#check TreeThree.MarkedCut.low
+#print axioms TreeThree.MarkedCut.low
+#check TreeThree.MarkedCut.price
+#print axioms TreeThree.MarkedCut.price
+#check TreeThree.MarkedCut.avoid
+#print axioms TreeThree.MarkedCut.avoid
+#check TreeThree.MarkedCut.replay
+#print axioms TreeThree.MarkedCut.replay
+#check TreeThree.MarkedCut.affordable
+#print axioms TreeThree.MarkedCut.affordable
+#check TreeThree.MarkedCut.atCut
+#print axioms TreeThree.MarkedCut.atCut
+#check TreeThree.MarkedCut.split
+#print axioms TreeThree.MarkedCut.split
+#check TreeThree.MarkedCut.Product.least
+#print axioms TreeThree.MarkedCut.Product.least
+#check TreeThree.MarkedCut.product
+#print axioms TreeThree.MarkedCut.product
+#check TreeThree.MarkedCut.order
+#print axioms TreeThree.MarkedCut.order
+#check TreeThree.MarkedCut.last
+#print axioms TreeThree.MarkedCut.last
+#check TreeThree.MarkedCut.stages
+#print axioms TreeThree.MarkedCut.stages
+#check TreeThree.MarkedCut.length
+#print axioms TreeThree.MarkedCut.length
 #check TreeThree.ShiftTax.concatenate
 #print axioms TreeThree.ShiftTax.concatenate
 #check TreeThree.ShiftTax.capacity
@@ -690,6 +729,25 @@ run_cmd do
     CollectAxioms.collect ``TreeThree.DoubleStar.layerTwo
     CollectAxioms.collect ``TreeThree.DoubleStar.layerThree
     CollectAxioms.collect ``TreeThree.DoubleStar.uppercase
+    CollectAxioms.collect ``TreeThree.TrioCutOpt.cut
+    CollectAxioms.collect ``TreeThree.MarkedPay.big
+    CollectAxioms.collect ``TreeThree.MarkedTrim.chain
+    CollectAxioms.collect ``TreeThree.MarkedTrim.reserve
+    CollectAxioms.collect ``TreeThree.MarkedCut.expand
+    CollectAxioms.collect ``TreeThree.MarkedCut.filler
+    CollectAxioms.collect ``TreeThree.MarkedCut.low
+    CollectAxioms.collect ``TreeThree.MarkedCut.price
+    CollectAxioms.collect ``TreeThree.MarkedCut.avoid
+    CollectAxioms.collect ``TreeThree.MarkedCut.replay
+    CollectAxioms.collect ``TreeThree.MarkedCut.affordable
+    CollectAxioms.collect ``TreeThree.MarkedCut.atCut
+    CollectAxioms.collect ``TreeThree.MarkedCut.split
+    CollectAxioms.collect ``TreeThree.MarkedCut.Product.least
+    CollectAxioms.collect ``TreeThree.MarkedCut.product
+    CollectAxioms.collect ``TreeThree.MarkedCut.order
+    CollectAxioms.collect ``TreeThree.MarkedCut.last
+    CollectAxioms.collect ``TreeThree.MarkedCut.stages
+    CollectAxioms.collect ``TreeThree.MarkedCut.length
     CollectAxioms.collect ``TreeThree.ShiftTax.concatenate
     CollectAxioms.collect ``TreeThree.ShiftTax.capacity
     CollectAxioms.collect ``TreeThree.ShiftTax.upper

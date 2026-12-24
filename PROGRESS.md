@@ -4,7 +4,7 @@ The [research index](RESEARCH.md) groups attempts by question, including failed 
 
 ## Status
 
-**TREE(3) is still unevaluated.** The long-term objective is an exact evaluation with a checked Lean proof. [Turn twelve](Twelve.md) is forced in both optimal rows. It begins a longest one-colour game. [The exact length of that block](WeakOpening.md) is now verified as 844,424,930,131,960. [The transition](TreeThree/WeakBlock.lean) fixes two consecutive sizes in every optimum. [The latest interval](Shift.md) lowers the upper end while keeping the [variable-dimension lower bound](GraftVectors.md). [Six candidates](CubeDelay.md#six-possibilities-for-turn-844424930131973) remain for the second triple.
+**TREE(3) is still unevaluated.** The long-term objective is an exact evaluation with a checked Lean proof. [Turn twelve](Twelve.md) is forced in both optimal rows. It begins a longest one-colour game. [The exact length of that block](WeakOpening.md) is now verified as 844,424,930,131,960. [The transition](TreeThree/WeakBlock.lean) fixes two consecutive sizes in every optimum. [The latest interval](Shift.md) lowers the upper end while keeping the [variable-dimension lower bound](GraftVectors.md). The [first three triples](ThirdStar.md) are fixed. [Two independently optimal games](MarkedBlock.md) follow the first two moves.
 
 **Resumed on the destination Mac on 24 December 2026 UTC.** The earlier pause followed checkpoints 77 and 78. See [checkpoint 79](#verified-checkpoint-79--a-preliminary-game-inside-three) and the [new research entries](RESEARCH.md#o--which-opening-can-attain-the-optimum).
 
@@ -547,7 +547,13 @@ Together these leave [two possibilities](TwoRows.md) for turn 844,424,930,131,97
 
 **24 December 2026 UTC.** [The next exchange](ThirdStar.md) starts with just two extra moves. Duplicating a long initial segment then pays for the entire remaining replay. [DoubleStar.uppercase](TreeThree/DoubleStarBridge.lean) determines the third triple in every optimum, a larger star beside two elongated stars. [Lean](TreeThree/DoubleStarLayer.lean) fixes membership through $t+3$. [Direct counting](tools/short_list.py) gives losses 41 and 211, strictly worse than two competing capped openings. The exact block length remains unknown. Neither global bound changes. Verification passed for 2,777 declarations and both focused lowercase statements. [Independent checks](PRIOR_ART.md#the-third-triple-and-the-two-copy-exchange).
 
+## Verified checkpoint 91 · the first unmarked triple
+
+**24 December 2026 UTC.** [The new division](MarkedBlock.md) gives an exact equation for the length of Three at its actual starting allowance. After $AEE,YYY$, every optimum plays an optimal product ending in $EYY$, then an optimal unmarked remainder avoiding $AEE$. Only the allowance passes between the two. [Lean](TreeThree/MarkedLength.lean) proves this order using [affordability at the first unmarked triple](TreeThree/MarkedOffer.lean). The maxima themselves remain unknown. Neither global bound changes. The audit passed 2,806 axiom checks and both focused statements. The research check covered 300 entries, 88 notes and all five diagrams. [Independent review](PRIOR_ART.md#the-cut-at-the-first-unmarked-triple).
+
 ## Parallel investigations · drafts and finite tests
+
+- [Two further proposed divisions](MiddlePairs.md) would reduce the product in stages to one varying arm. [Counting several chains](Rays.md) could reduce how much of an optimal prefix we need. These are separate paper arguments.
 
 - [Two free targets](FreeTargets.md) and [tuple-indexed multiplicities](TupleCounters.md) are proposals. Neither is needed for the third move.
 
@@ -573,7 +579,7 @@ Together these leave [two possibilities](TwoRows.md) for turn 844,424,930,131,97
 ## Open work
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.
-2. Resolve the [two remaining triple maxima](Fusion.md#six-compulsory-blocks). Seek a whole-block separation after the [three forced moves](ThirdStar.md), then evaluate its length.
+2. Resolve the [two remaining triple maxima](Fusion.md#six-compulsory-blocks). Evaluate the [product and remainder](MarkedBlock.md). Test whether [two further divisions](MiddlePairs.md) yield a recurrence with known initial data.
 3. Find a [prefix meeting the active case](Counting.md) in every longest play, or build a globally optimal exception. The finite grid construction only gives a legal prefix.
 4. Verify [the finite-exponent induction](Normalize.md) and compare the structural and norm-based hierarchies at actual inputs. Check the [prior results](PRIOR_ART.md#other-formalizations) first.
 

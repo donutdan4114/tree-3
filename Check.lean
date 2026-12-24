@@ -3383,6 +3383,54 @@ import TreeThree
 #print axioms TreeThree.DoubleStar.layerThree
 #check TreeThree.DoubleStar.uppercase
 #print axioms TreeThree.DoubleStar.uppercase
+#check TreeThree.TrioCutOpt.cut
+#print axioms TreeThree.TrioCutOpt.cut
+#print axioms TreeThree.MarkedPay.pay
+#check TreeThree.MarkedPay.big
+#print axioms TreeThree.MarkedPay.big
+#check TreeThree.MarkedTrim.chain
+#print axioms TreeThree.MarkedTrim.chain
+#check TreeThree.MarkedTrim.reserve
+#print axioms TreeThree.MarkedTrim.reserve
+#print axioms TreeThree.MarkedCut.allowed
+#check TreeThree.MarkedCut.expand
+#print axioms TreeThree.MarkedCut.expand
+#print axioms TreeThree.MarkedCut.above
+#print axioms TreeThree.MarkedCut.fillBack
+#check TreeThree.MarkedCut.filler
+#print axioms TreeThree.MarkedCut.filler
+#check TreeThree.MarkedCut.low
+#print axioms TreeThree.MarkedCut.low
+#check TreeThree.MarkedCut.price
+#print axioms TreeThree.MarkedCut.price
+#print axioms TreeThree.MarkedCut.imageLate
+#check TreeThree.MarkedCut.avoid
+#print axioms TreeThree.MarkedCut.avoid
+#print axioms TreeThree.MarkedCut.orient
+#check TreeThree.MarkedCut.replay
+#print axioms TreeThree.MarkedCut.replay
+#check TreeThree.MarkedCut.affordable
+#print axioms TreeThree.MarkedCut.affordable
+#print axioms TreeThree.MarkedCut.suffix
+#check TreeThree.MarkedCut.atCut
+#print axioms TreeThree.MarkedCut.atCut
+#check TreeThree.MarkedCut.split
+#print axioms TreeThree.MarkedCut.split
+#check TreeThree.MarkedCut.Product.least
+#print axioms TreeThree.MarkedCut.Product.least
+#print axioms TreeThree.MarkedCut.finishOK
+#print axioms TreeThree.MarkedCut.Product.marked
+#check TreeThree.MarkedCut.product
+#print axioms TreeThree.MarkedCut.product
+#check TreeThree.MarkedCut.order
+#print axioms TreeThree.MarkedCut.order
+#print axioms TreeThree.MarkedCut.finishCost
+#check TreeThree.MarkedCut.last
+#print axioms TreeThree.MarkedCut.last
+#check TreeThree.MarkedCut.stages
+#print axioms TreeThree.MarkedCut.stages
+#check TreeThree.MarkedCut.length
+#print axioms TreeThree.MarkedCut.length
 #print axioms TreeThree.ShiftTax.markerSize
 #print axioms TreeThree.ShiftTax.limited
 #print axioms TreeThree.ShiftTax.nodeFree
