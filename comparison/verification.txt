@@ -1,0 +1,38 @@
+TreeBounds SHA-256 aef2b30e91d6dee0c271a6255770892e3c36225a5a72841b2ae7f3345ec137a3
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+'TreeBounds.Fourth.opening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Fourth.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Fourth.affordable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Surplus.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Surplus.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Ladder.opening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Ladder.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Cascade.outruns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Cascade.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Cascade.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeBounds.Compare.comparison :
+  oldInput < limit ∧
+    F oldInput < Standard.F 6 (F oldInput) ∧
+      Standard.F 6 (F oldInput) < step (F oldInput) ∧ Ladder.size + step (F oldInput) ≤ improved ∧ improved < TREE 3
+'TreeBounds.Compare.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Compare.atInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Transfer.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Transfer.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Transfer.le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Reverse.le' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeBounds.Linked.interval :
+  max TreeThree.Trio.lower (improved + 1) ≤ FriedmanOrderBridge.TREE 3 ∧
+    FriedmanOrderBridge.TREE 3 ≤ min TreeThree.SelfPaid.high (Compare.F (Compare.F 3) - 1)
+TreeBounds.Linked.direct :
+  Compare.F oldInput < Standard.F 6 (Compare.F oldInput) ∧
+    Standard.F 6 (Compare.F oldInput) < step (Compare.F oldInput) ∧
+      Ladder.size + step (Compare.F oldInput) ≤ improved ∧ improved < FriedmanOrderBridge.TREE 3
+TreeBounds.Linked.weakThree : tree 3 = 844424930131960
+TreeBounds.Linked.rowCount : Ladder.depth = 422212465065981
+'TreeBounds.Linked.colours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Linked.oneColour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Linked.weakThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Linked.rowCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Linked.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Linked.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 22 comparison axiom checks.

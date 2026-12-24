@@ -1,3 +1,4 @@
+import TreeThree.TrioInterval
 import TreeThree.Repeated
 import TreeThree.PureFinal
 import TreeThree.HyperSpread
@@ -5,6 +6,14 @@ import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
 open Lean
+#check TreeThree.Trio.comparison
+#print axioms TreeThree.Trio.comparison
+#check TreeThree.Trio.arithmetic
+#print axioms TreeThree.Trio.arithmetic
+#check TreeThree.Trio.sizes
+#print axioms TreeThree.Trio.sizes
+#check TreeThree.Trio.length
+#print axioms TreeThree.Trio.length
 #check TreeThree.Repeated.comparison
 #print axioms TreeThree.Repeated.comparison
 #check TreeThree.Repeated.arithmetic
@@ -83,6 +92,10 @@ set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
   let (_, s) := ((do
+    CollectAxioms.collect ``TreeThree.Trio.comparison
+    CollectAxioms.collect ``TreeThree.Trio.arithmetic
+    CollectAxioms.collect ``TreeThree.Trio.sizes
+    CollectAxioms.collect ``TreeThree.Trio.length
     CollectAxioms.collect ``TreeThree.Repeated.comparison
     CollectAxioms.collect ``TreeThree.Repeated.arithmetic
     CollectAxioms.collect ``TreeThree.PureFinal.fixed

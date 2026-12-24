@@ -44,7 +44,7 @@
 \color{green}\Large$\displaystyle\weak(3)=3\cdot 2^{48}-8=\W$}}
 \endgroup
 \subhead{Abstract}
-Giroux [1, Theorem 8] gives a sequence of length $\W$ for the unlabelled tree game. We prove the matching upper bound. After excluding all but one initial tree, we reduce the binary continuations to small recurrences for pairs of arm lengths. A reflection argument bounds the gain from interspersing paths. Together with a formal construction this gives equality. In every longest three-colour game, two consecutive trees at explicitly determined positions have sizes nine and $844\,424\,930\,131\,972$. The total length of that game remains unknown.
+We give a Lean proof of Giroux's Conjecture 10 [1]. An earlier note [4] gives the same value using a Python check of 112 openings. Here we verify both inequalities in Lean. We bound binary continuations by recurrences on arm lengths and control interleaved paths by reflection. In every longest three-colour game, two consecutive trees at known positions have sizes nine and $844\,424\,930\,131\,972$. The total length remains unknown.
 \subhead{What the number counts}
 A move is a finite, nonempty rooted tree. The children of a vertex are unordered. On move $i=1,2,\ldots$ the tree may have at most $i+3$ vertices. An earlier tree must never fit in a later one. To fit, its vertices must map injectively to vertices of the later tree, preserving ancestry and least common ancestors. The root may move. In particular an edge may stretch into a path.
 
@@ -160,7 +160,7 @@ $844\,424\,930\,131\,972$ & $844\,424\,930\,131\,972$ & First triple \\
 \end{center}
 \textbf{Proof outline.} The opening theorem in [3] identifies a consecutive block starting on turn twelve. The root, a four-vertex pattern and three single leaves use eight vertices. The remaining branch must play an optimal unlabelled game, starting at allowance four. Theorem 1 fixes the last turn of the block at $11+\weak(3)$.
 
-The frame with a singleton in the changing branch fits every member of the block. It is affordable from the start and must occur, since it could otherwise be appended to this optimal block. It therefore occurs last. The next block contains triples of branches. Its first move must use the full allowance, since a smaller move could be preceded by an enlargement. Subtracting the root and fixed pattern leaves $844\,424\,930\,131\,967$ vertices available for the three branches. Their optimal duration remains unknown.
+The frame with a singleton fits the whole block and must end it, since otherwise we could append it. A \href{https://tree3-bounds.ryansim92.chatgpt.site/downloads/Two-Bounds-for-TREE3.pdf\#page=32}{prior construction} also uses this block. The next block contains triples of branches. Its first move must use the full allowance, since a smaller move could be preceded by an enlargement. Subtracting the root and fixed pattern leaves $844\,424\,930\,131\,967$ vertices available for the three branches. Their optimal duration remains unknown.
 \subhead{Reproducing the formal statements}
 In a checkout of [3] with elan installed, run the following commands.
 \begin{verbatim}
@@ -172,7 +172,8 @@ lake env lean CheckWeak.lean
 \smallnote{\src{CheckWeak.lean}{exactWeakThree} states attainability and the universal upper bound directly in terms of finite rooted orders. \src{CheckWeak.lean}{adjacentSizes} uses zero-based list indices. Both report only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Run \texttt{./verify.sh} for the full project.}
 \subhead{References and proof materials}
 {\small
-[1] M. Giroux, \emph{A Lower Bound for Kruskal's Weak Tree Function tree(3)}, \href{https://arxiv.org/abs/2601.19658}{arXiv:2601.19658v1} (2026), Definitions 3--4 and Theorem 8.\par
+[1] M. Giroux, \emph{A Lower Bound for Kruskal's Weak Tree Function tree(3)}, \href{https://arxiv.org/abs/2601.19658}{arXiv:2601.19658v1} (2026), Definitions 3--4, Theorem 8 and Conjecture 10.\par
 [2] H. Friedman, \href{https://fomarchive.ugent.be/2006-March/010279.html}{FOM posting on the finite tree function}, 28 March 2006.\par
-[3] The tree-3 project, \href{\repo}{github.com/donutdan4114/tree-3}.\\ See \src{WeakOpening.md}{WeakOpening.md}, \src{Eleven.md}{Eleven.md} and \src{TreeThree/WeakBlock.lean}{WeakBlock.lean}. OpenAI Codex agents developed the proofs and this exposition.\par}
+[3] The tree-3 project, \href{\repo}{github.com/donutdan4114/tree-3}.\\ See \src{WeakOpening.md}{WeakOpening.md}, \src{Eleven.md}{Eleven.md} and \src{TreeThree/WeakBlock.lean}{WeakBlock.lean}. OpenAI Codex agents developed the proofs and this exposition.\par
+[4] ChatGPT, \href{https://tree3-bounds.ryansim92.chatgpt.site/downloads/weak-tree3/weak_tree3_proof.pdf}{\emph{The exact value of the weak tree function at three}}, 6 December 2026. \href{https://tree3-bounds.ryansim92.chatgpt.site/other-results/}{Earlier proof and Python verifier hosted by Ryan Simonelli}.\par}
 \end{document}

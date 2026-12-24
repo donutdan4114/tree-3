@@ -2,6 +2,8 @@
 
 **Uppercase TREE(3) remains unknown. Lowercase tree(3) is exactly 844,424,930,131,960.** See the [five-page note](paper/weak-tree.pdf) and [focused theorem statements](CheckWeak.lean). Lean verifies exactly two optimal openings through turn twelve, strictly tighter bounds on both sides, the exact comb endpoint, and a product identity. The product encodes a search that has not been evaluated at the full horizon. Priority relative to earlier work is unresolved.
 
+[Linked.interval](comparison/Linked.lean) combines the [two local improvements](Trio.md) with the [December comparison](Comparison.md). [Linked.direct](comparison/Linked.lean) proves the stronger guarantee even at the earlier paper's exact input. [Attribution and potential reviewers](PRIOR_ART.md) includes the 6 December proof of the weak equality and the previous opening construction.
+
 ## Which opening wins?
 
 [Forced.three](TreeThree/Forced.lean) proves that every optimum starts with a singleton, a same-colour edge in a second colour, and a fork whose root has the second colour and whose two leaves have the third. [The fourth move](Forced.md) is either a path or a fork with a single edge above it. [Blocks.all](TreeThree/Blocks.lean) forces an uninterrupted final colour block in every optimum for every alphabet with at least three colours.
@@ -12,7 +14,13 @@
 
 [Phases](Phases.md) proves that every optimum has the same phase boundaries and ends with exactly $(N+1)/2$ single-colour paths of consecutive decreasing sizes. [PhaseBounds](PhaseBounds.md) gives lower and upper estimates for the three unknown starting turns $W,v,u$. The upper estimates for $W$ and $v$ lie strictly below the inherited ceiling for $u$. [FourInterval](TreeThree/FourInterval.lean) adds a new ceiling from turn 6. The [first refinement](Interval.md) gives strictly better bounds on both sides of all three phase starts relative to that estimate. The [one-fork classification](TwoCoordinates.md) gives exactly two possible histories for the last $3(N+1)/4$ trees at fixed final colour.
 
+After the one-colour game the triples have [three successive optimal stages](TreeThree/TrioLength.lean). In every optimum [their final moves](TreeThree/TrioFinal.lean) have 11, 10 and 8 vertices including the frame. Each next turn uses the full allowance. The stage lengths are unevaluated.
+
 ## Latest lower estimate
+
+The [external comparison](Comparison.md) starts at the full number $Z$ in the 20 December revision of *Two bounds for TREE(3)*. Even applying that paper's $f_6$ to $Z$ repeatedly for $\lfloor Z/2\rfloor+1$ steps remains below TREE(3). Separately, [Trio.comparison](TreeThree/TrioInterval.lean) applies the tower-based operation of Repeated more than $R_5(R_2(281474976710628))$ times to the previous local bound. The combined lower estimate takes the maximum. Which formula gives the larger number remains open.
+
+### Preceding estimates
 
 [Repeated.comparison](TreeThree/Repeated.lean) starts at the entire lower bound from PureFinal. Repeat the operation $x\mapsto x+R_{4+x}(x)$ at least as many times as a tower of 65,538 twos. The [new guarantee](Repeated.md) is larger still. [Repeated.arithmetic](TreeThree/Repeated.lean) gives a separate version with arithmetic endpoints.
 
@@ -57,6 +65,8 @@ $$
 The [research note](paper/markers.pdf) shows how one extra short branch changes the next budget. Switching from depth two to depth one then permits $R+3$ passes. The last term in the bound comes from the all-green sequence that can still follow. We have not shown this schedule is optimal.
 
 ## Arithmetic upper bounds
+
+[SelfPaid.arithmetic](TreeThree/SelfPaidBound.lean) lowers the ceiling by [encoding additional moves](Trio.md#a-smaller-ceiling) in the earlier auxiliary game. The [joint theorem](comparison/Linked.lean) also uses the structural hierarchy ceiling from the 20 December paper.
 
 The [repeated inversion](Repeated.md#the-upper-calculation) replaces the single inversion below. The symbolic count uses a one-colour maximum. The arithmetic version uses $4K+20$ inversions with $K$ a tower of 65,538 twos. Both improve the following ceiling.
 

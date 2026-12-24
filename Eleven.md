@@ -77,8 +77,10 @@ The first two moves are turns ten and eleven. After the $w$ moves with one varyi
 
 Substituting the proved value of $w$ gives [WeakBlock.forest](TreeThree/WeakBlock.lean).
 
-$
+$$
 \ell=844\,424\,930\,131\,962+Q(844\,424\,930\,131\,967).
-$
+$$
 
 In the [notation of the previous reduction](Ten.md#what-remains-to-evaluate), put $x=5+\ell+b(10+\ell)$. Then [Eleven.formula](TreeThree/ElevenFinal.lean) gives $\mathrm{TREE}(3)=F(F(x)+7)-1$. The remaining maxima include the triple game, the two-side game and the games defining $F$. [WeakBlock.formula](TreeThree/WeakBlock.lean) substitutes the evaluated term throughout. Uppercase TREE(3) remains unresolved.
+
+[Trio.length](TreeThree/TrioLength.lean) now splits the triple maximum into [three compulsory stages](Trio.md). Two more restricted maxima and another weak game replace that term. [Trio.sizes](TreeThree/TrioFinal.lean) records the corresponding jumps in the original game.

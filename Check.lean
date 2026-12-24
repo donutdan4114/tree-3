@@ -2087,3 +2087,103 @@ import TreeThree
 #print axioms TreeThree.WeakBlock.forest
 #check TreeThree.WeakBlock.formula
 #print axioms TreeThree.WeakBlock.formula
+
+-- Exact triple cuts and stronger total interval
+#print axioms TreeThree.TrioPrune.reserve
+#print axioms TreeThree.TrioPrune.reserveHalf
+#print axioms TreeThree.TrioPrune.heavy
+#print axioms TreeThree.TrioPrune.heavyHalf
+#print axioms TreeThree.Trio.splitLow
+#print axioms TreeThree.Trio.tooMany
+#print axioms TreeThree.Trio.Row.reflect
+#print axioms TreeThree.Trio.chooseRow
+#print axioms TreeThree.Trio.Row.price
+#print axioms TreeThree.Trio.frontMiss
+#print axioms TreeThree.Trio.replayPair
+#print axioms TreeThree.Trio.patch
+#print axioms TreeThree.Trio.singleLength
+#print axioms TreeThree.Trio.singleExtend
+#print axioms TreeThree.Trio.singleLast
+#print axioms TreeThree.Trio.pairReal
+#print axioms TreeThree.Trio.pairExtend
+#print axioms TreeThree.Trio.pairIff
+#print axioms TreeThree.Trio.singleIff
+#print axioms TreeThree.Trio.replaySingleAll
+#print axioms TreeThree.Trio.replaySingle
+#print axioms TreeThree.Trio.affordable
+#check TreeThree.Trio.cut
+#print axioms TreeThree.Trio.cut
+#check TreeThree.Trio.cutPair
+#print axioms TreeThree.Trio.cutPair
+#check TreeThree.Trio.blocks
+#print axioms TreeThree.Trio.blocks
+#print axioms TreeThree.Trio.Span.ends
+#print axioms TreeThree.Trio.thickSpec
+#print axioms TreeThree.Trio.middleSpec
+#print axioms TreeThree.Trio.thickEq
+#print axioms TreeThree.Trio.middleEq
+#check TreeThree.Trio.stages
+#print axioms TreeThree.Trio.stages
+#check TreeThree.Trio.length
+#print axioms TreeThree.Trio.length
+#print axioms TreeThree.Trio.forest
+#check TreeThree.Trio.formula
+#print axioms TreeThree.Trio.formula
+#check TreeThree.Trio.sizes
+#print axioms TreeThree.Trio.sizes
+#print axioms TreeThree.Trio.middleSteps
+#print axioms TreeThree.Trio.middleLower
+#print axioms TreeThree.Trio.thickLower
+#print axioms TreeThree.Trio.optimalPlay
+#print axioms TreeThree.Trio.reserve
+#print axioms TreeThree.Trio.roundFits
+#print axioms TreeThree.Trio.pairLower
+#print axioms TreeThree.Trio.singleLower
+#print axioms TreeThree.Trio.room
+#print axioms TreeThree.Trio.lowerBound
+#print axioms TreeThree.Trio.improves
+#print axioms TreeThree.Trio.across
+#print axioms TreeThree.Trio.strict
+#check TreeThree.Trio.comparison
+#print axioms TreeThree.Trio.comparison
+#check TreeThree.Trio.arithmetic
+#print axioms TreeThree.Trio.arithmetic
+#print axioms TreeThree.Trio.iterateFixed
+#print axioms TreeThree.TwinRun.compare
+#print axioms TreeThree.TwinRun.replay
+#print axioms TreeThree.TwinRun.start
+#print axioms TreeThree.TwinRun.gap
+#print axioms TreeThree.TwinRun.growth
+#print axioms TreeThree.TwinRun.finish
+#check TreeThree.TwinRun.comparison
+#print axioms TreeThree.TwinRun.comparison
+#print axioms TreeThree.TwinRun.symbolic
+#print axioms TreeThree.TwinRun.arithmetic
+#print axioms TreeThree.NestedRun.markerOrder
+#print axioms TreeThree.NestedRun.lengthOrder
+#print axioms TreeThree.NestedRun.reflect
+#print axioms TreeThree.NestedRun.replay
+#print axioms TreeThree.NestedRun.start
+#check TreeThree.NestedRun.comparison
+#print axioms TreeThree.NestedRun.comparison
+#print axioms TreeThree.NestedRun.symbolic
+#print axioms TreeThree.NestedRun.arithmetic
+#print axioms TreeThree.SelfPaid.start
+#print axioms TreeThree.SelfPaid.fixed
+#print axioms TreeThree.SelfPaid.front
+#print axioms TreeThree.SelfPaid.size
+#print axioms TreeThree.SelfPaid.replay
+#print axioms TreeThree.SelfPaid.paidMore
+#print axioms TreeThree.SelfPaid.paid
+#print axioms TreeThree.SelfPaid.twice
+#print axioms TreeThree.SelfPaid.diagonalGain
+#print axioms TreeThree.SelfPaid.manyPaid
+#print axioms TreeThree.SelfPaid.raised
+#print axioms TreeThree.SelfPaid.constraint
+#print axioms TreeThree.SelfPaid.exactGrid
+#print axioms TreeThree.SelfPaid.upper
+#print axioms TreeThree.SelfPaid.strict
+#check TreeThree.SelfPaid.comparison
+#print axioms TreeThree.SelfPaid.comparison
+#check TreeThree.SelfPaid.arithmetic
+#print axioms TreeThree.SelfPaid.arithmetic

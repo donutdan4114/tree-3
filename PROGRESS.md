@@ -371,6 +371,33 @@ The working tree and a separate build with freshly compiled project and upstream
 - Two builds using a shared external dependency cache produced identical reports. The full run passed 1,653 distinct axiom checks, the two focused statements and the three regression programs. The 39 new Lean modules contain 4,470 lines. The total project extension now contains 76,527 lines across 623 files.
 - The uppercase interval is unchanged. The indexed experiments and proofs O67–O75 record the gains and limitations.
 
+## Verified checkpoint 59 · cuts within the triple game
+
+- For a shared allowance of at least 20, [Trio.stages](TreeThree/TrioLength.lean) decomposes a longest framed triple game into consecutive optimal parts with zero, one and at least two singleton components. [The proof](Trio.md) uses pruning and an encoding of three residual cases to rule out an unaffordable late move. The [last sizes](TreeThree/TrioFinal.lean) in the three-colour game are 11, 10 and 8. No exact turn numbers for those endings follow yet.
+
+## Verified checkpoint 60 · raising both local lower estimates
+
+- First duplicate arbitrary trees. Then use a branch point to separate outer markers and use decreasing stems for further restarts inside each marker. Finally reserve the second and third parts of the triple game. [Trio.comparison and Trio.arithmetic](TreeThree/TrioInterval.lean) show strict gains over checkpoint 53 for both the symbolic and arithmetic endpoints. See [the iteration counts](Trio.md#a-longer-play).
+
+## Verified checkpoint 61 · the last flag and a smaller upper estimate
+
+- [SelfPaid.manyPaid](TreeThree/SelfPaidRaise.lean) keeps the previous auxiliary prefix, encodes the marked play and uses a remaining flag to gain more steps. [SelfPaid.constraint and exactGrid](TreeThree/SelfPaidBound.lean) invert the new constraint on possible scores. Both upper estimates strictly decrease. The user-facing [upper proof](Trio.md#a-smaller-ceiling) identifies what would still be needed to claim optimality.
+
+## Prior work correction · 24 December 2026 UTC
+
+- The [prior-work review](PRIOR_ART.md) found that a 6 December note already gives an exact weak tree(3) proof using a Python case check. The equality is [Giroux's Conjecture 10](https://arxiv.org/pdf/2601.19658#page=7). Checkpoint 57 supplies a Lean verification. The [revised paper](paper/weak-tree.pdf) credits both sources. One legal opening and the single-branch game beginning on move 12 also appear in the 20 December revision of *Two bounds for TREE(3)*. Our necessity statements concern every optimum.
+- [Project instructions](AGENTS.md) now call for a separate agent to check prior work for each discovery and record possible reviewers, with no automatic outreach. The review does not establish priority.
+
+## Verified checkpoint 62 · a strict comparison at the same ordinal input
+
+- [Fourth](comparison/Fourth.lean) uses the paper's available fourth row. [Ladder](comparison/Ladder.lean) goes further with 422,212,465,065,981 paired rows after the first weak game. A larger affordable argument alone leaves numerical dominance unsettled.
+- [Surplus](comparison/Surplus.lean) retains the terminal clock. [Cascade](comparison/Cascade.lean) carries the reserve across every instruction. At the stated December guarantee $Z$, even $\lfloor Z/2\rfloor+1$ applications of the same hierarchy's level-six function leave room for the whole opening. [Compare](comparison/Compare.lean) takes the maximum over all funded positive inputs. No monotonicity in the argument of a transfinite level is required.
+
+## Verified checkpoint 63 · equivalent Lean models
+
+- [Two translations and a joint theorem](comparison/Linked.lean) establish equality of the two uppercase and weak functions at all natural arguments. This transports the exact weak value and proves a single interval using both projects. The [proof and build guide](Comparison.md) explains which numerical comparisons remain open.
+- Two builds using a shared dependency cache gave matching [main reports](verification.txt) and [comparison reports](comparison/verification.txt). The core extension now has 79,863 lines in 655 Lean files and 1,738 distinct main axiom checks plus the two focused statements. The eight-file comparison adds 888 lines and 22 separate checks. See [source counts](tools/counts.txt). The external archive is a separately downloaded dependency.
+
 ## Parallel investigations · drafts and finite tests
 
 - [Equal-dimensional independent labels](Decomposition.md#equal-dimensions-and-independent-labels) reduce on paper to a labelled antichain theorem of León Sánchez and Ovchinnikov. The greedy list projects because a first offending vector could be improved by moving one unit from slack. Arbitrary antichains need not project. The resulting existence argument does not yet show every optimum is separated.
@@ -381,8 +408,8 @@ The working tree and a separate build with freshly compiled project and upstream
 ## Open work
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.
-2. Determine the first optimal triple at [the known allowance](Eleven.md#what-remains-to-evaluate) or prove an exchange rule for the number of singleton components. Establish how much of the allowance a replay would require.
-3. Try further width-four blocks before the [descending paths](Repeated.md#how-the-longer-play-fits). Keep the earlier forbidden embeddings and the prepayment of each seed shift.
-4. Test a larger starting allowance in one of the two [upper-bound coordinates](Repeated.md#the-upper-calculation). Compare with the distinct variant in [UpperResearch.md](UpperResearch.md) and external work before claiming priority.
+2. Evaluate the all-large and one-singleton [triple games](Trio.md) or force their first moves. The exchange rule for singleton counts is now proved.
+3. Reuse the larger [nested marker play](Trio.md#a-longer-play) as an opening for the [ordinal calculation](Comparison.md), or recover a final one-colour tail. Prove separation from every carrier.
+4. Identify the limiting step in [the new upper estimate](Trio.md#a-smaller-ceiling) and compare its value with the structural upper theorem from the external source.
 
 The source snapshot excludes downloaded tools, dependency caches and build products.

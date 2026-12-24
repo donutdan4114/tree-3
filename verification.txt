@@ -3069,7 +3069,199 @@ TreeThree.WeakBlock.formula {w : FundingShapes.Bi} {p Y : TreeThree.Small.Bi} (r
           7) -
       1
 'TreeThree.WeakBlock.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 1653 axiom checks.
+'TreeThree.TrioPrune.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TrioPrune.reserveHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TrioPrune.heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TrioPrune.heavyHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.splitLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.tooMany' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.Row.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.chooseRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.Row.price' depends on axioms: [propext, Quot.sound]
+'TreeThree.Trio.frontMiss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.replayPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.singleLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.singleExtend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.singleLast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.pairReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.pairExtend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.pairIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.singleIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.replaySingleAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.replaySingle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.affordable' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Trio.cut {w : FundingShapes.Bi} {t : ℕ} {xs : List TreeThree.Small.Bi} (s : TreeThree.Shift.Payload w)
+  (big : 25 ≤ t) (opt : TreeThree.Phase.Best t (TreeThree.Eleven.Triple w) xs) :
+  ∃ pre tail,
+    xs = pre ++ tail ∧
+      TreeThree.Phase.Best t (TreeThree.Trio.AllThree w) pre ∧
+        TreeThree.Phase.Best (t + GlobalExchange.peak t (TreeThree.Trio.AllThree w)) (TreeThree.Trio.Pair w) tail
+'TreeThree.Trio.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Trio.cutPair {w : FundingShapes.Bi} {t : ℕ} {xs : List TreeThree.Small.Bi} (s : TreeThree.Shift.Payload w)
+  (big : 25 ≤ t) (opt : TreeThree.Phase.Best t (TreeThree.Trio.Pair w) xs) :
+  ∃ pre tail,
+    xs = pre ++ tail ∧
+      TreeThree.Phase.Best t (TreeThree.Trio.Both w) pre ∧
+        TreeThree.Phase.Best (t + GlobalExchange.peak t (TreeThree.Trio.Both w)) (TreeThree.Trio.Single w) tail
+'TreeThree.Trio.cutPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Trio.blocks {w : FundingShapes.Bi} {t : ℕ} {xs : List TreeThree.Small.Bi} (s : TreeThree.Shift.Payload w)
+  (big : 25 ≤ t) (opt : TreeThree.Phase.Best t (TreeThree.Eleven.Triple w) xs) :
+  ∃ us vs zs,
+    xs = us ++ vs ++ zs ∧
+      TreeThree.Trio.Span t (TreeThree.Trio.AllThree w) (TreeThree.TrioPrune.full w) us ∧
+        TreeThree.Trio.Span (t + us.length) (TreeThree.Trio.Both w) (TreeThree.TrioPrune.half w) vs ∧
+          TreeThree.Trio.Span (t + us.length + vs.length) (TreeThree.Trio.Single w)
+              (TreeThree.QuadPhase.root w (TreeThree.Trio.last (FundingShapes.leaf FundingShapes.C))) zs ∧
+            zs.length = TreeThree.GoucherRuns.weak (t + us.length + vs.length - 8)
+'TreeThree.Trio.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.Span.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.thickSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.middleSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.thickEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.middleEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Trio.stages {w : FundingShapes.Bi} {t : ℕ} {xs : List TreeThree.Small.Bi} (s : TreeThree.Shift.Payload w)
+  (large : 20 ≤ t) (opt : TreeThree.Phase.Best (t + 5) (TreeThree.Eleven.Triple w) xs) :
+  ∃ us vs zs,
+    xs = us ++ vs ++ zs ∧
+      TreeThree.Trio.Span (t + 5) (TreeThree.Trio.AllThree w) (TreeThree.TrioPrune.full w) us ∧
+        us.length = TreeThree.Trio.thick t ∧
+          TreeThree.Trio.Span (t + TreeThree.Trio.thick t + 5) (TreeThree.Trio.Both w) (TreeThree.TrioPrune.half w) vs ∧
+            vs.length = TreeThree.Trio.middle (t + TreeThree.Trio.thick t) ∧
+              TreeThree.Trio.Span (TreeThree.Trio.next t + 5) (TreeThree.Trio.Single w)
+                  (TreeThree.QuadPhase.root w (TreeThree.Trio.last (FundingShapes.leaf FundingShapes.C))) zs ∧
+                zs.length = TreeThree.GoucherRuns.weak (TreeThree.Trio.next t - 3)
+'TreeThree.Trio.stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Trio.length {t : ℕ} (large : 20 ≤ t) :
+  TreeThree.QuadPhase.triples t =
+    TreeThree.Trio.thick t + TreeThree.Trio.middle (t + TreeThree.Trio.thick t) +
+      TreeThree.GoucherRuns.weak (TreeThree.Trio.next t - 3)
+'TreeThree.Trio.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Trio.formula {w : FundingShapes.Bi} {p Y : TreeThree.Small.Bi} (r : TreeThree.Shift.Order p Y w) :
+  FriedmanOrderBridge.TREE 3 =
+    TreeThree.SharedFinish.run
+        (TreeThree.SharedFinish.run
+            (5 +
+              (TreeThree.Trio.wide +
+                GlobalExchange.peak (10 + TreeThree.Trio.wide) (TreeThree.MarkedNext.Double p Y w))) +
+          7) -
+      1
+'TreeThree.Trio.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Trio.sizes {moves : List (TreeResearch.Tree 3)} (legal : TreeResearch.TreeLegal 1 moves)
+  (opt : moves.length = FriedmanOrderBridge.TREE 3) :
+  ∃ pre one two three post,
+    List.map TreeResearch.Tree.n moves = pre ++ one ++ two ++ three ++ post ∧
+      pre.length = 844424930131971 ∧
+        pre.getLast? = some 9 ∧
+          TreeThree.Trio.BandSizes one 844424930131972 (TreeThree.Trio.thick TreeThree.Trio.initial) 11 ∧
+            TreeThree.Trio.BandSizes two (844424930131972 + TreeThree.Trio.thick TreeThree.Trio.initial)
+                (TreeThree.Trio.middle (TreeThree.Trio.initial + TreeThree.Trio.thick TreeThree.Trio.initial)) 10 ∧
+              TreeThree.Trio.BandSizes three (844424930131972 + TreeThree.Trio.firstTwo)
+                  (TreeThree.GoucherRuns.weak (TreeThree.Trio.next TreeThree.Trio.initial - 3)) 8 ∧
+                post.head? = some (844424930131972 + TreeThree.Trio.duration)
+'TreeThree.Trio.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.middleSteps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.middleLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.thickLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.optimalPlay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.roundFits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.pairLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.singleLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.lowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.improves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Trio.comparison :
+  TreeThree.MarkerGrowth.iterate TreeThree.Repeated.climb
+        (TreeThree.TwinRun.turns + TreeThree.NestedRun.turns + TreeThree.Trio.rounds) TreeThree.Repeated.newLow <
+      TreeThree.Trio.lower ∧
+    TreeThree.Trio.lower ≤ FriedmanOrderBridge.TREE 3 ∧
+      FriedmanOrderBridge.TREE 3 ≤ TreeThree.SelfPaid.high ∧
+        TreeThree.MarkerGrowth.iterate TreeThree.UpperIter.raise (TreeThree.SelfPaid.bonus TreeThree.SelfPaid.high)
+                TreeThree.SelfPaid.high +
+              6 * TreeThree.SelfPaid.high ≤
+            TreeThree.Repeated.newHigh ∧
+          TreeThree.SelfPaid.high < TreeThree.Repeated.newHigh
+'TreeThree.Trio.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Trio.arithmetic :
+  TreeThree.Repeated.fixedLow < TreeThree.Trio.fixedLow ∧
+    TreeThree.Trio.fixedLow < TreeThree.Trio.lower ∧
+      TreeThree.Trio.lower ≤ FriedmanOrderBridge.TREE 3 ∧
+        FriedmanOrderBridge.TREE 3 ≤ TreeThree.SelfPaid.high ∧
+          TreeThree.SelfPaid.high ≤ TreeThree.SelfPaid.arithmeticHigh ∧
+            TreeThree.SelfPaid.arithmeticHigh < TreeThree.Repeated.fixedHigh
+'TreeThree.Trio.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Trio.iterateFixed' does not depend on any axioms
+'TreeThree.TwinRun.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TwinRun.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TwinRun.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TwinRun.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TwinRun.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TwinRun.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.TwinRun.comparison :
+  TreeThree.MarkerGrowth.iterate TreeThree.Repeated.climb
+        (TreeThree.MarkerGrowth.iterate TreeThree.GoucherRuns.weak TreeThree.WidthBoost.height
+          TreeThree.WidthBoost.steps)
+        TreeThree.Repeated.newLow <
+      TreeThree.TwinRun.lower ∧
+    TreeThree.TwinRun.lower ≤ FriedmanOrderBridge.TREE 3
+'TreeThree.TwinRun.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TwinRun.symbolic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TwinRun.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestedRun.markerOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestedRun.lengthOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestedRun.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestedRun.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestedRun.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.NestedRun.comparison :
+  TreeThree.MarkerGrowth.iterate TreeThree.Repeated.climb
+        (TreeThree.MarkerGrowth.iterate TreeThree.NestedRun.gain (TreeThree.NestedRun.count - 3)
+          TreeThree.TwinRun.length)
+        TreeThree.TwinRun.lower <
+      TreeThree.NestedRun.lower ∧
+    TreeThree.NestedRun.lower ≤ FriedmanOrderBridge.TREE 3
+'TreeThree.NestedRun.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestedRun.symbolic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestedRun.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.SelfPaid.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.SelfPaid.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.SelfPaid.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.SelfPaid.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.SelfPaid.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.SelfPaid.paidMore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.SelfPaid.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.SelfPaid.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.SelfPaid.diagonalGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.SelfPaid.manyPaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.SelfPaid.raised' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.SelfPaid.constraint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.SelfPaid.exactGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.SelfPaid.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.SelfPaid.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.SelfPaid.comparison :
+  FriedmanOrderBridge.TREE 3 ≤ TreeThree.SelfPaid.high ∧
+    TreeThree.MarkerGrowth.iterate TreeThree.UpperIter.raise (TreeThree.SelfPaid.bonus TreeThree.SelfPaid.high)
+            TreeThree.SelfPaid.high +
+          6 * TreeThree.SelfPaid.high ≤
+        TreeThree.Repeated.newHigh ∧
+      TreeThree.Repeated.newHigh <
+        TreeThree.SelfPaid.tax
+          (TreeThree.Bracket.score
+            (TreeThree.Bracket.last (TreeThree.ClockMath.back TreeThree.SelfPaid.tax TreeThree.Repeated.newHigh) + 1))
+'TreeThree.SelfPaid.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.SelfPaid.arithmetic :
+  FriedmanOrderBridge.TREE 3 ≤ TreeThree.SelfPaid.high ∧
+    TreeThree.SelfPaid.high ≤ TreeThree.SelfPaid.arithmeticHigh ∧
+      TreeThree.MarkerGrowth.iterate TreeThree.UpperIter.raise
+              (TreeThree.SelfPaid.bonus TreeThree.SelfPaid.arithmeticHigh) TreeThree.SelfPaid.arithmeticHigh +
+            6 * TreeThree.SelfPaid.arithmeticHigh ≤
+          TreeThree.Repeated.fixedHigh ∧
+        TreeThree.SelfPaid.arithmeticHigh < TreeThree.Repeated.fixedHigh
+'TreeThree.SelfPaid.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 1738 axiom checks.
 structure FriedmanOrderBridge.Rooted (q : ℕ) : Type
 number of parameters: 1
 fields:

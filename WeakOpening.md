@@ -2,6 +2,10 @@
 
 **Lean proves that 844,424,930,131,960 moves are possible and that every legal play ends within that many moves.** This is the unlabelled, unordered, rooted game with a moving root. Move $i$ has allowance $i+3$, starting at $i=1$. The [five-page note](paper/weak-tree.pdf) gives a short overview. [CheckWeak.lean](CheckWeak.lean) spells out the claim without referring to a maximum function.
 
+## Prior work
+
+[Giroux, Conjecture 10](https://arxiv.org/pdf/2601.19658#page=7) asks for this equality. An [earlier research note credited to ChatGPT](https://tree3-bounds.ryansim92.chatgpt.site/downloads/weak-tree3/weak_tree3_proof.pdf) dated 6 December 2026 already gives the matching upper bound for the same rules. Its [companion program](https://tree3-bounds.ryansim92.chatgpt.site/other-results/#weak-tree-three) checks 112 normalized openings. Our proof of both inequalities runs in Lean without relying on that program. [Prior work and review questions](PRIOR_ART.md) describes the overlap.
+
 ## Abstract
 
 We obtain the matching upper bound for the lower bound of [Giroux, Theorem 8](https://arxiv.org/pdf/2601.19658#page=2), so

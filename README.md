@@ -1,10 +1,12 @@
 # TREE(3) and the exact value of lowercase tree(3) in Lean 4
 
-**Lowercase tree(3) is exactly 844,424,930,131,960.** In this game, draw a rooted tree using just one colour. You can use up to four vertices on the first turn, five on the second, six on the third, and so on. No earlier tree may fit inside a later one. The number counts how many turns you can last if you play perfectly.
+**Uppercase TREE(3) is still unknown.** Lean now verifies a strict improvement over the lower bound in [*Two bounds for TREE(3)*, 20 December 2026 revision](https://tree3-bounds.ryansim92.chatgpt.site/downloads/Two-Bounds-for-TREE3.pdf#page=2). Start with that paper's entire lower estimate $Z$. Apply its level-six function, then apply it again to the result. Even after $\lfloor Z/2\rfloor+1$ applications, the result is below TREE(3). [How the proof works](Comparison.md) · [Lean statement](comparison/Linked.lean) · [Verification](comparison/verification.txt)
 
-[Giroux’s Theorem 8](https://arxiv.org/pdf/2601.19658#page=2) gives that many moves as a lower bound. This project [constructs a play of that length](TreeThree/GreenStem.lean) and [proves no longer play is possible](TreeThree/WeakExact.lean). The [short Lean statement](CheckWeak.lean) gives both halves in terms of vertices, ancestry and least common ancestors.
+**Lowercase tree(3) is exactly 844,424,930,131,960.** Use one colour. Draw a rooted tree with at most four vertices on turn one, five on turn two, six on turn three, and so on. No earlier tree may fit inside a later one, even if its edges stretch into paths. The number counts the most turns you can last.
 
-**Uppercase TREE(3) is still unknown.** In [Friedman’s game](https://fomarchive.ugent.be/2006-March/010279.html) the 3 counts available colours. You start with just one vertex. On turn $i$ you can use up to $i$ vertices. A longest play contains an entire optimal lowercase game starting on turn 12. That lets us locate a striking change in **every** longest play.
+[Giroux's Conjecture 10](https://arxiv.org/pdf/2601.19658#page=7) proposed this equality. An [earlier note dated 6 December](https://tree3-bounds.ryansim92.chatgpt.site/other-results/#weak-tree-three) gives a proof with a Python check. Our [Lean statement](CheckWeak.lean) verifies both [a play attaining that length](TreeThree/GreenStem.lean) and [the matching upper bound](TreeThree/WeakExact.lean). Our proof does not rely on the earlier program.
+
+**How do the games connect?** In [Friedman’s uppercase game](https://fomarchive.ugent.be/2006-March/010279.html) the 3 counts colours. Turn $i$ allows at most $i$ vertices. Every longest play contains a complete optimal lowercase game starting on turn twelve.
 
 | Turn in uppercase TREE(3) | Number of vertices | What happens |
 | ---: | ---: | --- |
@@ -14,9 +16,9 @@
 
 [Five-page research note](paper/weak-tree.pdf) · [Detailed proof guide](WeakOpening.md) · [Lean proof of the transition](TreeThree/WeakBlock.lean) · [Reproduce the verification](#reproduce-the-verification)
 
-> **Research in progress.** OpenAI Codex agents developed the new arguments, Lean code and write-up. The formal proofs pass the [recorded checks](verification.txt). The improvements compare successive results in this repository. Independent human review and comparisons with prior work are incomplete. We make no claim of priority.
+> **Research in progress.** OpenAI Codex agents developed the new arguments, Lean code and write-up. The formal proofs pass the [recorded checks](verification.txt). [Prior work and possible reviewers](PRIOR_ART.md) records overlaps and open questions. These comparisons concern specific bounds. Independent human review is pending. We make no claim of priority or a world record.
 
-[Uppercase bounds](Repeated.md) · [Combined Lean theorem](TreeThree/Repeated.lean) · [Turn twelve](Twelve.md) · [The one-colour block](Eleven.md) · [Research index and failed approaches](RESEARCH.md) · [Reproduce the checks](#reproduce-the-verification)
+[Uppercase bounds](Trio.md) · [Combined Lean theorem](comparison/Linked.lean) · [Turn twelve](Twelve.md) · [The one-colour block](Eleven.md) · [Research index and failed approaches](RESEARCH.md) · [Reproduce the checks](#reproduce-the-verification)
 
 ## What does a longest game look like?
 
@@ -26,7 +28,9 @@ Read either row from left to right. **The only choice through turn twelve comes 
 
 **What happens on turn twelve?** Keep the green root, the pattern you passed up and three green leaves. That uses eight vertices. [The remaining four vertices must form a green star](Twelve.md), with three leaves under a single parent. Every other start would cap the one-colour game at just 196,604 moves. On the next turn that tree gets an allowance of five, then six, and so on. This continues for exactly the length of a longest one-colour game starting with four vertices. Mathematicians call that smaller number lowercase **tree(3)**.
 
-[Eleven.optimal](TreeThree/ElevenFinal.lean) proves this for **every** longest play. [Twelve.optimal](TreeThree/Twelve.lean) fixes the first tree in the block. The [last tree in it](TreeThree/WeakBlock.lean) has the fixed eight vertices and one leaf. This nine-vertex tree fits every member of the block, so it can appear only at the end. A longest block must include it because it could otherwise be appended. The [next game](Eleven.md#what-remains-to-evaluate) uses unordered triples of green trees, starting with 844,424,930,131,967 vertices to share between them. Its length is still unknown. The [overall bounds](Repeated.md) on uppercase TREE(3) are unchanged.
+[Eleven.optimal](TreeThree/ElevenFinal.lean) proves this for **every** longest play. [Twelve.optimal](TreeThree/Twelve.lean) fixes the first tree in the block. The [last tree in it](TreeThree/WeakBlock.lean) has the fixed eight vertices and one leaf. This nine-vertex tree fits every member of the block, so it can appear only at the end. A longest block must include it because it could otherwise be appended. The [next game](Eleven.md#what-remains-to-evaluate) uses unordered triples of green trees, starting with 844,424,930,131,967 vertices to share between them. Its length is still unknown.
+
+**The triples have [three compulsory stages](Trio.md).** At first all three branches have two or more vertices. Then one branch is a single vertex. Finally two branches are single vertices and the third is free. Counting the whole tree, these groups end with **11, 10 and 8 vertices** respectively. The next turn after each group uses its entire allowance. [Trio.sizes](TreeThree/TrioFinal.lean) proves this for every optimum.
 
 **Why do the two openings tie?** In a longest game the trees containing the unused pattern come first after turn nine. Within that part we can exchange the two patterns without changing how many trees fit. The next part is identical for both openings. [Both rows attain the maximum](TreeThree/TwinFinal.lean).
 
@@ -34,24 +38,21 @@ Read either row from left to right. **The only choice through turn twelve comes 
 
 ## How much did the uppercase bounds improve?
 
-To compare the old and new estimates, start with a rule for making a tall stack of powers of two.
+**How big is one level-six step?** Start with a rule that adds one. At each new level, take an input $n$ and apply the previous rule $n$ times, starting at $n$. Level one doubles the input. Level two doubles it $n$ times. By level three, starting from just 3, the first two steps already give 24 and 402,653,184, and there is still one step left. The comparison starts at the manuscript's full bound and repeats level six.
 
-1. $R_0(x)$ builds a power tower of $x+1$ twos. For example, $R_0(3)=2^{2^{2^2}}=65{,}536$.
-2. $R_1(x)$ applies $R_0$ exactly $x$ times, feeding each result back in. Even $R_1(3)$ needs a tower of 65,537 twos on its **second** step.
-3. Each next rule repeats the previous one in the same way. So $R_2(x)$ applies $R_1$ exactly $x$ times.
+**Compared with the December manuscript.** Its lower bound uses an opening with three one-colour games followed by a long calculation encoded in trees. Our opening runs the first game and then **422,212,465,065,981 more one-colour games**. Each adds turns, so later trees can be bigger. We also spend the spare allowance at every step of the calculation. Even at the original input this gives the repeated level-six improvement above. The manuscript already provides the estimate for a single level-six step.
 
-**The lower bound.** Start at our [previous lower bound](Pure.md) $L$. If you have $x$, go all the way up to rule number $x+4$, apply that rule to $x$, and add the result to $x$. Repeat using the new number to choose the next rule. Even after doing this as many times as a **power tower of 65,538 twos**, you are still below the new guaranteed length.
+[Two translations](Comparison.md#are-the-games-the-same) prove that both Lean libraries give the same game lengths for every colour count and every starting offset. The [combined theorem](comparison/Linked.lean) takes the larger lower bound and the smaller upper bound from the two approaches. We do not know which formula wins on either side.
 
-**The upper bound.** Start with the [new upper estimate](Repeated.md#the-upper-calculation). Apply $R_1$ repeatedly. Even after $4L+19$ applications the result is below the [previous upper estimate](Ceiling.md). Here $L$ is the same old **lower** bound.
+**Compared with this project's [previous interval](Repeated.md).** Lean proves a longer guaranteed play and a smaller ceiling. The size of the increase can be described using a hierarchy of rules.
 
-[Repeated.comparison](TreeThree/Repeated.lean) gives the full statement. Write $D(x)=x+R_{4+x}(x)$ and let brackets count repeated applications. With old bounds $L,U$ and new bounds $L_+,U_+$, Lean proves the following for a count $s\ge R_0(65537)$.
+1. $R_0(x)$ builds a tower of $x+1$ twos. For example, $R_0(3)=2^{2^{2^2}}=65{,}536$.
+2. $R_1(x)$ applies $R_0$ exactly $x$ times, feeding each result back in.
+3. Each subsequent rule repeats the previous one in the same way.
 
-$$
-D^{[s+1]}(L)<L_+\le\mathrm{TREE}(3)\le U_+,\qquad
-R_1^{[4L+19]}(U_+)<U.
-$$
+Start at the previous lower bound $L$. Given $x$, go up to rule number $x+4$, apply it to $x$ and add the result to $x$. Even after doing this $R_5(R_2(281474976710628))$ times, you are below the new lower bound. [Trio.comparison](TreeThree/TrioInterval.lean) proves a still larger repetition count. The [upper bound](Trio.md#a-smaller-ceiling) improves by showing that a long play would also force a longer sequence in another game with a known limit.
 
-The strongest formulas use a one-colour game maximum. [A second pair of bounds](Repeated.md#an-alternative-with-just-arithmetic) uses only arithmetic recursions. We do not know how close either estimate is to TREE(3).
+[Exact formulas and proofs](Trio.md) · [Arithmetic-only version](Trio.md#arithmetic-version) · [Earlier comparisons](Repeated.md) · [Search for prior work](PRIOR_ART.md)
 
 The [three earlier ranked guarantees](Ranks.md) already exceed the one in the [six-page paper](paper/spines.pdf). That paper compares the older proof to [Deedlit’s 2013 expression](https://math.stackexchange.com/a/320162) and [our two-depth bound](Goucher.md). Priority relative to other work remains unresolved.
 
@@ -69,7 +70,9 @@ The [nested construction](Hyper.md) lets one of these smaller games run further 
 
 The [previous proof](Pure.md) fits a whole one-colour game into a side branch before those nested games start. Just three of the extra turns already pay for four more applications of the deepest rule. The first covers the old lower bound. The other three give the comparison with the nested construction.
 
-The [new construction](Repeated.md#how-the-longer-play-fits) uses a series of shorter and shorter green paths beside a free branch. Shortening the paths lets us start another game in that branch. At each restart we can spend the extra turns already earned. In the [upper-bound proof](Repeated.md#the-upper-calculation) we instead fit extra moves into an auxiliary game with a known ceiling. That leaves less room for the original game.
+The [path construction](Repeated.md#how-the-longer-play-fits) uses a series of shorter and shorter green paths beside a free branch. Shortening the paths lets us start another game in that branch. At each restart we can spend the extra turns already earned. In the [upper-bound proof](Repeated.md#the-upper-calculation) we instead fit extra moves into an auxiliary game with a known ceiling. That leaves less room for the original game.
+
+The [nested construction with three branches](Trio.md#a-longer-play) replaces each path by a copy of an entire tree. A fork near the top lets the game on one branch restart many times before the other two need to change.
 
 In the formal game, children are unordered, the root may move, and embeddings preserve colours, distinct vertices and lowest common ancestors. See [Friedman’s definition](https://fomarchive.ugent.be/2006-March/010279.html) and the [Lean model](src/FriedmanOrderBridge.lean).
 
@@ -82,7 +85,7 @@ The [research index](RESEARCH.md) lists each approach, result, evidence and next
 | Question | Where to start |
 | --- | --- |
 | Do the definitions match the game? | Compare [the embedding relation](src/proofs/Basic.lean) and [the order model](src/FriedmanOrderBridge.lean) with Friedman’s formulation. Check root movement and the first turn. |
-| Does the written argument match Lean? | Compare the [bound definitions](Repeated.md) with [the legal plays](TreeThree/WidthBoostRoll.lean), [inverse calculations](TreeThree/UpperIter.lean) and [combined theorem](TreeThree/Repeated.lean). |
+| Does the written argument match Lean? | Compare [the two local bounds](Trio.md) with [TrioInterval](TreeThree/TrioInterval.lean), then compare [the ordinal proof](Comparison.md) with [Linked](comparison/Linked.lean). |
 | Is this construction already known? | Check the [MathOverflow discussion](https://mathoverflow.net/questions/93828/how-large-is-tree3) and related work. State the embedding convention and the size limit on turn one when comparing formulas. |
 
 If you build on this work, identify the commit you checked, credit the original sources and describe any changes. For a paper, verify the mathematics and references independently and disclose the role of AI. Use [The tree-3 project](CITATION.cff) for the software citation. The repository owner initiated the project and makes no claim of mathematical authorship.
@@ -145,7 +148,9 @@ The focused check prints the definitions, `exactWeakThree` and `adjacentSizes` w
 ./verify.sh
 ```
 
-The [recorded run](verification.txt) reports `Passed 1653 axiom checks.` and `Opening counts match through size 7.` The [driver](verify.sh) builds the Lean extension, runs [Check.lean](Check.lean) and checks the axioms of 1,653 distinct declarations, followed by the two statements in [CheckWeak.lean](CheckWeak.lean). The driver also checks for an explicit report when Lean uses no axioms. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. An [independent Python enumeration](check_opening.py) checks small opening cases. The [spine test](check_spine.py) also checks 97,344 ordered pairs of small trees and 7,488 fork exclusions. The [ranked test](check_band.py) checks 179,776 ordered pairs with 36,799 embeddings.
+The [recorded run](verification.txt) reports `Passed 1738 axiom checks.` and `Opening counts match through size 7.` The [driver](verify.sh) builds the Lean extension, runs [Check.lean](Check.lean) and checks the axioms of 1,738 distinct declarations, followed by the two statements in [CheckWeak.lean](CheckWeak.lean). The driver also checks for an explicit report when Lean uses no axioms. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. An [independent Python enumeration](check_opening.py) checks small opening cases. The [spine test](check_spine.py) also checks 97,344 ordered pairs of small trees and 7,488 fork exclusions. The [ranked test](check_band.py) checks 179,776 ordered pairs with 36,799 embeddings.
+
+**For the December comparison**, run `./comparison/verify.sh` after the main build. This downloads a pinned [third-party source archive](https://tree3-bounds.ryansim92.chatgpt.site/review/) and builds it in a temporary directory. [Instructions and checksum](Comparison.md#reproduction) · [22 additional checks](comparison/verification.txt)
 
 The [research index](RESEARCH.md) also links exploratory tests. Run them and check local links with `python3 -B tools/check_research.py` using Python 3.10 or newer. Their results are separate from the Lean proof.
 
@@ -168,13 +173,13 @@ These commands measure the interval, the earlier lower-bound proofs and their sh
 
 ```sh
 mkdir -p work
-lake build TreeThree.Repeated TreeThree.HyperSpread
+lake build TreeThree.TrioInterval TreeThree.HyperSpread
 lake env lean tools/Measure.lean > work/deps.log
 head -n 24 work/deps.log
 python3 tools/measure.py
 ```
 
-The lower-bound constructions and comparisons span 13,551 lines in 120 dedicated files. The latest additions account for 1,098 of those lines. The repeated inversions and combined interval span 1,249 lines in 10 files. The phase and tenth-move proofs span 2,688 lines in 24 files. The eleventh move and one-colour block add 2,255 lines in 21 files. The twelfth move and partition game add 985 lines in nine files. The lowercase proof and transition add 4,470 lines across 39 files, building on the earlier results. The full project extension contains 76,527 lines in 623 files, including 5,308 explicit theorems or lemmas by a line-based count. These proofs rely on shared results and imported libraries. The [measurement report](tools/counts.txt) separates those categories. Counting lines or generated declarations does not measure mathematical significance.
+The main project extension has 79,863 lines in 655 Lean files, with 5,558 explicit theorems or lemmas by a line-based count. The latest 32 modules add 3,335 lines. The [measurement report](tools/counts.txt) separates the core source, imported libraries and verification drivers. The 39 files for lowercase three and its transition account for 4,470 lines and use earlier shared results. The [external comparison](comparison) adds 888 lines in eight separately checked files. Line counts include comments and blank lines.
 
 </details>
 
@@ -203,7 +208,7 @@ Start on turn 2. Allow every tree containing blue. Allow a green-only tree if it
 | How many opening pairs need consideration? | [Forced.three](TreeThree/Forced.lean) forces one pair on turns 2 and 3 and leaves two possible shapes on turn 4. |
 | Can a fixed family of moves be put in legal order? | [Profile.schedule](TreeThree/Profile.lean), [Profile.insert](TreeThree/Insertion.lean) and [ProfileTrees.transition](TreeThree/Transition.lean) |
 | How long can the tuple and sorted-pair games last? | [GeneralLex.tupleEndpoint](TreeThree/Tuples.lean) and [Sorted.pairLower and pairUpper](TreeThree/SortedPairs.lean) |
-| Are there explicit upper bounds? | [Repeated.arithmetic](TreeThree/Repeated.lean) uses [repeated inverse calculations](Repeated.md#the-upper-calculation) to improve the ceiling. |
+| Are there explicit upper bounds? | [Trio.arithmetic](TreeThree/TrioInterval.lean) uses [an additional inverse calculation](Trio.md#a-smaller-ceiling) to improve the ceiling. |
 | What can we say about the digits? | [Agreement.threeFour](TreeThree/Agreement.lean) and [Agreement.hundredCommon](TreeThree/Hundred.lean) concern the **number of matching trailing digits** of TREE(3) and TREE(4) |
 
 [OpeningFour.split](TreeThree/OpeningFour.lean) reduces the comparison of D with E to 14 cases after E. [OpeningOne.gap](TreeThree/OpeningOne.lean) proves D wins that comparison in the colour game. The [two-colour upper calculation](Joint.md#one-branch-after-the-optimal-opening) now uses just one of 27 entries, counted with repeats. The [spare-turn proof](ExtraCap.md) gives a strict reduction compared with the later four-label estimate.
@@ -215,6 +220,8 @@ Start on turn 2. Allow every tree containing blue. Allow a green-only tree if it
 ## Sources and attribution
 
 The 169 Lean files in [src](src) are unchanged from Geir Barstein's [The Arithmetic Structure of Friedman's TREE Function](https://hexagonmath.org/2612.03285v1), software edition 1.0.0-rc1. See the [upstream citation](upstream/CITATION.cff), [Apache 2.0 license](LICENSE) and [dependency notices](upstream/RIGHTS.md). This project adds [TreeThree](TreeThree), the [aggregate module](TreeThree.lean), verification tools and notes.
+
+The separate [comparison](Comparison.md) extends the [20 December TreeBounds release](https://tree3-bounds.ryansim92.chatgpt.site/review/) credited to ChatGPT prompted by Ryan Simonelli. That work already gives a related opening and an ordinal simulation. See the [review of prior work](PRIOR_ART.md) for precise overlaps.
 
 Further reading includes [Giroux on weak trees](https://arxiv.org/pdf/2601.19658#page=2), [León Sánchez and Ovchinnikov on tuples](https://arxiv.org/pdf/1508.07508#page=3) and their [corrigendum](https://arxiv.org/pdf/1710.07632#page=1), and the [MathOverflow discussion](https://mathoverflow.net/questions/93828/how-large-is-tree3).
 

@@ -1,5 +1,7 @@
 # Repeated improvements to both bounds for TREE(3)
 
+This is the previous interval. [The next construction](Trio.md) strictly improves both endpoints. A [separate Lean comparison](Comparison.md) uses the exact hierarchy from the 20 December TreeBounds release.
+
 Let $L$ and $U$ be this project's [previous lower](Pure.md) and [previous upper](Ceiling.md) bounds. Both include the endgame. The new interval is strictly inside the old one. The comparisons below quantify the change. They give no estimate of the fraction of TREE(3) reached by either construction.
 
 ## The main comparison
