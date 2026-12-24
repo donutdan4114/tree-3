@@ -479,7 +479,15 @@ On 24 December 2026 UTC the clean arm64 macOS checkout at d939f6c reproduced the
 
 The expanded verification passed 2,066 main axiom checks, both focused lowercase statements and 149 comparison checks. See the [main](verification.txt) and [comparison](comparison/verification.txt) transcripts. The address proof is unchanged.
 
+## Verified checkpoint 80 · resetting the leaves
+
+On 24 December 2026 UTC, [GraftTag.order](TreeThree/GraftTag.lean) separated two tags by counting the children that can contain the earlier varying tree. [GraftRows.bound](TreeThree/GraftRows.lean) resets the leaf count independently at each change of tree. Every tick pays for a complete Pair game. [GraftWidth.surplus](TreeThree/GraftWidth.lean) exceeds the previous reserve after $w(281474976710652)-3$ applications of the countdown. [GraftClock.separation](comparison/GraftClock.lean) verifies the strict gain in the full lower bound with the same upper bound. The [guide](Graft.md) gives the allowances. The opening of an optimum is still unknown.
+
+The integrated runs passed 2,102 main axiom checks, both focused lowercase statements and 160 comparison checks. [Antecedents and questions](PRIOR_ART.md#resetting-the-leaves) include the earlier star construction and diagonal iteration.
+
 ## Parallel investigations · drafts and finite tests
+
+- [Several counters](GraftVectors.md) would allow resetting the dimension of a vector to the most recent output. The proof must include both unary parents and protect the all-zero vector with a leaf. Neither version is Lean-checked.
 
 - [Fourth move](Fourth.md) gives an uncapped paper argument for full fourth cost and recovering three moves in Pair and Three for $t\ge30$. An internal review identified a missing case where a blocker has no exposed arm. Counting exclusive extensions excludes this case. The [local test](tools/fourth_fan.py) covers all 20,214 trees of sizes 8 through 13 and retains failures at sizes 5 through 7. It does not test the exchanges.
 

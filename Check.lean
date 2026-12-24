@@ -2581,3 +2581,44 @@ import TreeThree
 #print axioms TreeThree.PrefixWidth.localGap
 #check TreeThree.PrefixWidth.scoreGap
 #print axioms TreeThree.PrefixWidth.scoreGap
+#print axioms TreeThree.GuardTriple.reflectBarrier
+#print axioms TreeThree.GuardTriple.playBarrier
+#print axioms TreeThree.GraftTag.size
+#print axioms TreeThree.GraftTag.barrier
+#print axioms TreeThree.GraftTag.order
+#print axioms TreeThree.GraftTag.last
+#print axioms TreeThree.GraftRows.reflects
+#print axioms TreeThree.GraftRows.clear
+#print axioms TreeThree.GraftRows.one
+#print axioms TreeThree.GraftRows.countdown
+#print axioms TreeThree.GraftRows.grows
+#print axioms TreeThree.GraftRows.resets
+#print axioms TreeThree.GraftRows.startLe
+#check TreeThree.GraftRows.bound
+#print axioms TreeThree.GraftRows.bound
+#check TreeThree.GraftRows.actual
+#print axioms TreeThree.GraftRows.actual
+#print axioms TreeThree.GraftWidth.compare
+#print axioms TreeThree.GraftWidth.jumpMono
+#print axioms TreeThree.GraftWidth.old
+#print axioms TreeThree.GraftWidth.earlier
+#print axioms TreeThree.GraftWidth.firstJump
+#print axioms TreeThree.GraftWidth.secondJump
+#print axioms TreeThree.GraftWidth.ahead
+#print axioms TreeThree.GraftWidth.floor
+#print axioms TreeThree.GraftWidth.larger
+#print axioms TreeThree.GraftWidth.large
+#print axioms TreeThree.GraftWidth.firstBig
+#print axioms TreeThree.GraftWidth.secondBig
+#print axioms TreeThree.GraftWidth.budgetGain
+#print axioms TreeThree.GraftWidth.rich
+#check TreeThree.GraftWidth.surplus
+#print axioms TreeThree.GraftWidth.surplus
+#print axioms TreeThree.GraftWidth.firstStage
+#check TreeThree.GraftWidth.reserve
+#print axioms TreeThree.GraftWidth.reserve
+#print axioms TreeThree.GraftWidth.budget
+#check TreeThree.GraftWidth.capacity
+#print axioms TreeThree.GraftWidth.capacity
+#print axioms TreeThree.GraftWidth.previous
+#print axioms TreeThree.GraftWidth.localGap

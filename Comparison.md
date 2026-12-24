@@ -1,6 +1,6 @@
 # Improving the December 20 lower bound for TREE(3)
 
-**Latest comparison.** [Prefix](Prefix.md) raises the rounded lower endpoint again and retains the upper endpoint.
+**Latest comparison.** [GraftClock](Graft.md) raises the rounded lower endpoint from [Prefix](Prefix.md) and retains the upper endpoint. [The comparison theorem](comparison/GraftClock.lean) uses the same pinned sources and conventions.
 
 **Previous comparison.** [Fresh](Fresh.md) improves both rounded endpoints and [Iteration](comparison/Iteration.lean) compares the new upper bound with the full December family. See the shared build instructions below.
 

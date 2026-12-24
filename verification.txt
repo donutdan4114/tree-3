@@ -3856,7 +3856,56 @@ TreeThree.PrefixWidth.scoreGap :
       TreeThree.PhaseBudget.finish TreeThree.PrefixWidth.extend ∧
     TreeThree.PhaseBudget.finish TreeThree.PrefixWidth.extend < FriedmanOrderBridge.TREE 3
 'TreeThree.PrefixWidth.scoreGap' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 2066 axiom checks.
+'TreeThree.GuardTriple.reflectBarrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GuardTriple.playBarrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GraftTag.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GraftTag.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GraftTag.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GraftTag.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GraftRows.reflects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GraftRows.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GraftRows.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GraftRows.countdown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GraftRows.grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GraftRows.resets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GraftRows.startLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.GraftRows.bound {t s y x : ℕ} {us : List TreeThree.QuadPhase.Trio} (ok : TreeThree.QuadPhase.Play s us)
+  (hx : 1 ≤ x) (hy : 10 ≤ y) (fit : 3 * x + 6 + s ≤ t) (paid : 4 * (x + 1) + 4 * y + 10 ≤ t + us.length) :
+  4 *
+        TreeThree.MarkerGrowth.iterate TreeThree.GuardTriple.gain (TreeThree.GoucherRuns.weak x)
+          (TreeThree.MarkerGrowth.iterate TreeThree.GraftRows.jump (TreeThree.GoucherRuns.weak x - 1) y) +
+      6 ≤
+    TreeThree.TrioMore.triple t
+'TreeThree.GraftRows.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.GraftRows.actual : 4 * TreeThree.GraftRows.length + 6 ≤ TreeThree.TrioMore.triple TreeThree.Trio.initial
+'TreeThree.GraftRows.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GraftWidth.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GraftWidth.jumpMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GraftWidth.old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GraftWidth.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GraftWidth.firstJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GraftWidth.secondJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GraftWidth.ahead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GraftWidth.floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GraftWidth.larger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GraftWidth.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GraftWidth.firstBig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GraftWidth.secondBig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GraftWidth.budgetGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GraftWidth.rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.GraftWidth.surplus :
+  TreeThree.MarkerGrowth.iterate TreeThree.GraftRows.jump (TreeThree.GraftRows.rounds - 2) TreeThree.PrefixWidth.bank <
+    TreeThree.GraftWidth.bank
+'TreeThree.GraftWidth.surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GraftWidth.firstStage' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.GraftWidth.reserve : 64 * TreeThree.GraftWidth.bank ≤ TreeThree.Trio.wide
+'TreeThree.GraftWidth.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GraftWidth.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.GraftWidth.capacity : TreeThree.GraftWidth.extend + 1 ≤ TreeThree.PhaseBudget.clock
+'TreeThree.GraftWidth.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GraftWidth.previous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GraftWidth.localGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 2102 axiom checks.
 structure FriedmanOrderBridge.Rooted (q : ℕ) : Type
 number of parameters: 1
 fields:

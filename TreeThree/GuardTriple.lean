@@ -37,7 +37,10 @@ theorem price (p : Pair x) (A T : Tree 1) :
   omega
 
 
-theorem reflect (p : Pair x) (q : Pair y) (avoid : GuardPair.Safe A U)
+/-- The tag need only exclude every fork after padding. -/
+def Barrier (A T : Tree 1) : Prop := ∀ V, ¬ E (fork A V) (pad T)
+
+theorem reflectBarrier (p : Pair x) (q : Pair y) (avoid : Barrier A U)
     (e : Match (move A T x) (move A U y)) : E T U ∧ Match x y := by
   obtain ⟨i,a,c⟩ := p
   obtain ⟨j,b,d⟩ := q
@@ -48,7 +51,7 @@ theorem reflect (p : Pair x) (q : Pair y) (avoid : GuardPair.Safe A U)
     have z := c l (by rintro rfl; contradiction)
     have v := h l
     simp only [move,if_neg (by omega : (x l).n ≠ 1),b,if_true] at v
-    exact GuardPair.reject avoid v
+    exact avoid _ v
   have g := h i
   simp only [move,a,align,b,if_true] at g
   refine ⟨down (down g),f,inj,?_⟩
@@ -63,7 +66,7 @@ theorem reflect (p : Pair x) (q : Pair y) (avoid : GuardPair.Safe A U)
   simp only [move,if_neg (by omega : (x l).n ≠ 1),if_neg (by omega : (y (f l)).n ≠ 1)] at v
   exact cancel v
 
-theorem play (p : Play k xs) (a : ∀ x ∈ xs, Pair x) (avoid : GuardPair.Safe A T)
+theorem playBarrier (p : Play k xs) (a : ∀ x ∈ xs, Pair x) (avoid : Barrier A T)
     (fit : k+T.n+2*A.n+3 ≤ t) : Play t (xs.map (move A T)) := by
   induction xs generalizing t k with
   | nil => trivial
@@ -76,7 +79,15 @@ theorem play (p : Play k xs) (a : ∀ x ∈ xs, Pair x) (avoid : GuardPair.Safe 
       omega
     intro y m e
     obtain ⟨z,u,rfl⟩ := List.mem_map.mp m
-    exact p.2.1 _ u (reflect a.1 (a.2 z u) avoid e).2
+    exact p.2.1 _ u (reflectBarrier a.1 (a.2 z u) avoid e).2
+
+theorem reflect (p : Pair x) (q : Pair y) (avoid : GuardPair.Safe A U)
+    (e : Match (move A T x) (move A U y)) : E T U ∧ Match x y :=
+  reflectBarrier p q (fun _ => GuardPair.reject avoid) e
+
+theorem play (p : Play k xs) (a : ∀ x ∈ xs, Pair x) (avoid : GuardPair.Safe A T)
+    (fit : k+T.n+2*A.n+3 ≤ t) : Play t (xs.map (move A T)) :=
+  playBarrier p a (fun _ => GuardPair.reject avoid) fit
 
 #print axioms reflect
 #print axioms play

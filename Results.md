@@ -28,6 +28,8 @@ After the one-colour game the triples have [six compulsory blocks](Fusion.md#six
 
 ## Latest lower estimate
 
+[GraftClock.interval and separation](comparison/GraftClock.lean) improve the lower endpoint from Prefix and retain the upper endpoint. [Resetting the number of added leaves](Graft.md) allows an entire Pair game at each count. The two earlier calls of the new growth function needed to cover the old reserve leave $w(281474976710652)-3$ further calls. [Using several counters](GraftVectors.md) is still a draft.
+
 [Prefix.interval and separation](comparison/Prefix.lean) improve the full lower endpoint from Fresh while retaining its upper bound. The [preliminary play](Prefix.md) fits a second complete weak game at offset three into a construction for the first unresolved block. Its initial triple saturates the budget. No assertion that it is an optimal triple follows.
 
 [Fresh.full](comparison/Fresh.lean) beats $F_{\omega^3+1}(Z)$, including the extra $\lfloor(\log_2 Z)/4\rfloor$ repetitions of $F_{\omega^3}$ beyond the first $Z$. The [four-child clock](comparison/CubeBuild.lean) uses the previous starting allowance. A [guard from the first weak tree](TreeThree/GuardTriplePlay.lean) fits the initial triple budget with one vertex left. [GuardWidth](TreeThree/GuardWidth.lean) carries this through two more Pair games. [The final comparison](Fresh.md#computing-the-lower-endpoint) measures the improvement after rounding.

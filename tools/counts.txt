@@ -154,23 +154,23 @@ Two moves and capped openings         25    3,021     2,780      154
 First move recovery                    4      432       400       20
 Residual shape counts and order        5      707       643       40
 One count for the suffix               3      301       270       19
-Guarded rows                           6      947       837       86
+Guarded rows                           9    1,407     1,247      125
 Variable-depth upper bounds            9    1,252     1,101      108
-Project extension                    734   90,262    80,265    6,280
-Verification and measurement           3    2,944     2,851        2
+Project extension                    737   90,723    80,676    6,319
+Verification and measurement           3    3,001     2,908        2
 Imported Barstein source             169   19,275    17,196    1,530
-Core incl. imported files            906  112,481   100,312    7,812
-Separate TreeBounds comparison        30    6,223     5,465      550
+Core incl. imported files            909  112,999   100,780    7,851
+Separate TreeBounds comparison        31    6,353     5,578      564
 Separate address translation           1       67        60        3
-Total repository                     937  118,771   105,837    8,365
-Local transitive imports incl. main  853  104,845    93,266    7,418
+Total repository                     941  119,419   106,418    8,418
+Local transitive imports incl. main  856  105,305    93,676    7,457
 
 Lean axiom traversal                Files    Decls  Thm info
 Lower bound, dedicated               120    2,908     2,503
-Other extension files                581   12,444    10,071
+Other extension files                584   12,536    10,152
 Imported Barstein source             125    3,797     2,941
-Library dependencies                 331    8,644     5,661
-Total incl. libraries               1,157   27,793    21,176
+Library dependencies                 331    8,664     5,676
+Total incl. libraries               1,160   27,905    21,272
 
 Physical source lines include whitespace and comments. Theorem/lemma counts
 are line-based estimates, including private declarations. The dependency
