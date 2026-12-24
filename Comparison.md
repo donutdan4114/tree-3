@@ -1,6 +1,6 @@
 # Improving the December 20 lower bound for TREE(3)
 
-**Latest comparison.** [Several counters](GraftVectors.md) raise the rounded lower endpoint from [Graft](Graft.md) and retain the upper endpoint. [VectorClock](comparison/VectorClock.lean) uses the same pinned sources and conventions.
+**Latest comparison.** [ShiftClock](comparison/ShiftClock.lean) lowers the [rounded upper bound](Shift.md) using the same pinned sources and conventions. [VectorClock](comparison/VectorClock.lean) gives the [lower bound](GraftVectors.md).
 
 **Previous comparison.** [Fresh](Fresh.md) improves both rounded endpoints and [Iteration](comparison/Iteration.lean) compares the new upper bound with the full December family. See the shared build instructions below.
 

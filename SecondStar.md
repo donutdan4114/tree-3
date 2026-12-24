@@ -1,6 +1,6 @@
 # Moving one turn past the balanced stars
 
-**Draft, 24 December 2026 UTC.** Start with the [verified thirteen possibilities](Thirteen.md) in the uncapped Three game. The mixed nonstar exclusion here has no Lean proof. It would reduce thirteen to eleven. A [further draft](SecondUpper.md) would reduce eleven to seven. See the [audit and related work](PRIOR_ART.md#eleven-and-seven).
+**Lean result, 24 December 2026 UTC.** Of the [thirteen possibilities](Thirteen.md) in the uncapped Three game, two occur only much later. [The checked delay](#the-delay-checked-in-lean) leaves eleven candidates on turn 844,424,930,131,973 of the original game. A [further draft](SecondUpper.md) would reduce eleven to seven. See the [earlier audit](PRIOR_ART.md#eleven-and-seven).
 
 Let $m=281474976710655$, $t=3m+2$ and $d=m-1$. Write $A=S_m$, $E=S_{m+1}$, $Z=S_{m+2}$, with stars indexed by vertices. Let $P_i$ be a path on $i$ vertices, $U$ add a unary parent, $H(T)$ be a root on $m-2$ leaves and $T$, and $G(T)$ a root on $m-1$ leaves and $T$. Put $X=UA$ and $Y=H(P_2)$, the two nonstar extensions of $A$. Let $D_i$ be the full $d$-ary tree of height $i$ in vertices. Here $d$ is the middle-arm ceiling, one above the low-arm cutoff in [Balance](Balance.md). Thus $D_2=A$ and $X,Y$ enter $D_3$. In Lean, full $d$ $i$ denotes $D_{i+1}$.
 
@@ -43,7 +43,25 @@ In types 3 and 4 put all unary padding on the upper fork. In particular leave th
 
 For cross comparisons, types 1–4 have two, zero, one and one upper arms, respectively. Type 1 also lacks a high arm. Type 2 cannot enter type 3 by size, or type 4 since all three arms contain $M$. Type 3 cannot enter type 4, because the upper arm is forced and the middle guard contains $M$. Type 4 cannot enter type 3 by size. Hence distinct types are incomparable. In each replay use $2^{600}$ copies with decreasing unary padding on **one guarded fork**, leaving the chosen code and all unguarded arms unchanged. This preserves every comparison argument. The largest marker has size less than $d^7$, so the cost is at most $2^{600}(r+2)$ at old allowance $r$ as before.
 
-### A preliminary play protecting the repeated extension
+## The delay checked in Lean
+
+Fix $(M,N)=(X,Y)$ or $(Y,X)$ and $k=2^{999t}$. [MixedDelay.early](TreeThree/MixedDelay.lean) excludes **every move that embeds into $M^2N$** in the first $k$ moves of any longest play. [MixedDelay.forced](TreeThree/MixedDelay.lean) proves that $M^2N$ itself must occur in the suffix after these $k$ moves. At cost $t+1$ the earlier [six omissions](StarOpening.md) already gave membership. The new information is how late the move must be.
+
+Suppose a blocker occurs at zero-based index $p<k$. Discard the play through that move. Every subsequent move avoids both $AE^2$ and $M^2N$. [MixedCases](TreeThree/MixedCases.lean) gives the four cases above. [MixedRank](TreeThree/MixedRank.lean) uses the full-tree compiler at parameter 3, so the selected code contains $D_3$ and avoids $D_7$ even after allowing the input to be any $D_3$-avoider. [MixedUpper](TreeThree/MixedUpper.lean) and [MixedImage](TreeThree/MixedImage.lean) check the comparisons with padding on the third slot. [MixedReplay](TreeThree/MixedReplay.lean) checks the total price including **both** $D_7$ guards in type 2.
+
+The verified [preliminary play](TreeThree/MixedWarm.lean) is longer and starts differently from the original draft. Use $AE^2,EM^2,EMN'$ with $N'=H(P_3)$ for $N=Y$ and $N'=UX$ for $N=X$. Next use $(G(W),M,N)$ for the three-vertex star and paths with 4, 3 and 2 vertices in that order. This reaches index 7. Now use $(E,M'(V),N)$ as above with [StarWarm.payload](TreeThree/StarWarmPayload.lean), which begins at allowance seven, avoids a vertex of degree seven, uses trees of at least two vertices and has length at least $2^{1000t}$. The total cost in this last part is $t+|V|$ for $M=X$ and $t+|V|-1$ for $M=Y$.
+
+Put $b=2^{600}$. The first old allowance is $r=t+p+1$. Since $r+2\le2k$ and $t\ge601$, the $b$ copies fit after the preliminary play by
+
+$$
+b(r+2)\le2^{601+999t}\le2^{1000t}.
+$$
+
+Every group of $b$ copies earns the extra $b$ needed for the next group. The preliminary play alone is longer than the discarded prefix. This contradicts optimality. After $k$ moves the target is still available and affordable. The insertion theorem now forces its occurrence.
+
+[MixedList.second and uppercase](TreeThree/MixedList.lean) delete precisely the two mixed rows from the earlier list. The same colour choices and four-vertex branch work for both turns. This argument does not change the global bounds. [Independent review](PRIOR_ART.md#delaying-the-two-mixed-triples)
+
+## Earlier preliminary play on paper
 
 It suffices that the first move be $AE^2$ and each later preliminary move have one upper arm, two middle arms strictly larger than $A$ and at least one middle arm containing $M$. These conditions exclude all four image types above. In particular type 4 must receive the upper arm in its unique upper slot, leaving no slot for the required $M$.
 
@@ -54,6 +72,6 @@ It suffices that the first move be $AE^2$ and each later preliminary move have o
 
 The last row by itself pays the entire starting fee, and each group earns the allowance increase for the next group. This contradicts optimality of the proposed prefix.
 
-### Limit of the method
+## Limit of the method
 
 For $M^3$, a suffix with an upper arm containing $D_3$ and two strictly larger middle arms need only have **one** middle arm avoiding $M$. The other may be arbitrary. Thus the preliminary play protecting one middle $M$ need not miss such a suffix. For $EMN$, the two middle arms can instead both avoid $N$, with no requirement that they miss $M$. Neither case is settled by this exchange.

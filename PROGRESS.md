@@ -4,7 +4,7 @@ The [research index](RESEARCH.md) groups attempts by question, including failed 
 
 ## Status
 
-**TREE(3) is still unevaluated.** The long-term objective is an exact evaluation with a checked Lean proof. [Turn twelve](Twelve.md) is forced in both optimal rows. It begins a longest one-colour game. [The exact length of that block](WeakOpening.md) is now verified as 844,424,930,131,960. [The transition](TreeThree/WeakBlock.lean) fixes two consecutive sizes in every optimum. [The latest interval](GraftVectors.md) raises the [previous lower bound](Graft.md), with [a separate arithmetic upper estimate](TreeThree/TaxLeapFinal.lean).
+**TREE(3) is still unevaluated.** The long-term objective is an exact evaluation with a checked Lean proof. [Turn twelve](Twelve.md) is forced in both optimal rows. It begins a longest one-colour game. [The exact length of that block](WeakOpening.md) is now verified as 844,424,930,131,960. [The transition](TreeThree/WeakBlock.lean) fixes two consecutive sizes in every optimum. [The latest interval](Shift.md) lowers the upper end while keeping the [variable-dimension lower bound](GraftVectors.md). [Eleven candidates](SecondStar.md) remain for the second triple.
 
 **Resumed on the destination Mac on 24 December 2026 UTC.** The earlier pause followed checkpoints 77 and 78. See [checkpoint 79](#verified-checkpoint-79--a-preliminary-game-inside-three) and the [new research entries](RESEARCH.md#o--which-opening-can-attain-the-optimum).
 
@@ -507,11 +507,19 @@ The main run passed 2,338 axiom checks and both focused lowercase statements. No
 
 The main verification passed 2,364 distinct axiom checks and both focused lowercase statements. The separate comparison and address results are unchanged. Neither global endpoint changed at this checkpoint. The next target is a shorter list or a decision on the memberships that distinguish its entries.
 
+## Verified checkpoint 84 · eleven second moves and a smaller upper bound
+
+24 December 2026 UTC. The [four cases](SecondStar.md#the-delay-checked-in-lean) now work after any prefix of fewer than $2^{999t}$ moves. [MixedDelay.early and forced](TreeThree/MixedDelay.lean) prove that both mixed nonstar triples are compulsory only later. [MixedList.uppercase](TreeThree/MixedList.lean) leaves five equal-size and six consecutive-size possibilities for the next move. The earlier [thirteen-entry list](Thirteen.md) and its finite tests remain as intermediate steps. [Review](PRIOR_ART.md#delaying-the-two-mixed-triples).
+
+Independently, the two calculations in [Shift](Shift.md) lower the full upper bound. [ShiftTax](TreeThree/ShiftTax.lean) frees a tag to pay for a longer prefix. [RapidSeed](comparison/RapidSeed.lean) shortens the ordinal expression with the same three-call threshold. [ShiftClock.gap](comparison/ShiftClock.lean) proves $N\le H<S^{[H]}(H)\le U$ with $N=$ TREE(3), new bound $H$ and previous bound $U$. The global lower bound is unchanged. [Three reviews and overlap](PRIOR_ART.md#another-step-below-the-rounded-upper-bound).
+
+The main verification passed 2,456 distinct axiom checks, both focused lowercase statements and the finite regressions. The pinned TreeBounds comparison passed 183 checks. The address result is unchanged. The remaining maxima are still unknown.
+
 ## Parallel investigations · drafts and finite tests
 
-- The [eleven-entry](SecondStar.md) and [seven-entry](SecondUpper.md) reductions have internal paper reviews. They still require Lean verification. The four-type argument breaks for a pure cube, and the upper recoding lacks the extra markers for a larger star.
+- The [seven-entry reduction](SecondUpper.md) is still a paper argument. Its upper recoding lacks markers for a larger star. The [eleven-entry theorem](SecondStar.md) is now checked in Lean.
 - [Omission questions](AfterStars.md#questions-about-the-57-formal-rows) over the original 57 rows give positive teaching dimension two, adaptive depth 21 and a lower bound of 27 fixed tests. These finite checks give no identification lower bound for the reduced list.
-- [After the stars](AfterStars.md) uses the necessary conditions on the first three moves in a finite test at the actual input. It initially left 57 candidates for the second move. The two delays now rule out 44 of them. Among 12,156 candidate pairs the least loss through the next three allowances is 201. Applying the same two delays to move three leaves [868 pairs](AfterStars.md#applying-both-delays-to-both-moves) and just one pair at 201. The numerical table has no Lean certificate and its minimum need not be attained by an optimum.
+- [After the stars](AfterStars.md) uses the necessary conditions on the first three moves in a finite test at the actual input. It initially left 57 candidates for the second move. The first two delays ruled out 44 of them. The mixed delay rules out another two. Among 12,156 candidate pairs the least loss through the next three allowances is 201. Applying the same two delays to move three leaves [868 pairs](AfterStars.md#applying-both-delays-to-both-moves) and just one pair at 201. The numerical table has no Lean certificate and its minimum need not be attained by an optimum.
 
 - [The linear marker alternative](DegreeDelay.md) remains a draft. The [rank test](tools/rank_code.py) checks 115,600 ordered pairs including both list orders through size seven for the full-marker version. Lean checks the general full-marker theorem separately.
 - The [alternative alphabet](GraftVectors.md#using-the-optimal-weak-tail) using an optimal weak tail is still a draft.
@@ -531,7 +539,7 @@ The main verification passed 2,364 distinct axiom checks and both focused lowerc
 ## Open work
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.
-2. Resolve the [two remaining triple maxima](Fusion.md#six-compulsory-blocks). Determine which of the [thirteen entries](Thirteen.md) can be second after the three stars. Test which shapes can survive at cost $t+2$ in the uncapped game.
+2. Resolve the [two remaining triple maxima](Fusion.md#six-compulsory-blocks). Determine which of the [eleven entries](SecondStar.md) can be second after the three stars. Test which shapes can survive at cost $t+2$ in the uncapped game.
 3. Find a [prefix meeting the active case](Counting.md) in every longest play, or build a globally optimal exception. The finite grid construction only gives a legal prefix.
 4. Verify [the finite-exponent induction](Normalize.md) and compare the structural and norm-based hierarchies at actual inputs. Check the [prior results](PRIOR_ART.md#other-formalizations) first.
 

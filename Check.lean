@@ -2924,3 +2924,106 @@ import TreeThree
 #print axioms TreeThree.StarList.second
 #check TreeThree.StarList.uppercase
 #print axioms TreeThree.StarList.uppercase
+#print axioms TreeThree.MixedCases.fit
+#print axioms TreeThree.MixedCases.choose
+#print axioms TreeThree.MixedWarm.extend
+#print axioms TreeThree.MixedWarm.kitX
+#print axioms TreeThree.MixedWarm.kitY
+#print axioms TreeThree.MixedWarm.general
+#print axioms TreeThree.MixedWarm.actual
+#print axioms TreeThree.MixedDelay.cap
+#print axioms TreeThree.MixedDelay.make
+#print axioms TreeThree.MixedDelay.largeD
+#print axioms TreeThree.MixedDelay.fromD
+#print axioms TreeThree.MixedDelay.guard
+#print axioms TreeThree.MixedDelay.noUpper
+#print axioms TreeThree.MixedDelay.fee
+#print axioms TreeThree.MixedDelay.Mark.map
+#print axioms TreeThree.MixedDelay.Want.map
+#print axioms TreeThree.MixedDelay.mixedCompare
+#print axioms TreeThree.MixedDelay.smallA
+#print axioms TreeThree.MixedDelay.atLast
+#print axioms TreeThree.MixedDelay.hasUpper
+#print axioms TreeThree.MixedDelay.onlyUpper
+#print axioms TreeThree.MixedDelay.upperHigh
+#print axioms TreeThree.MixedDelay.markFixed
+#print axioms TreeThree.MixedDelay.notMarked
+#print axioms TreeThree.MixedDelay.wide
+#print axioms TreeThree.MixedDelay.tight
+#print axioms TreeThree.MixedDelay.upperCompare
+#print axioms TreeThree.MixedDelay.fixedCompare
+#print axioms TreeThree.MixedDelay.freeCompare
+#print axioms TreeThree.MixedDelay.choose
+#print axioms TreeThree.MixedDelay.Image.avoid
+#print axioms TreeThree.MixedDelay.Image.reflect
+#print axioms TreeThree.MixedDelay.positive
+#print axioms TreeThree.MixedDelay.Image.eligible
+#print axioms TreeThree.MixedDelay.Image.bound
+#print axioms TreeThree.MixedDelay.replay
+#print axioms TreeThree.MixedDelay.room
+#check TreeThree.MixedDelay.early
+#print axioms TreeThree.MixedDelay.early
+#check TreeThree.MixedDelay.forced
+#print axioms TreeThree.MixedDelay.forced
+#check TreeThree.MixedList.eleven
+#print axioms TreeThree.MixedList.eleven
+#print axioms TreeThree.MixedList.rowCost
+#check TreeThree.MixedList.second
+#print axioms TreeThree.MixedList.second
+#check TreeThree.MixedList.uppercase
+#print axioms TreeThree.MixedList.uppercase
+#print axioms TreeThree.ShiftTax.markerSize
+#print axioms TreeThree.ShiftTax.limited
+#print axioms TreeThree.ShiftTax.nodeFree
+#print axioms TreeThree.ShiftTax.spikeFree
+#print axioms TreeThree.ShiftTax.gateFree
+#print axioms TreeThree.ShiftTax.stopFree
+#print axioms TreeThree.ShiftTax.guarded
+#print axioms TreeThree.ShiftTax.move
+#print axioms TreeThree.ShiftTax.outer
+#print axioms TreeThree.ShiftTax.store
+#print axioms TreeThree.ShiftTax.first
+#print axioms TreeThree.ShiftTax.restrict
+#print axioms TreeThree.ShiftTax.promote
+#print axioms TreeThree.ShiftTax.realize
+#print axioms TreeThree.ShiftTax.plainLow
+#print axioms TreeThree.ShiftTax.singleWrap
+#print axioms TreeThree.ShiftTax.liftSingle
+#print axioms TreeThree.ShiftTax.singleton
+#print axioms TreeThree.ShiftTax.supply
+#print axioms TreeThree.ShiftTax.inner
+#print axioms TreeThree.ShiftTax.formula
+#print axioms TreeThree.ShiftTax.funds
+#print axioms TreeThree.ShiftTax.sidePayment
+#print axioms TreeThree.ShiftTax.replay
+#print axioms TreeThree.ShiftTax.outerValid
+#print axioms TreeThree.ShiftTax.global
+#print axioms TreeThree.ShiftTax.frontWrap
+#print axioms TreeThree.ShiftTax.frontSeed
+#print axioms TreeThree.ShiftTax.frontStep
+#print axioms TreeThree.ShiftTax.frontRepeat
+#print axioms TreeThree.ShiftTax.billMany
+#print axioms TreeThree.ShiftTax.billMono
+#print axioms TreeThree.ShiftTax.billGain
+#print axioms TreeThree.ShiftTax.frontLength
+#check TreeThree.ShiftTax.concatenate
+#print axioms TreeThree.ShiftTax.concatenate
+#print axioms TreeThree.ShiftTax.headroom
+#check TreeThree.ShiftTax.capacity
+#print axioms TreeThree.ShiftTax.capacity
+#print axioms TreeThree.ShiftTax.constraint
+#print axioms TreeThree.ShiftTax.affordable
+#print axioms TreeThree.ShiftTax.inverse
+#print axioms TreeThree.ShiftTax.rounded
+#print axioms TreeThree.ShiftTax.sharp
+#check TreeThree.ShiftTax.upper
+#print axioms TreeThree.ShiftTax.upper
+#check TreeThree.ShiftTax.paid
+#print axioms TreeThree.ShiftTax.paid
+#print axioms TreeThree.ShiftTax.exactGrid
+#print axioms TreeThree.ShiftTax.grows
+#check TreeThree.ShiftTax.strict
+#print axioms TreeThree.ShiftTax.strict
+#check TreeThree.ShiftTax.arithmetic
+#print axioms TreeThree.ShiftTax.arithmetic
+#print axioms TreeThree.ShiftTax.arithmeticPaid

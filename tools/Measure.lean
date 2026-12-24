@@ -9,7 +9,9 @@ import TreeThree.FourthFan
 import TreeThree.OneArm
 import TreeThree.StarFinal
 import TreeThree.StarListFinal
+import TreeThree.MixedList
 import TreeThree.TaxLeapFinal
+import TreeThree.ShiftTax
 import TreeThree.TagPeakFirst
 import TreeThree.TagExactFinal
 import TreeThree.ExtraWidth
@@ -153,6 +155,28 @@ open Lean
 #print axioms TreeThree.StarList.second
 #check TreeThree.StarList.uppercase
 #print axioms TreeThree.StarList.uppercase
+#check TreeThree.MixedDelay.early
+#print axioms TreeThree.MixedDelay.early
+#check TreeThree.MixedDelay.forced
+#print axioms TreeThree.MixedDelay.forced
+#check TreeThree.MixedList.eleven
+#print axioms TreeThree.MixedList.eleven
+#check TreeThree.MixedList.second
+#print axioms TreeThree.MixedList.second
+#check TreeThree.MixedList.uppercase
+#print axioms TreeThree.MixedList.uppercase
+#check TreeThree.ShiftTax.concatenate
+#print axioms TreeThree.ShiftTax.concatenate
+#check TreeThree.ShiftTax.capacity
+#print axioms TreeThree.ShiftTax.capacity
+#check TreeThree.ShiftTax.upper
+#print axioms TreeThree.ShiftTax.upper
+#check TreeThree.ShiftTax.paid
+#print axioms TreeThree.ShiftTax.paid
+#check TreeThree.ShiftTax.strict
+#print axioms TreeThree.ShiftTax.strict
+#check TreeThree.ShiftTax.arithmetic
+#print axioms TreeThree.ShiftTax.arithmetic
 #check TreeThree.GuardTriple.actual
 #print axioms TreeThree.GuardTriple.actual
 #check TreeThree.GuardWidth.capacity
@@ -381,6 +405,17 @@ run_cmd do
     CollectAxioms.collect ``TreeThree.StarList.thirteen
     CollectAxioms.collect ``TreeThree.StarList.second
     CollectAxioms.collect ``TreeThree.StarList.uppercase
+    CollectAxioms.collect ``TreeThree.MixedDelay.early
+    CollectAxioms.collect ``TreeThree.MixedDelay.forced
+    CollectAxioms.collect ``TreeThree.MixedList.eleven
+    CollectAxioms.collect ``TreeThree.MixedList.second
+    CollectAxioms.collect ``TreeThree.MixedList.uppercase
+    CollectAxioms.collect ``TreeThree.ShiftTax.concatenate
+    CollectAxioms.collect ``TreeThree.ShiftTax.capacity
+    CollectAxioms.collect ``TreeThree.ShiftTax.upper
+    CollectAxioms.collect ``TreeThree.ShiftTax.paid
+    CollectAxioms.collect ``TreeThree.ShiftTax.strict
+    CollectAxioms.collect ``TreeThree.ShiftTax.arithmetic
     CollectAxioms.collect ``TreeThree.GuardTriple.actual
     CollectAxioms.collect ``TreeThree.GuardWidth.capacity
     CollectAxioms.collect ``TreeThree.GuardWidth.advancement

@@ -240,4 +240,22 @@ TreeBounds.VectorClock.separation :
 'TreeBounds.VectorClock.lowerGap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeBounds.VectorClock.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeBounds.VectorClock.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 170 comparison axiom checks.
+'TreeBounds.RapidSeed.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.RapidSeed.turnPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.RapidSeed.turnGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.RapidSeed.strictLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.RapidSeed.strictCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.RapidSeed.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.RapidSeed.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.RapidSeed.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.RapidSeed.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeBounds.ShiftClock.interval :
+  VectorClock.low ≤ FriedmanOrderBridge.TREE 3 ∧ FriedmanOrderBridge.TREE 3 ≤ high ∧ high < Fresh.high
+TreeBounds.ShiftClock.separation :
+  score^[VectorWidth.bank] GraftClock.low < VectorClock.low ∧
+    VectorClock.low ≤ FriedmanOrderBridge.TREE 3 ∧ FriedmanOrderBridge.TREE 3 ≤ high ∧ score^[high] high ≤ Fresh.high
+'TreeBounds.ShiftClock.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.ShiftClock.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.ShiftClock.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.ShiftClock.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 183 comparison axiom checks.
