@@ -1,6 +1,6 @@
 # TREE(3) research index
 
-**Start here when resuming the search.** The exact value is open. [Both optimal openings are known through turn ten](Ten.md). The [new upper and lower bounds](Repeated.md) strictly improve this project's previous interval. The [exact reduction](TreeThree/TenFinal.lean) now starts with a game on three or four green trees per turn, with six vertices available initially. Every optimum has [one of just two endings](TwoCoordinates.md) over the last $3(N+1)/4$ turns for a fixed final colour. See O21–O58 for the opening, E12–E14 for the endgame, L15–L30 for the lower bound and U12–U25 for the upper bound.
+**Start here when resuming the search.** The exact value is open. [Both optimal openings are known through turn eleven](Eleven.md). The [new upper and lower bounds](Repeated.md) strictly improve this project's previous interval. The [exact reduction](Eleven.md#what-remains-to-evaluate) includes a mandatory one-colour game starting on turn twelve. Every optimum has [one of just two endings](TwoCoordinates.md) over the last $3(N+1)/4$ turns for a fixed final colour. See O21–O62 for the opening, E12–E14 for the endgame, L15–L31 for the lower bound and U12–U25 for the upper bound.
 
 [Checking the proofs](README.md#reproduce-the-verification) · [Chronological log](PROGRESS.md) · [Proof transcript](verification.txt) · [Result overview](Results.md)
 
@@ -11,8 +11,8 @@ This index groups attempts by question. The log records when results changed. **
 | If the aim is… | Start with | A useful next result would be… |
 |---|---|---|
 | Determine the answer | [E1, E3 and E4](#e--can-the-endgame-be-solved-separately) | Evaluate the remaining maximum, or prove matching bounds on $u$. |
-| Go beyond the opening | [O21–O58](#o--which-opening-can-attain-the-optimum) | At turn eleven compare the seven triples and three quadruples at cost six. See [the two proposals](Ten.md#next-test). |
-| Improve the guaranteed length | [L15–L30](#l--how-much-play-can-we-guarantee) | Use the remaining width-four possibilities to extend the sequence of width-three plays. Keep the outer exclusions when increasing the depth. |
+| Go beyond the opening | [O21–O62](#o--which-opening-can-attain-the-optimum) | Determine which four-vertex trees can begin the compulsory one-colour block.
+| Improve the guaranteed length | [L15–L31](#l--how-much-play-can-we-guarantee) | Use the remaining width-four possibilities to extend the sequence of width-three plays. Keep the outer exclusions when increasing the depth. |
 | Limit how long a game can last | [U12–U25](#u--what-prevents-the-upper-bound-from-being-sharp) | Improve the two simultaneous plays in U24 or bound the losses in successive inversions. |
 | Look for a different method | [P1–P10](#p--can-another-area-of-mathematics-bypass-individual-moves) and the [failed shortcuts](#failed-shortcuts-worth-remembering) | Test it on reachable positions. Distinguish statements about a fixed prefix from statements about an optimum starting with no moves. |
 
@@ -103,6 +103,10 @@ A pair records turns 2 and 3. For example, $00$ is a root with one child of the 
 | O56 | **Lean.** One edge and three leaves also lose. Use a path to encode the remaining all-leaf widths and pad every triple. The unique tenth tree has five leaves beside the tag. | [Four sides](TreeThree/TenthFour.lean), [exhaustion](TreeThree/Tenth.lean), [original game](TreeThree/TenFinal.lean). See [the diagram](Ten.md). |
 | O57 | **Lean.** Only widths three and four remain in the forest game at cost six. The same function of the Safe and pure games occurs twice in the exact formula. | [Residual and formula](TreeThree/TenFinal.lean), [common function](TreeThree/SharedFinish.lean). None of those remaining lengths is evaluated. |
 | O58 | **Test and draft.** At full cost six there are seven triples and three quadruples. Test a marker made from the first triple. If a quadruple has one three-vertex side, try a sorted-vector bound before the first triple. | [Finite check](tools/tenth.py), [proposals](Ten.md#next-test). Check the budget and simultaneous comparisons in all slots before concluding anything about turn eleven. |
+| O59 | **Lean.** Every first triple at turn $j$ lets us replay the rest as triples from $4j-6$. A marker built from the three sides can occur in at most two later sides. This excludes $j\le211106232532994$ in an optimum. | [Marker and choice of exceptions](TreeThree/ElevenReplayChoose.lean), [replay](TreeThree/ElevenReplay.lean), [delay](TreeThree/ElevenFirst.lean). This overhead alone does not sort late triples. |
+| O60 | **Lean.** Any quadruple at turn eleven other than two edges and two leaves permits at most 23 more consecutive quadruples. Avoiding a three-vertex tree restricts all sides to paths or stars. | [Partition bound](TreeThree/ElevenQuadBound.lean), [projection](TreeThree/ElevenQuad.lean), [forced move](TreeThree/ElevenFirst.lean). This settles O58. |
+| O61 | **Lean.** A second replay uses a shortest side of the first triple. Prunings of a late oversized quadruple buy enough moves for seven additional triples and the whole suffix. The two widths separate in every optimum. | [Encoding](TreeThree/QuadPhaseCode.lean), [seven triples](TreeThree/QuadPhase.lean), [exchange](TreeThree/ElevenPhase.lean). The turn-eleven restriction is essential to this version. |
+| O62 | **Lean.** The green game starting at five has length $2+w+Q(7+w)$, where $w$ is weak tree(3) and $Q$ is the game of unordered triples. The consecutive $w$ trees from turn twelve vary only in one green branch. | [Forest identity](TreeThree/ElevenLength.lean), [ordered correspondence](TreeThree/QuadPhaseOptimal.lean), [full game](TreeThree/ElevenFinal.lean), [guide](Eleven.md). Evaluate the smaller games separately. |
 
 ## L · How much play can we guarantee?
 
@@ -138,6 +142,7 @@ A pair records turns 2 and 3. For example, $00$ is a root with one child of the 
 | L28 | **Lean.** Start the nested replay with a larger seed by prepaying the allowance shift at each level. At $x\ge30$ two free-side games cover a jump above $x+R_{4+x}(x)$. | [Plan](TreeThree/WidthBoostPlan.lean), [costs and comparison](TreeThree/WidthBoostMath.lean). Test whether the shift can be amortized across restarts. |
 | L29 | **Lean.** Use descending path lengths at width three and then two. The smaller fixed path at width two requires simultaneous padding of the variable branch. This realizes many jumps in one play. | [Rows](TreeThree/WidthBoostRows.lean), [repetition](TreeThree/WidthBoostRoll.lean). Test additional width-four games in the original five-vertex side budget. |
 | L30 | **Lean.** The new guarantee exceeds $s+1$ applications of $x\mapsto x+R_{4+x}(x)$ starting at the previous guarantee, with $s$ at least a tower of 65,538 twos. A separate arithmetic bound removes the one-colour maximum. | [Comparison and arithmetic](TreeThree/Repeated.lean), [guide](Repeated.md). The two statements have different starting inputs. |
+| L31 | **Lean.** Reproduce the known weak tree(3) lower bound of 844,424,930,131,960 by four layers of sorted pairs and descending paths. This bounds the length of the block at O62. | [Giroux, Theorem 8](https://arxiv.org/pdf/2601.19658#page=4), [layers](TreeThree/GreenStemLevels.lean), [verification](TreeThree/GreenStem.lean). No new global lower bound is claimed here. |
 
 ## U · What prevents the upper bound from being sharp?
 

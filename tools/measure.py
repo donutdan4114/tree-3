@@ -52,6 +52,7 @@ row('Ninth move and tie', {m for m in local if m.startswith(('TreeThree.Nine','T
 row('Single shift and prior interval', {m for m in local if m.startswith('TreeThree.UpperGhost') or m == 'TreeThree.TwinInterval'})
 row('Repeated inversions and interval', {m for m in local if m.startswith(('TreeThree.UpperShift','TreeThree.UpperIter')) or m == 'TreeThree.Repeated'})
 row('Three marked phases and turn ten', {m for m in local if m.startswith(('TreeThree.MarkedNext','TreeThree.SimplePhase','TreeThree.Ten')) or m in {'TreeThree.OpenFormula','TreeThree.SharedFinish','TreeThree.GreenForests'}})
+row('Turn eleven and the one-colour block', {m for m in local if m.startswith(('TreeThree.Eleven','TreeThree.QuadPhase','TreeThree.GreenStem'))})
 row('Project extension',local)
 row('Verification and measurement',['Check','Measure'])
 row('Imported Barstein source',src)

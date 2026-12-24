@@ -4,7 +4,7 @@ The [research index](RESEARCH.md) groups attempts by question, including failed 
 
 ## Status
 
-**TREE(3) is still unevaluated.** The long-term objective is an exact evaluation with a checked Lean proof. [The tenth tree](Ten.md) is forced in both optimal rows. [The latest interval](TreeThree/Repeated.lean) strictly improves both endpoints, with [a separate arithmetic version](Repeated.md#an-alternative-with-just-arithmetic).
+**TREE(3) is still unevaluated.** The long-term objective is an exact evaluation with a checked Lean proof. [Turn eleven](Eleven.md) is forced in both optimal rows. The next block plays a longest one-colour game. [The latest interval](TreeThree/Repeated.lean) strictly improves both endpoints, with [a separate arithmetic version](Repeated.md#an-alternative-with-just-arithmetic).
 
 ## Verified checkpoint 1
 
@@ -341,6 +341,13 @@ The working tree and a separate build with freshly compiled project and upstream
 
 The working tree and a separate build with freshly compiled project and upstream sources gave identical verification transcripts and measurement reports using Lean 4.19.0 and the same cached dependencies. All 1,503 axiom checks, 12 guards and three regression programs passed. [The measurement report](tools/counts.txt) records 68,814 physical lines in 554 extension files. The [research checks](tools/check_research.py) cover 137 entries, 12 finite programs and three opening diagrams. The [finite test](tools/tenth.py) finds seven triples and three quadruples at full cost six for the next forest. None has been shown optimal at that turn.
 
+## Verified checkpoint 55 · one varying side
+
+- [Eleven.optimal](TreeThree/ElevenFinal.lean) fixes turn eleven in both rows. A [first triple](TreeThree/ElevenFirst.lean) would come too soon. Every wrong quadruple would leave [at most 23](TreeThree/ElevenQuad.lean) more consecutive quadruples.
+- [Two distinct replay arguments](Eleven.md#why-the-opening-is-forced) give the delay and the separation. The first has too much overhead to handle late interleaving. The second uses a shortest arm, seven extra triples and prunings of the late large move.
+- [The forest identity](TreeThree/ElevenLength.lean) splits the two opening moves, one free tree and a game of triples. From turn twelve at least 844,424,930,131,960 consecutive frames in every longest play have just one varying side. [GreenStem.giroux](TreeThree/GreenStem.lean) formalizes the existing numerical lower bound. The overall interval in checkpoint 54 is unchanged.
+- Two builds with shared dependency caches returned identical verification and measurement reports. All 1,541 axiom checks and three regression programs passed. The 21 new Lean files contain 2,255 lines. The research checks cover 142 entries, 12 finite programs and four opening diagrams.
+
 ## Parallel investigations · drafts and finite tests
 
 - [Equal-dimensional independent labels](Decomposition.md#equal-dimensions-and-independent-labels) reduce on paper to a labelled antichain theorem of León Sánchez and Ovchinnikov. The greedy list projects because a first offending vector could be improved by moving one unit from slack. Arbitrary antichains need not project. The resulting existence argument does not yet show every optimum is separated.
@@ -351,7 +358,7 @@ The working tree and a separate build with freshly compiled project and upstream
 ## Open work
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.
-2. Evaluate the [remaining green forest game](Ten.md#what-remains-to-evaluate) with widths three and four. Compare the ten full-size possibilities at turn eleven. Check the [proposed encodings](Ten.md#next-test) against the cost-six restriction.
+2. Evaluate [the mandatory one-colour game](Eleven.md) and the game of triples that follows it. First rule out alternative starts at four vertices.
 3. Try further width-four blocks before the [descending paths](Repeated.md#how-the-longer-play-fits). Keep the earlier forbidden embeddings and the prepayment of each seed shift.
 4. Test a larger starting allowance in one of the two [upper-bound coordinates](Repeated.md#the-upper-calculation). Compare with the distinct variant in [UpperResearch.md](UpperResearch.md) and external work before claiming priority.
 

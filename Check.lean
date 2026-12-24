@@ -1916,3 +1916,47 @@ import TreeThree
 #print axioms TreeThree.GreenForests.residual
 #check TreeThree.GreenForests.formula
 #print axioms TreeThree.GreenForests.formula
+
+-- Turn eleven and the compulsory one-colour block
+#print axioms TreeThree.GreenStem.levels
+#print axioms TreeThree.GreenStem.triples
+#print axioms TreeThree.GreenStem.layerOrder
+#check TreeThree.GreenStem.giroux
+#print axioms TreeThree.GreenStem.giroux
+#print axioms TreeThree.Eleven.singleQuad
+#print axioms TreeThree.Eleven.warm
+#print axioms TreeThree.Eleven.replayAt
+#print axioms TreeThree.Eleven.replaySmall
+#print axioms TreeThree.Eleven.early
+#print axioms TreeThree.Eleven.wideLower
+#print axioms TreeThree.Eleven.late
+#print axioms TreeThree.Eleven.next
+#print axioms TreeThree.Eleven.suffixRules
+#print axioms TreeThree.Eleven.inside
+#print axioms TreeThree.Eleven.expand
+#print axioms TreeThree.Eleven.affordable
+#print axioms TreeThree.Eleven.cut
+#print axioms TreeThree.Eleven.highLength
+#print axioms TreeThree.Eleven.wideLength
+#check TreeThree.Eleven.forest
+#print axioms TreeThree.Eleven.forest
+#print axioms TreeThree.Eleven.sequence
+#print axioms TreeThree.Eleven.targetSize
+#print axioms TreeThree.Eleven.blocks
+#check TreeThree.Eleven.optimal
+#print axioms TreeThree.Eleven.optimal
+#check TreeThree.Eleven.formula
+#print axioms TreeThree.Eleven.formula
+#print axioms TreeThree.QuadPhase.replay
+#print axioms TreeThree.QuadPhase.padded
+#print axioms TreeThree.QuadPhase.packQuad
+#print axioms TreeThree.QuadPhase.unpackQuad
+#print axioms TreeThree.QuadPhase.lengthQuad
+#print axioms TreeThree.QuadPhase.twelve
+#print axioms TreeThree.QuadPhase.packTriple
+#print axioms TreeThree.QuadPhase.unpackTriple
+#print axioms TreeThree.QuadPhase.spec
+#print axioms TreeThree.QuadPhase.lengthTriple
+#print axioms TreeThree.QuadPhase.shifted
+#print axioms TreeThree.QuadPhase.optimal
+#print axioms TreeThree.QuadPhase.forced

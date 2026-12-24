@@ -21,7 +21,7 @@ NOTES = ["RESEARCH.md", "AGENTS.md", "README.md", "PROGRESS.md", "Joint.md",
          "PhaseBounds.md", "Fifth.md", "BoostNext.md", "ExtraCap.md",
          "SixClass.md", "Seven.md", "Interval.md", "DiagonalNext.md",
          "OpeningShift.md", "Inversion.md", "Hyper.md", "Eight.md", "Pure.md",
-         "Nine.md", "Ceiling.md", "Ten.md", "Repeated.md"]
+         "Nine.md", "Ceiling.md", "Ten.md", "Repeated.md", "Eleven.md"]
 
 
 def heading_ids(path):
@@ -33,7 +33,7 @@ def heading_ids(path):
 def routes():
     """Catch lost entries, duplicated identifiers, and missing evidence."""
     note = (ROOT / "RESEARCH.md").read_text()
-    sections = {"E": 14, "O": 58, "L": 30, "U": 25, "P": 10}
+    sections = {"E": 14, "O": 62, "L": 31, "U": 25, "P": 10}
     existing = {f"{k}{n}" for k, last in sections.items() for n in range(1, last + 1)}
     found = set()
     section = None
@@ -83,13 +83,13 @@ def main():
         program = ROOT / "tools" / f"{name}.py"
         print(f"Running {program.name}", flush=True)
         subprocess.run([sys.executable, "-B", str(program)], cwd=ROOT, check=True)
-    for number in ("eight", "nine", "ten"):
+    for number in ("eight", "nine", "ten", "eleven"):
         program = ROOT / "tools" / f"draw_{number}.py"
         diagram = ROOT / "paper" / f"{number}.svg"
         drawing = subprocess.check_output([sys.executable, "-B", str(program)], cwd=ROOT)
         if drawing != diagram.read_bytes():
             raise SystemExit(f"Regenerate {diagram.name} with {program.name}")
-    print("All three opening diagrams match the checked trees.")
+    print("All four opening diagrams match the checked trees.")
     print("Research checks passed. These are finite tests.")
 
 

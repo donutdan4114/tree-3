@@ -66,7 +66,7 @@ This identity still contains game maxima. It does not evaluate TREE(3).
 
 ## Next test
 
-The full-size forests of cost six consist of seven triples and three quadruples. This is a [finite enumeration](tools/tenth.py). The following two proposals are unproved.
+The full-size forests of cost six consist of seven triples and three quadruples. This is a [finite enumeration](tools/tenth.py). [The next checkpoint](Eleven.md) proves both ideas work and forces the two-edge quadruple. The original proposals are preserved here.
 
 * **Early triples.** Store the three initial trees under a new green root. At most two later sides can contain that entire pattern, since three such sides would accept a matching of the initial triple. Try keeping two slots for these exceptional sides and storing the rest below a single marker. A proof needs to reflect comparisons in every direction and pay the vertex overhead before playing any recoded term.
 * **Quadruples with one three-vertex side.** Until the first triple, the next quadruples would have to avoid the three-vertex side in every position. Avoiding the fork leaves paths. Avoiding the path leaves stars. Try bounding this initial stretch by sorted quadruples of side sizes. The other full-size quadruple consists of two edges and two leaves. It admits the [long construction used in the lower bound](TreeThree/WidthBoostPlay.lean). A legal construction alone does not imply that its first quadruple is forced.
