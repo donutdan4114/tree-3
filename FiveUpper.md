@@ -1,6 +1,6 @@
 # Eliminating the entire upper arm
 
-24 December 2026 UTC. Proposed theorem with [independent paper review](PRIOR_ART.md#eliminating-the-upper-arm). Use [the marked division](MarkedBlock.md) and [the pair packets](MiddlePairs.md). The new assembly, the small-budget chain lemma and its applications have no Lean certificates here. No assertion of priority. No improvement of a global TREE(3) bound.
+24 December 2026 UTC. Proposed theorem with [independent paper review](PRIOR_ART.md#eliminating-the-upper-arm). Use [the marked division](MarkedBlock.md) and [the pair packets](MiddlePairs.md). [Lean verifies the division in I under closure above the least tree and the needed one- and two-unit pair cases](OneCover.md) in the physical upper domains with the stated hypotheses. The general scalar result of II and the application in III remain drafts. No assertion of priority. No improvement of a global TREE(3) bound.
 
 ## Result
 
@@ -121,6 +121,8 @@ At $n=1$ a positive first term must be $(1,Y,\ldots,Y)$ and excludes all subsequ
 
 ### II.c The one-unit edge case
 
+For the two middle trees and small upper domains used in III, [a uniform Lean proof](OneCover.md#why-the-upper-must-change-first) now avoids the four-way classification below. The original argument also proposes a result with a single middle tree.
+
 An opening at zero is either the minimum, immediately suboptimal, or $(0,C,Y^{k-1})$ where $|C|=b+1$. Here and below $Y^{k-1}$ means the remaining $k-1$ arms. Every later arm misses $C$. There are precisely four possible shapes for $C$:
 $$
  UY,\qquad D(P_2,P_2),\qquad D(P_3),\qquad D(S_3).
@@ -181,7 +183,6 @@ A pure order argument for II that sorts any product with a chain is false for **
 
 ## Verification priorities
 
-1. Check the one-unit proof II.c, especially the four covers, the case of a padded $Y$ depth, and the two explicit degree-$d$ supplies. The two-layer comb starts at 7, with two forks first, using $\operatorname{ack}(4,1)$.
-2. Check I against the actual Lean packet. Replacing the literal $E$ with $L$ acts only on the first slot. The middle pair comparison is unchanged because every upper takes $E$ and both middle arms miss $E$.
-3. Formalize II once at $k=2$. Only $n=1,2$ are needed for III, and for $n=2$ the general cut I can supply the initial split. The upper cases require the one-unit chain result even when the chain is finite.
-4. Evaluate the still unknown $a(r)$. The particularly small first input is $r=2$. The [sharper division](PairThreshold.md) now applies at that input. The strictly larger pair game remains open. This work does not replace an evaluation by an unevaluated search or claim a global solution.
+1. Apply [the verified one-cover and two-row results](OneCover.md) to the specific residuals in III. Check upper membership, closure, covers, comparison by size in the chain cases and the gains from replacing the other choices.
+2. For the general scalar statement of II beyond this application, the single-middle case and arbitrary initial budgets remain to be verified.
+3. Evaluate the still unknown $a(r)$. The particularly small first input is $r=2$. The [sharper division](PairThreshold.md) now applies at that input. The strictly larger pair game remains open. This work does not replace an evaluation by an unevaluated search or claim a global solution.

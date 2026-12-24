@@ -24,6 +24,7 @@ import TreeThree.MarkedLength
 import TreeThree.MiddleLength
 import TreeThree.OneSpare
 import TreeThree.PairStartSharp
+import TreeThree.OneCoverTwo
 import TreeThree.TaxLeapFinal
 import TreeThree.ShiftTax
 import TreeThree.TagPeakFirst

@@ -559,6 +559,10 @@ Together these leave [two possibilities](TwoRows.md) for turn 844,424,930,131,97
 
 **24 December 2026 UTC.** [Every longest pair game splits in the required order from two spare vertices](PairThreshold.md). With one spare [every optimum violates that order](TreeThree/PairStartSharp.lean). This settles the applicability of the pair division at the first input of the proposed five-row reduction. The length remains unknown. [A different early sequence](TreeThree/OneSpare.lean) verifies the one-variable supply with a single spare vertex. [Source checks](PRIOR_ART.md#the-sharp-pair-threshold) found close precedents for the method. Neither global bound changes.
 
+## Verified checkpoint 94 · the one-cover rule and two complete rows
+
+**24 December 2026 UTC.** [The upper cut now applies above a variable least upper](TreeThree/LeastOffer.lean) under closure and the small-size and cover conditions in [the proof note](OneCover.md). [A different argument](TreeThree/OneCoverOpen.lean) forces a first cover when just one exists and only one extra vertex is available. This proves [one fixed row](TreeThree/OneCoverRow.lean) and [two successive rows](TreeThree/OneCoverTwo.lean) for the chain cases under the stated assumptions. [Separate reviews](PRIOR_ART.md#one-cover-and-two-successive-rows) found related protected comparisons and vector rows. The application to the upper shapes in part III of the five-row proposal, the pair lengths and the other compulsory games remain open. The full interval is unchanged.
+
 ## Parallel investigations · drafts and finite tests
 
 - [Five upper rows](FiveUpper.md) would reduce the product to iterating a function built from one pair problem. [A separate tail estimate](NarrowRays.md) allows an arbitrary prefix. Both are paper arguments.

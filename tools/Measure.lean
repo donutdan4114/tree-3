@@ -24,6 +24,7 @@ import TreeThree.MarkedLength
 import TreeThree.MiddleLength
 import TreeThree.OneSpare
 import TreeThree.PairStartSharp
+import TreeThree.OneCoverTwo
 import TreeThree.TaxLeapFinal
 import TreeThree.ShiftTax
 import TreeThree.TagPeakFirst
@@ -495,6 +496,36 @@ open Lean
 #print axioms TreeThree.PairStart.scarce
 #check TreeThree.PairStart.sharp
 #print axioms TreeThree.PairStart.sharp
+#check TreeThree.MiddleCut.replayImages
+#print axioms TreeThree.MiddleCut.replayImages
+#check TreeThree.PairStart.runPrefix
+#print axioms TreeThree.PairStart.runPrefix
+#check TreeThree.LeastUpper.replay
+#print axioms TreeThree.LeastUpper.replay
+#check TreeThree.LeastUpper.warm
+#print axioms TreeThree.LeastUpper.warm
+#check TreeThree.LeastUpper.split
+#print axioms TreeThree.LeastUpper.split
+#check TreeThree.LeastUpper.fixedMaximum
+#print axioms TreeThree.LeastUpper.fixedMaximum
+#check TreeThree.LeastUpper.length
+#print axioms TreeThree.LeastUpper.length
+#check TreeThree.OneCover.replay
+#print axioms TreeThree.OneCover.replay
+#check TreeThree.OneCover.exclude
+#print axioms TreeThree.OneCover.exclude
+#check TreeThree.OneCover.opening
+#print axioms TreeThree.OneCover.opening
+#check TreeThree.OneCover.reduce
+#print axioms TreeThree.OneCover.reduce
+#check TreeThree.OneCover.row
+#print axioms TreeThree.OneCover.row
+#check TreeThree.OneCover.length
+#print axioms TreeThree.OneCover.length
+#check TreeThree.OneCover.twoRows
+#print axioms TreeThree.OneCover.twoRows
+#check TreeThree.OneCover.twoLength
+#print axioms TreeThree.OneCover.twoLength
 #check TreeThree.ShiftTax.concatenate
 #print axioms TreeThree.ShiftTax.concatenate
 #check TreeThree.ShiftTax.capacity
@@ -898,6 +929,21 @@ run_cmd do
     CollectAxioms.collect ``TreeThree.PairStart.factor
     CollectAxioms.collect ``TreeThree.PairStart.scarce
     CollectAxioms.collect ``TreeThree.PairStart.sharp
+    CollectAxioms.collect ``TreeThree.MiddleCut.replayImages
+    CollectAxioms.collect ``TreeThree.PairStart.runPrefix
+    CollectAxioms.collect ``TreeThree.LeastUpper.replay
+    CollectAxioms.collect ``TreeThree.LeastUpper.warm
+    CollectAxioms.collect ``TreeThree.LeastUpper.split
+    CollectAxioms.collect ``TreeThree.LeastUpper.fixedMaximum
+    CollectAxioms.collect ``TreeThree.LeastUpper.length
+    CollectAxioms.collect ``TreeThree.OneCover.replay
+    CollectAxioms.collect ``TreeThree.OneCover.exclude
+    CollectAxioms.collect ``TreeThree.OneCover.opening
+    CollectAxioms.collect ``TreeThree.OneCover.reduce
+    CollectAxioms.collect ``TreeThree.OneCover.row
+    CollectAxioms.collect ``TreeThree.OneCover.length
+    CollectAxioms.collect ``TreeThree.OneCover.twoRows
+    CollectAxioms.collect ``TreeThree.OneCover.twoLength
     CollectAxioms.collect ``TreeThree.ShiftTax.concatenate
     CollectAxioms.collect ``TreeThree.ShiftTax.capacity
     CollectAxioms.collect ``TreeThree.ShiftTax.upper

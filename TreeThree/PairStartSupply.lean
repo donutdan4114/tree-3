@@ -18,16 +18,14 @@ open MiddleSingle (Large Single Tall tall line)
 open RayShape (chain chainSize)
 open StarWarm (graft price reflect noLarger)
 
-theorem supply (eq : k = leaves-1) :
-    ∃ us : List (Tree 1), TreeLegal 7 us ∧ 20*(k+3) ≤ us.length ∧
+theorem supplyPrefix (eq : k = leaves-1) {n : Nat} (enough : n < 2^(1000*Trio.initial)) :
+    ∃ us : List (Tree 1), TreeLegal 7 us ∧ n ≤ us.length ∧
       ∀ V ∈ us, Big k (graft k V) := by
   obtain ⟨xs,play,len,all⟩ := StarWarm.payload
-  have large : 20*(k+3) < xs.length :=
-    lt_of_le_of_lt (by subst k; decide : 20*(k+3) ≤ 1000*Trio.initial)
-      ((Nat.lt_two_pow_self).trans_le len)
+  have large := enough.trans_le len
   obtain ⟨p,tail,r⟩ := splitLegal
-    (xs:=xs.take (20*(k+3))) (ys:=xs.drop (20*(k+3))) (by rw [List.take_append_drop]; exact play)
-  have someX : (xs.drop (20*(k+3))).length ≠ 0 := by rw [List.length_drop]; omega
+    (xs:=xs.take (n)) (ys:=xs.drop (n)) (by rw [List.take_append_drop]; exact play)
+  have someX : (xs.drop (n)).length ≠ 0 := by rw [List.length_drop]; omega
   obtain ⟨W,m⟩ := List.exists_mem_of_ne_nil _ (List.length_pos_iff.mp (Nat.pos_of_ne_zero someX))
   refine ⟨_,p,by rw [List.length_take]; omega,?_⟩
   intro V h
@@ -37,10 +35,10 @@ theorem supply (eq : k = leaves-1) :
   have edge := TrioNext.reverse (RayShape.edge v) (by rw [chainSize]; omega)
   exact r V h W m (ProfileTrees.law.trans edge (RayShape.edge (all W (List.mem_of_mem_drop m)).1))
 
-theorem run (eq : k = leaves-1) :
-    ∃ ws, Play (3*(k+3)+2) ws ∧ 20*(k+3) ≤ ws.length ∧ ∀ x ∈ ws, Large k x := by
+theorem runPrefix (eq : k = leaves-1) {n : Nat} (enough : n < 2^(1000*Trio.initial)) :
+    ∃ ws, Play (3*(k+3)+2) ws ∧ n ≤ ws.length ∧ ∀ x ∈ ws, Large k x := by
   have hk : 6 ≤ k := by subst k; decide
-  obtain ⟨us,play,len,info⟩ := supply eq
+  obtain ⟨us,play,len,info⟩ := supplyPrefix eq enough
   obtain ⟨p,h⟩ := warmSpec hk
   let F := fun V => row k (dd k) (graft k V)
   have tail : Play (3*(k+3)+2+(warm k).length) (us.map F) := by
@@ -64,6 +62,21 @@ theorem run (eq : k = leaves-1) :
   obtain ⟨V,v,rfl⟩ := List.mem_map.mp m
   exact ok hk (first hk).2.2 (info _ v)
 
+theorem supply (eq : k = leaves-1) :
+    ∃ us : List (Tree 1), TreeLegal 7 us ∧ 20*(k+3) ≤ us.length ∧
+      ∀ V ∈ us, Big k (graft k V) := by
+  apply supplyPrefix eq
+  exact lt_of_le_of_lt (by subst k; decide : 20*(k+3) ≤ 1000*Trio.initial)
+    (Nat.lt_two_pow_self)
+
+theorem run (eq : k = leaves-1) :
+    ∃ ws, Play (3*(k+3)+2) ws ∧ 20*(k+3) ≤ ws.length ∧ ∀ x ∈ ws, Large k x := by
+  apply runPrefix eq
+  exact lt_of_le_of_lt (by subst k; decide : 20*(k+3) ≤ 1000*Trio.initial)
+    (Nat.lt_two_pow_self)
+
+#print axioms supplyPrefix
+#print axioms runPrefix
 #print axioms supply
 #print axioms run
 end TreeThree.PairStart

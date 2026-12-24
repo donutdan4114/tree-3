@@ -5827,6 +5827,168 @@ TreeThree.PairStart.sharp {k : ℕ} {xs : List TreeThree.QuadPhase.Trio} (hk : 6
   (opt : TreeThree.TrioNext.Opt (3 * (k + 3) + 1) (TreeThree.MiddleCut.Pairs k) xs) :
   ∃ x tail, xs = x :: tail ∧ TreeThree.MiddleSingle.Single k x ∧ ∃ y ∈ tail, TreeThree.MiddleSingle.Large k y
 'TreeThree.PairStart.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.MiddleCut.replayImages {k s r t : ℕ} {C D : TreeResearch.Tree 1} {xs : List TreeThree.QuadPhase.Trio}
+  (hk : 6 ≤ k) (c : TreeThree.MarkedCut.mid k C) (d : TreeThree.MarkedCut.mid k D)
+  (size : TreeThree.QuadPhase.cost ![TreeThree.StarWarm.B k, C, D] ≤ s) (play : TreeThree.QuadPhase.Play t xs)
+  (all : ∀ x ∈ xs, TreeThree.MarkedCut.Product k x)
+  (avoid : ∀ x ∈ xs, ¬TreeThree.QuadPhase.Match ![TreeThree.StarWarm.B k, C, D] x) (fit : (k + 1) * t + 4 * s ≤ r) :
+  ∃ ys,
+    TreeThree.QuadPhase.Play r ys ∧
+      ys.length = (k + 1) * xs.length ∧ ∀ p ∈ ys, ∃ x ∈ xs, ∃ i, TreeThree.MiddlePacket.Image k C D x i p
+'TreeThree.MiddleCut.replayImages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PairStart.supplyPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.PairStart.runPrefix {k : ℕ} (eq : k = TreeThree.StarWarm.leaves - 1) {n : ℕ}
+  (enough : n < 2 ^ (1000 * TreeThree.Trio.initial)) :
+  ∃ ws, TreeThree.QuadPhase.Play (3 * (k + 3) + 2) ws ∧ n ≤ ws.length ∧ ∀ x ∈ ws, TreeThree.MiddleSingle.Large k x
+'TreeThree.PairStart.runPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.LeastUpper.Above.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.LeastUpper.aboveOfSlot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.LeastUpper.Above.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.LeastUpper.replay {k s r : ℕ} {L C D : TreeResearch.Tree 1} {xs : List TreeThree.QuadPhase.Trio} (hk : 6 ≤ k)
+  (u : TreeThree.MarkedCut.top k L) (lb : L.n ≤ k + 6) (c : TreeThree.MarkedCut.mid k C)
+  (d : TreeThree.MarkedCut.mid k D) (size : TreeThree.QuadPhase.cost ![L, C, D] ≤ s)
+  (play : TreeThree.QuadPhase.Play (s + 1) xs) (all : ∀ x ∈ xs, TreeThree.LeastUpper.Above k L x)
+  (avoid : ∀ x ∈ xs, ¬TreeThree.QuadPhase.Match ![L, C, D] x) (fit : (k + 1) * (s + 1) + 4 * s + 3 ≤ r) :
+  ∃ ys, TreeThree.QuadPhase.Play r ys ∧ ys.length = (k + 1) * xs.length ∧ ∀ p ∈ ys, TreeThree.LeastUpper.Output k L C p
+'TreeThree.LeastUpper.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.LeastUpper.replayOfSlot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.LeastUpper.Domain.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.LeastUpper.Game.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.LeastUpper.High.map' depends on axioms: [propext, Quot.sound]
+'TreeThree.LeastUpper.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.LeastUpper.literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.LeastUpper.Last.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.LeastUpper.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.LeastUpper.warm {k s : ℕ} {L : TreeResearch.Tree 1} {P : TreeResearch.Tree 1 → Prop}
+  (eq : k = TreeThree.StarWarm.leaves - 1) (a : TreeThree.LeastUpper.Domain k L P)
+  (ready : TreeThree.LeastUpper.Ready k L P s) :
+  ∃ ws,
+    TreeThree.QuadPhase.Play s ws ∧
+      2 ^ (1000 * TreeThree.Trio.initial) ≤ ws.length ∧ ∀ x ∈ ws, TreeThree.LeastUpper.First k L P x
+'TreeThree.LeastUpper.warm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.LeastUpper.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.LeastUpper.stemsPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.LeastUpper.stemsOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.LeastUpper.stemsPlay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.LeastUpper.payRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.LeastUpper.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.LeastUpper.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.LeastUpper.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.LeastUpper.Output.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.LeastUpper.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.LeastUpper.delayed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.LeastUpper.afford' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.LeastUpper.split {k s : ℕ} {L : TreeResearch.Tree 1} {xs : List TreeThree.QuadPhase.Trio}
+  {P : TreeResearch.Tree 1 → Prop} (eq : k = TreeThree.StarWarm.leaves - 1) (dom : TreeThree.LeastUpper.Domain k L P)
+  (ready : TreeThree.LeastUpper.Ready k L P s) (opt : TreeThree.TrioNext.Opt s (TreeThree.LeastUpper.Game k P) xs) :
+  ∃ pre tail,
+    xs = pre ++ tail ∧
+      TreeThree.TrioNext.Opt s (TreeThree.LeastUpper.First k L P) pre ∧
+        TreeThree.TrioNext.Opt (s + pre.length) (TreeThree.LeastUpper.Last k L P) tail ∧
+          2 ^ (1000 * TreeThree.Trio.initial) ≤ pre.length
+'TreeThree.LeastUpper.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.LeastUpper.lastEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.LeastUpper.pairsEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.LeastUpper.fixedTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.LeastUpper.fixedMaximum {k s r t : ℕ} {L U : TreeResearch.Tree 1} (w : TreeThree.MarkedCut.top k L)
+  (u : TreeThree.MarkedCut.top k U) (m : TreeThree.Trio.Maximum (TreeThree.LeastUpper.Fixed k L) s r)
+  (fee : s + U.n = t + L.n) : TreeThree.Trio.Maximum (TreeThree.LeastUpper.Fixed k U) t r
+'TreeThree.LeastUpper.fixedMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.LeastUpper.length {k s : ℕ} {L : TreeResearch.Tree 1} {P : TreeResearch.Tree 1 → Prop}
+  (eq : k = TreeThree.StarWarm.leaves - 1) (dom : TreeThree.LeastUpper.Domain k L P)
+  (ready : TreeThree.LeastUpper.Ready k L P s) {n : ℕ}
+  (m : TreeThree.Trio.Maximum (TreeThree.LeastUpper.Game k P) s n) :
+  ∃ a b,
+    n = a + b ∧
+      TreeThree.Trio.Maximum (TreeThree.LeastUpper.First k L P) s a ∧
+        TreeThree.Trio.Maximum (TreeThree.MiddleCut.Pairs k) (s + a - L.n + (k + 3)) b ∧
+          2 ^ (1000 * TreeThree.Trio.initial) ≤ a
+'TreeThree.LeastUpper.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OneCover.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OneCover.Change.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OneCover.Change.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.OneCover.replay {k s r : ℕ} {L D : TreeResearch.Tree 1} {xs : List TreeThree.QuadPhase.Trio} (hk : 6 ≤ k)
+  (u : TreeThree.MarkedCut.top k L) (d : TreeThree.MarkedCut.mid k D)
+  (size : TreeThree.QuadPhase.cost ![L, TreeThree.StarWarm.J k, D] ≤ s) (play : TreeThree.QuadPhase.Play (s + 1) xs)
+  (all : ∀ x ∈ xs, TreeThree.LeastUpper.Above k L x)
+  (avoid : ∀ x ∈ xs, ¬TreeThree.QuadPhase.Match ![L, TreeThree.StarWarm.J k, D] x)
+  (fit : (k + 1) * (s + 1) + 4 * s ≤ r) :
+  ∃ ys, TreeThree.QuadPhase.Play r ys ∧ ys.length = (k + 1) * xs.length ∧ ∀ p ∈ ys, TreeThree.MiddleSingle.Single k p
+'TreeThree.OneCover.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OneCover.Class.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OneCover.Class.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OneCover.Class.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OneCover.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.OneCover.exclude {k s : ℕ} {L D : TreeResearch.Tree 1} {x : TreeThree.QuadPhase.Trio}
+  {xs : List TreeThree.QuadPhase.Trio} {P : TreeResearch.Tree 1 → Prop} (eq : k = TreeThree.StarWarm.leaves - 1)
+  (a : TreeThree.OneCover.Class k L P) (budget : s = L.n + 2 * (k + 3) + 1) (big : TreeThree.OneCover.Enough k s)
+  (opt : TreeThree.TrioNext.Opt s (TreeThree.LeastUpper.Game k P) (x :: xs)) (d : TreeThree.MarkedCut.mid k D)
+  (g : TreeThree.MixOrder.Both x ![L, TreeThree.StarWarm.J k, D]) : False
+'TreeThree.OneCover.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.OneCover.opening {k s : ℕ} {L : TreeResearch.Tree 1} {xs : List TreeThree.QuadPhase.Trio}
+  {P : TreeResearch.Tree 1 → Prop} (eq : k = TreeThree.StarWarm.leaves - 1) (a : TreeThree.OneCover.Class k L P)
+  (budget : s = L.n + 2 * (k + 3) + 1) (big : TreeThree.OneCover.Enough k s)
+  (opt : TreeThree.TrioNext.Opt s (TreeThree.LeastUpper.Game k P) xs) :
+  ∃ x tail W,
+    xs = x :: tail ∧
+      TreeThree.LeastUpper.Cover L P W ∧ TreeThree.MixOrder.Both x ![W, TreeThree.StarWarm.J k, TreeThree.StarWarm.J k]
+'TreeThree.OneCover.opening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OneCover.rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.OneCover.reduce {k s : ℕ} {L : TreeResearch.Tree 1} {xs : List TreeThree.QuadPhase.Trio}
+  {P : TreeResearch.Tree 1 → Prop} (eq : k = TreeThree.StarWarm.leaves - 1) (a : TreeThree.OneCover.Class k L P)
+  (budget : s = L.n + 2 * (k + 3) + 1) (big : TreeThree.OneCover.Enough k s)
+  (opt : TreeThree.TrioNext.Opt s (TreeThree.LeastUpper.Game k P) xs) :
+  ∃ x tail W,
+    xs = x :: tail ∧
+      TreeThree.LeastUpper.Cover L P W ∧
+        TreeThree.MixOrder.Both x ![W, TreeThree.StarWarm.J k, TreeThree.StarWarm.J k] ∧
+          TreeThree.TrioNext.Opt (s + 1) (TreeThree.LeastUpper.Game k fun U => P U ∧ ¬TreeThree.ProfileTrees.E W U) tail
+'TreeThree.OneCover.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OneCover.chain' does not depend on any axioms
+'TreeThree.OneCover.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.OneCover.row {k s : ℕ} {L : TreeResearch.Tree 1} {xs : List TreeThree.QuadPhase.Trio}
+  {P : TreeResearch.Tree 1 → Prop} (eq : k = TreeThree.StarWarm.leaves - 1) (a : TreeThree.OneCover.Class k L P)
+  (dom : TreeThree.OneCover.Dominates L P) (budget : s = L.n + 2 * (k + 3) + 1) (big : TreeThree.OneCover.Enough k s)
+  (opt : TreeThree.TrioNext.Opt s (TreeThree.LeastUpper.Game k P) xs) :
+  ∃ x tail W,
+    xs = x :: tail ∧
+      TreeThree.LeastUpper.Cover L P W ∧
+        TreeThree.MixOrder.Both x ![W, TreeThree.StarWarm.J k, TreeThree.StarWarm.J k] ∧
+          TreeThree.TrioNext.Opt (s + 1) (TreeThree.LeastUpper.Fixed k L) tail ∧
+            TreeThree.Trio.Maximum (TreeThree.MiddleCut.Pairs k) (3 * (k + 3) + 2) tail.length
+'TreeThree.OneCover.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.OneCover.length {k s n : ℕ} {L : TreeResearch.Tree 1} {P : TreeResearch.Tree 1 → Prop}
+  (eq : k = TreeThree.StarWarm.leaves - 1) (a : TreeThree.OneCover.Class k L P) (dom : TreeThree.OneCover.Dominates L P)
+  (budget : s = L.n + 2 * (k + 3) + 1) (small : s ≤ 8 * (k + 3))
+  (m : TreeThree.Trio.Maximum (TreeThree.LeastUpper.Game k P) s n) :
+  ∃ r, n = r + 1 ∧ TreeThree.Trio.Maximum (TreeThree.MiddleCut.Pairs k) (3 * (k + 3) + 2) r
+'TreeThree.OneCover.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OneCover.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.OneCover.nextClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.OneCover.twoRows {k s : ℕ} {L W U : TreeResearch.Tree 1} {xs : List TreeThree.QuadPhase.Trio}
+  {P : TreeResearch.Tree 1 → Prop} (eq : k = TreeThree.StarWarm.leaves - 1) (a : TreeThree.LeastUpper.Domain k L P)
+  (dom : TreeThree.OneCover.Dominates L P) (w : TreeThree.LeastUpper.Cover L P W) (u : TreeThree.LeastUpper.Cover W P U)
+  (dom' : TreeThree.OneCover.Dominates W (TreeThree.OneCover.AboveBase L P)) (budget : s = L.n + 2 * (k + 3) + 2)
+  (opt : TreeThree.TrioNext.Opt s (TreeThree.LeastUpper.Game k P) xs) :
+  ∃ x ts vs Z,
+    xs = x :: ts ++ vs ∧
+      TreeThree.LeastUpper.Cover W (TreeThree.OneCover.AboveBase L P) Z ∧
+        TreeThree.MixOrder.Both x ![Z, TreeThree.StarWarm.J k, TreeThree.StarWarm.J k] ∧
+          TreeThree.TrioNext.Opt (s + 1) (TreeThree.LeastUpper.Fixed k W) ts ∧
+            TreeThree.TrioNext.Opt (s + 1 + ts.length) (TreeThree.LeastUpper.Fixed k L) vs ∧
+              TreeThree.Trio.Maximum (TreeThree.MiddleCut.Pairs k) (3 * (k + 3) + 2) ts.length ∧
+                TreeThree.Trio.Maximum (TreeThree.MiddleCut.Pairs k) (3 * (k + 3) + 3 + ts.length) vs.length
+'TreeThree.OneCover.twoRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.OneCover.twoLength {k s n : ℕ} {L W U : TreeResearch.Tree 1} {P : TreeResearch.Tree 1 → Prop}
+  (eq : k = TreeThree.StarWarm.leaves - 1) (a : TreeThree.LeastUpper.Domain k L P)
+  (order : ∀ {W U : TreeResearch.Tree 1}, P W → P U → W.n ≤ U.n → TreeThree.ProfileTrees.E W U)
+  (w : TreeThree.LeastUpper.Cover L P W) (u : TreeThree.LeastUpper.Cover W P U) (budget : s = L.n + 2 * (k + 3) + 2)
+  (m : TreeThree.Trio.Maximum (TreeThree.LeastUpper.Game k P) s n) :
+  ∃ r q,
+    n = 1 + r + q ∧
+      TreeThree.Trio.Maximum (TreeThree.MiddleCut.Pairs k) (3 * (k + 3) + 2) r ∧
+        TreeThree.Trio.Maximum (TreeThree.MiddleCut.Pairs k) (3 * (k + 3) + 3 + r) q
+'TreeThree.OneCover.twoLength' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.ShiftTax.markerSize' depends on axioms: [propext, Quot.sound]
 'TreeThree.ShiftTax.limited' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.ShiftTax.nodeFree' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -5892,7 +6054,7 @@ TreeThree.ShiftTax.arithmetic :
         TreeThree.ShiftTax.arithmeticHigh < TreeThree.TaxLeap.Diagonal.arithmeticHigh
 'TreeThree.ShiftTax.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.ShiftTax.arithmeticPaid' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 2934 axiom checks.
+Passed 2988 axiom checks.
 structure FriedmanOrderBridge.Rooted (q : ℕ) : Type
 number of parameters: 1
 fields:

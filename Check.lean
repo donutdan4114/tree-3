@@ -3608,6 +3608,75 @@ import TreeThree
 #print axioms TreeThree.PairStart.scarce
 #check TreeThree.PairStart.sharp
 #print axioms TreeThree.PairStart.sharp
+#check TreeThree.MiddleCut.replayImages
+#print axioms TreeThree.MiddleCut.replayImages
+#print axioms TreeThree.PairStart.supplyPrefix
+#check TreeThree.PairStart.runPrefix
+#print axioms TreeThree.PairStart.runPrefix
+#print axioms TreeThree.LeastUpper.Above.product
+#print axioms TreeThree.LeastUpper.aboveOfSlot
+#print axioms TreeThree.LeastUpper.Above.avoid
+#check TreeThree.LeastUpper.replay
+#print axioms TreeThree.LeastUpper.replay
+#print axioms TreeThree.LeastUpper.replayOfSlot
+#print axioms TreeThree.LeastUpper.Domain.top
+#print axioms TreeThree.LeastUpper.Game.above
+#print axioms TreeThree.LeastUpper.High.map
+#print axioms TreeThree.LeastUpper.high
+#print axioms TreeThree.LeastUpper.literal
+#print axioms TreeThree.LeastUpper.Last.orient
+#print axioms TreeThree.LeastUpper.expand
+#check TreeThree.LeastUpper.warm
+#print axioms TreeThree.LeastUpper.warm
+#print axioms TreeThree.LeastUpper.early
+#print axioms TreeThree.LeastUpper.stemsPrice
+#print axioms TreeThree.LeastUpper.stemsOrder
+#print axioms TreeThree.LeastUpper.stemsPlay
+#print axioms TreeThree.LeastUpper.payRows
+#print axioms TreeThree.LeastUpper.between
+#print axioms TreeThree.LeastUpper.shrink
+#print axioms TreeThree.LeastUpper.reserve
+#print axioms TreeThree.LeastUpper.Output.last
+#print axioms TreeThree.LeastUpper.separate
+#print axioms TreeThree.LeastUpper.delayed
+#print axioms TreeThree.LeastUpper.afford
+#check TreeThree.LeastUpper.split
+#print axioms TreeThree.LeastUpper.split
+#print axioms TreeThree.LeastUpper.lastEq
+#print axioms TreeThree.LeastUpper.pairsEq
+#print axioms TreeThree.LeastUpper.fixedTransfer
+#check TreeThree.LeastUpper.fixedMaximum
+#print axioms TreeThree.LeastUpper.fixedMaximum
+#check TreeThree.LeastUpper.length
+#print axioms TreeThree.LeastUpper.length
+#print axioms TreeThree.OneCover.change
+#print axioms TreeThree.OneCover.Change.price
+#print axioms TreeThree.OneCover.Change.reflect
+#check TreeThree.OneCover.replay
+#print axioms TreeThree.OneCover.replay
+#print axioms TreeThree.OneCover.Class.top
+#print axioms TreeThree.OneCover.Class.above
+#print axioms TreeThree.OneCover.Class.start
+#print axioms TreeThree.OneCover.enough
+#check TreeThree.OneCover.exclude
+#print axioms TreeThree.OneCover.exclude
+#check TreeThree.OneCover.opening
+#print axioms TreeThree.OneCover.opening
+#print axioms TreeThree.OneCover.rest
+#check TreeThree.OneCover.reduce
+#print axioms TreeThree.OneCover.reduce
+#print axioms TreeThree.OneCover.chain
+#print axioms TreeThree.OneCover.fixed
+#check TreeThree.OneCover.row
+#print axioms TreeThree.OneCover.row
+#check TreeThree.OneCover.length
+#print axioms TreeThree.OneCover.length
+#print axioms TreeThree.OneCover.first
+#print axioms TreeThree.OneCover.nextClass
+#check TreeThree.OneCover.twoRows
+#print axioms TreeThree.OneCover.twoRows
+#check TreeThree.OneCover.twoLength
+#print axioms TreeThree.OneCover.twoLength
 #print axioms TreeThree.ShiftTax.markerSize
 #print axioms TreeThree.ShiftTax.limited
 #print axioms TreeThree.ShiftTax.nodeFree

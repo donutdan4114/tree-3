@@ -43,7 +43,7 @@ private theorem groupPlay (h : ∀ j, Image k C D x j (pad p j))
     obtain ⟨j,l,rfl⟩ := StarTypes.member m
     exact (h n).step (h j) l
 
-private theorem replayImages (hk : 6 ≤ k) (c : mid k C) (d : mid k D)
+theorem replayImages (hk : 6 ≤ k) (c : mid k C) (d : mid k D)
     (size : cost ![B k,C,D] ≤ s) (play : Play t xs)
     (all : ∀ x ∈ xs, Product k x) (avoid : ∀ x ∈ xs, ¬ Match ![B k,C,D] x)
     (fit : (k+1)*t+4*s ≤ r) :
@@ -85,8 +85,9 @@ theorem replay (hk : 6 ≤ k) (c : mid k C) (d : mid k D)
   obtain ⟨x,_,i,h⟩ := seen p m
   exact ⟨pairsOfLiteral hk h.product h.literal,fun _ _ => h.separate⟩
 
-
 #print axioms pairsOfLiteral
+#print axioms replayImages
 #print axioms replay
+
 end TreeThree.MiddleCut
 end
