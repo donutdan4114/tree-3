@@ -68,7 +68,7 @@ The order-reflection and disjointness arguments in MiddlePairs.md see only the t
 
 At $s<8b$ discard the whole proposed prefix up to and including $(L,C,D)$. A new high-only play longer than $2^{1000t}-1$ pays for the replay and exceeds the discarded length. When $n\ge2$, fix any cover as upper, one middle as $Y$ and let the other middle start at allowance $b+1$. When $n=1$, first play one cover with $Y,Y$ and then use the other cover in this construction. The distinct equal-size covers are incomparable. No high-only term enters a replay term with upper $L$.
 
-Here is the promised long sequence in $\mathcal M$ from $b+1$. Write $D(X_1,\ldots,X_j)$ for a root with $d$ children, the indicated trees and $d-j$ further tips. Its size is $m+\sum_i(|X_i|-1)$. Play
+[Lean now verifies the required supply](TreeThree/OneSpare.lean) with [a different initial sequence](PairThreshold.md#a-related-one-tree-construction). Here is the original long sequence in $\mathcal M$ from $b+1$. Write $D(X_1,\ldots,X_j)$ for a root with $d$ children, the indicated trees and $d-j$ further tips. Its size is $m+\sum_i(|X_i|-1)$. Play
 $$
  UY,\quad D(P_2,P_2,P_2),\quad D(P_3,P_3),\quad D(P_2,P_2),\quad D(V),\ldots .
 $$
@@ -184,4 +184,4 @@ A pure order argument for II that sorts any product with a chain is false for **
 1. Check the one-unit proof II.c, especially the four covers, the case of a padded $Y$ depth, and the two explicit degree-$d$ supplies. The two-layer comb starts at 7, with two forks first, using $\operatorname{ack}(4,1)$.
 2. Check I against the actual Lean packet. Replacing the literal $E$ with $L$ acts only on the first slot. The middle pair comparison is unchanged because every upper takes $E$ and both middle arms miss $E$.
 3. Formalize II once at $k=2$. Only $n=1,2$ are needed for III, and for $n=2$ the general cut I can supply the initial split. The upper cases require the one-unit chain result even when the chain is finite.
-4. Evaluate the still unknown $a(r)$. The particularly small first input is $r=2$. The [large-budget pair cut](MiddlePairs.md) does not by itself apply at that input. A new idea is needed there and for the strictly larger pair game. This work does not replace an evaluation by an unevaluated search or claim a global solution.
+4. Evaluate the still unknown $a(r)$. The particularly small first input is $r=2$. The [sharper division](PairThreshold.md) now applies at that input. The strictly larger pair game remains open. This work does not replace an evaluation by an unevaluated search or claim a global solution.

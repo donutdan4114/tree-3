@@ -555,6 +555,10 @@ Together these leave [two possibilities](TwoRows.md) for turn 844,424,930,131,97
 
 **24 December 2026 UTC.** [Lean now divides the product itself](TreeThree/MiddleLength.lean) into three independently optimal parts. The first runs from $ZYY$ through $U(E)YY$. Then the upper is fixed at $E$. Both remaining arms finish all their strictly larger pairs before one becomes $Y$. [The last part](TreeThree/MiddleSingle.lean) has one varying tree. [The earlier two-target problem](FreeTargets.md) is resolved without separate size ceilings. The [audit](verification.txt) passed 2,905 checks plus the two focused statements. All four lengths in [the new equation](MiddlePairs.md) remain to be evaluated. Neither global endpoint changes.
 
+## Verified checkpoint 93 · exactly two spare vertices
+
+**24 December 2026 UTC.** [Every longest pair game splits in the required order from two spare vertices](PairThreshold.md). With one spare [every optimum violates that order](TreeThree/PairStartSharp.lean). This settles the applicability of the pair division at the first input of the proposed five-row reduction. The length remains unknown. [A different early sequence](TreeThree/OneSpare.lean) verifies the one-variable supply with a single spare vertex. [Source checks](PRIOR_ART.md#the-sharp-pair-threshold) found close precedents for the method. Neither global bound changes.
+
 ## Parallel investigations · drafts and finite tests
 
 - [Five upper rows](FiveUpper.md) would reduce the product to iterating a function built from one pair problem. [A separate tail estimate](NarrowRays.md) allows an arbitrary prefix. Both are paper arguments.
@@ -585,7 +589,7 @@ Together these leave [two possibilities](TwoRows.md) for turn 844,424,930,131,97
 ## Open work
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.
-2. Resolve the [two remaining triple maxima](Fusion.md#six-compulsory-blocks). Evaluate the [product and remainder](MarkedBlock.md). Verify [the fivefold reduction](FiveUpper.md), address the pair input with two spare vertices and seek a recurrence with known initial data.
+2. Resolve the [two remaining triple maxima](Fusion.md#six-compulsory-blocks). Evaluate the [product and remainder](MarkedBlock.md). Verify [the fivefold reduction](FiveUpper.md), evaluate the [strict pair game](PairThreshold.md) at two spare vertices and seek a recurrence with known initial data.
 3. Find a [prefix meeting the active case](Counting.md) in every longest play, or build a globally optimal exception. The finite grid construction only gives a legal prefix.
 4. Verify [the finite-exponent induction](Normalize.md) and compare the structural and norm-based hierarchies at actual inputs. Check the [prior results](PRIOR_ART.md#other-formalizations) first.
 

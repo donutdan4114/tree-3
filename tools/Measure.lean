@@ -22,6 +22,8 @@ import TreeThree.DoubleStarLayer
 import TreeThree.DoubleStarBridge
 import TreeThree.MarkedLength
 import TreeThree.MiddleLength
+import TreeThree.OneSpare
+import TreeThree.PairStartSharp
 import TreeThree.TaxLeapFinal
 import TreeThree.ShiftTax
 import TreeThree.TagPeakFirst
@@ -463,6 +465,36 @@ open Lean
 #print axioms TreeThree.MiddleCut.factor
 #check TreeThree.MiddleCut.length
 #print axioms TreeThree.MiddleCut.length
+#check TreeThree.OneSpare.twoBack
+#print axioms TreeThree.OneSpare.twoBack
+#check TreeThree.OneSpare.noUnary
+#print axioms TreeThree.OneSpare.noUnary
+#check TreeThree.OneSpare.noTwo
+#print axioms TreeThree.OneSpare.noTwo
+#check TreeThree.OneSpare.prefixPlay
+#print axioms TreeThree.OneSpare.prefixPlay
+#check TreeThree.OneSpare.supply
+#print axioms TreeThree.OneSpare.supply
+#check TreeThree.OneSpare.actual
+#print axioms TreeThree.OneSpare.actual
+#check TreeThree.PairStart.first
+#print axioms TreeThree.PairStart.first
+#check TreeThree.PairStart.warmSpec
+#print axioms TreeThree.PairStart.warmSpec
+#check TreeThree.PairStart.supply
+#print axioms TreeThree.PairStart.supply
+#check TreeThree.PairStart.run
+#print axioms TreeThree.PairStart.run
+#check TreeThree.PairStart.delayed
+#print axioms TreeThree.PairStart.delayed
+#check TreeThree.PairStart.split
+#print axioms TreeThree.PairStart.split
+#check TreeThree.PairStart.factor
+#print axioms TreeThree.PairStart.factor
+#check TreeThree.PairStart.scarce
+#print axioms TreeThree.PairStart.scarce
+#check TreeThree.PairStart.sharp
+#print axioms TreeThree.PairStart.sharp
 #check TreeThree.ShiftTax.concatenate
 #print axioms TreeThree.ShiftTax.concatenate
 #check TreeThree.ShiftTax.capacity
@@ -851,6 +883,21 @@ run_cmd do
     CollectAxioms.collect ``TreeThree.MiddleCut.endpoint
     CollectAxioms.collect ``TreeThree.MiddleCut.factor
     CollectAxioms.collect ``TreeThree.MiddleCut.length
+    CollectAxioms.collect ``TreeThree.OneSpare.twoBack
+    CollectAxioms.collect ``TreeThree.OneSpare.noUnary
+    CollectAxioms.collect ``TreeThree.OneSpare.noTwo
+    CollectAxioms.collect ``TreeThree.OneSpare.prefixPlay
+    CollectAxioms.collect ``TreeThree.OneSpare.supply
+    CollectAxioms.collect ``TreeThree.OneSpare.actual
+    CollectAxioms.collect ``TreeThree.PairStart.first
+    CollectAxioms.collect ``TreeThree.PairStart.warmSpec
+    CollectAxioms.collect ``TreeThree.PairStart.supply
+    CollectAxioms.collect ``TreeThree.PairStart.run
+    CollectAxioms.collect ``TreeThree.PairStart.delayed
+    CollectAxioms.collect ``TreeThree.PairStart.split
+    CollectAxioms.collect ``TreeThree.PairStart.factor
+    CollectAxioms.collect ``TreeThree.PairStart.scarce
+    CollectAxioms.collect ``TreeThree.PairStart.sharp
     CollectAxioms.collect ``TreeThree.ShiftTax.concatenate
     CollectAxioms.collect ``TreeThree.ShiftTax.capacity
     CollectAxioms.collect ``TreeThree.ShiftTax.upper

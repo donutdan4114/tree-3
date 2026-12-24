@@ -22,6 +22,8 @@ import TreeThree.DoubleStarLayer
 import TreeThree.DoubleStarBridge
 import TreeThree.MarkedLength
 import TreeThree.MiddleLength
+import TreeThree.OneSpare
+import TreeThree.PairStartSharp
 import TreeThree.TaxLeapFinal
 import TreeThree.ShiftTax
 import TreeThree.TagPeakFirst

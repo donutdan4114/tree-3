@@ -3564,6 +3564,50 @@ import TreeThree
 #print axioms TreeThree.MiddleCut.factor
 #check TreeThree.MiddleCut.length
 #print axioms TreeThree.MiddleCut.length
+#print axioms TreeThree.OneSpare.twoSize
+#check TreeThree.OneSpare.twoBack
+#print axioms TreeThree.OneSpare.twoBack
+#print axioms TreeThree.OneSpare.smallSon
+#print axioms TreeThree.OneSpare.twoMid
+#check TreeThree.OneSpare.noUnary
+#print axioms TreeThree.OneSpare.noUnary
+#check TreeThree.OneSpare.noTwo
+#print axioms TreeThree.OneSpare.noTwo
+#print axioms TreeThree.OneSpare.graftMid
+#print axioms TreeThree.OneSpare.noUnaryGraft
+#print axioms TreeThree.OneSpare.twoPlay
+#print axioms TreeThree.OneSpare.prefixLength
+#check TreeThree.OneSpare.prefixPlay
+#print axioms TreeThree.OneSpare.prefixPlay
+#print axioms TreeThree.OneSpare.prefixMid
+#print axioms TreeThree.OneSpare.prefixAvoid
+#check TreeThree.OneSpare.supply
+#print axioms TreeThree.OneSpare.supply
+#check TreeThree.OneSpare.actual
+#print axioms TreeThree.OneSpare.actual
+#print axioms TreeThree.PairStart.graftBig
+#check TreeThree.PairStart.first
+#print axioms TreeThree.PairStart.first
+#print axioms TreeThree.PairStart.ok
+#print axioms TreeThree.PairStart.compare
+#print axioms TreeThree.PairStart.small
+#print axioms TreeThree.PairStart.avoid
+#check TreeThree.PairStart.warmSpec
+#print axioms TreeThree.PairStart.warmSpec
+#check TreeThree.PairStart.supply
+#print axioms TreeThree.PairStart.supply
+#check TreeThree.PairStart.run
+#print axioms TreeThree.PairStart.run
+#check TreeThree.PairStart.delayed
+#print axioms TreeThree.PairStart.delayed
+#check TreeThree.PairStart.split
+#print axioms TreeThree.PairStart.split
+#check TreeThree.PairStart.factor
+#print axioms TreeThree.PairStart.factor
+#check TreeThree.PairStart.scarce
+#print axioms TreeThree.PairStart.scarce
+#check TreeThree.PairStart.sharp
+#print axioms TreeThree.PairStart.sharp
 #print axioms TreeThree.ShiftTax.markerSize
 #print axioms TreeThree.ShiftTax.limited
 #print axioms TreeThree.ShiftTax.nodeFree
