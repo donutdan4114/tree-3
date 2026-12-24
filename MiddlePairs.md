@@ -18,7 +18,7 @@ $$
 q=W(t+2+a+p-2b),\qquad M=a+p+q,\qquad Q(t)=2+M+N.
 $$
 
-$N$ is the unmarked remainder at allowance $t+2+M$. The Lean statements retain the fixed $E$ in the pair cost. The table deducts its $b$ vertices. This is an exact reduction. The lengths $a,p,q,N$ are still unknown. [A further paper argument](FiveUpper.md) would express the whole product through five calls to the same pair function.
+$N$ is the unmarked remainder at allowance $t+2+M$. The Lean statements retain the fixed $E$ in the pair cost. The table deducts its $b$ vertices. This is an exact reduction. The lengths $a,p,q,N$ are still unknown. [The five-row theorem](FivePair.md) expresses the whole product through five calls to the same pair function.
 
 **The endpoints of the first part are fixed.** It starts with $ZYY$ and ends with $U(E)YY$. Indeed, [UpperStar.star](TreeThree/UpperStar.lean) shows that a later designated arm missing $U(E)$ would be a star. Being strictly larger than $E$, it would receive $Z$, impossible after $ZYY$. Thus $U(E)YY$ fits every remaining term of that part. It is immediately affordable and compulsory, so it must be last. [Proof of minimality](TreeThree/MiddleEnd.lean) and [transfer to every optimum](TreeThree/MiddleLength.lean).
 

@@ -1,6 +1,6 @@
 # Eliminating the entire upper arm
 
-24 December 2026 UTC. Proposed theorem with [independent paper review](PRIOR_ART.md#eliminating-the-upper-arm). Use [the marked division](MarkedBlock.md) and [the pair packets](MiddlePairs.md). [Lean verifies the division in I under closure above the least tree and the needed one- and two-unit pair cases](OneCover.md) in the physical upper domains with the stated hypotheses. [Lean also verifies the conclusion of III.a](FourthStar.md) using a shorter exchange. [Part III.b is now verified](FifthStar.md). The general scalar result of II and the remaining application in III.c are drafts. No assertion of priority. No improvement of a global TREE(3) bound.
+24 December 2026 UTC. [Verified product formula](FivePair.md) with [independent paper review](PRIOR_ART.md#eliminating-the-upper-arm). Use [the marked division](MarkedBlock.md) and [the pair packets](MiddlePairs.md). [Lean verifies the division in I under closure above the least tree and the needed one- and two-unit pair cases](OneCover.md) in the physical upper domains with the stated hypotheses. [Lean also verifies the conclusion of III.a](FourthStar.md) using a shorter exchange. [Part III.b is now verified](FifthStar.md). [III.c and the length calculation](FivePair.md) are verified using just the physical cases. The general scalar result of II remains a draft. No assertion of priority. No improvement of a global TREE(3) bound.
 
 ## Result
 
@@ -10,11 +10,11 @@ $A,E,Z$ are the stars of sizes $b-1,b,b+1$. Let $Y$ extend one leaf of $A$ by an
 
 Let $a(r)$ be the length of an optimal play of unordered pairs in $\mathcal M$ at starting pair allowance $2b+r$. The order on pairs is bijective matching by embeddings. Write $F(r)=r+1+a(r)$.
 
-**Proposed theorem.** The full product of MarkedBlock.md starting just after $AEE,YYY$ has length
+**Verified formula.** The full product of MarkedBlock.md starting just after $AEE,YYY$ has length
 $$
                        F^{\,5}(2)-2.
 $$
-Every optimum in this product consists of the following five individual moves, with middle arms $Y,Y$ in each, followed by five separately optimal rows. For the two compatible choices of shapes $T,R$ take either $(S_3,P)$ or $(P_3,S)$. Thus $R_i$ denotes $P_i$ in the first case and $S_i$ in the second.
+In every optimal Three history the product consists of the following five individual moves, with middle arms $Y,Y$ in each, followed by five separately optimal rows. For the two compatible choices of shapes $T,R$ take either $(S_3,P)$ or $(P_3,S)$. Thus $R_i$ denotes $P_i$ in the first case and $S_i$ in the second.
 
 | Starting allowance | Distinguished upper tree | Size |
 | --- | --- | --- |
@@ -24,17 +24,17 @@ Every optimum in this product consists of the following five individual moves, w
 | $t+5$ | $[E,T]$ | $b+4$ |
 | $t+6$ | $[E,R_4]$ | $b+5$ |
 
-Five applications mean iteration of $F$. The inputs depend on the preceding lengths. The strict part **including** the first $ZYY$ has proposed length $F^4(2)-1$.
+Five applications mean iteration of $F$. The inputs depend on the preceding lengths. The strict part **including** the first $ZYY$ therefore has length $F^4(2)-1$.
 
 The five subsequent upper trees, each held fixed for a whole pair game, are
 $$
                 [E,R_3],\quad [E,P_2],\quad [E,\ell],\quad U E,\quad E.
 $$
-Both choices attain the same value. The pair excesses at the starts of these five rows are $r_0=2$ and $r_{j+1}=F(r_j)$ for $0\le j<4$. Indeed $t+7-(b+4)=2b+2$, and the upper size drops by one between rows. The sum $5+\sum_{j=0}^4 a(r_j)$ equals the displayed length. In particular the **strict** product after $ZYY$ and before an upper $E$ has length $F^4(2)-2$.
+Both choices attain the same value [in unrestricted Three](TreeThree/SingleSideAttain.lean). The pair excesses at the starts of these five rows are $r_0=2$ and $r_{j+1}=F(r_j)$ for $0\le j<4$. Indeed $t+7-(b+4)=2b+2$, and the upper size drops by one between rows. The sum $5+\sum_{j=0}^4 a(r_j)$ equals the displayed length. In particular the **strict** product after $ZYY$ and before an upper $E$ has length $F^4(2)-2$.
 
 This removes the optimization over all upper trees and all interleavings. It leaves only the same two-arm function at five scalar inputs. It does not evaluate that function or the later unmarked game. One still needs those results and the other compulsory games for an exact evaluation of TREE(3).
 
-The proof is a structural reduction. It first eliminates a natural-number factor at **every** initial budget, and provides an independent cut for any of the upper domains with a least element and two covers. The remaining upper branching cases then collapse to finite chains or rays. There is no assumption that a greedy order on shapes maximizes a tree game.
+The paper argument below proposes eliminating a natural-number factor at every initial budget. The Lean proof uses just the small pair cases and a separate cut for upper domains with a least element and two covers under the stated hypotheses. The remaining upper branching cases then collapse to finite chains or rays. There is no assumption that a greedy order on shapes maximizes a tree game.
 
 ## I. A cut for domains with very small least element
 
@@ -168,6 +168,8 @@ with $Y,Y$, then carry the two-tip row over to $\{P_2\}$ without any price chang
 
 ### III.c The single side
 
+[Lean verifies this step](TreeThree/SingleSideSplit.lean). The last minimum has size $b+4$, beyond the range of I. [OneCover.row](TreeThree/OneCoverRow.lean) suffices directly at $t+6\le8b$. The [two patterns and their transfer](FivePair.md) avoid any assumption that the full path and star classes have the same order type.
+
 After $\{\ell,\ell\}$ only a single side of size at least 2 remains in the high part. At $t+5$ its minimum $P_2$ gives upper size $b+3$. There is one spare unit over the minimum and the two covers are precisely $S_3,P_3$ in the side slot. Apply I with $n=1$ to set aside the $P_2$ row. One of the two covers must now be played with $Y,Y$.
 
 A fork $S_3$ leaves only paths, and a path $P_3$ leaves only stars. In the latter case the stars have size at most $b$ by exclusion of $Z$. In either case the remaining high side has sizes $3,4,\ldots$, with or without the indicated cap. Matching is exactly size comparison. At $t+6$ the side allowance over $Y,Y$ is 4. Subtract 3 from the side sizes and apply II with $k=2,n=1$. There is one term of side size 4 with $Y,Y$, and a whole pair row of side size 3. This row has identical starting allowance and length for both choices of the preceding cover. The separated rows with side $P_2$, then tip, then no side, then upper $E$ complete the proof of the formula. The two choices are both achievable since all the later rows in one choice can be carried over to the other at unchanged sizes and comparison rules.
@@ -187,6 +189,6 @@ A pure order argument for II that sorts any product with a chain is false for **
 
 ## Verification priorities
 
-1. Apply [the verified one-cover and two-row results](OneCover.md) to the specific residuals in III.c. Check upper membership, closure, covers, comparison by size in the chain cases and the gains from replacing the other choices.
+1. [The five-row reduction](FivePair.md) is verified. The outstanding question here is evaluation of the resulting lengths.
 2. For the general scalar statement of II beyond this application, the single-middle case and arbitrary initial budgets remain to be verified.
 3. Evaluate the still unknown $a(r)$. The particularly small first input is $r=2$. The [sharper division](PairThreshold.md) now applies at that input. The strictly larger pair game remains open. This work does not replace an evaluation by an unevaluated search or claim a global solution.

@@ -41,7 +41,7 @@ $$
   4 + q + a(3+q) + \text{length of the unmarked remainder}.
 $$
 
-The substitution follows from the stage lengths. These lengths are still unknown. [The next step](FifthStar.md) resolves the opening of the first part and extracts two more fixed rows. [The five-row proposal](FiveUpper.md) would go further by eliminating $q$. No change to either global estimate follows here.
+The substitution follows from the stage lengths. These lengths are still unknown. [The next step](FifthStar.md) resolves the opening of the first part and extracts two more fixed rows. [The five-row theorem](FivePair.md) eliminates $q$ from this expression. No change to either global estimate follows here.
 
 [Independent review and earlier comparisons](PRIOR_ART.md#the-fourth-triple) · [Reproduce the full verification](README.md#reproduce-the-verification)
 

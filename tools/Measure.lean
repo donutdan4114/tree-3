@@ -27,6 +27,7 @@ import TreeThree.PairStartSharp
 import TreeThree.OneCoverTwo
 import TreeThree.UpperStepsBridge
 import TreeThree.SideStepsBridge
+import TreeThree.SingleSideBridge
 import TreeThree.TaxLeapFinal
 import TreeThree.ShiftTax
 import TreeThree.TagPeakFirst
@@ -574,6 +575,38 @@ open Lean
 #print axioms TreeThree.SideSteps.fifthCost
 #check TreeThree.SideSteps.uppercase
 #print axioms TreeThree.SideSteps.uppercase
+#check TreeThree.SingleSide.view
+#print axioms TreeThree.SingleSide.view
+#check TreeThree.SingleSide.form
+#print axioms TreeThree.SingleSide.form
+#check TreeThree.SingleSide.order
+#print axioms TreeThree.SingleSide.order
+#check TreeThree.SingleSide.classOf
+#print axioms TreeThree.SingleSide.classOf
+#check TreeThree.SingleSide.start
+#print axioms TreeThree.SingleSide.start
+#check TreeThree.SingleSide.split
+#print axioms TreeThree.SingleSide.split
+#check TreeThree.SingleSide.length
+#print axioms TreeThree.SingleSide.length
+#check TreeThree.SingleSide.choose
+#print axioms TreeThree.SingleSide.choose
+#check TreeThree.FivePair.spec
+#print axioms TreeThree.FivePair.spec
+#check TreeThree.FivePair.stages
+#print axioms TreeThree.FivePair.stages
+#check TreeThree.FivePair.product
+#print axioms TreeThree.FivePair.product
+#check TreeThree.FivePair.factor
+#print axioms TreeThree.FivePair.factor
+#check TreeThree.SingleSide.attain
+#print axioms TreeThree.SingleSide.attain
+#check TreeThree.SingleSide.sixthSeventh
+#print axioms TreeThree.SingleSide.sixthSeventh
+#check TreeThree.SingleSide.rows
+#print axioms TreeThree.SingleSide.rows
+#check TreeThree.SingleSide.uppercase
+#print axioms TreeThree.SingleSide.uppercase
 #check TreeThree.ShiftTax.concatenate
 #print axioms TreeThree.ShiftTax.concatenate
 #check TreeThree.ShiftTax.capacity
@@ -1015,6 +1048,22 @@ run_cmd do
     CollectAxioms.collect ``TreeThree.SideSteps.length
     CollectAxioms.collect ``TreeThree.SideSteps.fifthCost
     CollectAxioms.collect ``TreeThree.SideSteps.uppercase
+    CollectAxioms.collect ``TreeThree.SingleSide.view
+    CollectAxioms.collect ``TreeThree.SingleSide.form
+    CollectAxioms.collect ``TreeThree.SingleSide.order
+    CollectAxioms.collect ``TreeThree.SingleSide.classOf
+    CollectAxioms.collect ``TreeThree.SingleSide.start
+    CollectAxioms.collect ``TreeThree.SingleSide.split
+    CollectAxioms.collect ``TreeThree.SingleSide.length
+    CollectAxioms.collect ``TreeThree.SingleSide.choose
+    CollectAxioms.collect ``TreeThree.FivePair.spec
+    CollectAxioms.collect ``TreeThree.FivePair.stages
+    CollectAxioms.collect ``TreeThree.FivePair.product
+    CollectAxioms.collect ``TreeThree.FivePair.factor
+    CollectAxioms.collect ``TreeThree.SingleSide.attain
+    CollectAxioms.collect ``TreeThree.SingleSide.sixthSeventh
+    CollectAxioms.collect ``TreeThree.SingleSide.rows
+    CollectAxioms.collect ``TreeThree.SingleSide.uppercase
     CollectAxioms.collect ``TreeThree.ShiftTax.concatenate
     CollectAxioms.collect ``TreeThree.ShiftTax.capacity
     CollectAxioms.collect ``TreeThree.ShiftTax.upper

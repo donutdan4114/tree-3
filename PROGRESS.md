@@ -571,9 +571,13 @@ Together these leave [two possibilities](TwoRows.md) for turn 844,424,930,131,97
 
 **24 December 2026 UTC.** [Turn 844424930131976 is forced](FifthStar.md). Three separately optimal pair games follow a remaining block with a single side tree. [Their starting allowances](TreeThree/SideStepsLength.lean) depend on preceding lengths. [The shorter replacement](TreeThree/SideStepsLong.lean) preserves a whole pair row and gains one turn. [The source review](PRIOR_ART.md#the-fifth-triple) records both versions. The single-side length, the pair function and the unmarked remainder remain open. The full interval is unchanged.
 
+## Verified checkpoint 97 · five successive pair games
+
+**24 December 2026 UTC.** [FivePair.product](TreeThree/FivePairProduct.lean) gives $F^5(2)-2$ for the entire product at $t+2$. The five steps use just the middle pair function $a(r)$ at $2b+r$, with $F(r)=r+1+a(r)$. [The last two individual terms](TreeThree/SingleSideBridge.lean) on turns 844424930131977 and 844424930131978 form one of two patterns. [Both are attained](TreeThree/SingleSideAttain.lean) in unrestricted Three and give the same pair allowances. Every longest Three play has [five separately optimal rows](TreeThree/SingleSideRows.lean). The general claim in part II of the original note is unnecessary here. See [the calculation](FivePair.md) and [independent review](PRIOR_ART.md#five-complete-pair-rows). The first length $a(2)$, its later inputs, the unmarked game and the remaining compulsory games are unresolved. Neither global bound changes.
+
 ## Parallel investigations · drafts and finite tests
 
-- [Five upper rows](FiveUpper.md) would reduce the product to iterating a function built from one pair problem. [A separate tail estimate](NarrowRays.md) allows an arbitrary prefix. Both are paper arguments.
+- The [general scalar claim](FiveUpper.md) beyond the cases used for the verified formula and [the tail estimate](NarrowRays.md) for an arbitrary prefix are paper arguments.
 
 - [The two proposed divisions](MiddlePairs.md) were verified at checkpoint 92. [Counting several chains](Rays.md) could reduce how much of an optimal prefix we need. These are separate paper arguments.
 
@@ -601,7 +605,7 @@ Together these leave [two possibilities](TwoRows.md) for turn 844,424,930,131,97
 ## Open work
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.
-2. Resolve the [two remaining triple maxima](Fusion.md#six-compulsory-blocks). Evaluate the [product and remainder](MarkedBlock.md). Verify [the fivefold reduction](FiveUpper.md), evaluate the [strict pair game](PairThreshold.md) at two spare vertices and seek a recurrence with known initial data.
+2. Resolve the [two remaining triple maxima](Fusion.md#six-compulsory-blocks). Evaluate the [product and remainder](MarkedBlock.md). Use [the fivefold reduction](FivePair.md) to target the [strict pair game](PairThreshold.md) at two spare vertices and seek a recurrence with known initial data.
 3. Find a [prefix meeting the active case](Counting.md) in every longest play, or build a globally optimal exception. The finite grid construction only gives a legal prefix.
 4. Verify [the finite-exponent induction](Normalize.md) and compare the structural and norm-based hierarchies at actual inputs. Check the [prior results](PRIOR_ART.md#other-formalizations) first.
 

@@ -39,7 +39,7 @@ The [shorter exchange proof](TreeThree/SideStepsLong.lean) uses $Y,Y$ with each 
 
 The new costs are $3b+3,3b+4,3b+4$. All fit. The three-child root of the first upper cannot enter a binary root, and a dive fails by size. The fork $S_3$ cannot enter $P_3$. The last two uppers are both larger than the one used for the row. Moving this row preserves its upper size and every middle comparison while giving it one additional turn of allowance. The gain of one contradicts optimality.
 
-This forces the two tips. The remaining uppers miss $[E,\ell,\ell]$, so there is room for only one child beside the designated star. That child is a nonleaf. This is the single-side game above. The [remaining part of the proposed reduction](FiveUpper.md#iiic-the-single-side) seeks to replace its maximum by two further pair rows.
+This forces the two tips. The remaining uppers miss $[E,\ell,\ell]$, so there is room for only one child beside the designated star. That child is a nonleaf. This is the single-side game above. [The last step](FivePair.md) replaces its maximum by two individual turns and two further pair rows.
 
 [Independent comparison checks](tools/fifth_star.py) · [Prior work and reviewer questions](PRIOR_ART.md#the-fifth-triple)
 

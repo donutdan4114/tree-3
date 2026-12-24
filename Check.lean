@@ -3771,6 +3771,58 @@ import TreeThree
 #print axioms TreeThree.SideSteps.fifthCost
 #check TreeThree.SideSteps.uppercase
 #print axioms TreeThree.SideSteps.uppercase
+#print axioms TreeThree.SingleSide.edgeBase
+#print axioms TreeThree.SingleSide.domain
+#print axioms TreeThree.SingleSide.mono
+#check TreeThree.SingleSide.view
+#print axioms TreeThree.SingleSide.view
+#print axioms TreeThree.SingleSide.price
+#print axioms TreeThree.SingleSide.either
+#print axioms TreeThree.SingleSide.rayOf
+#check TreeThree.SingleSide.form
+#print axioms TreeThree.SingleSide.form
+#check TreeThree.SingleSide.order
+#print axioms TreeThree.SingleSide.order
+#print axioms TreeThree.SingleSide.distinct
+#print axioms TreeThree.SingleSide.deep
+#print axioms TreeThree.SingleSide.covered
+#check TreeThree.SingleSide.classOf
+#print axioms TreeThree.SingleSide.classOf
+#print axioms TreeThree.SingleSide.opp
+#print axioms TreeThree.SingleSide.nextGame
+#check TreeThree.SingleSide.start
+#print axioms TreeThree.SingleSide.start
+#check TreeThree.SingleSide.split
+#print axioms TreeThree.SingleSide.split
+#check TreeThree.SingleSide.length
+#print axioms TreeThree.SingleSide.length
+#print axioms TreeThree.SingleSide.asGame
+#check TreeThree.SingleSide.choose
+#print axioms TreeThree.SingleSide.choose
+#print axioms TreeThree.FivePair.existsLength
+#check TreeThree.FivePair.spec
+#print axioms TreeThree.FivePair.spec
+#print axioms TreeThree.FivePair.total
+#check TreeThree.FivePair.stages
+#print axioms TreeThree.FivePair.stages
+#print axioms TreeThree.FivePair.mono
+#check TreeThree.FivePair.product
+#print axioms TreeThree.FivePair.product
+#check TreeThree.FivePair.factor
+#print axioms TreeThree.FivePair.factor
+#print axioms TreeThree.SingleSide.productOf
+#print axioms TreeThree.SingleSide.prior
+#print axioms TreeThree.SingleSide.future
+#print axioms TreeThree.SingleSide.replace
+#check TreeThree.SingleSide.attain
+#print axioms TreeThree.SingleSide.attain
+#check TreeThree.SingleSide.sixthSeventh
+#print axioms TreeThree.SingleSide.sixthSeventh
+#check TreeThree.SingleSide.rows
+#print axioms TreeThree.SingleSide.rows
+#print axioms TreeThree.SingleSide.pairCost
+#check TreeThree.SingleSide.uppercase
+#print axioms TreeThree.SingleSide.uppercase
 #print axioms TreeThree.ShiftTax.markerSize
 #print axioms TreeThree.ShiftTax.limited
 #print axioms TreeThree.ShiftTax.nodeFree

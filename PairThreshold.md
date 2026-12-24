@@ -1,6 +1,6 @@
 # Exactly two spare vertices suffice for the pair division
 
-**24 December 2026 UTC.** At the first input of the [five-row proposal](FiveUpper.md), both trees can change. The earlier division needed a large starting budget. [Lean now gives the exact threshold](TreeThree/PairStartSplit.lean) for this pair class, and verifies that the division [fails one vertex below it](TreeThree/PairStartSharp.lean).
+**24 December 2026 UTC.** At the first input of the [five-row formula](FivePair.md), both trees can change. The earlier division needed a large starting budget. [Lean now gives the exact threshold](TreeThree/PairStartSplit.lean) for this pair class, and verifies that the division [fails one vertex below it](TreeThree/PairStartSharp.lean).
 
 ## The rule
 
