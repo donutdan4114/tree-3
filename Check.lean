@@ -3951,6 +3951,39 @@ import TreeThree
 #print axioms TreeThree.Inside.three
 #check TreeThree.Inside.uppercase
 #print axioms TreeThree.Inside.uppercase
+#print axioms TreeThree.InsideNext.orient
+#check TreeThree.InsideNext.full
+#print axioms TreeThree.InsideNext.full
+#check TreeThree.InsideNext.price
+#print axioms TreeThree.InsideNext.price
+#check TreeThree.InsideDepth.enough
+#print axioms TreeThree.InsideDepth.enough
+#check TreeThree.InsideDepth.continuation
+#print axioms TreeThree.InsideDepth.continuation
+#print axioms TreeThree.InsideDepth.ceiling
+#print axioms TreeThree.InsideDepth.fits
+#print axioms TreeThree.InsideDepth.funds
+#print axioms TreeThree.InsideDepth.bounded
+#check TreeThree.InsideDepth.allFunds
+#print axioms TreeThree.InsideDepth.allFunds
+#check TreeThree.InsideDepth.Full.cost
+#print axioms TreeThree.InsideDepth.Full.cost
+#check TreeThree.InsideDepth.Full.middle
+#print axioms TreeThree.InsideDepth.Full.middle
+#print axioms TreeThree.InsideDepth.Full.existsTree
+#print axioms TreeThree.InsideDepth.witnessMono
+#check TreeThree.InsideDepth.contains
+#print axioms TreeThree.InsideDepth.contains
+#check TreeThree.InsideDepth.middle
+#print axioms TreeThree.InsideDepth.middle
+#check TreeThree.InsideDepth.fixed
+#print axioms TreeThree.InsideDepth.fixed
+#check TreeThree.InsideDepth.five
+#print axioms TreeThree.InsideDepth.five
+#check TreeThree.InsideDepth.uppercase
+#print axioms TreeThree.InsideDepth.uppercase
+#check TreeThree.InsideDepth.inAll
+#print axioms TreeThree.InsideDepth.inAll
 #print axioms TreeThree.ShiftTax.markerSize
 #print axioms TreeThree.ShiftTax.limited
 #print axioms TreeThree.ShiftTax.nodeFree

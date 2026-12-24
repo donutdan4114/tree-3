@@ -107,6 +107,8 @@ $$
 
 Here $R_3=P_3$ after the four-vertex path and $R_3=S_3$ after the four-vertex star. The cost is $(b+4)+2(b+1)=3b+6$. Adding the original five vertices gives exactly $844424930131979$. [Inside.uppercase](TreeThree/InsideBridge.lean) proves necessity for the last three turns of this eight-move opening together, in a common colour frame. It asserts no separate attainment of both alternatives in the full coloured game.
 
+[The next size and five-row membership results](InsideFive.md) give $g\ge 2+2^{1000t}$ and a common family of compulsory terms in all five rows.
+
 ## Checks
 
 Run the [small examples](tools/inside_opening.py) with

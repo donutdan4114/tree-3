@@ -30,6 +30,8 @@ import TreeThree.SideStepsBridge
 import TreeThree.SingleSideBridge
 import TreeThree.StrictSeedsProbe
 import TreeThree.InsideBridge
+import TreeThree.InsideNext
+import TreeThree.InsideFiveBridge
 import TreeThree.TaxLeapFinal
 import TreeThree.ShiftTax
 import TreeThree.TagPeakFirst

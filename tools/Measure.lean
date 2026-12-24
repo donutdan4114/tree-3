@@ -30,6 +30,8 @@ import TreeThree.SideStepsBridge
 import TreeThree.SingleSideBridge
 import TreeThree.StrictSeedsProbe
 import TreeThree.InsideBridge
+import TreeThree.InsideNext
+import TreeThree.InsideFiveBridge
 import TreeThree.TaxLeapFinal
 import TreeThree.ShiftTax
 import TreeThree.TagPeakFirst
@@ -663,6 +665,32 @@ open Lean
 #print axioms TreeThree.Inside.three
 #check TreeThree.Inside.uppercase
 #print axioms TreeThree.Inside.uppercase
+#check TreeThree.InsideNext.full
+#print axioms TreeThree.InsideNext.full
+#check TreeThree.InsideNext.price
+#print axioms TreeThree.InsideNext.price
+#check TreeThree.InsideDepth.enough
+#print axioms TreeThree.InsideDepth.enough
+#check TreeThree.InsideDepth.continuation
+#print axioms TreeThree.InsideDepth.continuation
+#check TreeThree.InsideDepth.allFunds
+#print axioms TreeThree.InsideDepth.allFunds
+#check TreeThree.InsideDepth.Full.cost
+#print axioms TreeThree.InsideDepth.Full.cost
+#check TreeThree.InsideDepth.Full.middle
+#print axioms TreeThree.InsideDepth.Full.middle
+#check TreeThree.InsideDepth.contains
+#print axioms TreeThree.InsideDepth.contains
+#check TreeThree.InsideDepth.middle
+#print axioms TreeThree.InsideDepth.middle
+#check TreeThree.InsideDepth.fixed
+#print axioms TreeThree.InsideDepth.fixed
+#check TreeThree.InsideDepth.five
+#print axioms TreeThree.InsideDepth.five
+#check TreeThree.InsideDepth.uppercase
+#print axioms TreeThree.InsideDepth.uppercase
+#check TreeThree.InsideDepth.inAll
+#print axioms TreeThree.InsideDepth.inAll
 #check TreeThree.ShiftTax.concatenate
 #print axioms TreeThree.ShiftTax.concatenate
 #check TreeThree.ShiftTax.capacity
@@ -1147,6 +1175,19 @@ run_cmd do
     CollectAxioms.collect ``TreeThree.Inside.firstFixed
     CollectAxioms.collect ``TreeThree.Inside.three
     CollectAxioms.collect ``TreeThree.Inside.uppercase
+    CollectAxioms.collect ``TreeThree.InsideNext.full
+    CollectAxioms.collect ``TreeThree.InsideNext.price
+    CollectAxioms.collect ``TreeThree.InsideDepth.enough
+    CollectAxioms.collect ``TreeThree.InsideDepth.continuation
+    CollectAxioms.collect ``TreeThree.InsideDepth.allFunds
+    CollectAxioms.collect ``TreeThree.InsideDepth.Full.cost
+    CollectAxioms.collect ``TreeThree.InsideDepth.Full.middle
+    CollectAxioms.collect ``TreeThree.InsideDepth.contains
+    CollectAxioms.collect ``TreeThree.InsideDepth.middle
+    CollectAxioms.collect ``TreeThree.InsideDepth.fixed
+    CollectAxioms.collect ``TreeThree.InsideDepth.five
+    CollectAxioms.collect ``TreeThree.InsideDepth.uppercase
+    CollectAxioms.collect ``TreeThree.InsideDepth.inAll
     CollectAxioms.collect ``TreeThree.ShiftTax.concatenate
     CollectAxioms.collect ``TreeThree.ShiftTax.capacity
     CollectAxioms.collect ``TreeThree.ShiftTax.upper
