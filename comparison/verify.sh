@@ -40,7 +40,7 @@ lake build TreeBounds > "$scratch/library-build.log" 2>&1 || {
 }
 lean --version
 export LEAN_PATH="$PWD:$root/.lake/build/lib/lean:${LEAN_PATH:-}"
-for name in Fourth Surplus Ladder Cascade Compare Transfer Reverse Linked Carrier Sharper CombClock NestedClock Diagonal Fusion Direct ScoreCost Compact Square Refined; do
+for name in Fourth Surplus Ladder Cascade Compare Transfer Reverse Linked Carrier Sharper CombClock NestedClock Diagonal Fusion Direct ScoreCost Compact Square Refined Normalize; do
   cp "$root/comparison/$name.lean" .
   lake env lean -o "$name.olean" "$name.lean" >> "$scratch/check.log" 2>&1 || {
     cat "$scratch/check.log" >&2
@@ -54,7 +54,8 @@ import sys
 s = Path(sys.argv[1]).read_text()
 if 'warning:' in s or 'error:' in s:
     sys.exit('Unexpected Lean diagnostic.')
-names = {'Fourth':'opening large affordable', 'Ladder':'opening large',
+names = {'Normalize':'blockChoice squareChoice finite lower upper before squeeze after agrees agreesSquare reversal crossings',
+         'Fourth':'opening large affordable', 'Ladder':'opening large',
          'Surplus':'strong bound', 'Cascade':'strong half outruns',
          'Compare':'comparison atInput', 'Reverse':'le', 'Transfer':'reflect legal le',
          'Linked':'colours oneColour weakThree rowCount interval direct',

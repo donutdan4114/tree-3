@@ -1,3 +1,5 @@
+import TreeThree.TagPeakFirst
+import TreeThree.TagExactFinal
 import TreeThree.ExtraWidth
 import TreeThree.ScoreRun
 import TreeThree.TaxNext
@@ -13,6 +15,28 @@ import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
 open Lean
+#check TreeThree.Profile.Maxed.above
+#print axioms TreeThree.Profile.Maxed.above
+#check TreeThree.TagPeak.atClosure
+#print axioms TreeThree.TagPeak.atClosure
+#check TreeThree.TagPeak.iffNext
+#print axioms TreeThree.TagPeak.iffNext
+#check TreeThree.TagPeak.probes
+#print axioms TreeThree.TagPeak.probes
+#check TreeThree.TagPeak.onlyOne
+#print axioms TreeThree.TagPeak.onlyOne
+#check TreeThree.TagPeak.actual
+#print axioms TreeThree.TagPeak.actual
+#check TreeThree.RayShape.criterion
+#print axioms TreeThree.RayShape.criterion
+#check TreeThree.TagExact.localTest
+#print axioms TreeThree.TagExact.localTest
+#check TreeThree.TagExact.actual
+#print axioms TreeThree.TagExact.actual
+#check TreeThree.TagExact.pairSolved
+#print axioms TreeThree.TagExact.pairSolved
+#check TreeThree.TagExact.parity
+#print axioms TreeThree.TagExact.parity
 #check TreeThree.TrioNext.paidIff
 #print axioms TreeThree.TrioNext.paidIff
 #check TreeThree.TrioNext.tagged
@@ -135,6 +159,17 @@ set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
   let (_, s) := ((do
+    CollectAxioms.collect ``TreeThree.Profile.Maxed.above
+    CollectAxioms.collect ``TreeThree.TagPeak.atClosure
+    CollectAxioms.collect ``TreeThree.TagPeak.iffNext
+    CollectAxioms.collect ``TreeThree.TagPeak.probes
+    CollectAxioms.collect ``TreeThree.TagPeak.onlyOne
+    CollectAxioms.collect ``TreeThree.TagPeak.actual
+    CollectAxioms.collect ``TreeThree.RayShape.criterion
+    CollectAxioms.collect ``TreeThree.TagExact.localTest
+    CollectAxioms.collect ``TreeThree.TagExact.actual
+    CollectAxioms.collect ``TreeThree.TagExact.pairSolved
+    CollectAxioms.collect ``TreeThree.TagExact.parity
     CollectAxioms.collect ``TreeThree.TrioNext.paidIff
     CollectAxioms.collect ``TreeThree.TrioNext.tagged
     CollectAxioms.collect ``TreeThree.TrioNext.actual

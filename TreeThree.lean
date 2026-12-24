@@ -1,3 +1,5 @@
+import TreeThree.TagPeakFirst
+import TreeThree.TagExactFinal
 import TreeThree.ExtraWidth
 import TreeThree.ScoreRun
 import TreeThree.TaxNext

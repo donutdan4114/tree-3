@@ -121,4 +121,22 @@ TreeBounds.Refined.full : Square.call^[Direct.count Direct.Z] Direct.Z < low ∧
 'TreeBounds.Refined.upperGap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeBounds.Refined.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeBounds.Refined.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 81 comparison axiom checks.
+TreeBounds.Normalize.squeeze {x : ℕ} (lo : 11 ≤ x) :
+  Standard.F square (row x) < P2 x ∧
+    P2 x + 2 ≤ Standard.F square (row x + 1) ∧ Standard.F square (row x + 1) ≤ Standard.F square x
+'TreeBounds.Normalize.blockChoice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Normalize.squareChoice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Normalize.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Normalize.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Normalize.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Normalize.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Normalize.squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Normalize.after' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeBounds.Normalize.crossings {w : O → ℕ} {g : O → ℕ → ℕ} (r : Rules w g) {x : ℕ} (lo : 11 ≤ x) :
+  g square x < Standard.F square x ∧
+    ∀ (m : ℕ), 2 * later (m + 1) x ≤ g (square + ↑(m + 1)) x ∧ g (square + ↑(m + 1)) x < later (m + 1) (x + 1)
+'TreeBounds.Normalize.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Normalize.agreesSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Normalize.reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Normalize.crossings' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 93 comparison axiom checks.

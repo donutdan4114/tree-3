@@ -2299,3 +2299,75 @@ import TreeThree
 #check TreeThree.TaxNext.arithmetic
 #print axioms TreeThree.TaxNext.arithmetic
 #print axioms TreeThree.TaxNext.arithmeticRepeated
+
+-- Path and star recognition, one-count endgames and forced order
+#print axioms TreeThree.RayShape.split
+#print axioms TreeThree.RayShape.atRoot
+#print axioms TreeThree.RayShape.crop
+#print axioms TreeThree.RayShape.branching
+#print axioms TreeThree.RayShape.twoSizes
+#print axioms TreeThree.RayShape.size
+#print axioms TreeThree.RayShape.mono
+#print axioms TreeThree.RayShape.below
+#print axioms TreeThree.RayShape.kindEq
+#print axioms TreeThree.RayShape.rigid
+#check TreeThree.RayShape.criterion
+#print axioms TreeThree.RayShape.criterion
+#print axioms TreeThree.TagTail.Formula.unique
+#print axioms TreeThree.TagTail.counted
+#print axioms TreeThree.TagTail.layer
+#print axioms TreeThree.TagTail.oneShape
+#print axioms TreeThree.TagTail.Thin.narrow
+#print axioms TreeThree.TagTail.classify
+#print axioms TreeThree.TagTail.lock
+#print axioms TreeThree.TagTail.localCount
+#print axioms TreeThree.TagTail.byClock
+#print axioms TreeThree.TagTail.oneThird
+#print axioms TreeThree.TagTail.pairCount
+#print axioms TreeThree.TagTail.tripleCount
+#print axioms TreeThree.TagTail.actual
+#print axioms TreeThree.TagTail.reverseMatch
+#print axioms TreeThree.TagTail.segment
+#print axioms TreeThree.TagTail.delayFirst
+#print axioms TreeThree.TagTail.descending
+#print axioms TreeThree.TagTail.forced
+#print axioms TreeThree.TagExact.past
+#print axioms TreeThree.TagExact.dimensions
+#print axioms TreeThree.TagExact.shift
+#print axioms TreeThree.TagExact.onto
+#print axioms TreeThree.TagExact.straight
+#print axioms TreeThree.TagExact.Line.cover
+#print axioms TreeThree.TagExact.Cheap.unique
+#print axioms TreeThree.TagExact.tally
+#print axioms TreeThree.TagExact.arithmetic
+#print axioms TreeThree.TagExact.empty
+#print axioms TreeThree.TagExact.solve
+#check TreeThree.TagExact.localTest
+#print axioms TreeThree.TagExact.localTest
+#print axioms TreeThree.TagExact.early
+#print axioms TreeThree.TagExact.parity
+#print axioms TreeThree.TagExact.pairSolved
+#print axioms TreeThree.TagExact.tripleSolved
+#check TreeThree.TagExact.actual
+#print axioms TreeThree.TagExact.actual
+
+-- Closure and first-move recovery in the two residual games
+#print axioms TreeThree.Profile.Maxed.omittedNext
+#print axioms TreeThree.Profile.Maxed.above
+#print axioms TreeThree.RayShape.separate
+#print axioms TreeThree.TagPeak.first
+#print axioms TreeThree.TagPeak.atClosure
+#print axioms TreeThree.TagPeak.shared
+#print axioms TreeThree.TagPeak.witnesses
+#print axioms TreeThree.TagPeak.grow
+#print axioms TreeThree.TagPeak.compareTop
+#print axioms TreeThree.TagPeak.full
+#print axioms TreeThree.TagPeak.recover
+#print axioms TreeThree.TagPeak.recovery
+#check TreeThree.TagPeak.probes
+#print axioms TreeThree.TagPeak.probes
+#check TreeThree.TagPeak.iffNext
+#print axioms TreeThree.TagPeak.iffNext
+#print axioms TreeThree.TagPeak.onlyOne
+#check TreeThree.TagPeak.actual
+#print axioms TreeThree.TagPeak.actual

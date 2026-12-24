@@ -112,6 +112,8 @@ At $\beta=D$ this covers [page 63](https://tree3-bounds.ryansim92.chatgpt.site/d
 
 ## What remains after the one-colour block
 
+**Further result.** [The one-count theorem](Counting.md) now determines the entire remaining length under $M+2b+2<2t+3p$, with $b=7$ or $9$. A test on a single intermediate size also suffices. The older results below continue to apply in the wider range where the arms need only satisfy a size threshold.
+
 The [six compulsory blocks](Fusion.md#six-compulsory-blocks) involve two residual games on unordered triples. In one game a singleton accompanies two arms of size at least three. In the other all three arms have size at least three. The cost is the sum of the sizes, including the singleton if present. The allowance starts at $t$ and rises by one each move. An earlier triple cannot embed arm by arm after a permutation.
 
 Let $M$ now denote the optimal length **of the residual game**, $p$ the length of any prefix of an optimum and $s=t+p$. A surviving triple has no earlier triple embedding into it. Count shapes up to mutual embedding. Write $d=7$ for the singleton game and $d=9$ for the three-large-arm game.
@@ -135,4 +137,4 @@ For the first unresolved triple game $t=844424930131967$, [TrioNext.actual](Tree
 
 ## Comparison limits
 
-The lower and upper comparisons use the pinned TreeBounds release. [Phyrion1343's independent interval](https://github.com/Phyrion1343/TREE3-Lean/blob/a7ca91738961e9eb0fc6a7e4c9f0a513d912c039/Phi/Linear.lean) uses different successor and limit rules. Its relation to this pair of endpoints remains unresolved. The [address translation](address/Bridge.lean) verifies its weak premise separately. See [the source review](PRIOR_ART.md#other-formalizations) for the precise scope.
+The lower and upper comparisons use the pinned TreeBounds release. [Phyrion1343's independent interval](https://github.com/Phyrion1343/TREE3-Lean/blob/a7ca91738961e9eb0fc6a7e4c9f0a513d912c039/Phi/Linear.lean) uses different successor and limit rules. [At smaller indices](Normalize.md) the two conventions change order twice. Its relation to this pair of endpoints remains unresolved. The [address translation](address/Bridge.lean) verifies its weak premise separately. See [the source review](PRIOR_ART.md#other-formalizations) for the precise scope.

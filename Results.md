@@ -18,7 +18,9 @@
 
 After the one-colour game the triples have [six compulsory blocks](Fusion.md#six-compulsory-blocks). [TrioMore.sizes](TreeThree/TrioMoreFinal.lean) proves that their final trees have 14, 13, 11, 12, 10 and 8 vertices in that order. The next turn after each uses all available vertices. The [recurrence](TreeThree/TrioMoreNatural.lean) still requires two restricted maxima and values of the weak function.
 
-[TrioNext.actual](TreeThree/TrioNextFinal.lean) shows when a residual triple game reduces to a count plus a smaller maximum and then to a count alone. [The guide](Refinement.md#what-remains-after-the-one-colour-block) explains the one-layer test and the adaptive threshold.
+[TagExact.actual](TreeThree/TagExactFinal.lean) determines the rest of the first unresolved block from one finite count and the existence of a live move at the allowance once $M<3p+1688849860263914$. A [test on an intermediate size](Counting.md) can be used even if the maximum $M$ is unknown. This sharpens the [earlier thresholds](Refinement.md#what-remains-after-the-one-colour-block). The parity shortcut fails for some [legal prefixes](Counting.md#why-the-parity-assumption-matters).
+
+[TagPeak.probes](TreeThree/TagPeakFirst.lean) characterizes a proposed opening of Pair or Three by the absence of two specific extensions in a longest play. The set of shapes at the next cost also determines that opening. No such set has been evaluated for the first unresolved block.
 
 ## Latest lower estimate
 
@@ -73,6 +75,8 @@ The [research note](paper/markers.pdf) shows how one extra short branch changes 
 ## Uniform upper comparison
 
 [Refined.uniform and paper](comparison/Refined.lean) improve the entire family in §21 of the 20 December manuscript. At the new upper bound $U$, $U$ successive iterations of the endgame score still fall below every estimate in that family. [Compact](comparison/Compact.lean) uses a finite minimum to avoid an assumption of global monotonicity.
+
+The [comparison of growth conventions](Normalize.md) is verified through $\omega^2$ and its finite successors. The further extension up to $\omega^\omega$ remains a draft. The full ordinal intervals are still unranked.
 
 ## Arithmetic upper bounds
 

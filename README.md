@@ -27,7 +27,7 @@ The right side shows the manuscript's main upper bound. The new $U$ also improve
 
 > **Research in progress.** OpenAI Codex agents developed the new arguments, Lean code and write-up. The formal proofs pass the [recorded checks](verification.txt). [Prior work and possible reviewers](PRIOR_ART.md) records overlaps and open questions. These comparisons concern specific bounds. Independent human review is pending. We make no claim of priority or a world record.
 
-[Uppercase bounds](Refinement.md) · [Combined Lean theorem](comparison/Refined.lean) · [Turn twelve](Twelve.md) · [The one-colour block](Eleven.md) · [Research index and failed approaches](RESEARCH.md) · [Reproduce the checks](#reproduce-the-verification)
+[One count for the suffix](Counting.md) · [Uppercase bounds](Refinement.md) · [Combined Lean theorem](comparison/Refined.lean) · [Turn twelve](Twelve.md) · [The one-colour block](Eleven.md) · [Research index and failed approaches](RESEARCH.md) · [Reproduce the checks](#reproduce-the-verification)
 
 ## What does a longest game look like?
 
@@ -41,7 +41,9 @@ Read either row from left to right. **The only choice through turn twelve comes 
 
 **What happens next?** Every longest game has [six consecutive blocks](Fusion.md#six-compulsory-blocks). They end with **14, 13, 11, 12, 10 and 8 vertices** in that order. These numbers count vertices in the last tree of each block. We still need the lengths of the blocks to say when those trees occur. [TrioMore.sizes](TreeThree/TrioMoreFinal.lean) proves the six sizes, refining the [earlier three groups](Trio.md).
 
-**Can we simplify those blocks?** In the first unresolved block there are three variable branches. By roughly a third of the way through a longest play of that block, we can count every remaining shape with two branches larger than three vertices and solve a smaller problem for the rest. By halfway the whole remainder reduces to counting. [Exact cutoffs and limits](Refinement.md#what-remains-after-the-one-colour-block)
+**How much of the next block is solved?** Given the right opening moves, [one count and a yes/no test](Counting.md) now give the entire remaining length by roughly a third of the way through that block. Previously we still had to optimize over one growing branch at that point. In a [small example](Counting.md#a-small-example), 17 surviving shapes below the allowance give exactly 21 more moves. The count at the actual scale is still unknown.
+
+**Can we tell which move came first?** For any proposed first triple using the full allowance, [build two larger triples](Counting.md#two-tests-for-the-first-move) by changing one of its largest branches. If both are missing from a longest play of the block, the proposal is correct. If either appears, it is wrong. This tells us what evidence would identify the opening. We still have to determine which shapes a longest play omits.
 
 **Why do the two openings tie?** In a longest game the trees containing the unused pattern come first after turn nine. Within that part we can exchange the two patterns without changing how many trees fit. The next part is identical for both openings. [Both rows attain the maximum](TreeThree/TwinFinal.lean).
 
@@ -57,7 +59,7 @@ Now let the input choose the level. This gives $F_\omega(n)=F_n(n)$. Count that 
 
 **How did the upper bound fall?** The [new calculation](comparison/Compact.lean) distinguishes how long an ordinal expression is from how much it costs to use. The shorter expression lets us lower the outer index. [TaxNext](TreeThree/TaxNext.lean) also improves a separate upper bound using only arithmetic. [The proof guide](Refinement.md#a-uniform-upper-bound) explains why both improvements survive rounding to possible endgame scores.
 
-**What about other bounds?** [Phyrion1343's December interval](https://github.com/Phyrion1343/TREE3-Lean/blob/a7ca91738961e9eb0fc6a7e4c9f0a513d912c039/Phi/Linear.lean) uses different growth rules. We have no numerical ranking against it. We did verify [its weak-tree premise](address/Bridge.lean) separately with only the three standard Lean axioms. [Source comparison and possible reviewers](PRIOR_ART.md#other-formalizations)
+**What about other bounds?** [Phyrion1343's December interval](https://github.com/Phyrion1343/TREE3-Lean/blob/a7ca91738961e9eb0fc6a7e4c9f0a513d912c039/Phi/Linear.lean) uses different growth rules. [Comparing the rules at smaller indices](Normalize.md) reveals two changes in which rule gives larger numbers. A [separate result of Yusuke Hayashi](https://github.com/yhay81/tree-hardy/blob/f7196c8964f3980b72135ae5d70ec19c3d723e2c/TreeHardy.lean#L86-L92) gives an interval in a Hardy hierarchy. We have no numerical ranking against either full interval. We verified [Phyrion1343's weak-tree premise](address/Bridge.lean) separately with only the three standard Lean axioms. [Source comparison and possible reviewers](PRIOR_ART.md#other-formalizations)
 
 The [three earlier ranked guarantees](Ranks.md) already exceed the one in the [six-page paper](paper/spines.pdf). That paper compares the older proof to [Deedlit’s 2013 expression](https://math.stackexchange.com/a/320162) and [our two-depth bound](Goucher.md). Priority relative to other work remains unresolved.
 
@@ -153,9 +155,9 @@ The focused check prints the definitions, `exactWeakThree` and `adjacentSizes` w
 ./verify.sh
 ```
 
-The [recorded run](verification.txt) reports `Passed 1824 axiom checks.` and `Opening counts match through size 7.` The [driver](verify.sh) builds the Lean extension, runs [Check.lean](Check.lean) and checks the axioms of 1,824 distinct declarations, followed by the two statements in [CheckWeak.lean](CheckWeak.lean). The driver also checks for an explicit report when Lean uses no axioms. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. An [independent Python enumeration](check_opening.py) checks small opening cases. The [spine test](check_spine.py) also checks 97,344 ordered pairs of small trees and 7,488 fork exclusions. The [ranked test](check_band.py) checks 179,776 ordered pairs with 36,799 embeddings.
+The [recorded run](verification.txt) reports `Passed 1886 axiom checks.` and `Opening counts match through size 7.` The [driver](verify.sh) builds the Lean extension, runs [Check.lean](Check.lean) and checks the axioms of 1,886 distinct declarations, followed by the two statements in [CheckWeak.lean](CheckWeak.lean). The driver also checks for an explicit report when Lean uses no axioms. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. An [independent Python enumeration](check_opening.py) checks small opening cases. The [spine test](check_spine.py) also checks 97,344 ordered pairs of small trees and 7,488 fork exclusions. The [ranked test](check_band.py) checks 179,776 ordered pairs with 36,799 embeddings.
 
-**For the December comparison**, run `./comparison/verify.sh` after the main build. This downloads a pinned [third-party source archive](https://tree3-bounds.ryansim92.chatgpt.site/review/) and builds it in a temporary directory. [Instructions and checksum](Comparison.md#reproduction) · [81 additional checks](comparison/verification.txt)
+**For the December comparison**, run `./comparison/verify.sh` after the main build. This downloads a pinned [third-party source archive](https://tree3-bounds.ryansim92.chatgpt.site/review/) and builds it in a temporary directory. [Instructions and checksum](Comparison.md#reproduction) · [93 additional checks](comparison/verification.txt)
 
 **For the independent weak premise**, run `./address/verify.sh`. It checks a pinned copy of [Phi/WeakSpec.lean](https://github.com/Phyrion1343/TREE3-Lean/blob/a7ca91738961e9eb0fc6a7e4c9f0a513d912c039/Phi/WeakSpec.lean) and builds [the translation](address/Bridge.lean). You can pass the path of a local copy as the first argument. [Verification transcript](address/verification.txt)
 
@@ -187,7 +189,7 @@ head -n 24 work/deps.log
 python3 tools/measure.py
 ```
 
-The main project extension has 83,107 lines in 677 Lean files, with 5,812 explicit theorems or lemmas by a line-based count. The twelve new core modules contain 1,524 lines. The [measurement report](tools/counts.txt) separates the core source, imported libraries and verification drivers. The 39 files for lowercase three and its transition account for 4,470 lines and use earlier shared results. The [external comparison](comparison) adds 3,786 lines in nineteen separately checked files. The address translation adds 67 lines. Line counts include comments and blank lines.
+The main project extension has 85,037 lines in 694 Lean files, with 5,932 explicit theorems or lemmas by a line-based count. The seventeen modules on tree shapes, residual counts and first-move recovery contain 1,928 lines. The [measurement report](tools/counts.txt) separates the core source, imported libraries and verification drivers. The 39 files for lowercase three and its transition account for 4,470 lines and use earlier shared results. The [external comparison](comparison) adds 4,278 lines in twenty separately checked files. The address translation adds 67 lines. Line counts include comments and blank lines.
 
 </details>
 

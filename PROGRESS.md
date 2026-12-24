@@ -433,6 +433,24 @@ A wider GitHub search found [Dstty's complete Lean proof](https://github.com/Dst
 
 **Verification on 24 December 2026 UTC.** Two runs gave identical [core](verification.txt), [comparison](comparison/verification.txt) and [address](address/verification.txt) transcripts. The first checks 1,824 declarations plus two focused weak statements. The second checks 81 declarations against the pinned archive. The last checks the external premise on its own. The [size report](tools/counts.txt) separates these components.
 
+## Verified checkpoint 71 · a single surviving shape
+
+[RayShape.criterion](TreeThree/RayShape.lean) detects a path or a star from any single size between 3 and $n-2$. The [review](PRIOR_ART.md#a-single-size-forces-a-path-or-star) distinguishes this from earlier results counting leaves of binary trees.
+
+## Verified checkpoint 72 · one count for the rest of a block
+
+The first six-block calculation left two games of unordered triples. At the former one-third threshold there was still a one-arm optimization. [One count and a test](Counting.md) now give the entire continuation length, with improved constants of 16 and 20 in place of 46. If some shape at the allowance survives and the intermediate size test passes, [every optimum](TreeThree/TagTailOrder.lean) uses all outsiders before a fixed descending chain. The cheap count $C$ gives the peak $C+b$ and the suffix length $2C+b+1-s$. [Examples](tools/suffix_examples.py) illustrate it and show why an arbitrary legal prefix cannot support an unconditional parity conclusion. The general example is a paper argument. The [earlier doubling arguments](PRIOR_ART.md#counting-the-end-of-a-residual-game) deserve credit.
+
+## Verified checkpoint 73 · recognizing the first move
+
+The [first move](TreeThree/TagPeakFirst.lean) is determined up to mutual embedding by the set of shapes at the next cost in a longest Pair or Three play. Two specific extensions suffice to test an opening candidate. [The proof](Counting.md#two-tests-for-the-first-move) handles repeated arms. [The prior-work check](PRIOR_ART.md#recovering-the-initial-move-in-pair-or-three) identifies the single-tree predecessor in this project's earlier work. We do not know which openings pass.
+
+## Verified checkpoint 74 · two reversals at small ordinal indices
+
+[Normalize](Normalize.md) proves two changes of order for the growth conventions under study, with the structural function imported and the other rules modeled locally. The proposed generalization below $\omega^\omega$ is a draft. [The review](PRIOR_ART.md#pointwise-comparisons-below-omega-to-the-omega) also located Hayashi's independent interval in a Hardy hierarchy and an exact result on uniform shifts. Neither full comparison has been settled. The numerical bounds for uppercase TREE(3) are unchanged.
+
+**Verification on 24 December 2026 UTC.** Two working copies sharing dependency caches gave identical [core](verification.txt) and [comparison](comparison/verification.txt) reports, with 1,886 main declarations, two focused weak results and 93 comparison checks. The [source count](tools/counts.txt) separates the 85,037 lines of core extensions from the 4,278 lines of the comparison. The [index](RESEARCH.md) records 213 routes, including failures and draft arguments.
+
 ## Parallel investigations · drafts and finite tests
 
 - [Equal-dimensional independent labels](Decomposition.md#equal-dimensions-and-independent-labels) reduce on paper to a labelled antichain theorem of León Sánchez and Ovchinnikov. The greedy list projects because a first offending vector could be improved by moving one unit from slack. Arbitrary antichains need not project. The resulting existence argument does not yet show every optimum is separated.
@@ -443,8 +461,8 @@ A wider GitHub search found [Dstty's complete Lean proof](https://github.com/Dst
 ## Open work
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.
-2. Resolve the [two remaining triple maxima](Fusion.md#six-compulsory-blocks). The next exchange must distinguish three-vertex chains from forks.
-3. Represent the [one-layer test](TreeThree/TrioNextLayer.lean) without generating all shapes. Try applying it to early prefixes, before the numerical cutoffs.
-4. Compare the structural and norm-based hierarchies at actual inputs. Check the [prior results](PRIOR_ART.md#other-formalizations) first.
+2. Resolve the [two remaining triple maxima](Fusion.md#six-compulsory-blocks). Use [the two extension tests](Counting.md#two-tests-for-the-first-move) to decide which shapes costing one vertex more have to occur.
+3. Find a [prefix meeting the active case](Counting.md) in every longest play, or build a globally optimal exception. The finite grid construction only gives a legal prefix.
+4. Verify [the finite-exponent induction](Normalize.md) and compare the structural and norm-based hierarchies at actual inputs. Check the [prior results](PRIOR_ART.md#other-formalizations) first.
 
 The source snapshot excludes downloaded tools, dependency caches and build products.
