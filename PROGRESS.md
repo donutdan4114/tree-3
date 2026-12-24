@@ -543,7 +543,13 @@ Together these leave [two possibilities](TwoRows.md) for turn 844,424,930,131,97
 
 **24 December 2026 UTC.** [JointForce.uppercase](TreeThree/JointBridge.lean) identifies the three elongated stars on turn 844,424,930,131,973 in every longest three-colour game and allows two shapes for the next turn. [The exchange](Elongated.md) uses the third move as a further restriction on all subsequent moves. [All three questions](TreeThree/JointSecond.lean) now have compulsory answers. The separate [finite calculation](TwoRows.md#what-the-remaining-question-controls) gives 35 omissions at $t+2$. The [delayed family](TreeThree/JointThird.lean) settles the $EYQ$ branch of O131 for all small $Q$. [Independent reviews](PRIOR_ART.md#the-forced-second-triple) cover the two arguments. Neither full bound changes. Main verification passed for 2,733 declarations and both focused lowercase statements. The research checks covered 287 entries, 3,623 local links in 82 files, 23 finite programs and five opening diagrams.
 
+## Verified checkpoint 90 · the third triple is forced
+
+**24 December 2026 UTC.** [The next exchange](ThirdStar.md) starts with just two extra moves. Duplicating a long initial segment then pays for the entire remaining replay. [DoubleStar.uppercase](TreeThree/DoubleStarBridge.lean) determines the third triple in every optimum, a larger star beside two elongated stars. [Lean](TreeThree/DoubleStarLayer.lean) fixes membership through $t+3$. [Direct counting](tools/short_list.py) gives losses 41 and 211, strictly worse than two competing capped openings. The exact block length remains unknown. Neither global bound changes. Verification passed for 2,777 declarations and both focused lowercase statements. [Independent checks](PRIOR_ART.md#the-third-triple-and-the-two-copy-exchange).
+
 ## Parallel investigations · drafts and finite tests
+
+- [Two free targets](FreeTargets.md) and [tuple-indexed multiplicities](TupleCounters.md) are proposals. Neither is needed for the third move.
 
 - The [seven-entry reduction](SecondUpper.md) now passes Lean. The [two sizes of pack](TwoRows.md#packing-three-arms-or-two) now handle the larger star without needing the missing markers.
 - [Omission questions](AfterStars.md#questions-about-the-57-formal-rows) over the original 57 rows give positive teaching dimension two, adaptive depth 21 and a lower bound of 27 fixed tests. These finite checks give no identification lower bound for the reduced list.
@@ -567,7 +573,7 @@ Together these leave [two possibilities](TwoRows.md) for turn 844,424,930,131,97
 ## Open work
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.
-2. Resolve the [two remaining triple maxima](Fusion.md#six-compulsory-blocks). Determine which of [two entries](Elongated.md) can be third after the three stars and three elongated stars.
+2. Resolve the [two remaining triple maxima](Fusion.md#six-compulsory-blocks). Seek a whole-block separation after the [three forced moves](ThirdStar.md), then evaluate its length.
 3. Find a [prefix meeting the active case](Counting.md) in every longest play, or build a globally optimal exception. The finite grid construction only gives a legal prefix.
 4. Verify [the finite-exponent induction](Normalize.md) and compare the structural and norm-based hierarchies at actual inputs. Check the [prior results](PRIOR_ART.md#other-formalizations) first.
 

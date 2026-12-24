@@ -18,6 +18,8 @@ import TreeThree.SixTests
 import TreeThree.SlotMinimum
 import TreeThree.TwoRows
 import TreeThree.JointBridge
+import TreeThree.DoubleStarLayer
+import TreeThree.DoubleStarBridge
 import TreeThree.TaxLeapFinal
 import TreeThree.ShiftTax
 import TreeThree.TagPeakFirst

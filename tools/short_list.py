@@ -5,7 +5,7 @@ the best finite loss carrying over to an uncapped optimum is made.
 """
 from collections import Counter
 from after_stars import survives
-from compressed import adj, covers, insert, leaf, records, star, triple, up
+from compressed import adj, covers, insert, layer, leaf, records, size, star, triple, up
 
 
 def check():
@@ -48,7 +48,7 @@ def check():
     assert signatures == [(0,0,0), (0,0,0), (0,1,0), (1,1,0), (0,0,1), (1,0,0), (1,0,1)]
     print("Signatures in order XXX, YYY, EXX, EXY, EYY, AZX, AZY:", signatures)
 
-    # The two remaining possibilities agree on all but ten high shapes.
+    # The two rows before applying the third blocker agree on all but ten high shapes.
     path = up(leaf)
     g = insert(records[e], path, leaf)
     variants = {up(y), insert(records[y], up(path), path),
@@ -61,7 +61,7 @@ def check():
     assert a2 | covers(rows[4]) == common | right
     assert len(common | left | right) == 41
     assert len(third | a2) == 253 and len(third - common - left - right) == 212
-    print("High triples at t+2: 212 always present, 31 always absent, 10 conditional on ZYY.")
+    print("Two-row comparison at t+2: 212 common presences, 31 common absences, 10 differences.")
 
     table = []
     pairs = {}
@@ -88,7 +88,44 @@ def check():
                     (1, triple(z, y, y)): (6, 35, 170)}
     print("Six second rows, 405 compatible pairs. Loss range 211 through 256.")
     print("The two minimizers have second row YYY and third row ZXX or ZYY.")
-    print("No claim of optimal attainability.")
+    # The growing-game proof selects the second minimizer in this small set.
+    # Count the whole layer separately, including the overlaps of the three shadows.
+    assert pairs[1, q2] == (6, 35, 170)
+    assert pairs[1, triple(up(e), y, y)] == (6, 35, 171)
+    all_high = adj(third | a2)
+    b3, c3 = adj(covers(rows[1])), covers(q2)
+    missing = a3 | b3 | c3
+    assert missing <= all_high and len(all_high) == 972
+    h = insert(records[z], path, leaf)
+    assert a3 & b3 == {triple(g, g, y)}
+    assert a3 & c3 == {triple(z, g, y)}
+    assert b3 & c3 == {triple(h, y, y)}
+    assert not a3 & b3 & c3
+
+    def partition(group):
+        return Counter(tuple(sorted(size[arm] - m for arm in r)) for r in group)
+
+    parts = sorted(partition(all_high))
+    assert parts == [(0,0,5), (0,1,4), (0,2,3), (1,1,3), (1,2,2)]
+    counts = [[partition(group)[p] for p in parts] for group in (all_high, a3, b3, c3, missing)]
+    assert counts == [[219,228,234,156,135], [0,26,27,44,36], [0,0,0,17,15],
+                      [0,0,0,3,5], [0,26,27,63,54]]
+    assert len(all_high - missing) == 802
+    print("Growing game, high triples at t+2 and t+3: 218 and 802 present.")
+    print("Growing game, omissions by layer: 6, 35, 170. Total through t+3: 211.")
+
+    # Two specific legal competitors suffice. No claim of cap optimality is needed.
+    t = 3*m+2
+    assert rows[0] not in a1 and len(a2 | covers(rows[0])) == 34
+    competitor = triple(star(3), star(3), star(3*m-4)), triple(e,e,e), triple(a,z,z)
+    assert tuple(map(layer, competitor)) == (t, t+1, t+2)
+    r, s, u = competitor
+    one = covers(r)
+    two = adj(one) | covers(s)
+    assert s not in one and u not in two
+    three = adj(two) | covers(u)
+    assert (len(one), len(two), len(three)) == (6,35,158)
+    print("Cap witnesses through t+2 and t+3: 40 and 199 omissions.")
 
 
 if __name__ == "__main__":

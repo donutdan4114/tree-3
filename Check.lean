@@ -3323,6 +3323,66 @@ import TreeThree
 #print axioms TreeThree.JointForce.third
 #check TreeThree.JointForce.uppercase
 #print axioms TreeThree.JointForce.uppercase
+#print axioms TreeThree.FiveRows.sideSize
+#check TreeThree.FiveRows.play
+#print axioms TreeThree.FiveRows.play
+#print axioms TreeThree.FiveRows.legal
+#print axioms TreeThree.ChoiceArm.price
+#check TreeThree.ChoiceArm.reflect
+#print axioms TreeThree.ChoiceArm.reflect
+#check TreeThree.ChoiceArm.separate
+#print axioms TreeThree.ChoiceArm.separate
+#print axioms TreeThree.ChoiceArm.fits
+#print axioms TreeThree.ChoiceArm.noBig
+#print axioms TreeThree.ChoiceArm.noTriple
+#print axioms TreeThree.ChoiceArm.noJ
+#print axioms TreeThree.ChoiceArm.noUpA
+#print axioms TreeThree.ChoiceArm.noUpB
+#check TreeThree.UpperStar.star
+#print axioms TreeThree.UpperStar.star
+#check TreeThree.DoubleStar.twice
+#print axioms TreeThree.DoubleStar.twice
+#print axioms TreeThree.DoubleStar.Star.mark
+#print axioms TreeThree.DoubleStar.allHigh
+#print axioms TreeThree.DoubleStar.Star.only
+#print axioms TreeThree.DoubleStar.Star.few
+#print axioms TreeThree.DoubleStar.liftJ
+#print axioms TreeThree.DoubleStar.rawFacts
+#print axioms TreeThree.DoubleStar.fixed
+#print axioms TreeThree.DoubleStar.Star.project
+#check TreeThree.DoubleStar.Star.double
+#print axioms TreeThree.DoubleStar.Star.double
+#print axioms TreeThree.DoubleStar.Star.small
+#print axioms TreeThree.DoubleStar.rawBack
+#print axioms TreeThree.DoubleStar.rawStar
+#check TreeThree.DoubleStar.Image.reflect
+#print axioms TreeThree.DoubleStar.Image.reflect
+#check TreeThree.DoubleStar.Image.price
+#print axioms TreeThree.DoubleStar.Image.price
+#print axioms TreeThree.DoubleStar.forms
+#print axioms TreeThree.DoubleStar.two
+#print axioms TreeThree.DoubleStar.introRows
+#print axioms TreeThree.DoubleStar.Star.safe
+#check TreeThree.DoubleStar.Image.safe
+#print axioms TreeThree.DoubleStar.Image.safe
+#print axioms TreeThree.DoubleStar.Image.legal
+#check TreeThree.DoubleStar.chooseStar
+#print axioms TreeThree.DoubleStar.chooseStar
+#print axioms TreeThree.DoubleStar.chooseTwo
+#print axioms TreeThree.DoubleStar.chooseOne
+#check TreeThree.DoubleStar.replace
+#print axioms TreeThree.DoubleStar.replace
+#print axioms TreeThree.DoubleStar.early
+#check TreeThree.DoubleStar.out
+#print axioms TreeThree.DoubleStar.out
+#check TreeThree.DoubleStar.third
+#print axioms TreeThree.DoubleStar.third
+#check TreeThree.DoubleStar.layerTwo
+#print axioms TreeThree.DoubleStar.layerTwo
+#check TreeThree.DoubleStar.layerThree
+#print axioms TreeThree.DoubleStar.layerThree
+#check TreeThree.DoubleStar.uppercase
+#print axioms TreeThree.DoubleStar.uppercase
 #print axioms TreeThree.ShiftTax.markerSize
 #print axioms TreeThree.ShiftTax.limited
 #print axioms TreeThree.ShiftTax.nodeFree

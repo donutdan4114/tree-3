@@ -18,6 +18,8 @@ import TreeThree.SixTests
 import TreeThree.SlotMinimum
 import TreeThree.TwoRows
 import TreeThree.JointBridge
+import TreeThree.DoubleStarLayer
+import TreeThree.DoubleStarBridge
 import TreeThree.TaxLeapFinal
 import TreeThree.ShiftTax
 import TreeThree.TagPeakFirst
@@ -321,6 +323,38 @@ open Lean
 #print axioms TreeThree.JointForce.third
 #check TreeThree.JointForce.uppercase
 #print axioms TreeThree.JointForce.uppercase
+#check TreeThree.FiveRows.play
+#print axioms TreeThree.FiveRows.play
+#check TreeThree.ChoiceArm.reflect
+#print axioms TreeThree.ChoiceArm.reflect
+#check TreeThree.ChoiceArm.separate
+#print axioms TreeThree.ChoiceArm.separate
+#check TreeThree.UpperStar.star
+#print axioms TreeThree.UpperStar.star
+#check TreeThree.DoubleStar.twice
+#print axioms TreeThree.DoubleStar.twice
+#check TreeThree.DoubleStar.Star.double
+#print axioms TreeThree.DoubleStar.Star.double
+#check TreeThree.DoubleStar.Image.reflect
+#print axioms TreeThree.DoubleStar.Image.reflect
+#check TreeThree.DoubleStar.Image.price
+#print axioms TreeThree.DoubleStar.Image.price
+#check TreeThree.DoubleStar.Image.safe
+#print axioms TreeThree.DoubleStar.Image.safe
+#check TreeThree.DoubleStar.chooseStar
+#print axioms TreeThree.DoubleStar.chooseStar
+#check TreeThree.DoubleStar.replace
+#print axioms TreeThree.DoubleStar.replace
+#check TreeThree.DoubleStar.out
+#print axioms TreeThree.DoubleStar.out
+#check TreeThree.DoubleStar.third
+#print axioms TreeThree.DoubleStar.third
+#check TreeThree.DoubleStar.layerTwo
+#print axioms TreeThree.DoubleStar.layerTwo
+#check TreeThree.DoubleStar.layerThree
+#print axioms TreeThree.DoubleStar.layerThree
+#check TreeThree.DoubleStar.uppercase
+#print axioms TreeThree.DoubleStar.uppercase
 #check TreeThree.ShiftTax.concatenate
 #print axioms TreeThree.ShiftTax.concatenate
 #check TreeThree.ShiftTax.capacity
@@ -640,6 +674,22 @@ run_cmd do
     CollectAxioms.collect ``TreeThree.JointForce.thirdCost
     CollectAxioms.collect ``TreeThree.JointForce.third
     CollectAxioms.collect ``TreeThree.JointForce.uppercase
+    CollectAxioms.collect ``TreeThree.FiveRows.play
+    CollectAxioms.collect ``TreeThree.ChoiceArm.reflect
+    CollectAxioms.collect ``TreeThree.ChoiceArm.separate
+    CollectAxioms.collect ``TreeThree.UpperStar.star
+    CollectAxioms.collect ``TreeThree.DoubleStar.twice
+    CollectAxioms.collect ``TreeThree.DoubleStar.Star.double
+    CollectAxioms.collect ``TreeThree.DoubleStar.Image.reflect
+    CollectAxioms.collect ``TreeThree.DoubleStar.Image.price
+    CollectAxioms.collect ``TreeThree.DoubleStar.Image.safe
+    CollectAxioms.collect ``TreeThree.DoubleStar.chooseStar
+    CollectAxioms.collect ``TreeThree.DoubleStar.replace
+    CollectAxioms.collect ``TreeThree.DoubleStar.out
+    CollectAxioms.collect ``TreeThree.DoubleStar.third
+    CollectAxioms.collect ``TreeThree.DoubleStar.layerTwo
+    CollectAxioms.collect ``TreeThree.DoubleStar.layerThree
+    CollectAxioms.collect ``TreeThree.DoubleStar.uppercase
     CollectAxioms.collect ``TreeThree.ShiftTax.concatenate
     CollectAxioms.collect ``TreeThree.ShiftTax.capacity
     CollectAxioms.collect ``TreeThree.ShiftTax.upper

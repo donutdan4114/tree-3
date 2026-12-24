@@ -63,6 +63,6 @@ Use the [unpadded image](TreeThree/UpperPack.lean)
 $$\big(Y,E,[R,c(W),[G,T,V]]\big).$$
 Neither $T$ nor $V$ receives $G$, and the encoded upper misses $P$. The doubled marker forces alignment. The inner packet cannot enter the encoded upper because it contains $P$. The unpadded cost is $|c(W)|+|T|+|V|+8m+17+3|M|$. This proves [delay and insertion](TreeThree/JointThird.lean) and settles the $EYQ$ family for small $Q$ in [the earlier dichotomy](JointDelay.md).
 
-In the actual third move the upper arm cannot be $E$. Otherwise at least one middle arm equals $Y$ by the budget, giving exactly a forbidden $EYM$. So both middle arms equal $Y$, and the upper arm is a one-vertex extension of $E$ missing $Y$. Extending a leaf fails. The only possibilities are **$ZYY$ and $U(E)YY$** by [ThirdShape.pick](TreeThree/ThirdShape.lean). This classification alone does not say which is achieved. Neither global bound changes.
+In the actual third move the upper arm cannot be $E$. Otherwise at least one middle arm equals $Y$ by the budget, giving exactly a forbidden $EYM$. So both middle arms equal $Y$, and the upper arm is a one-vertex extension of $E$ missing $Y$. Extending a leaf fails. The only possibilities are **$ZYY$ and $U(E)YY$** by [ThirdShape.pick](TreeThree/ThirdShape.lean). [A subsequent proof](ThirdStar.md) forces the larger plain star. Neither global bound changes.
 
 [Searches and independent checks](PRIOR_ART.md#the-forced-second-triple) · [What remains](PROGRESS.md#open-work)

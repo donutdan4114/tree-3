@@ -73,7 +73,7 @@ remains at 201. Thus if a longest uncapped play realizes 201, this pair is neces
 | $AZX$ | 38 | 67 | 226 | 235 |
 | $AZY$ | 39 | 66 | 232 | 242 |
 
-The seven numbers in the first column are distinct and consecutive. Thus even the **number** missing at $t+2$ identifies the second move if we know it is among these rows. No actual count for a longest play follows. Removing $X^3$ eliminates every pair attaining 201. Of the 405 pairs left from 476, the only pairs attaining 211 start with $Y^3$ and continue with $ZX^2$ or $ZY^2$. Both have losses $6,35,170$. We have no argument that an optimal continuation attains 211.
+The seven numbers in the first column are distinct and consecutive. Thus even the **number** missing at $t+2$ identifies the second move if we know it is among these rows. This table alone does not select a row. Removing $X^3$ eliminates every pair attaining 201. Of the 405 pairs left from 476, the only pairs attaining 211 start with $Y^3$ and continue with $ZX^2$ or $ZY^2$. Both have losses $6,35,170$. The [third triple theorem](ThirdStar.md) now selects the latter pair, so 211 applies to every longest play.
 
 ### Three fixed questions on six rows
 
