@@ -26,6 +26,7 @@ import TreeThree.OneSpare
 import TreeThree.PairStartSharp
 import TreeThree.OneCoverTwo
 import TreeThree.UpperStepsBridge
+import TreeThree.SideStepsBridge
 import TreeThree.TaxLeapFinal
 import TreeThree.ShiftTax
 import TreeThree.TagPeakFirst

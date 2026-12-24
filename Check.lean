@@ -3720,6 +3720,57 @@ import TreeThree
 #print axioms TreeThree.UpperSteps.fourthCost
 #check TreeThree.UpperSteps.uppercase
 #print axioms TreeThree.UpperSteps.uppercase
+#print axioms TreeThree.SideSteps.shallowBase
+#print axioms TreeThree.SideSteps.shallowDomain
+#print axioms TreeThree.SideSteps.hasSide
+#print axioms TreeThree.SideSteps.branchBase
+#print axioms TreeThree.SideSteps.branchDomain
+#check TreeThree.SideSteps.front
+#print axioms TreeThree.SideSteps.front
+#print axioms TreeThree.SideSteps.tipCost
+#print axioms TreeThree.SideSteps.one
+#print axioms TreeThree.SideSteps.two
+#print axioms TreeThree.SideSteps.enters
+#print axioms TreeThree.SideSteps.tipsOrder
+#check TreeThree.SideSteps.allTips
+#print axioms TreeThree.SideSteps.allTips
+#check TreeThree.SideSteps.alternatives
+#print axioms TreeThree.SideSteps.alternatives
+#print axioms TreeThree.SideSteps.smallSide
+#print axioms TreeThree.SideSteps.bigOf
+#print axioms TreeThree.SideSteps.sideBig
+#print axioms TreeThree.SideSteps.edgeBig
+#print axioms TreeThree.SideSteps.forkBig
+#print axioms TreeThree.SideSteps.tripleBig
+#print axioms TreeThree.SideSteps.bareTwo
+#print axioms TreeThree.SideSteps.bareThree
+#print axioms TreeThree.SideSteps.bareOrder
+#print axioms TreeThree.SideSteps.bareClass
+#check TreeThree.SideSteps.bareRow
+#print axioms TreeThree.SideSteps.bareRow
+#print axioms TreeThree.SideSteps.noFork
+#print axioms TreeThree.SideSteps.extra
+#print axioms TreeThree.SideSteps.termGood
+#check TreeThree.SideSteps.longer
+#print axioms TreeThree.SideSteps.longer
+#print axioms TreeThree.SideSteps.restrict
+#print axioms TreeThree.SideSteps.choose
+#check TreeThree.SideSteps.first
+#print axioms TreeThree.SideSteps.first
+#print axioms TreeThree.SideSteps.nonemptyEq
+#check TreeThree.SideSteps.peel
+#print axioms TreeThree.SideSteps.peel
+#check TreeThree.SideSteps.stages
+#print axioms TreeThree.SideSteps.stages
+#check TreeThree.SideSteps.fifth
+#print axioms TreeThree.SideSteps.fifth
+#print axioms TreeThree.SideSteps.pairRow
+#check TreeThree.SideSteps.length
+#print axioms TreeThree.SideSteps.length
+#check TreeThree.SideSteps.fifthCost
+#print axioms TreeThree.SideSteps.fifthCost
+#check TreeThree.SideSteps.uppercase
+#print axioms TreeThree.SideSteps.uppercase
 #print axioms TreeThree.ShiftTax.markerSize
 #print axioms TreeThree.ShiftTax.limited
 #print axioms TreeThree.ShiftTax.nodeFree

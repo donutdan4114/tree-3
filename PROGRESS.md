@@ -567,6 +567,10 @@ Together these leave [two possibilities](TwoRows.md) for turn 844,424,930,131,97
 
 **24 December 2026 UTC.** [The fourth triple](FourthStar.md) is forced on original turn 844424930131975. The alternative would leave two [entire optimal rows](TreeThree/UpperStepsThin.lean). [A short replacement](TreeThree/UpperStepsLong.lean) keeps them both while gaining a move. [The remaining strict game](TreeThree/UpperStepsFourth.lean) now has every occurrence of $E$ at depth one. [Prior work](PRIOR_ART.md#the-fourth-triple) includes the longer exchange proposed here earlier. This proves the first shape comparison of the five-row proposal. The other comparisons and the underlying pair lengths remain open. The full bounds are unchanged.
 
+## Verified checkpoint 96 · two leaves beside the large star
+
+**24 December 2026 UTC.** [Turn 844424930131976 is forced](FifthStar.md). Three separately optimal pair games follow a remaining block with a single side tree. [Their starting allowances](TreeThree/SideStepsLength.lean) depend on preceding lengths. [The shorter replacement](TreeThree/SideStepsLong.lean) preserves a whole pair row and gains one turn. [The source review](PRIOR_ART.md#the-fifth-triple) records both versions. The single-side length, the pair function and the unmarked remainder remain open. The full interval is unchanged.
+
 ## Parallel investigations · drafts and finite tests
 
 - [Five upper rows](FiveUpper.md) would reduce the product to iterating a function built from one pair problem. [A separate tail estimate](NarrowRays.md) allows an arbitrary prefix. Both are paper arguments.

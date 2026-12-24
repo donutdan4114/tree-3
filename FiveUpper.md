@@ -1,6 +1,6 @@
 # Eliminating the entire upper arm
 
-24 December 2026 UTC. Proposed theorem with [independent paper review](PRIOR_ART.md#eliminating-the-upper-arm). Use [the marked division](MarkedBlock.md) and [the pair packets](MiddlePairs.md). [Lean verifies the division in I under closure above the least tree and the needed one- and two-unit pair cases](OneCover.md) in the physical upper domains with the stated hypotheses. [Lean also verifies the conclusion of III.a](FourthStar.md) using a shorter exchange. The general scalar result of II and the remaining applications in III are drafts. No assertion of priority. No improvement of a global TREE(3) bound.
+24 December 2026 UTC. Proposed theorem with [independent paper review](PRIOR_ART.md#eliminating-the-upper-arm). Use [the marked division](MarkedBlock.md) and [the pair packets](MiddlePairs.md). [Lean verifies the division in I under closure above the least tree and the needed one- and two-unit pair cases](OneCover.md) in the physical upper domains with the stated hypotheses. [Lean also verifies the conclusion of III.a](FourthStar.md) using a shorter exchange. [Part III.b is now verified](FifthStar.md). The general scalar result of II and the remaining application in III.c are drafts. No assertion of priority. No improvement of a global TREE(3) bound.
 
 ## Result
 
@@ -154,6 +154,8 @@ There is a strictly longer replacement. Play $U^2E$ first, then $[E,\ell,\ell]$,
 
 ### III.b The forest
 
+[Lean verifies this step](TreeThree/SideStepsFifth.lean). The [shorter exchange](FifthStar.md#why-the-edge-loses) omits the path of size four and gains one move.
+
 After $U^2E$ every $E$ has depth one, so an upper is a new root over one $E$ and a side forest. There are at most $d-2$ side trees because the root cannot have $d$ children alongside a nonleaf child. Side trees miss $Y$ and $Z$ and can contain $E$ only by being exactly $E$. These conditions suffice. Two such uppers compare by matching the side forest into the target side forest. A dive cannot receive $UE$. At aligned roots cancel the common $E$ child, using transitivity if its image and preimage are different slots.
 
 At $t+4$ the side allowance above $Y,Y$ is 2. Apply I with least $UE$ and $n=2$ to set aside the empty forest row. Apply I again to the nonempty forests with least $[E,\ell]$, $n=1$ and the two covers given by the forests $\{\ell,\ell\}$ and $\{P_2\}$. This sets aside the one-tip row. The remaining high part starts with precisely one of the two covers and $Y,Y$.
@@ -185,6 +187,6 @@ A pure order argument for II that sorts any product with a chain is false for **
 
 ## Verification priorities
 
-1. Apply [the verified one-cover and two-row results](OneCover.md) to the specific residuals in III.b and III.c. Check upper membership, closure, covers, comparison by size in the chain cases and the gains from replacing the other choices.
+1. Apply [the verified one-cover and two-row results](OneCover.md) to the specific residuals in III.c. Check upper membership, closure, covers, comparison by size in the chain cases and the gains from replacing the other choices.
 2. For the general scalar statement of II beyond this application, the single-middle case and arbitrary initial budgets remain to be verified.
 3. Evaluate the still unknown $a(r)$. The particularly small first input is $r=2$. The [sharper division](PairThreshold.md) now applies at that input. The strictly larger pair game remains open. This work does not replace an evaluation by an unevaluated search or claim a global solution.
