@@ -29,6 +29,7 @@ import TreeThree.UpperStepsBridge
 import TreeThree.SideStepsBridge
 import TreeThree.SingleSideBridge
 import TreeThree.StrictSeedsProbe
+import TreeThree.InsideBridge
 import TreeThree.TaxLeapFinal
 import TreeThree.ShiftTax
 import TreeThree.TagPeakFirst
@@ -624,6 +625,44 @@ open Lean
 #print axioms TreeThree.StrictSeeds.onlySpike
 #check TreeThree.StrictSeeds.recognize
 #print axioms TreeThree.StrictSeeds.recognize
+#check TreeThree.InsideTerminal.back
+#print axioms TreeThree.InsideTerminal.back
+#check TreeThree.InsideGroup.compile
+#print axioms TreeThree.InsideGroup.compile
+#check TreeThree.InsideRay.compile
+#print axioms TreeThree.InsideRay.compile
+#check TreeThree.InsideWarm.supply
+#print axioms TreeThree.InsideWarm.supply
+#check TreeThree.Inside.labelBack
+#print axioms TreeThree.Inside.labelBack
+#check TreeThree.Inside.choose
+#print axioms TreeThree.Inside.choose
+#check TreeThree.Inside.Image.bound
+#print axioms TreeThree.Inside.Image.bound
+#check TreeThree.Inside.Image.back
+#print axioms TreeThree.Inside.Image.back
+#check TreeThree.Inside.replay
+#print axioms TreeThree.Inside.replay
+#check TreeThree.Inside.improve
+#print axioms TreeThree.Inside.improve
+#check TreeThree.Inside.strictFirst
+#print axioms TreeThree.Inside.strictFirst
+#check TreeThree.Inside.first
+#print axioms TreeThree.Inside.first
+#check TreeThree.Inside.omitted
+#print axioms TreeThree.Inside.omitted
+#check TreeThree.Inside.rest
+#print axioms TreeThree.Inside.rest
+#check TreeThree.Inside.after
+#print axioms TreeThree.Inside.after
+#check TreeThree.Inside.length
+#print axioms TreeThree.Inside.length
+#check TreeThree.Inside.firstFixed
+#print axioms TreeThree.Inside.firstFixed
+#check TreeThree.Inside.three
+#print axioms TreeThree.Inside.three
+#check TreeThree.Inside.uppercase
+#print axioms TreeThree.Inside.uppercase
 #check TreeThree.ShiftTax.concatenate
 #print axioms TreeThree.ShiftTax.concatenate
 #check TreeThree.ShiftTax.capacity
@@ -1089,6 +1128,25 @@ run_cmd do
     CollectAxioms.collect ``TreeThree.StrictSeeds.occurs
     CollectAxioms.collect ``TreeThree.StrictSeeds.onlySpike
     CollectAxioms.collect ``TreeThree.StrictSeeds.recognize
+    CollectAxioms.collect ``TreeThree.InsideTerminal.back
+    CollectAxioms.collect ``TreeThree.InsideGroup.compile
+    CollectAxioms.collect ``TreeThree.InsideRay.compile
+    CollectAxioms.collect ``TreeThree.InsideWarm.supply
+    CollectAxioms.collect ``TreeThree.Inside.labelBack
+    CollectAxioms.collect ``TreeThree.Inside.choose
+    CollectAxioms.collect ``TreeThree.Inside.Image.bound
+    CollectAxioms.collect ``TreeThree.Inside.Image.back
+    CollectAxioms.collect ``TreeThree.Inside.replay
+    CollectAxioms.collect ``TreeThree.Inside.improve
+    CollectAxioms.collect ``TreeThree.Inside.strictFirst
+    CollectAxioms.collect ``TreeThree.Inside.first
+    CollectAxioms.collect ``TreeThree.Inside.omitted
+    CollectAxioms.collect ``TreeThree.Inside.rest
+    CollectAxioms.collect ``TreeThree.Inside.after
+    CollectAxioms.collect ``TreeThree.Inside.length
+    CollectAxioms.collect ``TreeThree.Inside.firstFixed
+    CollectAxioms.collect ``TreeThree.Inside.three
+    CollectAxioms.collect ``TreeThree.Inside.uppercase
     CollectAxioms.collect ``TreeThree.ShiftTax.concatenate
     CollectAxioms.collect ``TreeThree.ShiftTax.capacity
     CollectAxioms.collect ``TreeThree.ShiftTax.upper

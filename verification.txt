@@ -6481,6 +6481,186 @@ TreeThree.StrictSeeds.recognize {n : ℕ} {x : TreeThree.QuadPhase.Trio} {xs : L
   TreeThree.MixOrder.Both x (TreeThree.StrictSeeds.pair (n + 1) 0 0) ↔
     ¬TreeThree.Profile.Present TreeThree.QuadPhase.Match (x :: xs) (TreeThree.StrictSeeds.probe n)
 'TreeThree.StrictSeeds.recognize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.InsideTerminal.depth' depends on axioms: [propext]
+'TreeThree.InsideTerminal.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.InsideTerminal.slots' depends on axioms: [propext, Quot.sound]
+'TreeThree.InsideTerminal.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.InsideTerminal.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.InsideTerminal.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.InsideTerminal.fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.InsideTerminal.children' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.InsideTerminal.back {k : ℕ} {f g : Fin (k + 1) → TreeResearch.Tree 1} (b : Bool)
+  (m :
+    ¬TreeThree.ProfileTrees.E (TreeThree.StarWarm.graft k (TreeThree.RayShape.ray (!b) 3)) (TreeThree.RayShape.node f))
+  (n :
+    ¬TreeThree.ProfileTrees.E (TreeThree.StarWarm.graft k (TreeThree.RayShape.ray (!b) 3)) (TreeThree.RayShape.node g))
+  (e : TreeThree.ProfileTrees.E (TreeThree.InsideTerminal.terminal f) (TreeThree.InsideTerminal.terminal g)) :
+  TreeThree.ProfileTrees.E (TreeThree.RayShape.node f) (TreeThree.RayShape.node g)
+'TreeThree.InsideTerminal.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Inside.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Inside.Safe.node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Inside.Clear.node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Inside.wordSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Inside.markerSizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Inside.Clear.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Inside.Clear.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Inside.doubleEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Inside.combSafe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Inside.Clear.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Inside.guardBig' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.InsideRay.compile {n : ℕ} (hn : 5 ≤ n) (b : Bool) :
+  TreeThree.Inside.Coding n (TreeThree.StarWarm.graft (n + 1) (TreeThree.RayShape.ray (!b) 3))
+'TreeThree.InsideRay.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.InsideGroup.compile {n : ℕ} (hn : 5 ≤ n) : TreeThree.Inside.Coding n (TreeThree.PairStart.dd (n + 1))
+'TreeThree.InsideGroup.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Inside.sideSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Inside.tagSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Inside.labelSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Inside.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Inside.tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Inside.Safe.fork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Inside.safeLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Inside.bigLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Inside.unpad' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Inside.labelBack {n : ℕ} {T V : TreeResearch.Tree 1} {i j : Fin 4} {p q : ℕ} (c : TreeThree.Inside.Clear n V)
+  (e : TreeThree.ProfileTrees.E (TreeThree.Inside.label n i T p) (TreeThree.Inside.label n j V q)) :
+  i = j ∧ TreeThree.ProfileTrees.E T V
+'TreeThree.Inside.labelBack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Inside.bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Inside.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Inside.choose {n : ℕ} {x : TreeThree.QuadPhase.Trio} {i j : Fin 4} (c : TreeThree.Inside.Codes n) (nz : j ≠ 0)
+  (a : TreeThree.MiddleSingle.Large (n + 1) x)
+  (avoid : ¬TreeThree.QuadPhase.Match (TreeThree.StrictSeeds.pair n i j) x) : ∃ b, TreeThree.Inside.Image c x b
+'TreeThree.Inside.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Inside.Image.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Inside.Image.bound {n : ℕ} {x : TreeThree.QuadPhase.Trio} {p : ℕ} {c : TreeThree.Inside.Codes n}
+  {b : TreeThree.Inside.Box} (h : TreeThree.Inside.Image c x b) :
+  TreeThree.QuadPhase.cost (TreeThree.Inside.out n b p) ≤ 4 * TreeThree.QuadPhase.cost x + 10 * (n + 4) + p
+'TreeThree.Inside.Image.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Inside.Mark.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Inside.Image.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Inside.Image.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Inside.Image.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Inside.Image.back {n : ℕ} {x y : TreeThree.QuadPhase.Trio} {p q : ℕ} {c : TreeThree.Inside.Codes n}
+  {b a : TreeThree.Inside.Box} (hn : 5 ≤ n) (l : TreeThree.Inside.Image c x a) (r : TreeThree.Inside.Image c y b)
+  (e : TreeThree.QuadPhase.Match (TreeThree.Inside.out n a p) (TreeThree.Inside.out n b q)) :
+  TreeThree.QuadPhase.Match x y
+'TreeThree.Inside.Image.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Inside.copiesLen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Inside.copiesMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Inside.copiesPlay' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Inside.replay {n : ℕ} {i j : Fin 4} {s t : ℕ} {xs : List TreeThree.QuadPhase.Trio} (hn : 5 ≤ n)
+  (c : TreeThree.Inside.Codes n) (nz : j ≠ 0) (play : TreeThree.QuadPhase.Play s xs)
+  (all : ∀ x ∈ xs, TreeThree.MiddleSingle.Large (n + 1) x)
+  (miss : ∀ x ∈ xs, ¬TreeThree.QuadPhase.Match (TreeThree.StrictSeeds.pair n i j) x)
+  (fit : 4 * s + 10 * (n + 4) + 3 ≤ t) :
+  ∃ ys,
+    TreeThree.QuadPhase.Play t ys ∧
+      ys.length = 4 * xs.length ∧
+        ∀ y ∈ ys, ∃ x ∈ xs, ∃ b, TreeThree.Inside.Image c x b ∧ ∃ p, y = TreeThree.Inside.out n b p
+'TreeThree.Inside.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.InsideWarm.wideSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.InsideWarm.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.InsideWarm.deny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.InsideWarm.alignOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.InsideWarm.recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.InsideWarm.noTriple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.InsideWarm.markedWide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.InsideWarm.wideBig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.InsideWarm.warmPlay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.InsideWarm.warmSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.InsideWarm.noTwoLong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.InsideWarm.warmAvoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.InsideWarm.variableRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.InsideWarm.markers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.InsideWarm.exclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.InsideWarm.firstPlay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.InsideWarm.rowMarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.InsideWarm.firstSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.InsideWarm.firstAvoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.InsideWarm.fixedPlay' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.InsideWarm.supply {n : ℕ} (eq : n + 1 = TreeThree.StarWarm.leaves - 1) :
+  ∃ ws,
+    TreeThree.QuadPhase.Play (3 * (n + 4) + 2) ws ∧
+      1000 * (n + 4) ≤ ws.length ∧ ∀ x ∈ ws, TreeThree.MiddleSingle.Large (n + 1) x ∧ TreeThree.Inside.Protected n x
+'TreeThree.InsideWarm.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Inside.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Inside.improve {n : ℕ} {i j : Fin 4} {xs : List TreeThree.QuadPhase.Trio}
+  (eq : n + 1 = TreeThree.StarWarm.leaves - 1) (nz : j ≠ 0) (leg : TreeThree.QuadPhase.Play (3 * (n + 4) + 3) xs)
+  (ok : ∀ x ∈ xs, TreeThree.MiddleSingle.Large (n + 1) x)
+  (miss : ∀ x ∈ xs, ¬TreeThree.QuadPhase.Match (TreeThree.StrictSeeds.pair n i j) x) :
+  ∃ ys,
+    TreeThree.QuadPhase.Play (3 * (n + 4) + 2) ys ∧
+      (∀ y ∈ ys, TreeThree.MiddleSingle.Large (n + 1) y) ∧ 1000 * (n + 4) + 4 * xs.length ≤ ys.length
+'TreeThree.Inside.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Inside.strictFirst {n : ℕ} {x : TreeThree.QuadPhase.Trio} {xs : List TreeThree.QuadPhase.Trio}
+  (eq : n + 1 = TreeThree.StarWarm.leaves - 1)
+  (opt : TreeThree.TrioNext.Opt (3 * (n + 4) + 2) (TreeThree.MiddleSingle.Large (n + 1)) (x :: xs)) :
+  TreeThree.MixOrder.Both x (TreeThree.StrictSeeds.pair n 0 0)
+'TreeThree.Inside.strictFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Inside.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Inside.first {n : ℕ} {xs : List TreeThree.QuadPhase.Trio} (eq : n + 1 = TreeThree.StarWarm.leaves - 1)
+  (opt : TreeThree.TrioNext.Opt (3 * (n + 4) + 2) (TreeThree.MiddleCut.Pairs (n + 1)) xs) :
+  ∃ x tail, xs = x :: tail ∧ TreeThree.MixOrder.Both x (TreeThree.StrictSeeds.pair n 0 0)
+'TreeThree.Inside.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Inside.omitted {n : ℕ} {xs : List TreeThree.QuadPhase.Trio} (eq : n + 2 = TreeThree.StarWarm.leaves - 1)
+  (opt : TreeThree.TrioNext.Opt (3 * (n + 5) + 2) (TreeThree.MiddleCut.Pairs (n + 2)) xs) :
+  ¬TreeThree.Profile.Present TreeThree.QuadPhase.Match xs (TreeThree.StrictSeeds.probe n)
+'TreeThree.Inside.omitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Inside.rest {n : ℕ} (hn : 5 ≤ n) (T V : TreeResearch.Tree 1) (t : TreeThree.PairStart.Big (n + 1) T)
+  (v : TreeThree.PairStart.Big (n + 1) V) :
+  TreeThree.Inside.Rest n (TreeThree.PairStart.row (n + 1) T V) ↔
+    ¬TreeThree.ProfileTrees.E (TreeThree.StrictSeeds.spike n) T ∨
+      ¬TreeThree.ProfileTrees.E (TreeThree.StrictSeeds.spike n) V
+'TreeThree.Inside.rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Inside.after {n : ℕ} {x : TreeThree.QuadPhase.Trio} {xs : List TreeThree.QuadPhase.Trio}
+  (eq : n + 1 = TreeThree.StarWarm.leaves - 1)
+  (opt : TreeThree.TrioNext.Opt (3 * (n + 4) + 2) (TreeThree.MiddleSingle.Large (n + 1)) (x :: xs)) :
+  TreeThree.TrioNext.Opt (3 * (n + 4) + 3) (TreeThree.Inside.Rest n) xs
+'TreeThree.Inside.after' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Inside.length {n : ℕ} (eq : n + 1 = TreeThree.StarWarm.leaves - 1) :
+  ∃ g,
+    TreeThree.Trio.Maximum (TreeThree.Inside.Rest n) (3 * (n + 4) + 3) g ∧
+      TreeThree.FivePair.pairs 2 = 1 + g + GlobalExchange.peak (n + 4 + 3 + g) (TreeThree.MarkedCut.mid (n + 1))
+'TreeThree.Inside.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Inside.firstFixed {n : ℕ} {W : TreeResearch.Tree 1} {xs : List TreeThree.QuadPhase.Trio} {s : ℕ}
+  (eq : n + 1 = TreeThree.StarWarm.leaves - 1) (w : TreeThree.MarkedCut.top (n + 1) W)
+  (fee : s + (n + 4) = 3 * (n + 4) + 2 + W.n)
+  (opt : TreeThree.TrioNext.Opt s (TreeThree.LeastUpper.Fixed (n + 1) W) xs) :
+  ∃ x tail,
+    xs = x :: tail ∧ TreeThree.MixOrder.Both x ![W, TreeThree.StrictSeeds.spike n, TreeThree.StrictSeeds.spike n]
+'TreeThree.Inside.firstFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Inside.eighthSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Inside.three {n : ℕ} {x y : TreeThree.QuadPhase.Trio} {xs : List TreeThree.QuadPhase.Trio}
+  (eq : n + 1 = TreeThree.StarWarm.leaves - 1)
+  (opt : TreeThree.TrioNext.Opt TreeThree.Trio.initial TreeThree.TrioMore.Three (x :: y :: xs)) :
+  ∃ b z u v g h q tail,
+    xs = z :: u :: v :: g :: h :: q :: tail ∧
+      TreeThree.MixOrder.Both g (TreeThree.UpperSteps.term (n + 1) (TreeThree.SingleSide.label (n + 1) (!b) 3)) ∧
+        TreeThree.MixOrder.Both h (TreeThree.UpperSteps.term (n + 1) (TreeThree.SingleSide.label (n + 1) b 4)) ∧
+          TreeThree.MixOrder.Both q (TreeThree.Inside.eighth n b)
+'TreeThree.Inside.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Inside.uppercase {moves : List (TreeResearch.Tree 3)} (legal : TreeResearch.TreeLegal 1 moves)
+  (opt : moves.length = FriedmanOrderBridge.TREE 3) :
+  ∃ d a w b Y Z Q,
+    TreeThree.Shift.Payload w ∧
+      moves[844424930131976]? = some Y ∧
+        TreeThree.StarBridge.Same
+            (TreeThree.StarBridge.image d a w
+              (TreeThree.UpperSteps.term (TreeThree.StarWarm.leaves - 1)
+                (TreeThree.SingleSide.label (TreeThree.StarWarm.leaves - 1) (!b) 3)))
+            Y ∧
+          moves[844424930131977]? = some Z ∧
+            TreeThree.StarBridge.Same
+                (TreeThree.StarBridge.image d a w
+                  (TreeThree.UpperSteps.term (TreeThree.StarWarm.leaves - 1)
+                    (TreeThree.SingleSide.label (TreeThree.StarWarm.leaves - 1) b 4)))
+                Z ∧
+              moves[844424930131978]? = some Q ∧
+                Q.n = 844424930131979 ∧
+                  TreeThree.StarBridge.Same
+                    (TreeThree.StarBridge.image d a w (TreeThree.Inside.eighth (TreeThree.StarWarm.leaves - 2) b)) Q
+'TreeThree.Inside.uppercase' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.ShiftTax.markerSize' depends on axioms: [propext, Quot.sound]
 'TreeThree.ShiftTax.limited' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.ShiftTax.nodeFree' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -6546,7 +6726,7 @@ TreeThree.ShiftTax.arithmetic :
         TreeThree.ShiftTax.arithmeticHigh < TreeThree.TaxLeap.Diagonal.arithmeticHigh
 'TreeThree.ShiftTax.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.ShiftTax.arithmeticPaid' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 3116 axiom checks.
+Passed 3196 axiom checks.
 structure FriedmanOrderBridge.Rooted (q : ℕ) : Type
 number of parameters: 1
 fields:

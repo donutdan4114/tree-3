@@ -1,6 +1,6 @@
 # TREE(3) and the exact value of lowercase tree(3) in Lean 4
 
-**The exact value of uppercase TREE(3) remains unknown.** [Lean now divides the first unresolved block into two separately optimal games](MarkedBlock.md) after the first two moves. Every longest play finishes the first game before starting the second. The first game has one distinguished arm and two interchangeable arms. Its first and last moves are known. The two lengths remain to be evaluated.
+**The exact value of uppercase TREE(3) remains unknown.** [Lean now divides the first unresolved block into two separately optimal games](MarkedBlock.md) after the first two moves. Every longest play finishes the first game before starting the second. The first game has one distinguished arm and two interchangeable arms. [Its first pair is forced](InsideOpening.md). This fixes the eighth move of the block for each of the two preceding patterns. Both lengths remain to be evaluated.
 
 **The upper bound is now strictly smaller.** Start at the [new bound](Shift.md) and apply the endgame formula as many times as that bound itself. Even the result fits within the old upper bound. [Lean checks both parts of this comparison](comparison/ShiftClock.lean). The [lower bound](GraftVectors.md) from the variable number of counters stays the same.
 
@@ -32,6 +32,7 @@ The right side shows the manuscript's main upper bound. The upper bound $U$ also
 | 844,424,930,131,976 | 844,424,930,131,976 | [Two leaves and the large star](FifthStar.md) share a parent in one arm. The other two are elongated stars. |
 | 844,424,930,131,977 | 844,424,930,131,977 | A [three-vertex fork or path](FivePair.md) sits beside the large star. The other two arms are elongated stars. |
 | 844,424,930,131,978 | 844,424,930,131,978 | A four-vertex path follows the fork, or a four-vertex star follows the path. The other two arms stay the same. |
+| 844,424,930,131,979 | 844,424,930,131,979 | [Two stars each have two lengthened leaves](InsideOpening.md). Beside the large star sits a three-vertex path after the four-vertex path, or a three-vertex fork after the four-vertex star. |
 
 [Five-page research note](paper/weak-tree.pdf) · [Detailed proof guide](WeakOpening.md) · [Lean proof of the transition](TreeThree/WeakBlock.lean) · [Reproduce the verification](#reproduce-the-verification)
 
@@ -59,7 +60,7 @@ Let $a(r)$ be the longest play of the two middle trees with $r$ spare vertices. 
 
 **Where does the pair rule start working?** [Two spare vertices suffice](PairThreshold.md). Once both remaining trees can exceed their minimum at the same time, every longest play finishes all such pairs first. With only one spare vertex, every longest play breaks this order. The first pair calculation in the five-row formula starts exactly at this threshold.
 
-**What can start the first pair game?** Each tree has 281,474,976,710,657 vertices. Four tree shapes give ten unordered pairs. [All ten occur](StrictSeeds.md) in every longest pair game, so seeing any one of them tells us little about the order. A test using one extra vertex does distinguish one proposed opening. Take a star and lengthen two different leaves by one edge each. Two copies of this tree come first exactly when the pair with two and three lengthened leaves is missing. We still need to decide whether that pair can occur and how long the game lasts.
+**Which pair wins the first move?** Each tree has 281,474,976,710,657 vertices. Four shapes give ten unordered pairs. [Every longest play uses all ten](StrictSeeds.md), but [only one can come first](InsideOpening.md). Lengthen two different leaves of a star by one edge each and take two copies. Against any of the other nine openings, Lean constructs a longer play by encoding every remaining move of the strict segment four times. After this forced pair, at least one tree in every remaining pair must avoid the double elongation. The length of that continuation is open.
 
 **When can we eliminate the third tree?** [The one-cover theorem](OneCover.md) shows where the first extra vertex goes when the upper tree has a small minimum. If every one-vertex extension embeds in all larger upper trees, the first move settles the entire upper choice. In a chain with two spare vertices and the stated closure, the length is $1+a(2)+a(3+a(2))$, where $a(r)$ is the optimum for two middle trees with $r$ spare vertices. [All five rows](FivePair.md) now follow from the small cases. Computing the function remains open.
 
@@ -189,7 +190,7 @@ The focused check prints the definitions, `exactWeakThree` and `adjacentSizes` w
 ./verify.sh
 ```
 
-The [recorded run](verification.txt) reports `Passed 3116 axiom checks.` and `Opening counts match through size 7.` The [driver](verify.sh) builds the Lean extension, runs [Check.lean](Check.lean) and checks the axioms of 3,116 distinct declarations, followed by the two statements in [CheckWeak.lean](CheckWeak.lean). The driver also checks for an explicit report when Lean uses no axioms. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. An [independent Python enumeration](check_opening.py) checks small opening cases. The [spine test](check_spine.py) also checks 97,344 ordered pairs of small trees and 7,488 fork exclusions. The [ranked test](check_band.py) checks 179,776 ordered pairs with 36,799 embeddings.
+The [recorded run](verification.txt) reports `Passed 3196 axiom checks.` and `Opening counts match through size 7.` The [driver](verify.sh) builds the Lean extension, runs [Check.lean](Check.lean) and checks the axioms of 3,196 distinct declarations, followed by the two statements in [CheckWeak.lean](CheckWeak.lean). The driver also checks for an explicit report when Lean uses no axioms. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. An [independent Python enumeration](check_opening.py) checks small opening cases. The [spine test](check_spine.py) also checks 97,344 ordered pairs of small trees and 7,488 fork exclusions. The [ranked test](check_band.py) checks 179,776 ordered pairs with 36,799 embeddings.
 
 **For the December comparison**, run `./comparison/verify.sh` after the main build. This downloads a pinned [third-party source archive](https://tree3-bounds.ryansim92.chatgpt.site/review/) and builds it in a temporary directory. [Instructions and checksum](Comparison.md#reproduction) · [183 additional checks](comparison/verification.txt)
 
@@ -225,7 +226,7 @@ head -n 24 work/deps.log
 python3 tools/measure.py
 ```
 
-The main project extension has 111,481 lines in 930 Lean files, with 7,540 explicit theorems or lemmas by a line-based count. The 25 files on opening recovery and capped play account for 3,021 lines and 154 theorems or lemmas. The 180 files on the three-star opening add 18,675 lines and 1,069 theorems or lemmas. The three files on binary triples and local extensions add 676 lines. The 14 modules on guarded plays and fourteen on local upper bounds account for 4,039 lines. The [measurement report](tools/counts.txt) separates the core source, imported libraries and verification drivers. The 39 files for lowercase three and its transition account for 4,470 lines and use earlier shared results. The [external comparison](comparison) adds 6,835 lines in 34 separately checked files. The address translation adds 67 lines. Line counts include comments and blank lines.
+The main project extension has 113,136 lines in 946 Lean files, with 7,637 explicit theorems or lemmas by a line-based count. The 25 files on opening recovery and capped play account for 3,021 lines and 154 theorems or lemmas. The 196 files on the three-star opening add 20,329 lines and 1,166 theorems or lemmas. The three files on binary triples and local extensions add 676 lines. The 14 modules on guarded plays and fourteen on local upper bounds account for 4,039 lines. The [measurement report](tools/counts.txt) separates the core source, imported libraries and verification drivers. The 39 files for lowercase three and its transition account for 4,470 lines and use earlier shared results. The [external comparison](comparison) adds 6,835 lines in 34 separately checked files. The address translation adds 67 lines. Line counts include comments and blank lines.
 
 </details>
 

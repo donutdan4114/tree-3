@@ -1,6 +1,6 @@
 # One test for the first pair
 
-**24 December 2026 UTC.** The [five-row formula](FivePair.md) starts with two spare vertices. Lean now isolates exactly ten possible shapes for the first pair under the size and strictness constraints. **Every longest play uses all ten** somewhere. One particular pair with one extra vertex distinguishes an opening with two double elongations from the other nine openings. Whether this larger pair is absent in every optimum remains open. Neither global TREE(3) bound changes.
+**24 December 2026 UTC.** The [five-row formula](FivePair.md) starts with two spare vertices. Lean now isolates exactly ten possible shapes for the first pair under the size and strictness constraints. **Every longest play uses all ten** somewhere. One particular pair with one extra vertex distinguishes an opening with two double elongations from the other nine openings. [The unrestricted comparison](InsideOpening.md) now proves absence in every optimum. Neither global TREE(3) bound changes.
 
 ## From four trees to ten pairs
 
@@ -40,7 +40,7 @@ $$
 
 [StrictSeeds.recognize](TreeThree/StrictSeedsProbe.lean) applies the earlier [TagPeak.first](TreeThree/TagPeakLayer.lean) to the new classification. The test concerns membership anywhere in the sequence. It does not predict that the test pair occurs on turn two.
 
-The implication matters for the **uncapped** game. A calculation freezing the allowance after one increase would restrict the possible continuations. It cannot settle this membership question on its own. We still need the winning opening, the length of the strict continuation, and the subsequent single-tree game at the allowance it earns.
+The implication matters for the **uncapped** game. A calculation freezing the allowance after one increase would restrict the possible continuations. It cannot settle this membership question on its own. [Inside.omitted](TreeThree/InsideFirst.lean) settles the test by comparing unrestricted continuations. We still need the length of the strict continuation and the subsequent single-tree game at the allowance it earns.
 
 ## Independent checks
 

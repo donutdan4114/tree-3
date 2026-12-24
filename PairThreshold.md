@@ -21,7 +21,7 @@ $$
 a(r)=p(r)+u(r+p(r)).
 $$
 
-[PairStart.split and factor](TreeThree/PairStartSplit.lean) prove the division and the length formula for an optimal history using the [single-arm translation](TreeThree/MiddleSingle.lean). The two functions on the right still need evaluation. In particular $r=2$ is now covered. [Ten pairs](StrictSeeds.md) can fit the strict first move at that input. All occur somewhere in every optimum. At $r=1$, [PairStart.sharp](TreeThree/PairStartSharp.lean) proves the reversed order above. The first two cases follow immediately from the least element.
+[PairStart.split and factor](TreeThree/PairStartSplit.lean) prove the division and the length formula for an optimal history using the [single-arm translation](TreeThree/MiddleSingle.lean). The two functions on the right still need evaluation. In particular $r=2$ is now covered. [Ten pairs](StrictSeeds.md) can fit the strict first move at that input. All occur somewhere in every optimum. [Only the pair of double elongations can come first](InsideOpening.md). At $r=1$, [PairStart.sharp](TreeThree/PairStartSharp.lean) proves the reversed order above. The first two cases follow immediately from the least element.
 
 ## Why two suffice
 

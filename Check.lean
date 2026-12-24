@@ -3852,6 +3852,105 @@ import TreeThree
 #print axioms TreeThree.StrictSeeds.onlySpike
 #check TreeThree.StrictSeeds.recognize
 #print axioms TreeThree.StrictSeeds.recognize
+#print axioms TreeThree.InsideTerminal.depth
+#print axioms TreeThree.InsideTerminal.price
+#print axioms TreeThree.InsideTerminal.slots
+#print axioms TreeThree.InsideTerminal.sizes
+#print axioms TreeThree.InsideTerminal.simple
+#print axioms TreeThree.InsideTerminal.reflect
+#print axioms TreeThree.InsideTerminal.fee
+#print axioms TreeThree.InsideTerminal.children
+#check TreeThree.InsideTerminal.back
+#print axioms TreeThree.InsideTerminal.back
+#print axioms TreeThree.Inside.down
+#print axioms TreeThree.Inside.Safe.node
+#print axioms TreeThree.Inside.Clear.node
+#print axioms TreeThree.Inside.wordSize
+#print axioms TreeThree.Inside.markerSizes
+#print axioms TreeThree.Inside.Clear.small
+#print axioms TreeThree.Inside.Clear.least
+#print axioms TreeThree.Inside.doubleEdge
+#print axioms TreeThree.Inside.combSafe
+#print axioms TreeThree.Inside.Clear.terminal
+#print axioms TreeThree.Inside.guardBig
+#check TreeThree.InsideRay.compile
+#print axioms TreeThree.InsideRay.compile
+#check TreeThree.InsideGroup.compile
+#print axioms TreeThree.InsideGroup.compile
+#print axioms TreeThree.Inside.sideSize
+#print axioms TreeThree.Inside.tagSize
+#print axioms TreeThree.Inside.labelSize
+#print axioms TreeThree.Inside.identity
+#print axioms TreeThree.Inside.tiny
+#print axioms TreeThree.Inside.Safe.fork
+#print axioms TreeThree.Inside.safeLabel
+#print axioms TreeThree.Inside.bigLabel
+#print axioms TreeThree.Inside.unpad
+#check TreeThree.Inside.labelBack
+#print axioms TreeThree.Inside.labelBack
+#print axioms TreeThree.Inside.bundle
+#print axioms TreeThree.Inside.swap
+#check TreeThree.Inside.choose
+#print axioms TreeThree.Inside.choose
+#print axioms TreeThree.Inside.Image.valid
+#check TreeThree.Inside.Image.bound
+#print axioms TreeThree.Inside.Image.bound
+#print axioms TreeThree.Inside.Mark.map
+#print axioms TreeThree.Inside.Image.large
+#print axioms TreeThree.Inside.Image.exclude
+#print axioms TreeThree.Inside.Image.reflect
+#check TreeThree.Inside.Image.back
+#print axioms TreeThree.Inside.Image.back
+#print axioms TreeThree.Inside.copiesLen
+#print axioms TreeThree.Inside.copiesMem
+#print axioms TreeThree.Inside.copiesPlay
+#check TreeThree.Inside.replay
+#print axioms TreeThree.Inside.replay
+#print axioms TreeThree.InsideWarm.wideSize
+#print axioms TreeThree.InsideWarm.slots
+#print axioms TreeThree.InsideWarm.deny
+#print axioms TreeThree.InsideWarm.alignOnly
+#print axioms TreeThree.InsideWarm.recovery
+#print axioms TreeThree.InsideWarm.noTriple
+#print axioms TreeThree.InsideWarm.markedWide
+#print axioms TreeThree.InsideWarm.wideBig
+#print axioms TreeThree.InsideWarm.warmPlay
+#print axioms TreeThree.InsideWarm.warmSpec
+#print axioms TreeThree.InsideWarm.noTwoLong
+#print axioms TreeThree.InsideWarm.warmAvoid
+#print axioms TreeThree.InsideWarm.variableRow
+#print axioms TreeThree.InsideWarm.markers
+#print axioms TreeThree.InsideWarm.exclusions
+#print axioms TreeThree.InsideWarm.firstPlay
+#print axioms TreeThree.InsideWarm.rowMarked
+#print axioms TreeThree.InsideWarm.firstSpec
+#print axioms TreeThree.InsideWarm.firstAvoid
+#print axioms TreeThree.InsideWarm.fixedPlay
+#check TreeThree.InsideWarm.supply
+#print axioms TreeThree.InsideWarm.supply
+#print axioms TreeThree.Inside.available
+#check TreeThree.Inside.improve
+#print axioms TreeThree.Inside.improve
+#check TreeThree.Inside.strictFirst
+#print axioms TreeThree.Inside.strictFirst
+#print axioms TreeThree.Inside.nonempty
+#check TreeThree.Inside.first
+#print axioms TreeThree.Inside.first
+#check TreeThree.Inside.omitted
+#print axioms TreeThree.Inside.omitted
+#check TreeThree.Inside.rest
+#print axioms TreeThree.Inside.rest
+#check TreeThree.Inside.after
+#print axioms TreeThree.Inside.after
+#check TreeThree.Inside.length
+#print axioms TreeThree.Inside.length
+#check TreeThree.Inside.firstFixed
+#print axioms TreeThree.Inside.firstFixed
+#print axioms TreeThree.Inside.eighthSize
+#check TreeThree.Inside.three
+#print axioms TreeThree.Inside.three
+#check TreeThree.Inside.uppercase
+#print axioms TreeThree.Inside.uppercase
 #print axioms TreeThree.ShiftTax.markerSize
 #print axioms TreeThree.ShiftTax.limited
 #print axioms TreeThree.ShiftTax.nodeFree
