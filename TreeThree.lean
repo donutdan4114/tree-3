@@ -15,6 +15,8 @@ import TreeThree.StarObstruction
 import TreeThree.SixList
 import TreeThree.WordEscape
 import TreeThree.SixTests
+import TreeThree.SlotMinimum
+import TreeThree.TwoRows
 import TreeThree.TaxLeapFinal
 import TreeThree.ShiftTax
 import TreeThree.TagPeakFirst

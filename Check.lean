@@ -3154,6 +3154,82 @@ import TreeThree
 #print axioms TreeThree.SixTests.recover
 #check TreeThree.SixTests.same
 #print axioms TreeThree.SixTests.same
+#print axioms TreeThree.Slot.choose
+#print axioms TreeThree.Slot.noLarge
+#print axioms TreeThree.Slot.gap
+#print axioms TreeThree.Slot.larger
+#print axioms TreeThree.Slot.wholeOne
+#print axioms TreeThree.Slot.pairOne
+#print axioms TreeThree.Slot.HighOne.fixed
+#print axioms TreeThree.Slot.HighOne.few
+#print axioms TreeThree.Slot.HighOne.project
+#print axioms TreeThree.Slot.Image.reflect
+#print axioms TreeThree.Slot.Image.separate
+#print axioms TreeThree.Slot.Image.legal
+#print axioms TreeThree.Slot.Image.price
+#print axioms TreeThree.Slot.replay
+#check TreeThree.Slot.exchange
+#print axioms TreeThree.Slot.exchange
+#check TreeThree.Slot.delayed
+#print axioms TreeThree.Slot.delayed
+#check TreeThree.Slot.forced
+#print axioms TreeThree.Slot.forced
+#check TreeThree.Slot.both
+#print axioms TreeThree.Slot.both
+#check TreeThree.Slot.minimum
+#print axioms TreeThree.Slot.minimum
+#check TreeThree.Slot.minimumForced
+#print axioms TreeThree.Slot.minimumForced
+#check TreeThree.Slot.noMinimum
+#print axioms TreeThree.Slot.noMinimum
+#print axioms TreeThree.ExtraWarm.warm
+#check TreeThree.ExtraWarm.actual
+#print axioms TreeThree.ExtraWarm.actual
+#print axioms TreeThree.Extra.first
+#print axioms TreeThree.Extra.splitIn
+#check TreeThree.Extra.splitMiss
+#print axioms TreeThree.Extra.splitMiss
+#print axioms TreeThree.Extra.splitQuiet
+#print axioms TreeThree.Extra.upperMiss
+#print axioms TreeThree.Extra.noFork
+#print axioms TreeThree.Extra.Pair.first
+#print axioms TreeThree.Extra.Pair.second
+#print axioms TreeThree.Extra.Pair.ban
+#check TreeThree.Extra.Pair.back
+#print axioms TreeThree.Extra.Pair.back
+#print axioms TreeThree.Extra.choose
+#print axioms TreeThree.Extra.middle
+#print axioms TreeThree.Extra.Pair.one
+#print axioms TreeThree.Extra.Image.separate
+#print axioms TreeThree.Extra.rankMiss
+#check TreeThree.Extra.Image.reflect
+#print axioms TreeThree.Extra.Image.reflect
+#print axioms TreeThree.Extra.Image.legal
+#check TreeThree.Extra.Image.price
+#print axioms TreeThree.Extra.Image.price
+#check TreeThree.Extra.code
+#print axioms TreeThree.Extra.code
+#check TreeThree.Extra.delayed
+#print axioms TreeThree.Extra.delayed
+#print axioms TreeThree.Extra.affordable
+#check TreeThree.Extra.forced
+#print axioms TreeThree.Extra.forced
+#print axioms TreeThree.Extra.taller
+#check TreeThree.Extra.question
+#print axioms TreeThree.Extra.question
+#check TreeThree.Extra.two
+#print axioms TreeThree.Extra.two
+#check TreeThree.TwoRows.arms
+#print axioms TreeThree.TwoRows.arms
+#print axioms TreeThree.TwoRows.rowCost
+#check TreeThree.TwoRows.larger
+#print axioms TreeThree.TwoRows.larger
+#check TreeThree.TwoRows.second
+#print axioms TreeThree.TwoRows.second
+#check TreeThree.TwoRows.answers
+#print axioms TreeThree.TwoRows.answers
+#check TreeThree.TwoRows.uppercase
+#print axioms TreeThree.TwoRows.uppercase
 #print axioms TreeThree.ShiftTax.markerSize
 #print axioms TreeThree.ShiftTax.limited
 #print axioms TreeThree.ShiftTax.nodeFree

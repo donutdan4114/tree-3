@@ -1,4 +1,4 @@
-"""Finite check on the seven and six formal second-row lists.
+"""Finite check on the seven, six and two formal second-row lists.
 
 The third moves pass the earlier two delay tests. No assumption about
 the best finite loss carrying over to an uncapped optimum is made.
@@ -47,6 +47,21 @@ def check():
     signatures = [tuple(int(i in questions[q]) for q in (q0, q1, q2)) for i in range(7)]
     assert signatures == [(0,0,0), (0,0,0), (0,1,0), (1,1,0), (0,0,1), (1,0,0), (1,0,1)]
     print("Signatures in order XXX, YYY, EXX, EXY, EYY, AZX, AZY:", signatures)
+
+    # The two remaining possibilities agree on all but ten high shapes.
+    path = up(leaf)
+    g = insert(records[e], path, leaf)
+    variants = {up(y), insert(records[y], up(path), path),
+                insert(records[y], star(3), path), insert(records[y], path, leaf)}
+    common = a2 | {triple(y, y, g)}
+    left = {triple(y, y, r) for r in variants}
+    right = {triple(e, y, r) for r in variants} | {q2, triple(up(e), y, y)}
+    assert (len(common), len(left), len(right)) == (31, 4, 6)
+    assert a2 | covers(rows[1]) == common | left
+    assert a2 | covers(rows[4]) == common | right
+    assert len(common | left | right) == 41
+    assert len(third | a2) == 253 and len(third - common - left - right) == 212
+    print("High triples at t+2: 212 always present, 31 always absent, 10 conditional on ZYY.")
 
     table = []
     pairs = {}

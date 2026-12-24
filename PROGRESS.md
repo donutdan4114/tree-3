@@ -533,9 +533,15 @@ A [fresh finite table](AfterStars.md#counting-and-identifying-the-short-list) di
 
 24 December 2026 UTC. [SixTests.same](TreeThree/SixTests.lean) proves that in the uncapped Three block at the actual start two longest plays have the same second shape whenever they omit the same members of a fixed set of three triples. [The answer table](AfterStars.md#three-fixed-questions-on-six-rows) applies in both directions. The proof uses [arm comparisons](TreeThree/SixCompare.lean), [finite assignments](TreeThree/SixTable.lean) and [the layer criterion](TreeThree/SecondShadow.lean). The numbers of missing triples, the private questions and the seven-row calculation remain outside this verification. At this checkpoint no individual answer is verified. Neither global bound changes. The main checks passed for 2,608 declarations and both focused lowercase statements. The research checks covered 276 entries and 3,478 local links.
 
+## Verified checkpoint 88 · two triples and one undecided question
+
+24 December 2026 UTC. [Slot.delayed](TreeThree/SlotReplay.lean) protects arbitrary middle and upper markers beside the minimum star. [Slot.noMinimum](TreeThree/SlotMinimum.lean) rules out a second occurrence of that star as an entire arm before index $2^{999t}$. [Extra.delayed](TreeThree/ExtraReplay.lean) protects $EXQ$ for the complete tree $Q$ of edge height three. [Extra.question](TreeThree/ExtraDelay.lean) supplies the second test triple after the cut.
+
+Together these leave [two possibilities](TwoRows.md) for turn 844,424,930,131,973 of every optimum. [TwoRows.answers](TreeThree/TwoRows.lean) proves two of the three test triples compulsory. The remaining question about $ZY^2$ exactly distinguishes the two possibilities. The [count of 212 common presences](TwoRows.md#what-the-remaining-question-controls) is a finite calculation. [Independent reviews](PRIOR_ART.md#the-last-two-second-rows) include a singleton boundary case in enlarging the markers. Neither full bound changes at this step. Main verification passed for 2,662 declarations and both focused lowercase statements. The research checks covered 282 entries, 3,557 local links in 81 files, 23 finite programs and five opening diagrams.
+
 ## Parallel investigations · drafts and finite tests
 
-- The [seven-entry reduction](SecondUpper.md) now passes Lean. Its upper recoding still lacks markers for a larger star. See [the remaining six entries](CubeDelay.md#six-possibilities-for-turn-844424930131973).
+- The [seven-entry reduction](SecondUpper.md) now passes Lean. The [two sizes of pack](TwoRows.md#packing-three-arms-or-two) now handle the larger star without needing the missing markers.
 - [Omission questions](AfterStars.md#questions-about-the-57-formal-rows) over the original 57 rows give positive teaching dimension two, adaptive depth 21 and a lower bound of 27 fixed tests. These finite checks give no identification lower bound for the reduced list.
 - [After the stars](AfterStars.md) uses the necessary conditions on the first three moves in a finite test at the actual input. It initially left 57 candidates for the second move. The first two delays ruled out 44 of them. The later delays rule out another seven. Among 12,156 candidate pairs the least loss through the next three allowances is 201. Applying the same two delays to move three leaves [868 pairs](AfterStars.md#applying-both-delays-to-both-moves) and just one pair at 201. [The latest table](AfterStars.md#counting-and-identifying-the-short-list) excludes that pair.
 
@@ -557,7 +563,7 @@ A [fresh finite table](AfterStars.md#counting-and-identifying-the-short-list) di
 ## Open work
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.
-2. Resolve the [two remaining triple maxima](Fusion.md#six-compulsory-blocks). Determine which of the [six entries](CubeDelay.md#six-possibilities-for-turn-844424930131973) can be second after the three stars. Test which shapes can survive at cost $t+2$ in the uncapped game.
+2. Resolve the [two remaining triple maxima](Fusion.md#six-compulsory-blocks). Determine which of [two entries](TwoRows.md) can be second after the three stars by deciding whether $ZY^2$ appears in the uncapped game.
 3. Find a [prefix meeting the active case](Counting.md) in every longest play, or build a globally optimal exception. The finite grid construction only gives a legal prefix.
 4. Verify [the finite-exponent induction](Normalize.md) and compare the structural and norm-based hierarchies at actual inputs. Check the [prior results](PRIOR_ART.md#other-formalizations) first.
 

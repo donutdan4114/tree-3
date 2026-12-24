@@ -68,7 +68,7 @@ One can combine the two cases in which all arms miss $F$. In the $G(P_2)$ case u
 
 Use these images unchanged for upper arms. For a middle input $T$, put the fork $[D_3,f(T)]$ under a root beside two new leaves. This wrapper of arity three still has to dive through any binary spine, and common-child cancellation applies twice. The shared code reflects comparisons including a wrapped middle source entering an upper target. The last two slots in a coded triple are both middle and contain $D_3$. The two other image classes are unchanged. These three classes suffice for the same exchange.
 
-The choice $F=Z$ remains open. [Review and search scope](PRIOR_ART.md#four-more-delayed-targets).
+The [packing argument](TwoRows.md#packing-three-arms-or-two) now handles $F=Z$. [Review and search scope](PRIOR_ART.md#four-more-delayed-targets).
 
 [SevenPath](TreeThree/SevenPath.lean) and [SevenSpine](TreeThree/SevenSpine.lean) check the maps and prices. [SevenKit.Kit.compare](TreeThree/SevenKit.lean) checks the padded comparison of coded triples when the third target arm is middle. The terminal code can send $E$ to $F$ itself. Preservation of the degree threshold suffices. The target padding must stay on a middle slot. In the last image class, both unguarded slots miss $C$ and $E$. Consequently no **distinct** pair of slots can receive $C$ and $E$ there. Checking only that two copies of $C$ cannot enter would leave a gap.
 

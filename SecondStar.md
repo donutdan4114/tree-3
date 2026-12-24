@@ -1,6 +1,6 @@
 # Moving one turn past the balanced stars
 
-**Lean result, 24 December 2026 UTC.** Of the [thirteen possibilities](Thirteen.md) in the uncapped Three game, two occur only much later. [The checked delay](#the-delay-checked-in-lean) leaves eleven candidates on turn 844,424,930,131,973 of the original game. Two more Lean arguments exclude [four nonstar upper forms](SecondUpper.md) and [three identical unary extensions](CubeDelay.md), leaving six. See the [earlier audit](PRIOR_ART.md#eleven-and-seven).
+**Lean result, 24 December 2026 UTC.** Of the [thirteen possibilities](Thirteen.md) in the uncapped Three game, two occur only much later. [The checked delay](#the-delay-checked-in-lean) leaves eleven candidates on turn 844,424,930,131,973 of the original game. Two more Lean arguments exclude [four nonstar upper forms](SecondUpper.md) and [three identical unary extensions](CubeDelay.md), leaving six. [Two further exchanges](TwoRows.md) leave just two. See the [earlier audit](PRIOR_ART.md#eleven-and-seven).
 
 Let $m=281474976710655$, $t=3m+2$ and $d=m-1$. Write $A=S_m$, $E=S_{m+1}$, $Z=S_{m+2}$, with stars indexed by vertices. Let $P_i$ be a path on $i$ vertices, $U$ add a unary parent, $H(T)$ be a root on $m-2$ leaves and $T$, and $G(T)$ a root on $m-1$ leaves and $T$. Put $X=UA$ and $Y=H(P_2)$, the two nonstar extensions of $A$. Let $D_i$ be the full $d$-ary tree of height $i$ in vertices. Here $d$ is the middle-arm ceiling, one above the low-arm cutoff in [Balance](Balance.md). Thus $D_2=A$ and $X,Y$ enter $D_3$. In Lean, full $d$ $i$ denotes $D_{i+1}$.
 

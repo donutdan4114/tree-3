@@ -1,6 +1,6 @@
 # Three compulsory stars in the uncapped game
 
-**Lean verifies the first move of the Three block and the entire next cost layer, 24 December 2026 UTC.** This is a statement about every optimum in the growing game. The second move and the block length are still unknown. [Further exchanges](CubeDelay.md#six-possibilities-for-turn-844424930131973) restrict the next triple to six possibilities.
+**Lean verifies the first move of the Three block and the entire next cost layer, 24 December 2026 UTC.** This is a statement about every optimum in the growing game. The second move and the block length are still unknown. [Further exchanges](TwoRows.md) restrict the next triple to two possibilities.
 
 [Actual Three game](TreeThree/StarOpening.lean) · [Return to the original colours](TreeThree/StarFinal.lean) · [Six omissions](TreeThree/StarChoice.lean) · [Verification transcript](verification.txt)
 

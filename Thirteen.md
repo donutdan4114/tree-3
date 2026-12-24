@@ -1,6 +1,6 @@
 # Thirteen possibilities on turn 844,424,930,131,973
 
-**Lean result, 24 December 2026 UTC.** [StarList.uppercase](TreeThree/StarListFinal.lean) describes two successive turns of every longest three-colour game. Fix the same colours and the same four-vertex branch on both turns. The three other arms are the [forced stars](StarOpening.md) on turn 844,424,930,131,972. On the next turn they have one of the thirteen forms below. Every move still has its original growing allowance. The proof gives a necessary condition. We do not know which of these forms can occur in a longest play.
+**Lean result, 24 December 2026 UTC.** [StarList.uppercase](TreeThree/StarListFinal.lean) describes two successive turns of every longest three-colour game. Fix the same colours and the same four-vertex branch on both turns. The three other arms are the [forced stars](StarOpening.md) on turn 844,424,930,131,972. On the next turn they have one of the thirteen forms below. Every move still has its original growing allowance. The proof gives a necessary condition. The [latest list](TwoRows.md) leaves two of these forms. We do not know which can occur in a longest play.
 
 ## Reading the list
 

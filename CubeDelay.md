@@ -2,7 +2,7 @@
 
 **Lean result, 24 December 2026 UTC.** [SixList.delayed and forced](TreeThree/SixList.lean) prove a delay and subsequent membership in every optimum. The growing Three game starts with allowance $t=3m+2=844424930131967$, where $m=2^{48}-1$ and $d=m-1$. The allowance increases by one per move. Every arm has at least three vertices. Match triples by permutation, with moving roots and injective meet-preserving embeddings in each monochrome arm. Set $A=S_m$, $E=S_{m+1}$ with stars indexed by vertices. Write $U$ for a new unary parent, $X=U(A)$ and $Y$ for extending one leaf of $A$ by an edge.
 
-**Claim.** In every longest play no move at zero-based index $p<k=2^{999t}$ embeds into $X^3$. The play after those $k$ moves must contain $X^3$ itself up to shape. Together with [SevenList](TreeThree/SevenList.lean), this leaves six entries. The winner and the lengths of the residual games remain unknown. Neither global bound changes.
+**Claim.** In every longest play no move at zero-based index $p<k=2^{999t}$ embeds into $X^3$. The play after those $k$ moves must contain $X^3$ itself up to shape. Together with [SevenList](TreeThree/SevenList.lean), this leaves six entries. A [further reduction](TwoRows.md) leaves two of these six. The winner and the lengths of the residual games remain unknown. Neither global bound changes.
 
 ## Six possibilities for turn 844,424,930,131,973
 
@@ -19,7 +19,7 @@
 
 The arm budget on the second turn is $t+1$, five below the size of the full tree. The [first reduction](Thirteen.md) leaves thirteen possibilities. [The mixed exchange](SecondStar.md) eliminates $X^2Y$ and $XY^2$. [The nonstar upper exchange](SecondUpper.md) eliminates four more, leaving the table together with $X^3$. The proof below removes that last extra entry. It also shows that a longest play must contain $X^3$ later. This is a list of **necessary possibilities**. It does not establish which rows occur in an optimum.
 
-The [three fixed questions](AfterStars.md#three-fixed-questions-on-six-rows) at $t+2$ distinguish the six possibilities in this order. [Lean verifies the answers conditional on the row](TreeThree/SixTests.lean). The [finite table](AfterStars.md#counting-and-identifying-the-short-list) gives a different count of omissions at $t+2$ for each row. The counts have no Lean certificate. The true answers for a longest play remain unknown.
+The [three fixed questions](AfterStars.md#three-fixed-questions-on-six-rows) at $t+2$ distinguish the six possibilities in this order. [Lean verifies the answers conditional on the row](TreeThree/SixTests.lean). The [finite table](AfterStars.md#counting-and-identifying-the-short-list) gives a different count of omissions at $t+2$ for each row. The counts have no Lean certificate. The [first two answers are now known](TreeThree/TwoRows.lean).
 
 ## One deficient slot
 

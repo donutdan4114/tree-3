@@ -15,6 +15,8 @@ import TreeThree.StarObstruction
 import TreeThree.SixList
 import TreeThree.WordEscape
 import TreeThree.SixTests
+import TreeThree.SlotMinimum
+import TreeThree.TwoRows
 import TreeThree.TaxLeapFinal
 import TreeThree.ShiftTax
 import TreeThree.TagPeakFirst
@@ -230,6 +232,50 @@ open Lean
 #print axioms TreeThree.SixTests.recover
 #check TreeThree.SixTests.same
 #print axioms TreeThree.SixTests.same
+#check TreeThree.Slot.exchange
+#print axioms TreeThree.Slot.exchange
+#check TreeThree.Slot.delayed
+#print axioms TreeThree.Slot.delayed
+#check TreeThree.Slot.forced
+#print axioms TreeThree.Slot.forced
+#check TreeThree.Slot.both
+#print axioms TreeThree.Slot.both
+#check TreeThree.Slot.minimum
+#print axioms TreeThree.Slot.minimum
+#check TreeThree.Slot.minimumForced
+#print axioms TreeThree.Slot.minimumForced
+#check TreeThree.Slot.noMinimum
+#print axioms TreeThree.Slot.noMinimum
+#check TreeThree.ExtraWarm.actual
+#print axioms TreeThree.ExtraWarm.actual
+#check TreeThree.Extra.splitMiss
+#print axioms TreeThree.Extra.splitMiss
+#check TreeThree.Extra.Pair.back
+#print axioms TreeThree.Extra.Pair.back
+#check TreeThree.Extra.Image.reflect
+#print axioms TreeThree.Extra.Image.reflect
+#check TreeThree.Extra.Image.price
+#print axioms TreeThree.Extra.Image.price
+#check TreeThree.Extra.code
+#print axioms TreeThree.Extra.code
+#check TreeThree.Extra.delayed
+#print axioms TreeThree.Extra.delayed
+#check TreeThree.Extra.forced
+#print axioms TreeThree.Extra.forced
+#check TreeThree.Extra.question
+#print axioms TreeThree.Extra.question
+#check TreeThree.Extra.two
+#print axioms TreeThree.Extra.two
+#check TreeThree.TwoRows.arms
+#print axioms TreeThree.TwoRows.arms
+#check TreeThree.TwoRows.larger
+#print axioms TreeThree.TwoRows.larger
+#check TreeThree.TwoRows.second
+#print axioms TreeThree.TwoRows.second
+#check TreeThree.TwoRows.answers
+#print axioms TreeThree.TwoRows.answers
+#check TreeThree.TwoRows.uppercase
+#print axioms TreeThree.TwoRows.uppercase
 #check TreeThree.ShiftTax.concatenate
 #print axioms TreeThree.ShiftTax.concatenate
 #check TreeThree.ShiftTax.capacity
@@ -505,6 +551,28 @@ run_cmd do
     CollectAxioms.collect ``TreeThree.SixTests.determine
     CollectAxioms.collect ``TreeThree.SixTests.recover
     CollectAxioms.collect ``TreeThree.SixTests.same
+    CollectAxioms.collect ``TreeThree.Slot.exchange
+    CollectAxioms.collect ``TreeThree.Slot.delayed
+    CollectAxioms.collect ``TreeThree.Slot.forced
+    CollectAxioms.collect ``TreeThree.Slot.both
+    CollectAxioms.collect ``TreeThree.Slot.minimum
+    CollectAxioms.collect ``TreeThree.Slot.minimumForced
+    CollectAxioms.collect ``TreeThree.Slot.noMinimum
+    CollectAxioms.collect ``TreeThree.ExtraWarm.actual
+    CollectAxioms.collect ``TreeThree.Extra.splitMiss
+    CollectAxioms.collect ``TreeThree.Extra.Pair.back
+    CollectAxioms.collect ``TreeThree.Extra.Image.reflect
+    CollectAxioms.collect ``TreeThree.Extra.Image.price
+    CollectAxioms.collect ``TreeThree.Extra.code
+    CollectAxioms.collect ``TreeThree.Extra.delayed
+    CollectAxioms.collect ``TreeThree.Extra.forced
+    CollectAxioms.collect ``TreeThree.Extra.question
+    CollectAxioms.collect ``TreeThree.Extra.two
+    CollectAxioms.collect ``TreeThree.TwoRows.arms
+    CollectAxioms.collect ``TreeThree.TwoRows.larger
+    CollectAxioms.collect ``TreeThree.TwoRows.second
+    CollectAxioms.collect ``TreeThree.TwoRows.answers
+    CollectAxioms.collect ``TreeThree.TwoRows.uppercase
     CollectAxioms.collect ``TreeThree.ShiftTax.concatenate
     CollectAxioms.collect ``TreeThree.ShiftTax.capacity
     CollectAxioms.collect ``TreeThree.ShiftTax.upper
