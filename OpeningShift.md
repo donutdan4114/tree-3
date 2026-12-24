@@ -2,6 +2,8 @@
 
 The two [seven-move openings](Seven.md) give two different continuation games. Start both with the usual allowance of eight vertices. Either one can beat **every** continuation of the other if we raise its allowance by one on every turn. Lean verifies a much larger separation than a single move. A finite check gives an obstruction to removing the extra vertex by a single substitution between different rows applied to each tree independently of the turn and history.
 
+This comparison starts **before** the [forced eighth move](Eight.md). Raising its budget to nine changes the game. Starting turn nine after actually playing the eighth tree imposes one more exclusion.
+
 ## Three starting allowances
 
 Write $R_F(t)$ and $R_L(t)$ for the unrestricted maximum numbers of further moves after the corresponding row of the opening table. The first allowance is $t$, followed by $t+1,t+2,\ldots$. The same seven initial trees stay forbidden. There is no extra tree played when changing $t$. Let $H_F(t)$ and $H_L(t)$ be the corresponding maxima with blue required in every move.

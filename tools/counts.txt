@@ -70,6 +70,10 @@ TreeThree.HyperMath                    1      132       112       14
 TreeThree.HyperPlay                    1      123       114        5
 TreeThree.HyperSpread                  1      125       115        8
 TreeThree.HyperTag                     1      109        87       14
+TreeThree.PureBudget                   1      131       119        9
+TreeThree.PureFinal                    1      119       105       11
+TreeThree.PureGrowth                   1       69        60        6
+TreeThree.PureLevels                   1       78        69        5
 TreeThree.SafeBoost                    1      117       101       13
 TreeThree.SafeBound                    1       88        74       11
 TreeThree.SafeCompare                  1       74        63        9
@@ -106,6 +110,7 @@ TreeThree.T5Front                      1      122       107       11
 TreeThree.T5Rows                       1      180       160       11
 TreeThree.T5Wide                       1      159       145        9
 TreeThree.T5WideFront                  1      138       122       10
+TreeThree.WidePure                     1      213       195       12
 Variable-depth extension              10      994       885       69
 Segment extension                      7      734       654       53
 Ranked bands and final counters        8    1,147     1,015       87
@@ -117,19 +122,20 @@ Common continuations                  18    1,984     1,748      160
 Diagonal replay                       10      942       817       81
 Second diagonal                        7      906       787       81
 Nested replays                         8      894       782       79
-Lower bound, dedicated               107   11,843    10,417      924
-Project extension                    430   54,199    48,178    3,820
-Verification and measurement           2    1,456     1,387        0
+Green side game and comparison         5      610       548       43
+Lower bound, dedicated               112   12,453    10,965      967
+Project extension                    471   59,104    52,547    4,160
+Verification and measurement           2    1,747     1,675        0
 Imported Barstein source             169   19,275    17,196    1,530
-Total repository                     601   74,930    66,761    5,350
-Local transitive imports incl. main  433   52,918    46,904    3,921
+Total repository                     642   80,126    71,418    5,690
+Local transitive imports incl. main  523   65,275    58,041    4,718
 
 Lean axiom traversal                Files    Decls  Thm info
-Lower bound, dedicated               107    2,549     2,182
-Other extension files                104    2,377     1,807
-Imported Barstein source              34      616       431
-Library dependencies                 207    4,749     2,873
-Total incl. libraries                452   10,291     7,293
+Lower bound, dedicated               112    2,686     2,303
+Other extension files                236    5,466     4,293
+Imported Barstein source             125    3,793     2,937
+Library dependencies                 302    7,627     4,935
+Total incl. libraries                775   19,572    14,468
 
 Physical source lines include whitespace and comments. Theorem/lemma counts
 are line-based estimates, including private declarations. The dependency

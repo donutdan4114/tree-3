@@ -1,9 +1,10 @@
-import TreeThree.HyperFinal
+import TreeThree.PureFinal
 import TreeThree.CapFinal
 import TreeThree.ShiftBounds
 import TreeThree.Spare
 import TreeThree.Narrow
-import TreeThree.Seventh
+import TreeThree.EightLoss
+import TreeThree.NineTime
 import TreeThree.FifthDelay
 import TreeThree.TwoCoordWindow
 import TreeThree.FourInterval

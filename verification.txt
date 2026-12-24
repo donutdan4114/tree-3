@@ -2017,7 +2017,376 @@ TreeThree.HyperFinal.interval :
             TreeThree.Bracket.score TreeThree.ExtraCap.refined ∧
           TreeThree.Bracket.score TreeThree.ExtraCap.refined < TreeThree.Bracket.score TreeThree.FourLabels.top
 'TreeThree.HyperFinal.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 996 axiom checks.
+'TreeThree.MixedLow.dive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.skip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.blueMatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.blueNotPure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.blueDelete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.runsLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.blueReflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.lowBlue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.blueAvoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.blueValid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.costArm' depends on axioms: [propext, Quot.sound]
+'TreeThree.EightChain.plainSize' depends on axioms: [propext, Quot.sound]
+'TreeThree.EightChain.runSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.blueSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.oneBlue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.oneMany' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.plusPure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.safeFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.safePure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.forkClear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.splitValid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.oneEnter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.oneMatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.manyNotBlue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.manyNotFew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.emptySub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.emptyClear' depends on axioms: [propext, Quot.sound]
+'TreeThree.EightChain.plusSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.plusClear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.plusSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.plusReflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightChain.plusStem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightClocks.full' does not depend on any axioms
+'TreeThree.EightClocks.chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightClocks.stars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightClocks.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightClocks.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightClocks.clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightClocks.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightClocks.colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightClocks.allIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightClocks.wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightClocks.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightClocks.tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightClocks.sameWinners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightClocks.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightClocks.tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightClocks.localStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightClocks.winsIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightClocks.loser' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightClocks.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightCover.small' depends on axioms: [propext, Quot.sound]
+'TreeThree.EightCover.noBack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightCover.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.EightFinal.single : TreeThree.EightClocks.SingleOnly
+'TreeThree.EightFinal.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightFinal.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.EightFinal.three {xs : List (TreeResearch.Tree 3)} (legal : TreeResearch.TreeLegal 1 xs)
+  (opt : xs.length = FriedmanOrderBridge.TREE 3) :
+  ∃ first d ys a p tail,
+    xs = first :: List.map (OpeningEquivalence.includeTree d) ys ∧
+      first.n = 1 ∧
+        MultiOrder.Only d first ∧
+          List.map (MultiOrder.paint a 1) ys = p ++ List.map (MultiOrder.mono 1) tail ∧
+            TreeThree.EightFinal.Starts p ∧ TreeThree.Phase.Divided 0 p tail
+'TreeThree.EightFinal.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.EightFinal.margin {p Y : TreeThree.Small.Bi} {w : FundingShapes.Bi} {u : TreeThree.EightCover.Candidate}
+  (r : TreeThree.Shift.Order p Y w) (hu : TreeThree.Eight.Full u) (ne : u ≠ TreeThree.EightCover.Candidate.bgg) :
+  (if u = TreeThree.EightCover.Candidate.ggg ∨ u = TreeThree.EightCover.Candidate.b_gg then 1 else 4) +
+      TreeThree.EightClocks.value TreeThree.Small.hit p Y w u ≤
+    TreeThree.EightClocks.value TreeThree.Small.hit p Y w TreeThree.EightCover.Candidate.bgg
+'TreeThree.EightFinal.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.EightFinal.endpoints :
+  MultiOrder.W 0 = 9 + TreeThree.EightClocks.best TreeThree.Small.hit ∧
+    TreeThree.BinarySplit.v 0 = 9 + TreeThree.EightClocks.best (TreeThree.OpeningLift.wide 0) ∧
+      TREEn.u 0 = 9 + TreeThree.EightClocks.best (TreeThree.Front.allow 0) ∧
+        TREEn.w 0 = 9 + TreeThree.EightClocks.best (Collapse.external 0) ∧
+          FriedmanOrderBridge.TREE 3 = 8 + TreeThree.EightClocks.best TreeThree.OpeningLift.anyTree
+'TreeThree.EightFinal.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.EightFinal.tree : FriedmanOrderBridge.TREE 3 = 8 + TreeThree.EightClocks.best TreeThree.OpeningLift.anyTree
+'TreeThree.EightFinal.tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.EightFinal.compare :
+  (TreeThree.EightClocks.left TreeThree.Small.hit ≤ TreeThree.EightClocks.right TreeThree.Small.hit ↔
+      TreeThree.EightClocks.left TreeThree.OpeningLift.anyTree ≤
+        TreeThree.EightClocks.right TreeThree.OpeningLift.anyTree) ∧
+    (TreeThree.EightClocks.right TreeThree.Small.hit ≤ TreeThree.EightClocks.left TreeThree.Small.hit ↔
+      TreeThree.EightClocks.right TreeThree.OpeningLift.anyTree ≤
+        TreeThree.EightClocks.left TreeThree.OpeningLift.anyTree)
+'TreeThree.EightFinal.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightFinal.tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightFinal.allIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightFinal.winsIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.EightFinal.strict {p Y : TreeThree.Small.Bi} {w : FundingShapes.Bi} {u : TreeThree.EightCover.Candidate}
+  (r : TreeThree.Shift.Order p Y w) (hu : TreeThree.Eight.Full u) (ne : u ≠ TreeThree.EightCover.Candidate.bgg) :
+  9 + TreeThree.EightClocks.value TreeThree.Small.hit p Y w u < MultiOrder.W 0 ∧
+    9 + TreeThree.EightClocks.value (TreeThree.OpeningLift.wide 0) p Y w u < TreeThree.BinarySplit.v 0 ∧
+      9 + TreeThree.EightClocks.value (TreeThree.Front.allow 0) p Y w u < TREEn.u 0 ∧
+        9 + TreeThree.EightClocks.value (Collapse.external 0) p Y w u < TREEn.w 0 ∧
+          8 + TreeThree.EightClocks.value TreeThree.OpeningLift.anyTree p Y w u < FriedmanOrderBridge.TREE 3
+'TreeThree.EightFinal.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightFinal.completionIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.EightFinal.attained {p Y : TreeThree.Small.Bi} {w : FundingShapes.Bi} {u : TreeThree.EightCover.Candidate}
+  (r : TreeThree.Shift.Order p Y w) (hu : TreeThree.Eight.Full u) (c : Fin 3) :
+  TreeThree.EightClocks.Wins p Y w u ↔
+    ∃ tail,
+      TreeResearch.TreeLegal 1 (TreeThree.EightFinal.play c p Y w u tail) ∧
+        (TreeThree.EightFinal.play c p Y w u tail).length = FriedmanOrderBridge.TREE 3
+'TreeThree.EightFinal.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.EightFinal.realized {p Y : TreeThree.Small.Bi} {w : FundingShapes.Bi} (r : TreeThree.Shift.Order p Y w)
+  (c : Fin 3) :
+  TreeThree.DFour.Wins p ↔
+    ∃ tail,
+      TreeResearch.TreeLegal 1 (TreeThree.EightFinal.play c p Y w TreeThree.EightCover.Candidate.bgg tail) ∧
+        (TreeThree.EightFinal.play c p Y w TreeThree.EightCover.Candidate.bgg tail).length = FriedmanOrderBridge.TREE 3
+'TreeThree.EightFinal.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightFour.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightFour.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightFour.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightFour.skip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightFour.pairSize' depends on axioms: [propext, Quot.sound]
+'TreeThree.EightFour.wrapSize' depends on axioms: [propext, Quot.sound]
+'TreeThree.EightFour.tagIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightFour.wrapClean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightFour.wrapBlue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightFour.wrapOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightFour.twoSize' depends on axioms: [propext, Quot.sound]
+'TreeThree.EightFour.pairStem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightFour.twoStem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightFour.pairMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightFour.twoCompare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightFour.pairToTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightFour.noPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightFour.pairValid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightFour.lowClean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightFour.lowValid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightFour.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightFour.fee' depends on axioms: [propext, Quot.sound]
+'TreeThree.EightFour.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightFour.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightFour.lowToMany' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightFour.lowToOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.Frame.hasK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.Frame.contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.Frame.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.Frame.blue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.Frame.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.Frame.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.Frame.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.Frame.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.Frame.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightGreen.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightGreen.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightGreen.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightGreen.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightGreen.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightGreen.skip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightGreen.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightGreen.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightGreen.armLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightGreen.replace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightGreen.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightGreen.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightGreen.fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightGreen.shortMatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightGreen.greenArms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightGreen.noTag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightGreen.drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightGreen.toTag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightGreen.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightGreen.plainValid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightGreen.bare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.divePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.tooBig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.tagged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Eight.margin {p Y : TreeThree.Small.Bi} {w K : FundingShapes.Bi} (r : TreeThree.Shift.Order p Y w)
+  (sz : K.nodes.length = 3) (f : ¬NativeBranches.Enters TreeThree.OpeningAD.first K)
+  (g : ¬NativeBranches.Enters TreeThree.OpeningAD.second K) :
+  7 + GlobalExchange.peak 9 (TreeThree.Eight.Remain p Y w K) ≤ GlobalExchange.peak 8 (TreeThree.ShiftReplay.Moves p Y w)
+'TreeThree.Eight.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.skip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.blue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.green' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.stem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.cleanB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.cleanBG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.classifyEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Eight.eighth {p Y : TreeThree.Small.Bi} {w : FundingShapes.Bi} {xs : List TreeThree.Small.Bi}
+  (r : TreeThree.Shift.Order p Y w) (opt : TreeThree.Phase.Best 8 (TreeThree.ShiftReplay.Moves p Y w) xs) :
+  ∃ T tail u,
+    xs = T :: tail ∧
+      T.n = 8 ∧
+        TreeThree.Eight.Full u ∧
+          TreeThree.Small.E T (TreeThree.Eight.choice (FundingShapes.unary FundingShapes.B w) u) ∧
+            TreeThree.Small.E (TreeThree.Eight.choice (FundingShapes.unary FundingShapes.B w) u) T ∧
+              TreeThree.Phase.Best 9 (TreeThree.Eight.permit TreeThree.Small.hit p Y w u) tail
+'TreeThree.Eight.eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.Multi.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.Multi.stem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.Multi.greenClean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.Multi.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.Multi.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.Multi.blue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.Multi.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.Multi.bunchSize' depends on axioms: [propext, Quot.sound]
+'TreeThree.Eight.Multi.size' depends on axioms: [propext, Quot.sound]
+'TreeThree.Eight.Multi.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.Multi.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightPrefix.length' depends on axioms: [propext, Quot.sound]
+'TreeThree.EightPrefix.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightPrefix.mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightPrefix.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightPrefix.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightPrefix.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightPrefix.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightPrefix.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightPrefix.play' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.Slot.blue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.Slot.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.Slot.extraSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.Slot.min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.Slot.fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.Slot.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.Slot.noNormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.Slot.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.Slot.extraMark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Eight.Slot.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightTime.existsFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightTime.prependSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightTime.attach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightTime.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightTime.notSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightTime.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.ShiftPhase.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightFund.tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightFund.allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightFund.capital' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PureJump.stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.PureJump.jump {s : ℕ} (big : 2 ^ 999 ≤ s) :
+  TreeThree.MarkerGrowth.iterate TreeThree.CapIter.diagonal TreeThree.CapHeight.rounds (TreeThree.PureJump.total s) <
+    TreeThree.PureJump.total (s + 1)
+'TreeThree.PureJump.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightLoss.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.EightLoss.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.EightLoss.margin {p Y : TreeThree.Small.Bi} {w : FundingShapes.Bi} {u : TreeThree.EightCover.Candidate}
+  (r : TreeThree.Shift.Order p Y w) (hu : TreeThree.Eight.Full u) (ne : u ≠ TreeThree.EightCover.Candidate.bgg) :
+  TreeThree.MarkerGrowth.iterate TreeThree.CapIter.diagonal (TreeThree.CapHeight.rounds * TreeThree.EightLoss.loss u)
+      (8 + TreeThree.EightClocks.value TreeThree.OpeningLift.anyTree p Y w u) <
+    8 + TreeThree.EightClocks.value TreeThree.OpeningLift.anyTree p Y w TreeThree.EightCover.Candidate.bgg
+'TreeThree.EightLoss.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.EightLoss.separation :
+  let a := 8 + TreeThree.EightClocks.left TreeThree.OpeningLift.anyTree;
+  let b := 8 + TreeThree.EightClocks.right TreeThree.OpeningLift.anyTree;
+  a = b ∨
+    TreeThree.MarkerGrowth.iterate TreeThree.CapIter.diagonal TreeThree.CapHeight.rounds a < b ∨
+      TreeThree.MarkerGrowth.iterate TreeThree.CapIter.diagonal TreeThree.CapHeight.rounds b < a
+'TreeThree.EightLoss.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineTime.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineTime.existsFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineTime.prependEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineTime.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineTime.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineTime.blue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineTime.pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineTime.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.NineTime.first {p Y T : TreeThree.Small.Bi} {w : FundingShapes.Bi} {xs : List TreeThree.Small.Bi}
+  (r : TreeThree.Shift.Order p Y w)
+  (opt :
+    TreeThree.Phase.Best 9 (TreeThree.Eight.permit TreeThree.Small.hit p Y w TreeThree.EightCover.Candidate.bgg)
+      (T :: xs)) :
+  TreeThree.Small.E (NativeBranches.real (FundingShapes.unary FundingShapes.B w)) T ∧ T.n = 9
+'TreeThree.NineTime.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineTime.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.NineTime.three {xs : List (TreeResearch.Tree 3)} (legal : TreeResearch.TreeLegal 1 xs)
+  (opt : xs.length = FriedmanOrderBridge.TREE 3) :
+  ∃ first d ys a p tail,
+    xs = first :: List.map (OpeningEquivalence.includeTree d) ys ∧
+      first.n = 1 ∧
+        MultiOrder.Only d first ∧
+          List.map (MultiOrder.paint a 1) ys = p ++ List.map (MultiOrder.mono 1) tail ∧
+            TreeThree.NineTime.Starts p ∧ TreeThree.Phase.Divided 0 p tail
+'TreeThree.NineTime.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.T5Wide.avoiding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.T5Wide.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WidePure.size' depends on axioms: [propext, Quot.sound]
+'TreeThree.WidePure.only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WidePure.green' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WidePure.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WidePure.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WidePure.noWrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WidePure.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WidePure.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WidePure.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.WidePure.wide {k n : ℕ} (u : k ≤ TreeThree.GoucherRuns.weak 8)
+  (h : n ≤ GlobalExchange.peak (10 + k) TreeThree.T5Wide.Open) :
+  10 + k + n + GlobalExchange.peak (15 + k + n) TreeThree.DGoal.Safe ≤
+    min (TreeThree.DFour.residual TreeThree.DGoal.F) (TreeThree.DFour.residual TreeThree.DGoal.L)
+'TreeThree.WidePure.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PureBudget.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PureBudget.creditPlus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PureBudget.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PureBudget.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PureBudget.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PureBudget.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PureGrowth.growWeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PureGrowth.repeatGrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PureGrowth.growthAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PureGrowth.growth2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PureLevels.grows' depends on axioms: [propext, Quot.sound]
+'TreeThree.PureLevels.mono' depends on axioms: [propext, Quot.sound]
+'TreeThree.PureLevels.identify' depends on axioms: [Quot.sound]
+TreeThree.PureLevels.reach (d : ℕ) {x y : ℕ} (big : 20 ≤ y) (le : x ≤ y) :
+  y + TreeThree.PureLevels.level d x + 10 ≤
+    TreeThree.MarkerGrowth.iterate (TreeThree.Hyper.op TreeThree.SafeBound.base d TreeThree.SafeGrowth.gain) 3 y
+'TreeThree.PureLevels.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PureFinal.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PureFinal.loaded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PureFinal.extraTurns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PureFinal.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PureFinal.colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PureFinal.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.PureFinal.distance :
+  TreeThree.HyperFinal.current + TreeThree.PureLevels.level TreeThree.SafeBound.base TreeThree.HyperFinal.current + 10 ≤
+    TreeThree.PureFinal.count
+'TreeThree.PureFinal.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PureFinal.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PureFinal.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.PureFinal.interval :
+  TreeThree.HyperFinal.current + TreeThree.PureLevels.level TreeThree.SafeBound.base TreeThree.HyperFinal.current <
+      TreeThree.PureFinal.lower ∧
+    TreeThree.PureFinal.lower ≤ FriedmanOrderBridge.TREE 3 ∧
+      FriedmanOrderBridge.TREE 3 ≤ TreeThree.CapIter.ceiling TreeThree.CapHeight.rounds ∧
+        TreeThree.MarkerGrowth.iterate TreeThree.CapIter.diagonal TreeThree.CapHeight.rounds
+              (TreeThree.CapIter.ceiling TreeThree.CapHeight.rounds) <
+            TreeThree.Bracket.score TreeThree.ExtraCap.refined ∧
+          TreeThree.Bracket.score TreeThree.ExtraCap.refined < TreeThree.Bracket.score TreeThree.FourLabels.top
+'TreeThree.PureFinal.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.PureFinal.fixed :
+  TreeThree.HyperFinal.current + TreeThree.PureLevels.R (4 + 2 ^ 999) TreeThree.HyperFinal.current <
+      TreeThree.PureFinal.lower ∧
+    TreeThree.PureFinal.lower ≤ FriedmanOrderBridge.TREE 3
+'TreeThree.PureFinal.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 1254 axiom checks.
 00 {'1(0,0)': 5, '1(0,1)': 8, '0(1,1)': 3, '110': 6, '101': 5, '011': 4} 31
 10 {'0(0,0)': 5, '0(0,1)': 7, '0(1,1)': 5, '000': 6, '001': 6, '011': 5} 34
 01 {'0(0,0)': 4, '1(0,0)': 5, '1(0,1)': 7, '000': 4, '100': 5, '110': 6} 31

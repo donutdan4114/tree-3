@@ -1,9 +1,13 @@
-import TreeThree.HyperBound
+import TreeThree.PureFinal
 import TreeThree.HyperSpread
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
 open Lean
+#check TreeThree.PureFinal.fixed
+#print axioms TreeThree.PureFinal.fixed
+#check TreeThree.PureFinal.interval
+#print axioms TreeThree.PureFinal.interval
 #check TreeThree.HyperBound.comparison
 #print axioms TreeThree.HyperBound.comparison
 #check TreeThree.HyperCompare.spreadTo
@@ -74,6 +78,8 @@ set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
   let (_, s) := ((do
+    CollectAxioms.collect ``TreeThree.PureFinal.fixed
+    CollectAxioms.collect ``TreeThree.PureFinal.interval
     CollectAxioms.collect ``TreeThree.HyperBound.comparison
     CollectAxioms.collect ``TreeThree.HyperCompare.spreadTo
     CollectAxioms.collect ``TreeThree.DiagonalNext.comparison

@@ -147,7 +147,7 @@ private theorem early {W : Nat} (fund : 128 ≤ W)
   omega
 
 
-private theorem separate (ready : SixClass.Prefix.Ready front)
+theorem separate (ready : SixClass.Prefix.Ready front)
     (avoid : OpeningHC.D.1 ∈ front) (fund : 128 ≤ t + peak t (remaining hit front)) :
     peak t (remaining anyTree front) = peak t (remaining hit front) +
       peak (t+peak t (remaining hit front)) (fun _ : Tree 1 => True) := by

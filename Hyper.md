@@ -1,5 +1,7 @@
 # A stronger TREE(3) lower bound from nested replays
 
+The [next construction](Pure.md) takes this note's full lower bound as its starting point.
+
 **Theorem.** Let $L$ be the [previous projected lower bound](Inversion.md), including the endgame. Let $R_0(x)$ be a tower of $x+1$ twos. For $j=0,1,2,3$, define $R_{j+1}(x)$ by starting at $x$ and performing $R_j$ exactly $x$ times. The new construction gives
 
 $$

@@ -1336,3 +1336,288 @@ import TreeThree
 #print axioms TreeThree.HyperFinal.many
 #check TreeThree.HyperFinal.interval
 #print axioms TreeThree.HyperFinal.interval
+
+-- Forced eighth move and strict comparisons after either opening
+#print axioms TreeThree.MixedLow.dive
+#print axioms TreeThree.EightChain.replay
+#print axioms TreeThree.EightChain.improve
+#print axioms TreeThree.EightChain.margin
+#print axioms TreeThree.EightChain.skip
+#print axioms TreeThree.EightChain.clear
+#print axioms TreeThree.EightChain.blueMatch
+#print axioms TreeThree.EightChain.blueNotPure
+#print axioms TreeThree.EightChain.blueDelete
+#print axioms TreeThree.EightChain.runsLe
+#print axioms TreeThree.EightChain.blueReflect
+#print axioms TreeThree.EightChain.lowBlue
+#print axioms TreeThree.EightChain.blueAvoid
+#print axioms TreeThree.EightChain.blueValid
+#print axioms TreeThree.EightChain.costArm
+#print axioms TreeThree.EightChain.plainSize
+#print axioms TreeThree.EightChain.runSize
+#print axioms TreeThree.EightChain.blueSize
+#print axioms TreeThree.EightChain.classify
+#print axioms TreeThree.EightChain.oneBlue
+#print axioms TreeThree.EightChain.oneMany
+#print axioms TreeThree.EightChain.plusPure
+#print axioms TreeThree.EightChain.reflect
+#print axioms TreeThree.EightChain.fee
+#print axioms TreeThree.EightChain.valid
+#print axioms TreeThree.EightChain.safe
+#print axioms TreeThree.EightChain.safeFree
+#print axioms TreeThree.EightChain.safePure
+#print axioms TreeThree.EightChain.forkClear
+#print axioms TreeThree.EightChain.splitValid
+#print axioms TreeThree.EightChain.oneEnter
+#print axioms TreeThree.EightChain.oneMatch
+#print axioms TreeThree.EightChain.manyNotBlue
+#print axioms TreeThree.EightChain.manyNotFew
+#print axioms TreeThree.EightChain.emptySub
+#print axioms TreeThree.EightChain.emptyClear
+#print axioms TreeThree.EightChain.plusSize
+#print axioms TreeThree.EightChain.plusClear
+#print axioms TreeThree.EightChain.plusSub
+#print axioms TreeThree.EightChain.plusReflect
+#print axioms TreeThree.EightChain.plusStem
+#print axioms TreeThree.EightClocks.full
+#print axioms TreeThree.EightClocks.chains
+#print axioms TreeThree.EightClocks.stars
+#print axioms TreeThree.EightClocks.ready
+#print axioms TreeThree.EightClocks.remaining
+#print axioms TreeThree.EightClocks.clock
+#print axioms TreeThree.EightClocks.split
+#print axioms TreeThree.EightClocks.colour
+#print axioms TreeThree.EightClocks.allIff
+#print axioms TreeThree.EightClocks.wins
+#print axioms TreeThree.EightClocks.endpoints
+#print axioms TreeThree.EightClocks.tree
+#print axioms TreeThree.EightClocks.sameWinners
+#print axioms TreeThree.EightClocks.compare
+#print axioms TreeThree.EightClocks.tie
+#print axioms TreeThree.EightClocks.localStrict
+#print axioms TreeThree.EightClocks.winsIff
+#print axioms TreeThree.EightClocks.loser
+#print axioms TreeThree.EightClocks.strict
+#print axioms TreeThree.EightCover.small
+#print axioms TreeThree.EightCover.noBack
+#print axioms TreeThree.EightCover.cover
+#check TreeThree.EightFinal.single
+#print axioms TreeThree.EightFinal.single
+#print axioms TreeThree.EightFinal.forced
+#check TreeThree.EightFinal.three
+#print axioms TreeThree.EightFinal.three
+#check TreeThree.EightFinal.margin
+#print axioms TreeThree.EightFinal.margin
+#check TreeThree.EightFinal.endpoints
+#print axioms TreeThree.EightFinal.endpoints
+#check TreeThree.EightFinal.tree
+#print axioms TreeThree.EightFinal.tree
+#check TreeThree.EightFinal.compare
+#print axioms TreeThree.EightFinal.compare
+#print axioms TreeThree.EightFinal.tie
+#print axioms TreeThree.EightFinal.allIff
+#print axioms TreeThree.EightFinal.winsIff
+#check TreeThree.EightFinal.strict
+#print axioms TreeThree.EightFinal.strict
+#print axioms TreeThree.EightFinal.completionIff
+#check TreeThree.EightFinal.attained
+#print axioms TreeThree.EightFinal.attained
+#check TreeThree.EightFinal.realized
+#print axioms TreeThree.EightFinal.realized
+#print axioms TreeThree.EightFour.classify
+#print axioms TreeThree.EightFour.replay
+#print axioms TreeThree.EightFour.margin
+#print axioms TreeThree.EightFour.skip
+#print axioms TreeThree.EightFour.pairSize
+#print axioms TreeThree.EightFour.wrapSize
+#print axioms TreeThree.EightFour.tagIn
+#print axioms TreeThree.EightFour.wrapClean
+#print axioms TreeThree.EightFour.wrapBlue
+#print axioms TreeThree.EightFour.wrapOrder
+#print axioms TreeThree.EightFour.twoSize
+#print axioms TreeThree.EightFour.pairStem
+#print axioms TreeThree.EightFour.twoStem
+#print axioms TreeThree.EightFour.pairMono
+#print axioms TreeThree.EightFour.twoCompare
+#print axioms TreeThree.EightFour.pairToTwo
+#print axioms TreeThree.EightFour.noPair
+#print axioms TreeThree.EightFour.pairValid
+#print axioms TreeThree.EightFour.lowClean
+#print axioms TreeThree.EightFour.lowValid
+#print axioms TreeThree.EightFour.reflect
+#print axioms TreeThree.EightFour.fee
+#print axioms TreeThree.EightFour.valid
+#print axioms TreeThree.EightFour.separate
+#print axioms TreeThree.EightFour.lowToMany
+#print axioms TreeThree.EightFour.lowToOne
+#print axioms TreeThree.Eight.Frame.hasK
+#print axioms TreeThree.Eight.Frame.contains
+#print axioms TreeThree.Eight.Frame.large
+#print axioms TreeThree.Eight.Frame.blue
+#print axioms TreeThree.Eight.Frame.size
+#print axioms TreeThree.Eight.Frame.avoid
+#print axioms TreeThree.Eight.Frame.root
+#print axioms TreeThree.Eight.Frame.descent
+#print axioms TreeThree.Eight.Frame.reflect
+#print axioms TreeThree.EightGreen.replay
+#print axioms TreeThree.EightGreen.separate
+#print axioms TreeThree.EightGreen.avoid
+#print axioms TreeThree.EightGreen.improve
+#print axioms TreeThree.EightGreen.margin
+#print axioms TreeThree.EightGreen.skip
+#print axioms TreeThree.EightGreen.few
+#print axioms TreeThree.EightGreen.strict
+#print axioms TreeThree.EightGreen.armLimit
+#print axioms TreeThree.EightGreen.replace
+#print axioms TreeThree.EightGreen.classify
+#print axioms TreeThree.EightGreen.valid
+#print axioms TreeThree.EightGreen.fee
+#print axioms TreeThree.EightGreen.shortMatch
+#print axioms TreeThree.EightGreen.greenArms
+#print axioms TreeThree.EightGreen.noTag
+#print axioms TreeThree.EightGreen.drop
+#print axioms TreeThree.EightGreen.toTag
+#print axioms TreeThree.EightGreen.reflect
+#print axioms TreeThree.EightGreen.plainValid
+#print axioms TreeThree.EightGreen.bare
+#print axioms TreeThree.Eight.classify
+#print axioms TreeThree.Eight.down
+#print axioms TreeThree.Eight.packed
+#print axioms TreeThree.Eight.eligible
+#print axioms TreeThree.Eight.tiny
+#print axioms TreeThree.Eight.divePair
+#print axioms TreeThree.Eight.tooBig
+#print axioms TreeThree.Eight.reach
+#print axioms TreeThree.Eight.tagged
+#print axioms TreeThree.Eight.fee
+#print axioms TreeThree.Eight.separate
+#print axioms TreeThree.Eight.reflect
+#print axioms TreeThree.Eight.replay
+#print axioms TreeThree.Eight.gain
+#check TreeThree.Eight.margin
+#print axioms TreeThree.Eight.margin
+#print axioms TreeThree.Eight.skip
+#print axioms TreeThree.Eight.size
+#print axioms TreeThree.Eight.plain
+#print axioms TreeThree.Eight.blue
+#print axioms TreeThree.Eight.green
+#print axioms TreeThree.Eight.stem
+#print axioms TreeThree.Eight.cleanB
+#print axioms TreeThree.Eight.cleanBG
+#print axioms TreeThree.Eight.valid
+#print axioms TreeThree.Eight.distinct
+#print axioms TreeThree.Eight.classifyEight
+#print axioms TreeThree.Eight.rest
+#check TreeThree.Eight.eighth
+#print axioms TreeThree.Eight.eighth
+#print axioms TreeThree.Eight.row
+#print axioms TreeThree.Eight.forced
+#print axioms TreeThree.Eight.three
+#print axioms TreeThree.Eight.Multi.cover
+#print axioms TreeThree.Eight.Multi.stem
+#print axioms TreeThree.Eight.Multi.greenClean
+#print axioms TreeThree.Eight.Multi.clean
+#print axioms TreeThree.Eight.Multi.marked
+#print axioms TreeThree.Eight.Multi.blue
+#print axioms TreeThree.Eight.Multi.avoid
+#print axioms TreeThree.Eight.Multi.bunchSize
+#print axioms TreeThree.Eight.Multi.size
+#print axioms TreeThree.Eight.Multi.reach
+#print axioms TreeThree.Eight.Multi.reflect
+#print axioms TreeThree.EightPrefix.length
+#print axioms TreeThree.EightPrefix.valid
+#print axioms TreeThree.EightPrefix.mark
+#print axioms TreeThree.EightPrefix.low
+#print axioms TreeThree.EightPrefix.root
+#print axioms TreeThree.EightPrefix.pair
+#print axioms TreeThree.EightPrefix.single
+#print axioms TreeThree.EightPrefix.side
+#print axioms TreeThree.EightPrefix.play
+#print axioms TreeThree.Eight.Slot.blue
+#print axioms TreeThree.Eight.Slot.good
+#print axioms TreeThree.Eight.Slot.extraSize
+#print axioms TreeThree.Eight.Slot.min
+#print axioms TreeThree.Eight.Slot.fee
+#print axioms TreeThree.Eight.Slot.free
+#print axioms TreeThree.Eight.Slot.noNormal
+#print axioms TreeThree.Eight.Slot.limit
+#print axioms TreeThree.Eight.Slot.extraMark
+#print axioms TreeThree.Eight.Slot.reflect
+#print axioms TreeThree.EightTime.existsFirst
+#print axioms TreeThree.EightTime.prependSeven
+#print axioms TreeThree.EightTime.attach
+#print axioms TreeThree.EightTime.marked
+#print axioms TreeThree.EightTime.notSeven
+#print axioms TreeThree.EightTime.first
+
+-- Losing eighth moves and constraints on turn nine
+#print axioms TreeThree.ShiftPhase.separate
+#print axioms TreeThree.EightFund.tag
+#print axioms TreeThree.EightFund.allowed
+#print axioms TreeThree.EightFund.capital
+#print axioms TreeThree.PureJump.stages
+#check TreeThree.PureJump.jump
+#print axioms TreeThree.PureJump.jump
+#print axioms TreeThree.EightLoss.factor
+#print axioms TreeThree.EightLoss.amplify
+#check TreeThree.EightLoss.margin
+#print axioms TreeThree.EightLoss.margin
+#check TreeThree.EightLoss.separation
+#print axioms TreeThree.EightLoss.separation
+#print axioms TreeThree.NineTime.maximal
+#print axioms TreeThree.NineTime.existsFirst
+#print axioms TreeThree.NineTime.prependEight
+#print axioms TreeThree.NineTime.marked
+#print axioms TreeThree.NineTime.few
+#print axioms TreeThree.NineTime.blue
+#print axioms TreeThree.NineTime.pure
+#print axioms TreeThree.NineTime.extend
+#check TreeThree.NineTime.first
+#print axioms TreeThree.NineTime.first
+#print axioms TreeThree.NineTime.forced
+#check TreeThree.NineTime.three
+#print axioms TreeThree.NineTime.three
+
+-- The green side game and a variable number of tower diagonals
+#print axioms TreeThree.T5Wide.avoiding
+#print axioms TreeThree.T5Wide.clean
+#print axioms TreeThree.WidePure.size
+#print axioms TreeThree.WidePure.only
+#print axioms TreeThree.WidePure.green
+#print axioms TreeThree.WidePure.free
+#print axioms TreeThree.WidePure.reflect
+#print axioms TreeThree.WidePure.noWrap
+#print axioms TreeThree.WidePure.separate
+#print axioms TreeThree.WidePure.image
+#print axioms TreeThree.WidePure.full
+#check TreeThree.WidePure.wide
+#print axioms TreeThree.WidePure.wide
+#print axioms TreeThree.PureBudget.reserve
+#print axioms TreeThree.PureBudget.creditPlus
+#print axioms TreeThree.PureBudget.steps
+#print axioms TreeThree.PureBudget.seed
+#print axioms TreeThree.PureBudget.budget
+#print axioms TreeThree.PureBudget.paid
+#print axioms TreeThree.PureGrowth.growWeak
+#print axioms TreeThree.PureGrowth.repeatGrow
+#print axioms TreeThree.PureGrowth.growthAt
+#print axioms TreeThree.PureGrowth.growth2
+#print axioms TreeThree.PureLevels.grows
+#print axioms TreeThree.PureLevels.mono
+#print axioms TreeThree.PureLevels.identify
+#check TreeThree.PureLevels.reach
+#print axioms TreeThree.PureLevels.reach
+#print axioms TreeThree.PureFinal.room
+#print axioms TreeThree.PureFinal.loaded
+#print axioms TreeThree.PureFinal.extraTurns
+#print axioms TreeThree.PureFinal.both
+#print axioms TreeThree.PureFinal.colour
+#print axioms TreeThree.PureFinal.direct
+#check TreeThree.PureFinal.distance
+#print axioms TreeThree.PureFinal.distance
+#print axioms TreeThree.PureFinal.large
+#print axioms TreeThree.PureFinal.projection
+#check TreeThree.PureFinal.interval
+#print axioms TreeThree.PureFinal.interval
+#check TreeThree.PureFinal.fixed
+#print axioms TreeThree.PureFinal.fixed

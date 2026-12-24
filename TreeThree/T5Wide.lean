@@ -30,12 +30,12 @@ private theorem restrictions (h : Open T) :
     avoid (Pairs.valid OpeningOne.member).2.2.2.1,
     avoid (DFour.valid DGoal.memberF).2.1,avoid (DFour.valid DGoal.memberL).2.1⟩
 
-private theorem avoiding (h : Open T) (m : p = F ∨ p = L) : ¬ E p T := by
+theorem avoiding (h : Open T) (m : p = F ∨ p = L) : ¬ E p T := by
   rcases m with rfl|rfl
   · exact (restrictions h).2.2.1
   exact (restrictions h).2.2.2
 
-private theorem clean (s : Setup p q a z y) (rev : E p (real (unary B a)))
+theorem clean (s : Setup p q a z y) (rev : E p (real (unary B a)))
     (m : p = F ∨ p = L) (n : q = F ∨ q = L) (h : Open T) :
     Good a (present T) ∧ ¬ Enters z (present T) := by
   obtain ⟨_,back,_⟩ := isomorphism T

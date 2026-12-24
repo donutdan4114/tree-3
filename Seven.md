@@ -4,6 +4,8 @@
 
 ![Both openings through turn seven. A fork or a path on turn four fixes the next three trees.](paper/openings.svg)
 
+[The turn-eight continuation](Eight.md) now shows that the same choice also fixes the eighth tree.
+
 Start with a red singleton, a blue edge, and a blue vertex with two green children. Write $B$ and $G$ for blue and green, $G(X,Y)$ for a green root with children $X,Y$, and consecutive letters for a path. Let $F=B(G(G,G))$ and $L=BGGG$.
 
 | Turn 4 | Turn 5 | Turn 6 | Turn 7 |

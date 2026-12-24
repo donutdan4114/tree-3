@@ -1,40 +1,42 @@
 # TREE(3) bounds in Lean 4
 
-**Lean verifies a stronger lower bound for TREE(3).** It exceeds the result of applying four levels of [nested power-tower calculations](#how-much-did-the-bounds-improve) to this project's previous lower bound. The proof also retains the [tighter upper bound](Inversion.md) from the preceding update. **The exact value remains open.**
+**The new TREE(3) lower bound beats $2^{999}+4$ levels of repeated power towers applied to this project's previous lower bound.** Each level repeats the entire rule below it. [Lean verifies the comparison](TreeThree/PureFinal.lean) and [forces the eighth tree](Eight.md) in every longest game, once the fourth tree is chosen. The [upper bound](Inversion.md) is unchanged. **The exact value remains open.**
 
 In Friedman's game you draw a tree on each turn, using three colours. On turn $i$ you can use at most $i$ vertices. No earlier tree may fit inside a later tree. The greatest possible number of turns is TREE(3). A **lower bound** guarantees you can play that long. An **upper bound** guarantees you cannot play longer.
 
 > **Research in progress.** OpenAI Codex agents developed the new arguments, Lean code and write-up. The formal proofs pass the [recorded checks](verification.txt). Independent human review and comparisons with prior work are incomplete. We make no claim of priority.
 
-[Research index and failed approaches](RESEARCH.md) · [Latest lower bound](Hyper.md) · [Combined Lean theorem](TreeThree/HyperFinal.lean) · [Upper bound](Inversion.md) · [Reproduce the checks](#reproduce-the-verification)
+[Research index and failed approaches](RESEARCH.md) · [Latest lower bound](Pure.md) · [Combined Lean theorem](TreeThree/PureFinal.lean) · [Upper bound](Inversion.md) · [Reproduce the checks](#reproduce-the-verification)
 
 ## What does a longest game look like?
 
-**Every longest TREE(3) game starts with one of two seven-move histories**, up to renaming colours and vertices. The first three moves are a red singleton, a blue edge, then a blue vertex with two green children. [The choice on turn four](Forced.md) determines the next three trees. In both cases turn six adds two green ancestors to the unused four-vertex pattern. Turn seven puts that pattern under a green root beside **two blue leaves**. [See the two histories and the proof](Seven.md). We do not know which wins or whether they tie.
+**Every longest game follows one of two openings through turn eight**, up to renaming colours and vertices. Read each row from left to right. Turn four uses a fork or a path. On turn eight the unused pattern hangs from a green root beside one blue leaf and two green leaves. [The proof](Eight.md) rules out five other legal shapes in each row. Either row might win, or they might tie.
 
-![Both openings through turn seven. A fork or a path on turn four fixes the next three trees.](paper/openings.svg)
+![A red singleton, a blue edge and a blue root with two green leaves. Choosing the fork or path on turn four determines turns five through eight.](paper/eight.svg)
+
+On turn nine every optimum uses [all nine vertices and contains the unused pattern](TreeThree/NineTime.lean). A [separate enumeration](tools/ninth.py) finds **32 shapes per row** meeting those conditions. The ninth move remains unresolved.
 
 **There are exactly two ways to play the last $3(N+1)/4$ turns**, counting tree shapes for a fixed final colour, where $N=\mathrm{TREE}(3)$. [The count is verified in Lean](TwoCoordinates.md). On turn $(N-1)/2$ the tree is a root with two leaves. The last $(N+1)/2$ trees are paths of the same colour. They start at $(N+1)/2$ vertices and lose exactly one vertex each turn, ending with a singleton. [Why the ending is forced](Phases.md).
 
 ## How much did the bounds improve?
 
-Let $L$ be the [previous lower bound](Inversion.md), including the entire ending of the game. [The new proof](Hyper.md) starts a comparison at that already enormous number.
+Let $L$ be the [previous lower bound](Hyper.md), including the entire ending of the game. Here is how to read the [new comparison](Pure.md).
 
 1. Start with a rule $R_0$. Given $x$, build a power tower of $x+1$ twos. For example, $R_0(3)=2^{2^{2^2}}=65{,}536$.
 2. Make a stronger rule $R_1$. Start at $x$ and use $R_0$ exactly $x$ times, feeding each result into the next calculation. Even $R_1(3)$ needs a tower of 65,537 twos on its **second** step.
-3. Repeat that recipe to make $R_2$, then $R_3$, then $R_4$. Each new rule uses the previous rule as many times as its starting number.
+3. Repeat that recipe to make $R_2$, then $R_3$, and so on. Each new rule uses the one before it as many times as its starting number. Go up to level $2^{999}+4$ and start that rule at $L$.
 
-[HyperFinal.interval](TreeThree/HyperFinal.lean) proves
+[PureFinal.fixed and PureFinal.interval](TreeThree/PureFinal.lean) together prove
 
 $$
-R_4(L)<L_{\rm new}\le\mathrm{TREE}(3)\le U.
+L+R_{2^{999}+4}(L)<L_{\rm new}\le\mathrm{TREE}(3)\le U.
 $$
 
-The new lower bound still uses a one-colour game maximum. The improvement is proved symbolically, and we cannot estimate what fraction of TREE(3) it reaches.
+The number $2^{999}+4$ counts levels in the comparison. It has 301 decimal digits. The [full theorem](Pure.md) goes up to a level set by an earlier tree construction. Both lower bounds use a one-colour game maximum. We cannot estimate what fraction of TREE(3) the new bound reaches.
 
-**The upper bound $U$ came from the preceding update.** Apply $R_1$ to $U$ repeatedly, for as many rounds as a **power tower of 65,538 twos**. Even that result is below the [older upper bound](ExtraCap.md). [See the calculation](Inversion.md).
+**The upper bound $U$ comes from [inverting whole endgames](Inversion.md).** Apply $R_1$ to $U$ repeatedly, for as many rounds as a **power tower of 65,538 twos**. Even that result is below the [older upper bound](ExtraCap.md). [See the calculation](Inversion.md).
 
-**Why a single vertex matters.** For either opening, allow nine vertices on the next move, ten on the following move and so on. Lean shows that this relaxed game can continue longer than $R_1(\mathrm{TREE}(3))$. A [finite check and the proof](OpeningShift.md) explain why comparing the two openings at the real allowance of eight remains difficult.
+**Could the two rows finish just a few turns apart?** [Lean proves](TreeThree/EightLoss.lean) that they tie or differ enormously. If one loses, start with its best total length and apply $R_1$ as many times as a tower of 65,538 twos. The winner lasts longer still. The [opening guide](Eight.md) explains how a single extra blue-containing turn can have that effect.
 
 The [three earlier ranked guarantees](Ranks.md) already exceed the one in the [six-page paper](paper/spines.pdf). That paper compares the older proof to [Deedlit’s 2013 expression](https://math.stackexchange.com/a/320162) and [our two-depth bound](Goucher.md). The new formulas use a one-colour game maximum. Priority relative to other work remains unresolved.
 
@@ -48,7 +50,9 @@ The [earlier construction](paper/markers.pdf) moved blue vertices closer to the 
 
 The [spine construction](Spines.md) puts counters along a path. Removing a blue leaf at the top lets lower levels start over. The [ranked construction](Ranks.md) gives each level two counters. One counts leaves and the other counts longer branches. Lowering the second lets an entire group of levels start over with a larger budget. The [guard construction](Guard.md) adds branches whose heights allow many independent restarts. The [fan construction](FanGuard.md) varies the number of blue leaves at their ends. Reducing that number permits the whole earlier process to restart. The [spare-branch proof](SafeBoost.md) runs an entire smaller game inside a spare branch. Every move there earns one more vertex of initial allowance when the next stage starts.
 
-The [latest proof](Hyper.md) lets one of these smaller games run further games of its own. A branching pattern reserved by the outer game stays absent from the inner ones. Lean proves that this works at every depth up to the starting length supplied by the earlier construction.
+The [nested construction](Hyper.md) lets one of these smaller games run further games of its own. A branching pattern reserved by the outer game stays absent from the inner ones. Lean proves that this works at every depth up to the starting length supplied by the earlier construction.
+
+The [new proof](Pure.md) fits a whole one-colour game into a side branch before those nested games start. Just three of the extra turns already pay for four more applications of the deepest rule. The first covers the old lower bound. The other three give the comparison above.
 
 In the formal game, children are unordered, the root may move, and embeddings preserve colours, distinct vertices and lowest common ancestors. See [Friedman’s definition](https://fomarchive.ugent.be/2006-March/010279.html) and the [Lean model](src/FriedmanOrderBridge.lean).
 
@@ -61,7 +65,7 @@ The [research index](RESEARCH.md) lists each approach, result, evidence and next
 | Question | Where to start |
 | --- | --- |
 | Do the definitions match the game? | Compare [the embedding relation](src/proofs/Basic.lean) and [the order model](src/FriedmanOrderBridge.lean) with Friedman’s formulation. Check root movement and the first turn. |
-| Does the written argument match Lean? | Check [the nested replays](Hyper.md) against [the tree construction](TreeThree/HyperPlay.lean), [cost](TreeThree/HyperBudget.lean) and [final comparison](TreeThree/HyperFinal.lean). |
+| Does the written argument match Lean? | Compare [the proof guide](Pure.md) with [the insertion](TreeThree/WidePure.lean), [iteration counts](TreeThree/PureBudget.lean) and [final theorem](TreeThree/PureFinal.lean). |
 | Is this construction already known? | Check the [MathOverflow discussion](https://mathoverflow.net/questions/93828/how-large-is-tree3) and related work. State the embedding convention and the size limit on turn one when comparing formulas. |
 
 If you build on this work, identify the commit you checked, credit the original sources and describe any changes. For a paper, verify the mathematics and references independently and disclose the role of AI. Use [The tree-3 project](CITATION.cff) for the software citation. The repository owner initiated the project and makes no claim of mathematical authorship.
@@ -117,7 +121,7 @@ lake exe cache get
 ./verify.sh
 ```
 
-The [recorded run](verification.txt) reports `Passed 996 axiom checks.` and `Opening counts match through size 7.` The [driver](verify.sh) builds the Lean extension, runs [Check.lean](Check.lean) and checks the axioms of 996 distinct declarations. The driver also checks for an explicit report when Lean uses no axioms. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. An [independent Python enumeration](check_opening.py) checks small opening cases. The [spine test](check_spine.py) also checks 97,344 ordered pairs of small trees and 7,488 fork exclusions. The [ranked test](check_band.py) checks 179,776 ordered pairs with 36,799 embeddings.
+The [recorded run](verification.txt) reports `Passed 1254 axiom checks.` and `Opening counts match through size 7.` The [driver](verify.sh) builds the Lean extension, runs [Check.lean](Check.lean) and checks the axioms of 1,254 distinct declarations. The driver also checks for an explicit report when Lean uses no axioms. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. An [independent Python enumeration](check_opening.py) checks small opening cases. The [spine test](check_spine.py) also checks 97,344 ordered pairs of small trees and 7,488 fork exclusions. The [ranked test](check_band.py) checks 179,776 ordered pairs with 36,799 embeddings.
 
 The [research index](RESEARCH.md) also links exploratory tests. Run them and check local links with `python3 -B tools/check_research.py` using Python 3.10 or newer. Their results are separate from the Lean proof.
 
@@ -140,13 +144,13 @@ These commands measure the lower-bound proofs and their shared dependencies.
 
 ```sh
 mkdir -p work
-lake build TreeThree.HyperBound TreeThree.HyperSpread
+lake build TreeThree.PureFinal
 lake env lean tools/Measure.lean > work/deps.log
 head -n 24 work/deps.log
 python3 tools/measure.py
 ```
 
-The 107 dedicated files for the direct lower bounds and comparisons contain 11,843 physical lines and 924 explicit theorems or lemmas, including private helpers. They rely on shared results and imported libraries. The [measurement report](tools/counts.txt) separates those categories. Counting lines or generated declarations does not measure mathematical significance.
+The 112 dedicated files for the direct lower bounds and comparisons contain 12,453 physical lines and 967 explicit theorems or lemmas, including private helpers. They rely on shared results and imported libraries. The [measurement report](tools/counts.txt) separates those categories. Counting lines or generated declarations does not measure mathematical significance.
 
 </details>
 

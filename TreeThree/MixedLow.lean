@@ -38,7 +38,7 @@ theorem good (s : Setup p q a (unary B w) y) (g : Good a A) :
   · exact g
   exact T5Short.leafGood s
 
-private theorem dive {n : Nat} {u : Bi} {xs : Fin n → Bi}
+theorem dive {n : Nat} {u : Bi} {xs : Fin n → Bi}
     (clear : ∀ i, ¬ Has (xs i))
     (e : Enters (low A) (T5.frame z (T5.arms u xs))) :
     ∃ i, Enters (low A) (T5.arms z (T5.arms u xs) i) := by

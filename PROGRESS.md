@@ -280,6 +280,25 @@ TREE(3) remains unevaluated. At this checkpoint the full verification transcript
 - The [numerical spread](TreeThree/HyperSpread.lean) is strong enough to repeat the previous step twice more in the comparison. [HyperFinal.interval](TreeThree/HyperFinal.lean) proves $R_4(L)<L_{\rm new}\le\mathrm{TREE}(3)\le U_2$ for the previous projected lower bound $L$ and the ceiling from checkpoint 43. The exact value, the winner on turn four and priority remain open.
 - A direct conversion of two very large expressions hit Lean's recursion limit. Keeping the repetition count as a parameter until the last application avoids expanding it. All [996 axiom checks](verification.txt), 12 Lean smoke tests and three Python regression programs passed in both the working and isolated builds. Their transcripts and [measurements](tools/counts.txt) match byte for byte. There are 54,199 lines in the 430 extension files, with 11,843 lines in 107 dedicated lower-bound files. The index now covers 94 routes.
 
+## Verified checkpoint 46 · the eighth tree is forced within each row
+
+- [EightTime](TreeThree/EightTime.lean) and [EightReplay](TreeThree/EightReplay.lean) exclude an early unmarked move, a seven-vertex swap and a single-side continuation. The single-side replacement gains six moves. [Eight.eighth](TreeThree/Eighth.lean) leaves six distinct legal choices in each row.
+- The [three-green-leaf replay](TreeThree/EightGreen.lean) and [path replay](TreeThree/EightChain.lean) gain at least one move. [Three other shapes](TreeThree/EightFour.lean) lose at least four. These counts are for the blue block, with the fourth choice fixed.
+- [EightFinal.three and realized](TreeThree/EightFinal.lean) force the unused pattern with one blue and two green leaves under a green root. The [opening guide](Eight.md) records the two histories, their remaining maxima and the comparison proofs.
+
+## Verified checkpoint 47 · better separation and the next budget
+
+- [PureJump.jump](TreeThree/PureJump.lean) shows that one extra vertex at a one-colour start of at least $2^{999}$ beats a tower of 65,538 twos worth of iterations of the diagonal rule applied to the earlier total length. [EightLoss.margin and separation](TreeThree/EightLoss.lean) transfer the gain to the unrestricted games after the six alternatives. The two surviving histories tie or have at least this separation.
+- [NineTime.three](TreeThree/NineTime.lean) forces nine vertices and the unused four-vertex pattern. A larger legal extension could otherwise be inserted before the proposed ninth move. The ninth shape is open.
+- **Finite tests.** [Ninth-move enumeration](tools/ninth.py) leaves 32 marked shapes of size nine per row. [Rescheduling after swapping tags](tools/complex_ninth.py) fails on two small sets. [A proposed replay](tools/ninth_replay.py) passes 915,116 and 915,112 ordered pair checks in the two rows across 24 candidate exclusions each. None of these 24 is eliminated by that test alone.
+
+## Verified checkpoint 48 · an entire green game before the side game
+
+- [WidePure.wide](TreeThree/WidePure.lean) inserts $w(8)$ moves at turn 15 in a green side branch beside the unused tag and a green leaf. The ten earlier trees still work. The shift increases both the side game and the following blue allowance.
+- [PureBudget.paid](TreeThree/PureBudget.lean) places the checkpoint 45 projected lower endpoint $L$ within the first extra replay. [PureGrowth](TreeThree/PureGrowth.lean) and [PureLevels.reach](TreeThree/PureLevels.lean) show that three more applications of the depth-$d$ rule pay for level $4+d$ of repeated tower operations.
+- [PureFinal.fixed and interval](TreeThree/PureFinal.lean) prove $L+R_{4+2^{999}}(L)<L'\le\mathrm{TREE}(3)\le U$. The [full comparison](Pure.md) uses the larger seed itself in the level index. The upper endpoint is unchanged. No priority claim is made.
+- The two builds passed [1,254 axiom checks](verification.txt), 12 Lean guards and all three Python regressions. The verification transcripts and [measurement reports](tools/counts.txt) matched byte for byte. The extension contains 59,104 physical lines in 471 files, including 12,453 lines in 112 dedicated lower-bound files. All eleven exploratory programs passed. The [index](RESEARCH.md) now records 110 routes.
+
 ## Parallel investigations · drafts and finite tests
 
 - [Equal-dimensional independent labels](Decomposition.md#equal-dimensions-and-independent-labels) reduce on paper to a labelled antichain theorem of León Sánchez and Ovchinnikov. The greedy list projects because a first offending vector could be improved by moving one unit from slack. Arbitrary antichains need not project. The resulting existence argument does not yet show every optimum is separated.
@@ -290,8 +309,8 @@ TREE(3) remains unevaluated. At this checkpoint the full verification transcript
 ## Open work
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.
-2. After the forced seventh move compare the two turn-eight games. Only one additional side can contain blue, and a second large tag leaves pure green arms. Test a history-dependent translation at allowance eight. [The one-vertex comparison](OpeningShift.md) covers all interleavings with additional budget. [Layered](Layered.md) records why a plain multiset substitution can fail.
-3. Try increasing the depth during a replay while protecting the outer marker. Test the possibility of replacing the extra leaf in [HighExtra](TreeThree/HighExtra.lean) by a longer branch without creating a comparison. Compare the resulting upper formula to the distinct variant in [UpperResearch.md](UpperResearch.md).
+2. Compare the two games from turn nine. Prove or disprove reflection for the [proposed 24 eliminations](tools/ninth_replay.py). The [turn-nine obstruction](Eight.md#the-ninth-turn) rules out a uniform translation even among marked trees. [Layered](Layered.md) records why a plain multiset substitution can fail.
+3. Test the descending pure side widths in [L26](RESEARCH.md#l--how-much-play-can-we-guarantee). Try increasing the depth during a replay while protecting the outer marker. Test the possibility of replacing the extra leaf in [HighExtra](TreeThree/HighExtra.lean) by a longer branch without creating a comparison. Compare the resulting upper formula to the distinct variant in [UpperResearch.md](UpperResearch.md).
 4. Investigate how much of the product calculation can be eliminated analytically. Compare with other work before claiming priority.
 
 The source snapshot excludes downloaded tools, dependency caches and build products.
