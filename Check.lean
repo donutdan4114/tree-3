@@ -1960,3 +1960,28 @@ import TreeThree
 #print axioms TreeThree.QuadPhase.shifted
 #print axioms TreeThree.QuadPhase.optimal
 #print axioms TreeThree.QuadPhase.forced
+
+-- The first varying side is a star
+#print axioms TreeThree.Young.rowReflect
+#print axioms TreeThree.Young.colReflect
+#print axioms TreeThree.Young.chart
+#print axioms TreeThree.Young.pairLine
+#print axioms TreeThree.Young.hooks
+#print axioms TreeThree.Young.View.triple
+#check TreeThree.Young.bound
+#print axioms TreeThree.Young.bound
+#print axioms TreeThree.StarFirst.starts
+#print axioms TreeThree.StarFirst.broomForm
+#print axioms TreeThree.StarFirst.Hook.order
+#print axioms TreeThree.StarFirst.branchChart
+#print axioms TreeThree.StarFirst.stemChart
+#print axioms TreeThree.StarFirst.project
+#print axioms TreeThree.StarFirst.nonstar
+#print axioms TreeThree.Twelve.small
+#print axioms TreeThree.Twelve.first
+#check TreeThree.Twelve.weakFirst
+#print axioms TreeThree.Twelve.weakFirst
+#print axioms TreeThree.Twelve.choose
+#print axioms TreeThree.Twelve.starts
+#check TreeThree.Twelve.optimal
+#print axioms TreeThree.Twelve.optimal

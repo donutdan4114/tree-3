@@ -21,7 +21,8 @@ NOTES = ["RESEARCH.md", "AGENTS.md", "README.md", "PROGRESS.md", "Joint.md",
          "PhaseBounds.md", "Fifth.md", "BoostNext.md", "ExtraCap.md",
          "SixClass.md", "Seven.md", "Interval.md", "DiagonalNext.md",
          "OpeningShift.md", "Inversion.md", "Hyper.md", "Eight.md", "Pure.md",
-         "Nine.md", "Ceiling.md", "Ten.md", "Repeated.md", "Eleven.md"]
+         "Nine.md", "Ceiling.md", "Ten.md", "Repeated.md", "Eleven.md", "Twelve.md",
+         "WeakOpening.md"]
 
 
 def heading_ids(path):
@@ -33,7 +34,7 @@ def heading_ids(path):
 def routes():
     """Catch lost entries, duplicated identifiers, and missing evidence."""
     note = (ROOT / "RESEARCH.md").read_text()
-    sections = {"E": 14, "O": 62, "L": 31, "U": 25, "P": 10}
+    sections = {"E": 14, "O": 66, "L": 31, "U": 25, "P": 10}
     existing = {f"{k}{n}" for k, last in sections.items() for n in range(1, last + 1)}
     found = set()
     section = None
@@ -79,17 +80,18 @@ def main():
     links()
     for name in ["profile_experiment", "automata_experiment", "packages_experiment",
                  "d_skeleton", "after_d", "d_payload", "tuple_words", "row_shift",
-                 "ninth", "complex_ninth", "ninth_replay", "tenth"]:
+                 "ninth", "complex_ninth", "ninth_replay", "tenth",
+                 "weak_openings"]:
         program = ROOT / "tools" / f"{name}.py"
         print(f"Running {program.name}", flush=True)
         subprocess.run([sys.executable, "-B", str(program)], cwd=ROOT, check=True)
-    for number in ("eight", "nine", "ten", "eleven"):
+    for number in ("eight", "nine", "ten", "eleven", "twelve"):
         program = ROOT / "tools" / f"draw_{number}.py"
         diagram = ROOT / "paper" / f"{number}.svg"
         drawing = subprocess.check_output([sys.executable, "-B", str(program)], cwd=ROOT)
         if drawing != diagram.read_bytes():
             raise SystemExit(f"Regenerate {diagram.name} with {program.name}")
-    print("All four opening diagrams match the checked trees.")
+    print("All five opening diagrams match the checked trees.")
     print("Research checks passed. These are finite tests.")
 
 

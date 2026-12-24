@@ -4,7 +4,7 @@ The [research index](RESEARCH.md) groups attempts by question, including failed 
 
 ## Status
 
-**TREE(3) is still unevaluated.** The long-term objective is an exact evaluation with a checked Lean proof. [Turn eleven](Eleven.md) is forced in both optimal rows. The next block plays a longest one-colour game. [The latest interval](TreeThree/Repeated.lean) strictly improves both endpoints, with [a separate arithmetic version](Repeated.md#an-alternative-with-just-arithmetic).
+**TREE(3) is still unevaluated.** The long-term objective is an exact evaluation with a checked Lean proof. [Turn twelve](Twelve.md) is forced in both optimal rows. It begins a longest one-colour game. [A proposed exact length for that block](WeakOpening.md) awaits verification. [The latest interval](TreeThree/Repeated.lean) strictly improves both endpoints, with [a separate arithmetic version](Repeated.md#an-alternative-with-just-arithmetic).
 
 ## Verified checkpoint 1
 
@@ -348,6 +348,17 @@ The working tree and a separate build with freshly compiled project and upstream
 - [The forest identity](TreeThree/ElevenLength.lean) splits the two opening moves, one free tree and a game of triples. From turn twelve at least 844,424,930,131,960 consecutive frames in every longest play have just one varying side. [GreenStem.giroux](TreeThree/GreenStem.lean) formalizes the existing numerical lower bound. The overall interval in checkpoint 54 is unchanged.
 - Two builds with shared dependency caches returned identical verification and measurement reports. All 1,541 axiom checks and three regression programs passed. The 21 new Lean files contain 2,255 lines. The research checks cover 142 entries, 12 finite programs and four opening diagrams.
 
+## Verified checkpoint 56 · the three-leaf star on turn twelve
+
+- [StarFirst.project](TreeThree/StarFirst.lean) sends the continuation of every other first shape to partitions with initial allowance four. [Young.bound](TreeThree/Young.lean) covers arbitrary orders and undersized moves by at most fifteen decreasing groups after the first partition.
+- [Twelve.weakFirst and optimal](TreeThree/Twelve.lean) give the 196,604 ceiling for nonstar starts and force both rows through turn twelve. The formal proof uses the one-colour lower bound from checkpoint 55. There is no assumption about the proposed upper bound after the star.
+- Verification and measurement agree between two builds. The transcript records 1,561 axiom checks. The total extension now comprises 584 Lean files and 72,056 lines. The research suite checks 146 entries, 13 finite programs and five diagrams.
+
+## Draft · binary trees after the star
+
+- [WeakOpening.md](WeakOpening.md) proposes a matching upper bound for lowercase tree(3). The argument reflects unaffordable pairs when the first path is played. Small recurrences suffice for the needed stem budgets, so it avoids assuming the full sorted-triple formula. The new case analysis and the general interleaving arguments still need verification.
+- [Finite checks](tools/weak_openings.py) confirm the tables, eight structural tests on binary trees up to 17 vertices, and three long-play prefixes with matching residuals through size 15. The initial test incorrectly required a cherry child even for unary roots after the leaf-and-fork move. The corrected test applies that restriction to branching roots. These experiments cannot prove the upper bound.
+
 ## Parallel investigations · drafts and finite tests
 
 - [Equal-dimensional independent labels](Decomposition.md#equal-dimensions-and-independent-labels) reduce on paper to a labelled antichain theorem of León Sánchez and Ovchinnikov. The greedy list projects because a first offending vector could be improved by moving one unit from slack. Arbitrary antichains need not project. The resulting existence argument does not yet show every optimum is separated.
@@ -358,7 +369,7 @@ The working tree and a separate build with freshly compiled project and upstream
 ## Open work
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.
-2. Evaluate [the mandatory one-colour game](Eleven.md) and the game of triples that follows it. First rule out alternative starts at four vertices.
+2. Evaluate [the mandatory one-colour game](Eleven.md) and the game of triples that follows it. Formalize the [small recurrences](WeakOpening.md#a-finite-calculation-for-the-required-stem-budgets), path pairing and binary cases.
 3. Try further width-four blocks before the [descending paths](Repeated.md#how-the-longer-play-fits). Keep the earlier forbidden embeddings and the prepayment of each seed shift.
 4. Test a larger starting allowance in one of the two [upper-bound coordinates](Repeated.md#the-upper-calculation). Compare with the distinct variant in [UpperResearch.md](UpperResearch.md) and external work before claiming priority.
 

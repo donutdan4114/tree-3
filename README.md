@@ -1,22 +1,24 @@
 # TREE(3) bounds in Lean 4
 
-**Every longest game has a stretch of at least 844,424,930,131,960 turns where only one branch can change.** It starts on turn 12. The changing branch must itself play a longest game with just one colour. Lean also verifies that only two openings through turn eleven can reach the maximum, up to renaming colours and vertices. **The exact value of TREE(3) remains open.**
+**Every longest game has a stretch of at least 844,424,930,131,960 turns where only one branch can change.** It starts on turn 12. The changing branch must itself play a longest game with just one colour. Lean also verifies that only two openings through turn twelve can reach the maximum, up to renaming colours and vertices. **The exact value of TREE(3) remains open.**
 
 In Friedman's game you draw a tree on each turn, using three colours. On turn $i$ you can use at most $i$ vertices. No earlier tree may fit inside a later tree. The greatest possible number of turns is TREE(3). A **lower bound** guarantees you can play that long. An **upper bound** guarantees you cannot play longer.
 
 > **Research in progress.** OpenAI Codex agents developed the new arguments, Lean code and write-up. The formal proofs pass the [recorded checks](verification.txt). The improvements compare successive results in this repository. Independent human review and comparisons with prior work are incomplete. We make no claim of priority.
 
-[New bounds](Repeated.md) · [Combined Lean theorem](TreeThree/Repeated.lean) · [Turn eleven and the one-colour block](Eleven.md) · [Research index and failed approaches](RESEARCH.md) · [Reproduce the checks](#reproduce-the-verification)
+[New bounds](Repeated.md) · [Combined Lean theorem](TreeThree/Repeated.lean) · [Turn twelve](Twelve.md) · [The one-colour block](Eleven.md) · [Research index and failed approaches](RESEARCH.md) · [Reproduce the checks](#reproduce-the-verification)
 
 ## What does a longest game look like?
 
-Read either row from left to right. **The only choice through turn eleven comes on turn four.** Choose the fork or the path. On turn nine put two copies of the pattern you passed up under a new green root. On turn ten use one copy and add five green leaves. On turn eleven keep that copy and add two green paths of size two and two green leaves.
+Read either row from left to right. **The only choice through turn twelve comes on turn four.** Choose the fork or the path. On turn nine put two copies of the pattern you passed up under a new green root. On turn ten use one copy and add five green leaves. On turn eleven keep that copy and add two green paths of size two and two green leaves.
 
-![Both optimal openings through turn eleven. Each ends with the pattern skipped on turn four beside two short paths and two leaves.](paper/eleven.svg)
+![Both optimal openings through turn twelve. Each ends with the pattern skipped on turn four beside a three-leaf star and three single leaves.](paper/twelve.svg)
 
-**What happens on turn twelve?** Keep the green root, the pattern you passed up and three green leaves. That uses eight vertices. Spend the remaining four on one green tree. On the next turn that tree gets an allowance of five, then six, and so on. This continues for exactly the length of a longest one-colour game starting with four vertices. Mathematicians call that smaller number lowercase **tree(3)**.
+**What happens on turn twelve?** Keep the green root, the pattern you passed up and three green leaves. That uses eight vertices. [The remaining four vertices must form a green star](Twelve.md), with three leaves under a single parent. Every other start would cap the one-colour game at just 196,604 moves. On the next turn that tree gets an allowance of five, then six, and so on. This continues for exactly the length of a longest one-colour game starting with four vertices. Mathematicians call that smaller number lowercase **tree(3)**.
 
-[Eleven.optimal](TreeThree/ElevenFinal.lean) proves this for **every** longest play. The minimum duration uses [the lower bound in Giroux’s preprint](https://arxiv.org/pdf/2601.19658#page=4), independently [formalized here](TreeThree/GreenStem.lean). The [proof guide](Eleven.md) explains what forces the block and why three green sides must follow it. This result describes the opening. The [strongest overall bounds](Repeated.md) are unchanged in this update.
+[Eleven.optimal](TreeThree/ElevenFinal.lean) proves this for **every** longest play. [Twelve.optimal](TreeThree/Twelve.lean) fixes the first tree in that block. The minimum duration uses [the lower bound in Giroux’s preprint](https://arxiv.org/pdf/2601.19658#page=4), independently [formalized here](TreeThree/GreenStem.lean). The [proof guide](Eleven.md) explains what forces the block and why three green sides must follow it. This result describes the opening. The [strongest overall bounds](Repeated.md) are unchanged in this update.
+
+**Open question for review.** Could 844,424,930,131,960 be the exact length of the one-colour block? [A draft argument](WeakOpening.md) proposes a matching upper bound. Its hardest case still needs independent review and a Lean proof. The [finite tests](tools/weak_openings.py) check examples and arithmetic. The verified claims above stand independently of this draft.
 
 **Why do the two openings tie?** In a longest game the trees containing the unused pattern come first after turn nine. Within that part we can exchange the two patterns without changing how many trees fit. The next part is identical for both openings. [Both rows attain the maximum](TreeThree/TwinFinal.lean).
 
@@ -128,7 +130,7 @@ lake exe cache get
 ./verify.sh
 ```
 
-The [recorded run](verification.txt) reports `Passed 1541 axiom checks.` and `Opening counts match through size 7.` The [driver](verify.sh) builds the Lean extension, runs [Check.lean](Check.lean) and checks the axioms of 1,541 distinct declarations. The driver also checks for an explicit report when Lean uses no axioms. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. An [independent Python enumeration](check_opening.py) checks small opening cases. The [spine test](check_spine.py) also checks 97,344 ordered pairs of small trees and 7,488 fork exclusions. The [ranked test](check_band.py) checks 179,776 ordered pairs with 36,799 embeddings.
+The [recorded run](verification.txt) reports `Passed 1561 axiom checks.` and `Opening counts match through size 7.` The [driver](verify.sh) builds the Lean extension, runs [Check.lean](Check.lean) and checks the axioms of 1,561 distinct declarations. The driver also checks for an explicit report when Lean uses no axioms. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. An [independent Python enumeration](check_opening.py) checks small opening cases. The [spine test](check_spine.py) also checks 97,344 ordered pairs of small trees and 7,488 fork exclusions. The [ranked test](check_band.py) checks 179,776 ordered pairs with 36,799 embeddings.
 
 The [research index](RESEARCH.md) also links exploratory tests. Run them and check local links with `python3 -B tools/check_research.py` using Python 3.10 or newer. Their results are separate from the Lean proof.
 
@@ -157,7 +159,7 @@ head -n 24 work/deps.log
 python3 tools/measure.py
 ```
 
-The lower-bound constructions and comparisons span 13,551 lines in 120 dedicated files. The latest additions account for 1,098 of those lines. The repeated inversions and combined interval span 1,249 lines in 10 files. The phase and tenth-move proofs span 2,688 lines in 24 files. The eleventh move and one-colour block add 2,255 lines in 21 files. The full project extension contains 71,070 lines in 575 files, including 4,962 explicit theorems or lemmas by a line-based count. These proofs rely on shared results and imported libraries. The [measurement report](tools/counts.txt) separates those categories. Counting lines or generated declarations does not measure mathematical significance.
+The lower-bound constructions and comparisons span 13,551 lines in 120 dedicated files. The latest additions account for 1,098 of those lines. The repeated inversions and combined interval span 1,249 lines in 10 files. The phase and tenth-move proofs span 2,688 lines in 24 files. The eleventh move and one-colour block add 2,255 lines in 21 files. The twelfth move and partition game add 985 lines in nine files. The full project extension contains 72,056 lines in 584 files, including 5,021 explicit theorems or lemmas by a line-based count. These proofs rely on shared results and imported libraries. The [measurement report](tools/counts.txt) separates those categories. Counting lines or generated declarations does not measure mathematical significance.
 
 </details>
 

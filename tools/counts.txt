@@ -138,10 +138,11 @@ Single shift and prior interval        4      562       512       36
 Repeated inversions and interval      10    1,249     1,104      101
 Three marked phases and turn ten      24    2,688     2,383      167
 Turn eleven and the one-colour block   21    2,255     1,982      145
-Project extension                    575   71,070    63,176    4,962
-Verification and measurement           2    2,093     2,014        0
+Turn twelve and the partition game     9      985       878       59
+Project extension                    584   72,056    64,055    5,021
+Verification and measurement           2    2,118     2,038        0
 Imported Barstein source             169   19,275    17,196    1,530
-Total repository                     746   92,438    82,386    6,492
+Total repository                     755   93,449    83,289    6,551
 Local transitive imports incl. main  646   80,328    71,480    5,761
 
 Lean axiom traversal                Files    Decls  Thm info
