@@ -1,0 +1,5 @@
+Phi.WeakSpec SHA-256 d81bacf21ceeb44fed04b7795d2835b111db3c05d1d425fb531f0f7661c60d9f
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+TreeThree.Address.upper : Upper 844424930131960
+'TreeThree.Address.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed the address-tree upper bound check.

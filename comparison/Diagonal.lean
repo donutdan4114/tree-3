@@ -79,13 +79,6 @@ private theorem input (k : ℕ) : Monotone (F (ω + (k:O))) := by
 theorem mono {x y : ℕ} (pos : 0 < x) (le : x ≤ y) : jump x ≤ jump y :=
   (input x le).trans (ladder (pos.trans_le le) le)
 
-private theorem tick {x : ℕ} {s t : State} (step : Standard.Move s t) :
-    stash x (weight t) ≤ jump (stash x (weight s)) := by
-  have le := stepBound step
-  unfold stash
-  rw [← iterate_succ_apply' jump (weight s-x) 20]
-  exact (iterate_mono_count grows (by decide : 0 < 20)).monotone (by omega)
-
 theorem pay {p b : ℕ} (hp : 1000 ≤ p) (hb : 20 ≤ b) :
     F 5 p + 1000*jump b ≤ jump (p+(b-20)) := by
   let q := p+(b-20)
@@ -117,29 +110,56 @@ theorem pay {p b : ℕ} (hp : 1000 ≤ p) (hb : 20 ≤ b) :
   change _ ≤ F (ω + (b:O)) m
   omega
 
+/-- Data needed to put another clock into the same simulation. -/
+structure Engine where
+  call : ℕ → ℕ
+  grows : ∀ n, 0 < n → n < call n
+  mono : ∀ {x y}, 20 ≤ x → x ≤ y → call x ≤ call y
+  pay : ∀ {p b}, 1000 ≤ p → 20 ≤ b → F 5 p + 1000*call b ≤ call (p+(b-20))
+  block : ∀ (hi : Set.Iio (S 0)) (lo : Set.Iio (S 3)) {x k : ℕ}, 1000 ≤ x →
+    DigitClock.FixedRegisters.coreCost hi lo + 1000*(x+10) ≤ k →
+      ∃ ys : List (Tree 3), FitsFrom k ys ∧ Bad ys ∧
+        (∀ u∈ys, ∃ q, Clock q ∧ u=(carrier hi lo q).physical) ∧ call x < ys.length
+
+namespace Engine
+variable (e : Engine)
+
+def reserve (x v : ℕ) := e.call^[v-x] 20
+def total (x : ℕ) := e.call^[endWeight (Compare.F x) - beginWeight x + 1] 20
+
+private theorem floor (x v : ℕ) : 20 ≤ e.reserve x v :=
+  (iterate_mono_count e.grows (by decide : 0 < 20)).monotone (Nat.zero_le (v-x))
+
+private theorem tick {x : ℕ} {s t : State} (step : Standard.Move s t) :
+    e.reserve x (weight t) ≤ e.call (e.reserve x (weight s)) := by
+  have le := stepBound step
+  unfold reserve
+  rw [← iterate_succ_apply' e.call (weight s-x) 20]
+  exact (iterate_mono_count e.grows (by decide : 0 < 20)).monotone (by omega)
+
 private theorem segment {s : State} {x z : ℕ} (trace : Standard.Run s ([],z))
-    (seen : Seen s) (t : ℕ) (paid : needed seen + 1000*(stash x (weight s)-20) ≤ t) :
-    ∃ xs : List (Tree 3), FitsFrom t xs ∧ Bad xs ∧ jump (stash x (endWeight z)) < xs.length ∧
+    (seen : Seen s) (t : ℕ) (paid : needed seen + 1000*(e.reserve x (weight s)-20) ≤ t) :
+    ∃ xs : List (Tree 3), FitsFrom t xs ∧ Bad xs ∧ e.call (e.reserve x (endWeight z)) < xs.length ∧
       ∀ u∈xs, ∃ v, ∃ h : Seen v, stackRank v.1 ≤ stackRank s.1 ∧ encodes h u := by
   have play {v : State} (h : Seen v) {k : ℕ}
-      (cost : needed h + 1000*(stash x (weight v)-20) ≤ k) :
+      (cost : needed h + 1000*(e.reserve x (weight v)-20) ≤ k) :
       ∃ ys, FitsFrom k ys ∧ Bad ys ∧ (∀ u∈ys, encodes h u) ∧
-        jump (resource v + (stash x (weight v)-20)) < ys.length := by
+        e.call (resource v + (e.reserve x (weight v)-20)) < ys.length := by
     have large := (Larger.resource_valid h).1
-    exact CombClock.strong (Larger.high h) (low v) (by omega) (by unfold needed at cost; omega)
+    exact e.block (Larger.high h) (low v) (by omega) (by unfold needed at cost; omega)
   induction trace using Relation.ReflTransGen.head_induction_on generalizing t with
   | refl =>
     obtain ⟨xs, fit, bad, codes, big⟩ := play seen paid
     have hp : 1000 ≤ resource ([],z) := (Larger.resource_valid seen).1
-    have bd := base x (endWeight z)
+    have bd := e.floor x (endWeight z)
     refine ⟨xs, fit, bad, lt_of_le_of_lt ?_ big, fun u h => ⟨_,seen,le_rfl,codes u h⟩⟩
-    exact mono (by omega) (by simp only [weight,List.length_nil,Nat.add_zero,endWeight] at *; omega)
+    exact e.mono bd (by simp only [weight,List.length_nil,Nat.add_zero,endWeight] at *; omega)
   | @head s v step _ ih =>
     obtain ⟨xs, fit, bad, codes, big⟩ := play seen paid
     have cheap : needed (seen.tail step) < F 5 (resource s) := (Larger.lower_instruction_budget seen step).trans_lt
       (NormalizationBudget.allowance_lt_five (Larger.resource_valid seen).1)
-    have space := (pay (Larger.resource_valid seen).1 (base x (weight s))).trans big.le
-    have after := tick (x:=x) step
+    have space := (e.pay (Larger.resource_valid seen).1 (e.floor x (weight s))).trans big.le
+    have after := e.tick (x:=x) step
     obtain ⟨ys, fit', bad', long, tail⟩ := ih (seen.tail step) (t+xs.length) (by omega)
     refine ⟨xs++ys, (fits_append ..).mpr ⟨fit,fit'⟩,
       List.pairwise_append.mpr ⟨bad,bad',?_⟩,long.trans_le (by simp),?_⟩
@@ -154,22 +174,35 @@ private theorem segment {s : State} {x z : ℕ} (trace : Standard.Run s ([],z))
 
 theorem simulation {x k : ℕ} (pos : 0 < x)
     (fee : 410+133*x+1000*(1000+2*x+10) ≤ k) :
-    ∃ xs : List (Tree 3), FitsFrom k xs ∧ Bad xs ∧ gain x < xs.length ∧
+    ∃ xs : List (Tree 3), FitsFrom k xs ∧ Bad xs ∧ e.total x < xs.length ∧
       ∀ u∈xs, ∃ (hi : Set.Iio (S 0)) (lo : Set.Iio (S 3)) (p : T),
         Clock p ∧ u = (carrier hi lo p).physical := by
   obtain ⟨n,rfl⟩ := Nat.exists_eq_succ_of_ne_zero pos.ne'
   have trace : Standard.Run (initial n) ([],Compare.F (n+1)) := by
     rw [Compare.F,Standard.F_endpoint]
     exact Standard.compile _ ((Standard.endpoint_entry (n+1)).lt.trans endpoint_lt_four).le _ []
-  obtain ⟨xs,fit,bad,big,codes⟩ := segment (x:=beginWeight (n+1)) trace (.beginRun n) k
-    (by simpa [initial,stash,beginWeight,weight] using ((Larger.initial_payment n).trans fee))
+  obtain ⟨xs,fit,bad,big,codes⟩ := e.segment (x:=beginWeight (n+1)) trace (.beginRun n) k
+    (by simpa [initial,reserve,beginWeight,weight] using ((Larger.initial_payment n).trans fee))
   refine ⟨xs,fit,bad,?_,?_⟩
-  · rw [gain,iterate_succ_apply']
+  · rw [total,iterate_succ_apply']
     exact big
   · intro u hu
     obtain ⟨v,h,_,p,c,rfl⟩ := codes u hu
     exact ⟨_,_,p,c,rfl⟩
 
+
+end Engine
+
+def original : Engine := ⟨jump,grows,fun h le => mono (by omega) le,pay,CombClock.strong⟩
+
+theorem simulation {x k : ℕ} (pos : 0 < x)
+    (fee : 410+133*x+1000*(1000+2*x+10) ≤ k) :
+    ∃ xs : List (Tree 3), FitsFrom k xs ∧ Bad xs ∧ gain x < xs.length ∧
+      ∀ u∈xs, ∃ (hi : Set.Iio (S 0)) (lo : Set.Iio (S 3)) (p : T),
+        Clock p ∧ u = (carrier hi lo p).physical := by
+  exact original.simulation pos fee
+
+#print axioms Engine.simulation
 
 private theorem old {x v : ℕ} : (Standard.F 6)^[v-x] 20 ≤ stash x v := by
   have eq : Standard.F 6 = F 6 := by simpa using Standard.finite_level_eq 6

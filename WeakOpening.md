@@ -4,7 +4,7 @@
 
 ## Prior work
 
-[Giroux, Conjecture 10](https://arxiv.org/pdf/2601.19658#page=7) asks for this equality. An [earlier research note credited to ChatGPT](https://tree3-bounds.ryansim92.chatgpt.site/downloads/weak-tree3/weak_tree3_proof.pdf) dated 6 December 2026 already gives the matching upper bound for the same rules. Its [companion program](https://tree3-bounds.ryansim92.chatgpt.site/other-results/#weak-tree-three) checks 112 normalized openings. Our proof of both inequalities runs in Lean without relying on that program. [Prior work and review questions](PRIOR_ART.md) describes the overlap.
+[Giroux's Conjecture 10](https://arxiv.org/pdf/2601.19658#page=7) proposed this equality. [Dstty's 22 November 2026 release](https://github.com/Dstty/weak-tree3/blob/v2.0.0/lean/OpeningProgress.lean) already gives a complete Lean proof. See also the [6 December note and Python check](https://tree3-bounds.ryansim92.chatgpt.site/other-results/#weak-tree-three) and [another formal upper bound](https://github.com/bartoszkalinczuk/weak_tree_upper_bound/blob/982b728c97e84ca0869131f28390fb7d18c015f2/proofs/paper/tree3.tex). Our [Lean proof](CheckWeak.lean) verifies [attainment](TreeThree/GreenStem.lean) and [maximality](TreeThree/WeakExact.lean) without native evaluation. The application to the uppercase game is a separate statement. See the [source review](PRIOR_ART.md#other-formalizations) and [address-tree translation](address/Bridge.lean).
 
 ## Abstract
 

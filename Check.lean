@@ -2240,3 +2240,62 @@ import TreeThree
 #print axioms TreeThree.DoubleTax.comparison
 #check TreeThree.DoubleTax.arithmetic
 #print axioms TreeThree.DoubleTax.arithmetic
+
+-- Separating large arms, extending the lower construction and inverting a stronger charge
+#print axioms TreeThree.TrioNext.Prunable.between
+#print axioms TreeThree.TrioNext.count
+#print axioms TreeThree.TrioNext.descending
+#print axioms TreeThree.TrioNext.globalCap
+#print axioms TreeThree.TrioNext.closed
+#print axioms TreeThree.TrioNext.Closed.lists
+#print axioms TreeThree.TrioNext.Lists.card
+#print axioms TreeThree.TrioNext.Closed.replace
+#print axioms TreeThree.TrioNext.rectangle
+#print axioms TreeThree.TrioNext.rectangleBound
+#print axioms TreeThree.TrioNext.wideCap
+#print axioms TreeThree.TrioNext.paid
+#print axioms TreeThree.TrioNext.third
+#print axioms TreeThree.TrioNext.Paid.lists
+#print axioms TreeThree.TrioNext.Paid.sort
+#print axioms TreeThree.TrioNext.Paid.narrow
+#print axioms TreeThree.TrioNext.Paid.reduction
+#check TreeThree.TrioNext.paidIff
+#print axioms TreeThree.TrioNext.paidIff
+#check TreeThree.TrioNext.tagged
+#print axioms TreeThree.TrioNext.tagged
+#print axioms TreeThree.TrioNext.reduceAt
+#print axioms TreeThree.TrioNext.countAt
+#print axioms TreeThree.TrioNext.pairWindows
+#print axioms TreeThree.TrioNext.tripleWindows
+#check TreeThree.TrioNext.actual
+#print axioms TreeThree.TrioNext.actual
+#print axioms TreeThree.TrioNext.threshold
+#check TreeThree.TrioNext.adaptive
+#print axioms TreeThree.TrioNext.adaptive
+#print axioms TreeThree.ExtraWidth.rows
+#print axioms TreeThree.ExtraWidth.oldWidth
+#print axioms TreeThree.ExtraWidth.reserve
+#print axioms TreeThree.ExtraWidth.capacity
+#print axioms TreeThree.ExtraWidth.longer
+#print axioms TreeThree.ExtraWidth.localGain
+#check TreeThree.ExtraWidth.comparison
+#print axioms TreeThree.ExtraWidth.comparison
+#print axioms TreeThree.ScoreRun.pure
+#print axioms TreeThree.ScoreRun.nextScore
+#check TreeThree.ScoreRun.rounded
+#print axioms TreeThree.ScoreRun.rounded
+#print axioms TreeThree.TaxNext.transfer
+#print axioms TreeThree.TaxNext.stepBound
+#print axioms TreeThree.TaxNext.depthRange
+#check TreeThree.TaxNext.growth
+#print axioms TreeThree.TaxNext.growth
+#print axioms TreeThree.TaxNext.strength
+#print axioms TreeThree.TaxNext.capacity
+#print axioms TreeThree.TaxNext.constraint
+#check TreeThree.TaxNext.comparison
+#print axioms TreeThree.TaxNext.comparison
+#print axioms TreeThree.TaxNext.exactGrid
+#print axioms TreeThree.TaxNext.repeated
+#check TreeThree.TaxNext.arithmetic
+#print axioms TreeThree.TaxNext.arithmetic
+#print axioms TreeThree.TaxNext.arithmeticRepeated

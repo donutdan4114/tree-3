@@ -44,7 +44,7 @@
 \color{green}\Large$\displaystyle\weak(3)=3\cdot 2^{48}-8=\W$}}
 \endgroup
 \subhead{Abstract}
-We give a Lean proof of Giroux's Conjecture 10 [1]. An earlier note [4] gives the same value using a Python check of 112 openings. Here we verify both inequalities in Lean. We bound binary continuations by recurrences on arm lengths and control interleaved paths by reflection. In every longest three-colour game, two consecutive trees at known positions have sizes nine and $844\,424\,930\,131\,972$. The total length remains unknown.
+Dstty [4] proved Giroux's Conjecture 10 [1] in Lean. See also [5,6]. We give another proof using only the three standard Lean axioms. We bound binary continuations by recurrences on arm lengths and control interleaved paths by reflection. In every longest three-colour game, two consecutive trees at known positions have sizes nine and $844\,424\,930\,131\,972$. The total length remains unknown.
 \subhead{What the number counts}
 A move is a finite, nonempty rooted tree. The children of a vertex are unordered. On move $i=1,2,\ldots$ the tree may have at most $i+3$ vertices. An earlier tree must never fit in a later one. To fit, its vertices must map injectively to vertices of the later tree, preserving ancestry and least common ancestors. The root may move. In particular an edge may stretch into a path.
 
@@ -175,5 +175,7 @@ lake env lean CheckWeak.lean
 [1] M. Giroux, \emph{A Lower Bound for Kruskal's Weak Tree Function tree(3)}, \href{https://arxiv.org/abs/2601.19658}{arXiv:2601.19658v1} (2026), Definitions 3--4, Theorem 8 and Conjecture 10.\par
 [2] H. Friedman, \href{https://fomarchive.ugent.be/2006-March/010279.html}{FOM posting on the finite tree function}, 28 March 2006.\par
 [3] The tree-3 project, \href{\repo}{github.com/donutdan4114/tree-3}.\\ See \src{WeakOpening.md}{WeakOpening.md}, \src{Eleven.md}{Eleven.md} and \src{TreeThree/WeakBlock.lean}{WeakBlock.lean}. OpenAI Codex agents developed the proofs and this exposition.\par
-[4] ChatGPT, \href{https://tree3-bounds.ryansim92.chatgpt.site/downloads/weak-tree3/weak_tree3_proof.pdf}{\emph{The exact value of the weak tree function at three}}, 6 December 2026. \href{https://tree3-bounds.ryansim92.chatgpt.site/other-results/}{Earlier proof and Python verifier hosted by Ryan Simonelli}.\par}
+[4] Dstty, \href{https://github.com/Dstty/weak-tree3/blob/v2.0.0/lean/OpeningProgress.lean}{\emph{The exact value of weak tree(3)}}, v2.0.0, 22 November 2026.\par
+[5] ChatGPT, \href{https://tree3-bounds.ryansim92.chatgpt.site/downloads/weak-tree3/weak_tree3_proof.pdf}{\emph{The exact value of the weak tree function at three}}, 6 December 2026.\par
+[6] bartoszkalinczuk, \href{https://github.com/bartoszkalinczuk/weak_tree_upper_bound/blob/982b728c97e84ca0869131f28390fb7d18c015f2/proofs/paper/tree3.tex}{\emph{The weak tree function at three}}, 9 December 2026.\par}
 \end{document}

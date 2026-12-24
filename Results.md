@@ -2,6 +2,8 @@
 
 **Uppercase TREE(3) remains unknown. Lowercase tree(3) is exactly 844,424,930,131,960.** See the [five-page note](paper/weak-tree.pdf) and [focused theorem statements](CheckWeak.lean). Lean verifies exactly two optimal openings through turn twelve, strictly tighter bounds on both sides, the exact comb endpoint, and a product identity. The product encodes a search that has not been evaluated at the full horizon. Priority relative to earlier work is unresolved.
 
+[Refined.interval and separation](comparison/Refined.lean) improve the two rounded endpoints from [Fusion](Fusion.md). [The new guide](Refinement.md) gives the exact inequalities and limitations. [Earlier proofs of lowercase tree(3)](PRIOR_ART.md#other-formalizations) include Dstty's complete November Lean proof. [Address.upper](address/Bridge.lean) verifies the weak premise used by another project. Its uppercase bounds use different growth conventions.
+
 [Fusion.interval](comparison/Fusion.lean) improves both ends of [Linked.interval](comparison/Linked.lean), which combined two earlier approaches. [Direct.manuscript](comparison/Direct.lean) and [Sharper.comparison](comparison/Sharper.lean) compare directly with the 20 December manuscript. [Prior work and possible reviewers](PRIOR_ART.md) identifies antecedents and open priority questions.
 
 ## Which opening wins?
@@ -16,11 +18,15 @@
 
 After the one-colour game the triples have [six compulsory blocks](Fusion.md#six-compulsory-blocks). [TrioMore.sizes](TreeThree/TrioMoreFinal.lean) proves that their final trees have 14, 13, 11, 12, 10 and 8 vertices in that order. The next turn after each uses all available vertices. The [recurrence](TreeThree/TrioMoreNatural.lean) still requires two restricted maxima and values of the weak function.
 
+[TrioNext.actual](TreeThree/TrioNextFinal.lean) shows when a residual triple game reduces to a count plus a smaller maximum and then to a count alone. [The guide](Refinement.md#what-remains-after-the-one-colour-block) explains the one-layer test and the adaptive threshold.
+
 ## Latest lower estimate
 
-For $Z$ the entire lower estimate in [the December manuscript](https://tree3-bounds.ryansim92.chatgpt.site/downloads/Two-Bounds-for-TREE3.pdf#page=2), [Direct.extra](comparison/Direct.lean) proves that $Z+\lfloor(\log_2 Z)/4\rfloor$ applications of $F_{\omega+\omega}$ starting at $Z$ still give a value strictly below our new lower endpoint. [The proof](Fusion.md) uses a clock with a variable number of digits and counts changes in both the counter and the stack. [PhaseBudget.comparison](TreeThree/PhaseBudget.lean) separately improves the local guarantee without the external dependency.
+[Refined.full](comparison/Refined.lean) beats $F_{\omega^2+1}(Z)$, including the extra $\lfloor(\log_2 Z)/4\rfloor$ repetitions of $F_{\omega^2}$ beyond the first $Z$. The [nested clock](comparison/NestedClock.lean) uses the previous starting allowance. The [lower gap](Refinement.md#paying-for-the-lower-endpoint) measures improvement after both finishing games.
 
 ### Preceding estimates
+
+For $Z$ the entire lower estimate in [the December manuscript](https://tree3-bounds.ryansim92.chatgpt.site/downloads/Two-Bounds-for-TREE3.pdf#page=2), [Direct.extra](comparison/Direct.lean) proves that $Z+\lfloor(\log_2 Z)/4\rfloor$ applications of $F_{\omega+\omega}$ starting at $Z$ still give a value strictly below the earlier Fusion endpoint. [The proof](Fusion.md) uses a clock with a variable number of digits and counts changes in both the counter and the stack. [PhaseBudget.comparison](TreeThree/PhaseBudget.lean) separately improves the local guarantee without the external dependency.
 
 [Repeated.comparison](TreeThree/Repeated.lean) starts at the entire lower bound from PureFinal. Repeat the operation $x\mapsto x+R_{4+x}(x)$ at least as many times as a tower of 65,538 twos. The [new guarantee](Repeated.md) is larger still. [Repeated.arithmetic](TreeThree/Repeated.lean) gives a separate version with arithmetic endpoints.
 
@@ -64,7 +70,13 @@ $$
 
 The [research note](paper/markers.pdf) shows how one extra short branch changes the next budget. Switching from depth two to depth one then permits $R+3$ passes. The last term in the bound comes from the all-green sequence that can still follow. We have not shown this schedule is optimal.
 
+## Uniform upper comparison
+
+[Refined.uniform and paper](comparison/Refined.lean) improve the entire family in §21 of the 20 December manuscript. At the new upper bound $U$, $U$ successive iterations of the endgame score still fall below every estimate in that family. [Compact](comparison/Compact.lean) uses a finite minimum to avoid an assumption of global monotonicity.
+
 ## Arithmetic upper bounds
+
+[TaxNext.growth and arithmetic](TreeThree/TaxNext.lean) improve the preceding arithmetic upper bound, with a corresponding comparison of symbolic ceilings. [The proof guide](Refinement.md#a-uniform-upper-bound) explains the repetition count.
 
 [DoubleTax.arithmetic](TreeThree/DoubleTax.lean) lowers the previous arithmetic ceiling, and [DoubleTax.repeated](TreeThree/DoubleTax.lean) proves that even applying the previous cost rule $A$ times to the new symbolic ceiling $A$ stays within the old symbolic ceiling. The [combined upper bound](Fusion.md#lowering-both-ceilings) also uses a smaller ordinal index than the December manuscript's main upper estimate.
 

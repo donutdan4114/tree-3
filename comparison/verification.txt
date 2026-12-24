@@ -51,6 +51,9 @@ TreeBounds.Sharper.comparison :
 'TreeBounds.CombClock.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeBounds.CombClock.doubleOmega' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeBounds.CombClock.strict_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.NestedClock.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.NestedClock.strict_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Diagonal.Engine.simulation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeBounds.Diagonal.stepBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeBounds.Diagonal.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeBounds.Diagonal.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -74,7 +77,48 @@ TreeBounds.Fusion.indices : first ≤ TREEn.u 0 ∧ TREEn.u 0 ≤ finalIndex
 'TreeBounds.Fusion.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 TreeBounds.Direct.manuscript :
   F (Order.succ (ω + ω)) Z < TreeThree.Bracket.score first ∧ TreeThree.Bracket.score first ≤ FriedmanOrderBridge.TREE 3
+'TreeBounds.Direct.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeBounds.Direct.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeBounds.Direct.manuscript' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeBounds.Direct.atInput' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 52 comparison axiom checks.
+'TreeBounds.ScoreCost.ackCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.ScoreCost.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Compact.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Compact.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Compact.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeBounds.Compact.family {a : O} {x : ℕ} (ha : cut ≤ a) (small : a ≤ index) (hx : limit ≤ x) :
+  FriedmanOrderBridge.TREE 3 < Standard.F a x
+TreeBounds.Compact.comparison :
+  FriedmanOrderBridge.TREE 3 ≤ upper ∧ score upper ≤ min (Sharper.high - 1) (Standard.F Sharper.cut threshold - 1)
+'TreeBounds.Compact.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Compact.strictCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Compact.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Compact.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Square.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Square.successor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Square.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Square.input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Refined.possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Refined.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Refined.lowerGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Refined.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeBounds.Refined.paper :
+  score^[high] high < Compare.F (Compare.F 3) ∧
+    score^[high] high < Compare.F (Standard.F (S 3 + 2) 3) ∧
+      ∀ (x : ℕ), (Standard.F (S 3))^[6] 3 ≤ x → score^[high] high < Compare.F x
+TreeBounds.Refined.interval :
+  score Fusion.first < low ∧
+    low ≤ FriedmanOrderBridge.TREE 3 ∧ FriedmanOrderBridge.TREE 3 ≤ high ∧ high < score Fusion.finalIndex
+TreeBounds.Refined.separation :
+  score^[bank] (score Fusion.first) < low ∧
+    low ≤ FriedmanOrderBridge.TREE 3 ∧ FriedmanOrderBridge.TREE 3 ≤ high ∧ score^[high] high ≤ score Fusion.finalIndex
+TreeBounds.Refined.full : Square.call^[Direct.count Direct.Z] Direct.Z < low ∧ F (Order.succ (ω ^ 2)) Direct.Z < low
+'TreeBounds.Refined.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Refined.paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Refined.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Refined.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Refined.ceilingGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Refined.upperGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Refined.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Refined.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 81 comparison axiom checks.

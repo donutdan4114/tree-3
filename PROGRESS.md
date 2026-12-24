@@ -4,7 +4,7 @@ The [research index](RESEARCH.md) groups attempts by question, including failed 
 
 ## Status
 
-**TREE(3) is still unevaluated.** The long-term objective is an exact evaluation with a checked Lean proof. [Turn twelve](Twelve.md) is forced in both optimal rows. It begins a longest one-colour game. [The exact length of that block](WeakOpening.md) is now verified as 844,424,930,131,960. [The transition](TreeThree/WeakBlock.lean) fixes two consecutive sizes in every optimum. [The latest interval](TreeThree/Repeated.lean) strictly improves both endpoints, with [a separate arithmetic version](Repeated.md#an-alternative-with-just-arithmetic).
+**TREE(3) is still unevaluated.** The long-term objective is an exact evaluation with a checked Lean proof. [Turn twelve](Twelve.md) is forced in both optimal rows. It begins a longest one-colour game. [The exact length of that block](WeakOpening.md) is now verified as 844,424,930,131,960. [The transition](TreeThree/WeakBlock.lean) fixes two consecutive sizes in every optimum. [The latest interval](Refinement.md) strictly improves both endpoints, with [a separate arithmetic upper estimate](TreeThree/TaxNext.lean).
 
 ## Verified checkpoint 1
 
@@ -415,6 +415,24 @@ The working tree and a separate build with freshly compiled project and upstream
 - [Fusion.interval](comparison/Fusion.lean) strictly improves both ends of checkpoint 63. [The proof guide](Fusion.md) distinguishes the arithmetic upper estimate from the symbolic bounds. A [separate prior-work search](PRIOR_ART.md#tighter-interval-and-six-compulsory-blocks) identified antecedents and possible reviewers. No outreach.
 - On 24 December 2026 UTC, two working copies sharing the package cache produced matching [core](verification.txt) and [external](comparison/verification.txt) reports. There are 1,776 main checks, two focused checks and 52 comparison checks. The [source report](tools/counts.txt) counts 81,579 lines in the 665-file extension and 2,443 lines in the 14-file comparison. No downloaded source from the comparison archive is included.
 
+## Verified checkpoint 67 · counting the surviving shapes
+
+In the two remaining [unordered triple games](Refinement.md#what-remains-after-the-one-colour-block) the allowance is shared. Independent pruning forces a rectangle of affordable shapes. [TrioNext.actual](TreeThree/TrioNextFinal.lean) permits a reordering after roughly one third of the first game in which we count all shapes with two arms larger than three, then optimize the rest. By halfway the exact remaining length is a count. [The one-layer test](TreeThree/TrioNextLayer.lean) detects affordability without knowing the optimum. [The adaptive rule](TreeThree/TrioNextAdaptive.lean) works with an upper estimate on the remaining length. A forced split at the first three-vertex arm remains open.
+
+## Verified checkpoint 68 · a clock at omega squared
+
+[NestedClock](comparison/NestedClock.lean) places paired tags at successive layers under the old linear price. [Square](comparison/Square.lean) funds the changes of register. [Refined.full](comparison/Refined.lean) beats the full $F_{\omega^2+1}(Z)$, at the same manuscript lower input $Z$ as checkpoint 65. [ExtraWidth](TreeThree/ExtraWidth.lean) trades part of the initial seed for extra rows, and [ScoreRun](TreeThree/ScoreRun.lean) lets this improve even the previous rounded lower estimate by many full iterations of the score.
+
+## Verified checkpoint 69 · the entire upper family
+
+[TaxNext](TreeThree/TaxNext.lean) lowers both the symbolic and the arithmetic ceiling. [ScoreCost](comparison/ScoreCost.lean) controls a complete endgame by the first diagonal of the finite growth hierarchy. [Compact](comparison/Compact.lean) separates spelling length from access cost. We first combined estimates at three inputs. The final proof uses a bounded minimum to cover all larger inputs. [Refined.paper](comparison/Refined.lean) therefore improves every upper estimate on page 63. [Refined.separation](comparison/Refined.lean) compares both rounded endpoints directly with checkpoint 66. The full [derivation](Refinement.md) preserves the different conventions at limits.
+
+## Verified checkpoint 70 · a second source correction and a translation
+
+A wider GitHub search found [Dstty's complete Lean proof](https://github.com/Dstty/weak-tree3/releases/tag/v2.0.0) of the weak value from 22 November 2026. We updated the [note](paper/weak-tree.pdf), README and [credit record](PRIOR_ART.md#other-formalizations). Phyrion1343 already uses that result for a separate uppercase bound. [Address.upper](address/Bridge.lean) proves the same hypothesis on prefix-closed address lists with only the three standard axioms. The uppercase intervals remain unranked against each other. Agents reviewed each discovery for earlier work. No one was contacted.
+
+**Verification on 24 December 2026 UTC.** Two runs gave identical [core](verification.txt), [comparison](comparison/verification.txt) and [address](address/verification.txt) transcripts. The first checks 1,824 declarations plus two focused weak statements. The second checks 81 declarations against the pinned archive. The last checks the external premise on its own. The [size report](tools/counts.txt) separates these components.
+
 ## Parallel investigations · drafts and finite tests
 
 - [Equal-dimensional independent labels](Decomposition.md#equal-dimensions-and-independent-labels) reduce on paper to a labelled antichain theorem of León Sánchez and Ovchinnikov. The greedy list projects because a first offending vector could be improved by moving one unit from slack. Arbitrary antichains need not project. The resulting existence argument does not yet show every optimum is separated.
@@ -426,7 +444,7 @@ The working tree and a separate build with freshly compiled project and upstream
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.
 2. Resolve the [two remaining triple maxima](Fusion.md#six-compulsory-blocks). The next exchange must distinguish three-vertex chains from forks.
-3. Test nesting [duplicated tags](comparison/CombClock.lean) under the same degree and price restrictions.
-4. Check if the first two funding calls in [Sharper](comparison/Sharper.lean) or the repeat allowance in [DoubleTax](TreeThree/DoubleTax.lean) can be improved.
+3. Represent the [one-layer test](TreeThree/TrioNextLayer.lean) without generating all shapes. Try applying it to early prefixes, before the numerical cutoffs.
+4. Compare the structural and norm-based hierarchies at actual inputs. Check the [prior results](PRIOR_ART.md#other-formalizations) first.
 
 The source snapshot excludes downloaded tools, dependency caches and build products.

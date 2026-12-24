@@ -1,5 +1,7 @@
 # A full successor step and a smaller upper bound for TREE(3)
 
+**Later result.** [Refinement](Refinement.md) improves both rounded endpoints here and treats the entire family from page 63. The six-block theorem below still applies.
+
 **Start with the entire lower estimate $Z$ from the [20 December 2026 manuscript](https://tree3-bounds.ryansim92.chatgpt.site/downloads/Two-Bounds-for-TREE3.pdf#page=2). Apply the growth rule $J$ below to it. Keep feeding the result back into the rule until you have done this $Z$ times. Even that number is below our new lower bound.** Lean also verifies a smaller upper bound at the same input as the manuscript's main upper estimate. These are comparisons with specific formulas. The exact value and priority remain open.
 
 [Direct statement](comparison/Direct.lean) · [Both endpoints](comparison/Fusion.lean) · [Reproduce the checks](Comparison.md#reproduction) · [Prior work and reviewers](PRIOR_ART.md)

@@ -1,3 +1,7 @@
+import TreeThree.ExtraWidth
+import TreeThree.ScoreRun
+import TreeThree.TaxNext
+import TreeThree.TrioNextAdaptive
 import TreeThree.TrioMoreNatural
 import TreeThree.PhaseBudget
 import TreeThree.DoubleTax
@@ -9,6 +13,24 @@ import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
 open Lean
+#check TreeThree.TrioNext.paidIff
+#print axioms TreeThree.TrioNext.paidIff
+#check TreeThree.TrioNext.tagged
+#print axioms TreeThree.TrioNext.tagged
+#check TreeThree.TrioNext.actual
+#print axioms TreeThree.TrioNext.actual
+#check TreeThree.TrioNext.adaptive
+#print axioms TreeThree.TrioNext.adaptive
+#check TreeThree.ExtraWidth.comparison
+#print axioms TreeThree.ExtraWidth.comparison
+#check TreeThree.ScoreRun.rounded
+#print axioms TreeThree.ScoreRun.rounded
+#check TreeThree.TaxNext.growth
+#print axioms TreeThree.TaxNext.growth
+#check TreeThree.TaxNext.comparison
+#print axioms TreeThree.TaxNext.comparison
+#check TreeThree.TaxNext.arithmetic
+#print axioms TreeThree.TaxNext.arithmetic
 #check TreeThree.TrioMore.length
 #print axioms TreeThree.TrioMore.length
 #check TreeThree.TrioMore.sizes
@@ -113,6 +135,15 @@ set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
   let (_, s) := ((do
+    CollectAxioms.collect ``TreeThree.TrioNext.paidIff
+    CollectAxioms.collect ``TreeThree.TrioNext.tagged
+    CollectAxioms.collect ``TreeThree.TrioNext.actual
+    CollectAxioms.collect ``TreeThree.TrioNext.adaptive
+    CollectAxioms.collect ``TreeThree.ExtraWidth.comparison
+    CollectAxioms.collect ``TreeThree.ScoreRun.rounded
+    CollectAxioms.collect ``TreeThree.TaxNext.growth
+    CollectAxioms.collect ``TreeThree.TaxNext.comparison
+    CollectAxioms.collect ``TreeThree.TaxNext.arithmetic
     CollectAxioms.collect ``TreeThree.TrioMore.length
     CollectAxioms.collect ``TreeThree.TrioMore.sizes
     CollectAxioms.collect ``TreeThree.TrioMore.pairSpec

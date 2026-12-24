@@ -21,7 +21,7 @@ def threshold := ticks 4
 def cut := M index threshold
 def high := Standard.F cut time
 
-private theorem estimates : SequenceEstimates Standard.system :=
+theorem estimates : SequenceEstimates Standard.system :=
   concrete_estimates normalAccess
 
 theorem ticksStep (k : ℕ) : ticks (k+1) = Standard.F (S 3) (ticks k) :=
@@ -50,7 +50,7 @@ private theorem reserve {i x : ℕ} (room : max 8192 (i+32) ≤ x) :
     budget i ≤ Standard.F (S 3) x :=
   (finite_level_input 7 room).trans (pay (by omega) (by omega))
 
-private theorem money (i : ℕ) : G i ≤ budget i :=
+theorem money (i : ℕ) : G i ≤ budget i :=
   finite_level_index (by omega : 0 < max 8192 (i+32)) (by decide : 6 ≤ 7)
 
 theorem floor : 8192 ≤ threshold :=
@@ -90,7 +90,7 @@ private theorem lim : IsLimit index := isLimit_add _ (S_limit 0)
 
 theorem smaller : cut < index := M_lt lim.pos _
 
-private theorem overhead (i : ℕ) : accessCost (G i+4) ≤ budget i := by
+theorem overhead (i : ℕ) : accessCost (G i+4) ≤ budget i := by
   let n := max 8192 (i+32)
   have big := G_covers i
   have three : F 3 (G i) ≤ F 6 (G i) := by
@@ -102,7 +102,7 @@ private theorem overhead (i : ℕ) : accessCost (G i+4) ≤ budget i := by
   exact (iterate_mono_count (fast_grows paperSystem 6)
     (by omega : 0<n)).monotone hn
 
-private theorem descend {a b : O} {i x : ℕ} (small : b ≤ a) (upper : a ≤ S 4)
+theorem descend {a b : O} {i x : ℕ} (small : b ≤ a) (upper : a ≤ S 4)
     (name : SpellsForest (G i) [b]) (cash : budget i ≤ x) :
     Reaches Standard.system x a b := by
   have raw := name.weaken (Nat.le_add_right (G i) 4)
@@ -201,7 +201,7 @@ theorem second : Standard.F (Order.succ (Order.succ cut)) time ≤ Compare.F tim
     (Grade.forest_grade (by decide : 2≤2) raw _ (.head _))
     ((raw_threshold _).trans room) (lim.succ_lt (lim.succ_lt smaller)).le
 
-private theorem gain {a : O} {t : ℕ} (ht : 2 ≤ t) :
+theorem gain {a : O} {t : ℕ} (ht : 2 ≤ t) :
     (Standard.F a)^[Standard.F (Order.succ a) t] (Standard.F a t)
       < Standard.F (Order.succ (Order.succ a)) t := by
   let f := Standard.F a

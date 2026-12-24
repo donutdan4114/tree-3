@@ -6,7 +6,7 @@ namespace TreeBounds.Direct
 open Function Diagonal Fusion OrdinalTrees
 open scoped Ordinal
 
-private theorem room (n : ℕ) : 2^(2*n+1) ≤ jump^[n] 20 := by
+theorem room (n : ℕ) : 2^(2*n+1) ≤ jump^[n] 20 := by
   induction n with
   | zero => decide
   | succ n ih =>
@@ -25,13 +25,14 @@ private theorem room (n : ℕ) : 2^(2*n+1) ≤ jump^[n] 20 := by
     change _ ≤ jump u
     omega
 
-private theorem carry {a b : ℕ} (p : 0 < a) (h : a ≤ b) (n : ℕ) :
-    jump^[n] a ≤ jump^[n] b := by
+private theorem carry {g : ℕ → ℕ} (inc : ∀ x, 0 < x → x < g x)
+    (lift : ∀ {x y}, 2 ≤ x → x ≤ y → g x ≤ g y) {a b : ℕ} (p : 2 ≤ a) (h : a ≤ b) (n : ℕ) :
+    g^[n] a ≤ g^[n] b := by
   induction n with
   | zero => exact h
   | succ n ih =>
     rw [iterate_succ_apply',iterate_succ_apply']
-    exact Diagonal.mono (lt_of_lt_of_le (by omega : 0 < a+n) (iterate_grows grows p _)) ih
+    exact lift (le_trans (by omega : 2 ≤ a+n) (iterate_grows inc (by omega : 0<a) _)) ih
 
 def count (z : ℕ) := Nat.log2 z / 4 + z
 
@@ -54,31 +55,40 @@ theorem logBound {x : ℕ} (six : 6 ≤ x) : 8*x ≤ Nat.log2 (Compare.F x) := b
   exact (Nat.pow_le_pow_right (by decide : 0 < 2) h).trans
     ((Nat.le_mul_of_pos_left _ (by omega : 0 < F 2 x)).trans (a.trans le))
 
-theorem atInput {x : ℕ} (six : 6 ≤ x) (h : x ≤ Fusion.limit) :
-    (F (ω+ω))^[count (Compare.F x)] (Compare.F x) < TreeThree.Bracket.score first := by
+
+theorem shift {g : ℕ → ℕ} (inc : ∀ x, 0 < x → x < g x)
+    (lift : ∀ {x y}, 2 ≤ x → x ≤ y → g x ≤ g y)
+    (enough : ∀ n, 2^(2*n+1) ≤ g^[n] 20)
+    {x : ℕ} (six : 6 ≤ x) :
+    g^[count (Compare.F x)] (Compare.F x) ≤
+      g^[endWeight (Compare.F x) - beginWeight x + 1] 20 := by
   let z := Compare.F x
   have lo : 4*x ≤ z := Cascade.output six
-  have shift : jump^[count z] z ≤ Diagonal.gain x := by
-    have enough : z ≤ jump^[Nat.log2 z / 2 + 1] 20 := by
-      exact (Nat.lt_log2_self (n:=z)).le.trans
-        ((Nat.pow_le_pow_right (by decide : 0 < 2)
-          (by omega : Nat.log2 z + 1 ≤ 2*(Nat.log2 z / 2 + 1) + 1)).trans (room _))
-    have credit : 8*x ≤ Nat.log2 z := logBound six
-    have start : Nat.log2 (x+1) ≤ x :=
-      Nat.le_of_lt_succ ((Nat.log2_lt (by omega : x+1 ≠ 0)).mpr Nat.lt_two_pow_self)
-    have fee : count z + (Nat.log2 z / 2 + 1) ≤ endWeight z - beginWeight x + 1 := by
-      unfold count endWeight beginWeight
-      omega
-    apply le_trans _ ((iterate_mono_count grows (by decide : 0 < 20)).monotone fee)
-    rw [iterate_add_apply jump (count z) (Nat.log2 z / 2 + 1)]
-    exact carry (by omega) enough _
+  have reach : z ≤ g^[Nat.log2 z / 2 + 1] 20 := by
+    exact (Nat.lt_log2_self (n:=z)).le.trans
+      ((Nat.pow_le_pow_right (by decide : 0 < 2)
+        (by omega : Nat.log2 z + 1 ≤ 2*(Nat.log2 z / 2 + 1) + 1)).trans (enough _))
+  have credit : 8*x ≤ Nat.log2 z := logBound six
+  have start : Nat.log2 (x+1) ≤ x :=
+    Nat.le_of_lt_succ ((Nat.log2_lt (by omega : x+1 ≠ 0)).mpr Nat.lt_two_pow_self)
+  have fee : count z + (Nat.log2 z / 2 + 1) ≤ endWeight z - beginWeight x + 1 := by
+    unfold count endWeight beginWeight
+    omega
+  apply le_trans _ ((iterate_mono_count inc (by decide : 0 < 20)).monotone fee)
+  rw [iterate_add_apply g (count z) (Nat.log2 z / 2 + 1)]
+  exact carry inc lift (by omega) reach _
+
+theorem atInput {x : ℕ} (six : 6 ≤ x) (h : x ≤ Fusion.limit) :
+    (F (ω+ω))^[count (Compare.F x)] (Compare.F x) < TreeThree.Bracket.score first := by
+  have rise : jump^[count (Compare.F x)] (Compare.F x) ≤ Diagonal.gain x :=
+    shift grows (fun h le => Diagonal.mono (by omega) le) room six
   have cap : Diagonal.gain x ≤ Fusion.cap := Compare.covered _ (by omega) h
   have left : Fusion.cap ≤ lower := (Nat.le_add_left _ _).trans (le_max_right _ _)
   have base : 30 ≤ previous := TreeThree.PhaseBudget.prior.trans (le_max_left _ _)
   have endpt : lower < TreeThree.PhaseBudget.finish lower :=
     lt_of_le_of_lt (Nat.le_add_right _ _) (TreeThree.PhaseBudget.shift (base.trans improves))
   rw [← Diagonal.level]
-  exact (shift.trans (cap.trans left)).trans_lt (endpt.trans endpoints.1)
+  exact (rise.trans (cap.trans left)).trans_lt (endpt.trans endpoints.1)
 
 def Z := Compare.F Compare.oldInput
 
@@ -99,6 +109,7 @@ theorem manuscript :
     (Nat.le_add_left Z (Nat.log2 Z / 4))).trans_lt extra.1
 
 #check manuscript
+#print axioms shift
 #print axioms extra
 #print axioms manuscript
 #print axioms atInput

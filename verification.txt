@@ -3355,7 +3355,100 @@ TreeThree.DoubleTax.arithmetic :
       TreeThree.DoubleTax.rate TreeThree.DoubleTax.arithmeticHigh ≤ TreeThree.SelfPaid.arithmeticHigh ∧
         TreeThree.DoubleTax.arithmeticHigh < TreeThree.SelfPaid.arithmeticHigh
 'TreeThree.DoubleTax.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 1776 axiom checks.
+'TreeThree.TrioNext.Prunable.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TrioNext.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TrioNext.descending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TrioNext.globalCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TrioNext.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TrioNext.Closed.lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TrioNext.Lists.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TrioNext.Closed.replace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TrioNext.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TrioNext.rectangleBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TrioNext.wideCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TrioNext.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TrioNext.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TrioNext.Paid.lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TrioNext.Paid.sort' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TrioNext.Paid.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TrioNext.Paid.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.TrioNext.paidIff {pre : List TreeThree.QuadPhase.Trio} {t b k : ℕ} {P : TreeThree.QuadPhase.Trio → Prop}
+  (pr : TreeThree.TrioNext.Prunable P b) (pos : 1 ≤ k) (lo : 2 * k + 7 ≤ t + pre.length) :
+  TreeThree.TrioNext.Paid k t P pre ↔
+    ∀ (x : TreeThree.QuadPhase.Trio), TreeThree.TrioNext.Large k P pre x → TreeThree.QuadPhase.cost x ≠ t + pre.length
+'TreeThree.TrioNext.paidIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.TrioNext.tagged {x y : TreeThree.QuadPhase.Trio} {i j : Fin 3}
+  (cases :
+    TreeThree.TrioMore.Pair x ∧ TreeThree.TrioMore.Pair y ∨ TreeThree.TrioMore.Three x ∧ TreeThree.TrioMore.Three y)
+  (no : ¬TreeThree.TrioNext.Wide 4 y) (large : 4 ≤ (x i).n) (big : 4 ≤ (y j).n) :
+  TreeThree.QuadPhase.Match x y ↔ TreeThree.TrioNext.SameTag x i y j ∧ TreeThree.ProfileTrees.E (x i) (y j)
+'TreeThree.TrioNext.tagged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TrioNext.reduceAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TrioNext.countAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TrioNext.pairWindows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TrioNext.tripleWindows' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.TrioNext.actual {pre tail : List TreeThree.QuadPhase.Trio}
+  (play : TreeThree.QuadPhase.Play TreeThree.Trio.initial (pre ++ tail))
+  (a : ∀ x ∈ pre ++ tail, TreeThree.TrioMore.Three x)
+  (len : (pre ++ tail).length = TreeThree.TrioMore.triple TreeThree.Trio.initial) :
+  (TreeThree.TrioMore.triple TreeThree.Trio.initial < 3 * pre.length + 1688849860263888 →
+      TreeThree.TrioNext.Reduced TreeThree.Trio.initial 2 TreeThree.TrioMore.Three pre tail) ∧
+    (TreeThree.TrioMore.triple TreeThree.Trio.initial ≤ 2 * pre.length + 844424930131958 →
+      TreeThree.TrioNext.Counted TreeThree.Trio.initial TreeThree.TrioMore.Three pre tail)
+'TreeThree.TrioNext.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TrioNext.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.TrioNext.adaptive {t b m : ℕ} {P : TreeThree.QuadPhase.Trio → Prop} {pre tail : List TreeThree.QuadPhase.Trio}
+  (pr : TreeThree.TrioNext.Prunable P b) (opt : TreeThree.TrioNext.Opt t P (pre ++ tail)) (bound : tail.length ≤ m)
+  (room : 6 * m.sqrt + 23 ≤ t + pre.length) :
+  TreeThree.TrioNext.Reduced t (TreeThree.TrioNext.cutoff m (t + pre.length)) P pre tail
+'TreeThree.TrioNext.adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.ExtraWidth.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.ExtraWidth.oldWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.ExtraWidth.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.ExtraWidth.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.ExtraWidth.longer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.ExtraWidth.localGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.ExtraWidth.comparison :
+  TreeThree.MarkerGrowth.iterate TreeThree.Repeated.climb (4 * TreeThree.ExtraWidth.bank) TreeThree.PhaseBudget.boost <
+      TreeThree.ExtraWidth.extend ∧
+    TreeThree.PhaseBudget.finish TreeThree.ExtraWidth.extend < FriedmanOrderBridge.TREE 3
+'TreeThree.ExtraWidth.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.ScoreRun.pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.ScoreRun.nextScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.ScoreRun.rounded {x : ℕ} (h : 30 ≤ x) {k : ℕ} (p : 3 ≤ k) :
+  TreeThree.MarkerGrowth.iterate TreeThree.Bracket.score k
+      (TreeThree.Bracket.score (TreeThree.Bracket.last (TreeThree.PhaseBudget.finish x) + 1)) ≤
+    TreeThree.PhaseBudget.finish (x + 4 * k)
+'TreeThree.ScoreRun.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TaxNext.transfer' depends on axioms: [propext, Quot.sound]
+'TreeThree.TaxNext.stepBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TaxNext.depthRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.TaxNext.growth :
+  TreeThree.MarkerGrowth.iterate TreeThree.TaxNext.burst TreeThree.TaxNext.high.sqrt TreeThree.TaxNext.high ≤
+      TreeThree.DoubleTax.high ∧
+    TreeThree.MarkerGrowth.iterate TreeThree.TaxNext.burst TreeThree.TaxNext.arithmeticHigh.sqrt
+        TreeThree.TaxNext.arithmeticHigh ≤
+      TreeThree.DoubleTax.arithmeticHigh
+'TreeThree.TaxNext.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TaxNext.strength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TaxNext.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TaxNext.constraint' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.TaxNext.comparison :
+  FriedmanOrderBridge.TREE 3 ≤ TreeThree.TaxNext.high ∧
+    TreeThree.TaxNext.charge TreeThree.SafeBound.base TreeThree.TaxNext.high ≤ TreeThree.DoubleTax.high ∧
+      TreeThree.TaxNext.high < TreeThree.DoubleTax.high
+'TreeThree.TaxNext.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TaxNext.exactGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TaxNext.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.TaxNext.arithmetic :
+  FriedmanOrderBridge.TREE 3 ≤ TreeThree.TaxNext.high ∧
+    TreeThree.TaxNext.high ≤ TreeThree.TaxNext.arithmeticHigh ∧
+      TreeThree.TaxNext.charge TreeThree.TaxNext.depth TreeThree.TaxNext.arithmeticHigh ≤
+          TreeThree.DoubleTax.arithmeticHigh ∧
+        TreeThree.TaxNext.arithmeticHigh < TreeThree.DoubleTax.arithmeticHigh
+'TreeThree.TaxNext.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TaxNext.arithmeticRepeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 1824 axiom checks.
 structure FriedmanOrderBridge.Rooted (q : ℕ) : Type
 number of parameters: 1
 fields:
