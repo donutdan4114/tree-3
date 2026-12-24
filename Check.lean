@@ -3230,6 +3230,99 @@ import TreeThree
 #print axioms TreeThree.TwoRows.answers
 #check TreeThree.TwoRows.uppercase
 #print axioms TreeThree.TwoRows.uppercase
+#print axioms TreeThree.JointWarm.mid
+#print axioms TreeThree.JointWarm.Middle.raise
+#print axioms TreeThree.JointWarm.Upper.raise
+#print axioms TreeThree.JointWarm.above
+#print axioms TreeThree.JointWarm.fresh
+#print axioms TreeThree.JointWarm.extra
+#print axioms TreeThree.JointWarm.one
+#print axioms TreeThree.JointWarm.good
+#print axioms TreeThree.JointWarm.back
+#print axioms TreeThree.JointWarm.Run.add
+#print axioms TreeThree.JointWarm.cancel
+#print axioms TreeThree.JointWarm.start
+#print axioms TreeThree.JointWarm.different
+#print axioms TreeThree.JointWarm.rows
+#print axioms TreeThree.JointWarm.allJ
+#print axioms TreeThree.JointWarm.second
+#print axioms TreeThree.JointWarm.warm
+#check TreeThree.JointWarm.actual
+#print axioms TreeThree.JointWarm.actual
+#print axioms TreeThree.JointQuiet.contains
+#check TreeThree.JointQuiet.choose
+#print axioms TreeThree.JointQuiet.choose
+#print axioms TreeThree.JointQuiet.Params.midG
+#print axioms TreeThree.JointQuiet.wholeOne
+#print axioms TreeThree.JointQuiet.rawOne
+#print axioms TreeThree.JointQuiet.pairOne
+#print axioms TreeThree.JointQuiet.lowFacts
+#print axioms TreeThree.JointQuiet.Image.separate
+#print axioms TreeThree.JointQuiet.Image.legal
+#check TreeThree.JointQuiet.Image.reflect
+#print axioms TreeThree.JointQuiet.Image.reflect
+#print axioms TreeThree.JointQuiet.Image.price
+#check TreeThree.JointQuiet.code
+#print axioms TreeThree.JointQuiet.code
+#print axioms TreeThree.JointPack.Marked.map
+#print axioms TreeThree.JointPack.Box.one
+#print axioms TreeThree.JointPack.Box.mark
+#print axioms TreeThree.JointPack.Box.sep
+#print axioms TreeThree.JointPack.Box.compare
+#print axioms TreeThree.JointPack.raw
+#print axioms TreeThree.JointPack.Raw.noBox
+#check TreeThree.UpperPack.make
+#print axioms TreeThree.UpperPack.make
+#print axioms TreeThree.JointPack.Kit.chooseImage
+#print axioms TreeThree.JointPack.avoidStem
+#print axioms TreeThree.JointPack.Box.extend
+#print axioms TreeThree.JointPack.turn
+#print axioms TreeThree.JointPack.padded
+#check TreeThree.JointPack.Kit.reflect
+#print axioms TreeThree.JointPack.Kit.reflect
+#check TreeThree.JointPack.Kit.separate
+#print axioms TreeThree.JointPack.Kit.separate
+#print axioms TreeThree.JointPack.Kit.legal
+#print axioms TreeThree.JointPack.Kit.bound
+#print axioms TreeThree.JointPack.only
+#print axioms TreeThree.JointPack.pure
+#check TreeThree.JointPack.plain
+#print axioms TreeThree.JointPack.plain
+#check TreeThree.JointPack.upper
+#print axioms TreeThree.JointPack.upper
+#check TreeThree.JointForce.exchange
+#print axioms TreeThree.JointForce.exchange
+#check TreeThree.JointForce.add
+#print axioms TreeThree.JointForce.add
+#check TreeThree.JointForce.repeatCode
+#print axioms TreeThree.JointForce.repeatCode
+#print axioms TreeThree.JointForce.first
+#print axioms TreeThree.JointForce.room
+#print axioms TreeThree.JointForce.data
+#print axioms TreeThree.JointForce.markedOf
+#check TreeThree.JointForce.marked
+#print axioms TreeThree.JointForce.marked
+#print axioms TreeThree.JointForce.pair
+#check TreeThree.JointForce.out
+#print axioms TreeThree.JointForce.out
+#check TreeThree.JointForce.second
+#print axioms TreeThree.JointForce.second
+#check TreeThree.JointForce.answers
+#print axioms TreeThree.JointForce.answers
+#print axioms TreeThree.ThirdShape.longer
+#check TreeThree.ThirdShape.pick
+#print axioms TreeThree.ThirdShape.pick
+#print axioms TreeThree.JointForce.monoRow
+#check TreeThree.JointForce.delay
+#print axioms TreeThree.JointForce.delay
+#check TreeThree.JointForce.forced
+#print axioms TreeThree.JointForce.forced
+#check TreeThree.JointForce.thirdCost
+#print axioms TreeThree.JointForce.thirdCost
+#check TreeThree.JointForce.third
+#print axioms TreeThree.JointForce.third
+#check TreeThree.JointForce.uppercase
+#print axioms TreeThree.JointForce.uppercase
 #print axioms TreeThree.ShiftTax.markerSize
 #print axioms TreeThree.ShiftTax.limited
 #print axioms TreeThree.ShiftTax.nodeFree

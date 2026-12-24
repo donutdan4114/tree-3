@@ -1,6 +1,6 @@
 # Two possible second triples
 
-**24 December 2026 UTC.** In every longest three-colour play the tree on turn **844,424,930,131,973** has three varying arms. Two are copies of the smaller star from the previous turn with a single leaf extended by one edge. The remaining arm is either another copy with a leaf extended or a star with a new leaf at its centre. See [TwoRows.uppercase and arms](TreeThree/TwoRows.lean) for the Lean statement in the same colour frame on both turns. We do not know whether both possibilities can occur.
+**24 December 2026 UTC.** In every longest three-colour play the tree on turn **844,424,930,131,973** has three varying arms. Two are copies of the smaller star from the previous turn with a single leaf extended by one edge. The remaining arm is either another copy with a leaf extended or a star with a new leaf at its centre. See [TwoRows.uppercase and arms](TreeThree/TwoRows.lean) for the Lean statement in the same colour frame on both turns. A [subsequent exchange](Elongated.md) now proves the three elongated stars compulsory.
 
 The three-arm game starts at $t=3m+2=844424930131967$, $m=2^{48}-1$, $d=m-1$. Cost is the sum of the three arm sizes and may be at most $t+i$ at zero-based index $i$. Every arm has at least three vertices. An earlier triple must never embed in a later triple. Match the arms by a permutation. Within each arm use a moving-root injective meet-preserving embedding with unordered siblings. A **blocker** of a triple is any move embedding into it. Set $K=2^{999t}$. The delay statements below exclude blockers throughout the first $K$ positions of every optimum. When a target is affordable at the cut, [insertion](TreeThree/PrefixReplay.lean) forces the target and every eligible predecessor in the suffix, up to mutual embedding.
 
@@ -15,7 +15,7 @@ Write $A,E,Z$ for stars on $m,m+1,m+2$ vertices. Let $U$ add a unary parent, $X=
 | $Y^3$ | 0 | 0 | 0 |
 | $EY^2$ | 0 | 0 | 1 |
 
-The first two triples in the column headings **must occur**. The second one occurs after the first $K$ moves. The row $Y^3$ occurs on move two if and only if $ZY^2$ appears anywhere. The row $EY^2$ occurs on move two if and only if $ZY^2$ never appears. These statements apply to each longest play separately. Neither a uniform answer nor an attained count of omissions follows. This changes neither global bound.
+The first two triples in the column headings **must occur**. The second one occurs after the first $K$ moves. The row $Y^3$ occurs on move two if and only if $ZY^2$ appears anywhere. The row $EY^2$ occurs on move two if and only if $ZY^2$ never appears. These statements apply to each longest play separately. This step alone leaves one question. [The next proof](TreeThree/JointSecond.lean) forces the answer 000. This changes neither global bound.
 
 Two exchanges give the reduction. In both we suppose that a blocker occurs at index $p<K$ and replace the prefix through that blocker. Every subsequent triple avoids both the [forced first triple](StarOpening.md) $AE^2$ and the blocked target. In particular at most one arm can be upper if no arm is low.
 
@@ -81,6 +81,6 @@ Thus among the 253 triples of this cost with all three arms receiving $A$, 212 o
 
 ## Why the last step does not repeat
 
-Suppose the target were $EY^2$. When there is one upper arm, some middle arm $T$ misses $Y$. Simply leaving it unchanged in place of $C(T)$ is insufficient. For example $T=D$ is allowed. The preliminary row $EYD$ now enters $(D,[H,V],[E,W])$ because $Y$ enters $H$. So the replacement is illegal even before checking all comparisons between images. [The earlier obstruction](JointDelay.md#words-of-avoiders) also cautions against trying to remove the extra marker by a uniform code. Whether a different preliminary play and a different treatment of the whole middle triple can do this remains open.
+Suppose the target were $EY^2$. When there is one upper arm, some middle arm $T$ misses $Y$. Simply leaving it unchanged in place of $C(T)$ is insufficient. For example $T=D$ is allowed. The preliminary row $EYD$ now enters $(D,[H,V],[E,W])$ because $Y$ enters $H$. So the replacement is illegal even before checking all comparisons between images. [The earlier obstruction](JointDelay.md#words-of-avoiders) also cautions against trying to remove the extra marker by a uniform code. [Using the third move as an additional constraint](Elongated.md) resolves the question while preserving this counterexample.
 
-[Independent checks and search scope](PRIOR_ART.md#the-last-two-second-rows) · [An unresolved dichotomy](JointDelay.md)
+[Independent checks and search scope](PRIOR_ART.md#the-last-two-second-rows) · [An earlier dichotomy](JointDelay.md)

@@ -1,6 +1,6 @@
 # Two families of early moves cannot coexist
 
-**Paper argument, 24 December 2026 UTC.** The dichotomy has no Lean certificate. The [obstruction for words](#words-of-avoiders) below is verified separately. The unconditional delay of three elongated stars remains open.
+**Paper argument, 24 December 2026 UTC.** The dichotomy has no Lean certificate. The [obstruction for words](#words-of-avoiders) below is verified separately. The [forced second triple](Elongated.md) rules out that proposed delay. The $EYQ$ branch for all small $Q$ now has a [direct Lean proof](TreeThree/JointThird.lean).
 
 Use uncapped Three at $m=2^{48}-1$, $d=m-1$, $t=3m+2=844424930131967$. Each unlabelled arm has at least three vertices. At index $i$ starting at zero, the sum is at most $t+i$. Match arms by a permutation and injective meet-preserving embeddings with moving roots. Let $A,E,Z$ be stars on $m,m+1,m+2$ vertices respectively. Let $U$ add a unary parent, $H(V)$ make a root with $d-1$ leaf children and one child $V$, and $P_j$ be a path on $j$ vertices. Write $Y=H(P_2)$. Juxtaposition denotes an unordered triple. Say that a move blocks a target if it embeds into the target.
 

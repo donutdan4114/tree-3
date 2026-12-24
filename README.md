@@ -1,6 +1,6 @@
 # TREE(3) and the exact value of lowercase tree(3) in Lean 4
 
-**The exact value of uppercase TREE(3) remains unknown.** Lean determines the three stars on turn 844,424,930,131,972 of every longest play. Two have 281,474,976,710,656 vertices each. The third is one vertex smaller. On the following turn [just two triples remain possible](TwoRows.md). Each arm then has 281,474,976,710,656 vertices. At least two arms extend a leaf of the smaller star. The last arm either extends a leaf or adds a leaf at the centre. [How the stars are forced](StarOpening.md) · [The consecutive turns in Lean](TreeThree/TwoRows.lean) · [The next six omissions](TreeThree/StarOpening.lean)
+**The exact value of uppercase TREE(3) remains unknown.** Lean now determines three identical large arms on turn **844,424,930,131,973** in every longest play. Take the smaller of the [three stars on the previous turn](StarOpening.md) and extend one leaf by one edge. Use that shape three times. On the following turn two arms keep that shape and one of [two possibilities](Elongated.md) takes the third place. [The three consecutive turns in Lean](TreeThree/JointBridge.lean)
 
 **The upper bound is now strictly smaller.** Start at the [new bound](Shift.md) and apply the endgame formula as many times as that bound itself. Even the result fits within the old upper bound. [Lean checks both parts of this comparison](comparison/ShiftClock.lean). The [lower bound](GraftVectors.md) from the variable number of counters stays the same.
 
@@ -26,7 +26,8 @@ The right side shows the manuscript's main upper bound. The upper bound $U$ also
 | 12 | 12 | A single branch starts the one-colour game. |
 | 844,424,930,131,971 | 9 | That branch has shrunk to a single leaf. |
 | 844,424,930,131,972 | 844,424,930,131,972 | Three stars sit beside the four-vertex branch. The root and this branch account for five vertices. |
-| 844,424,930,131,973 | 844,424,930,131,973 | The same four-vertex branch stays. The other three arms have equal or consecutive sizes. |
+| 844,424,930,131,973 | 844,424,930,131,973 | The same four-vertex branch stays. Each of the three elongated stars has 281,474,976,710,656 vertices. |
+| 844,424,930,131,974 | 844,424,930,131,974 | Two elongated stars remain. The third arm is a larger star or a star with a new parent. |
 
 [Five-page research note](paper/weak-tree.pdf) · [Detailed proof guide](WeakOpening.md) · [Lean proof of the transition](TreeThree/WeakBlock.lean) · [Reproduce the verification](#reproduce-the-verification)
 
@@ -56,7 +57,7 @@ Read either row from left to right. **The only choice through turn twelve comes 
 
 **What can happen next?** [Two exchanges](Thirteen.md) cut the 57 candidates down to thirteen. Then Lean excludes [two mixed shapes](SecondStar.md), [four shapes involving the larger star](SecondUpper.md) and [three identical unary extensions](CubeDelay.md). Of the six left, [two more exchanges](TwoRows.md) rule out four. The smaller star from the first triple cannot return as a whole arm [in the rest of the first $2^{999t}$ moves](TreeThree/SlotMinimum.lean) of the block.
 
-**What would decide between the two?** Of [three fixed questions](AfterStars.md#three-fixed-questions-on-six-rows) about missing triples at size $t+2$, [Lean settles two](TreeThree/TwoRows.lean). The [last question](TwoRows.md#one-question-remains) asks whether two elongated stars occur together with a star two vertices larger than the original small star. If so, the second triple consists of three elongated stars. If that combination is absent, the second triple contains two elongated stars and a plain star. The answer is unknown. The [finite counts](TwoRows.md#what-the-remaining-question-controls) give 35 or 37 missing triples respectively.
+**What rules out the last alternative?** Suppose one arm of the second triple were a plain star. That would severely restrict the third triple. Using both moves as constraints on the rest of the game, [we can construct a longer play](Elongated.md#why-the-mixed-second-row-loses). This forces three elongated stars. [All three test triples occur](TreeThree/JointSecond.lean), including two elongated stars together with a star two vertices larger than the original small star. A [separate finite count](TwoRows.md#what-the-remaining-question-controls) gives 35 omissions at size $t+2$. [Lean also restricts the third triple](TreeThree/JointThird.lean).
 
 **Why do the two openings tie?** In a longest game the trees containing the unused pattern come first after turn nine. Within that part we can exchange the two patterns without changing how many trees fit. The next part is identical for both openings. [Both rows attain the maximum](TreeThree/TwinFinal.lean).
 
@@ -170,7 +171,7 @@ The focused check prints the definitions, `exactWeakThree` and `adjacentSizes` w
 ./verify.sh
 ```
 
-The [recorded run](verification.txt) reports `Passed 2662 axiom checks.` and `Opening counts match through size 7.` The [driver](verify.sh) builds the Lean extension, runs [Check.lean](Check.lean) and checks the axioms of 2,662 distinct declarations, followed by the two statements in [CheckWeak.lean](CheckWeak.lean). The driver also checks for an explicit report when Lean uses no axioms. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. An [independent Python enumeration](check_opening.py) checks small opening cases. The [spine test](check_spine.py) also checks 97,344 ordered pairs of small trees and 7,488 fork exclusions. The [ranked test](check_band.py) checks 179,776 ordered pairs with 36,799 embeddings.
+The [recorded run](verification.txt) reports `Passed 2733 axiom checks.` and `Opening counts match through size 7.` The [driver](verify.sh) builds the Lean extension, runs [Check.lean](Check.lean) and checks the axioms of 2,733 distinct declarations, followed by the two statements in [CheckWeak.lean](CheckWeak.lean). The driver also checks for an explicit report when Lean uses no axioms. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. An [independent Python enumeration](check_opening.py) checks small opening cases. The [spine test](check_spine.py) also checks 97,344 ordered pairs of small trees and 7,488 fork exclusions. The [ranked test](check_band.py) checks 179,776 ordered pairs with 36,799 embeddings.
 
 **For the December comparison**, run `./comparison/verify.sh` after the main build. This downloads a pinned [third-party source archive](https://tree3-bounds.ryansim92.chatgpt.site/review/) and builds it in a temporary directory. [Instructions and checksum](Comparison.md#reproduction) · [183 additional checks](comparison/verification.txt)
 
@@ -206,7 +207,7 @@ head -n 24 work/deps.log
 python3 tools/measure.py
 ```
 
-The main project extension has 101,799 lines in 820 Lean files, with 7,037 explicit theorems or lemmas by a line-based count. The 25 files on opening recovery and capped play account for 3,021 lines and 154 theorems or lemmas. The 70 files on the three-star opening add 9,005 lines and 566 theorems or lemmas. The three files on binary triples and local extensions add 676 lines. The 14 modules on guarded plays and fourteen on local upper bounds account for 4,039 lines. The [measurement report](tools/counts.txt) separates the core source, imported libraries and verification drivers. The 39 files for lowercase three and its transition account for 4,470 lines and use earlier shared results. The [external comparison](comparison) adds 6,835 lines in 34 separately checked files. The address translation adds 67 lines. Line counts include comments and blank lines.
+The main project extension has 103,572 lines in 840 Lean files, with 7,125 explicit theorems or lemmas by a line-based count. The 25 files on opening recovery and capped play account for 3,021 lines and 154 theorems or lemmas. The 90 files on the three-star opening add 10,777 lines and 654 theorems or lemmas. The three files on binary triples and local extensions add 676 lines. The 14 modules on guarded plays and fourteen on local upper bounds account for 4,039 lines. The [measurement report](tools/counts.txt) separates the core source, imported libraries and verification drivers. The 39 files for lowercase three and its transition account for 4,470 lines and use earlier shared results. The [external comparison](comparison) adds 6,835 lines in 34 separately checked files. The address translation adds 67 lines. Line counts include comments and blank lines.
 
 </details>
 

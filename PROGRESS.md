@@ -539,6 +539,10 @@ A [fresh finite table](AfterStars.md#counting-and-identifying-the-short-list) di
 
 Together these leave [two possibilities](TwoRows.md) for turn 844,424,930,131,973 of every optimum. [TwoRows.answers](TreeThree/TwoRows.lean) proves two of the three test triples compulsory. The remaining question about $ZY^2$ exactly distinguishes the two possibilities. The [count of 212 common presences](TwoRows.md#what-the-remaining-question-controls) is a finite calculation. [Independent reviews](PRIOR_ART.md#the-last-two-second-rows) include a singleton boundary case in enlarging the markers. Neither full bound changes at this step. Main verification passed for 2,662 declarations and both focused lowercase statements. The research checks covered 282 entries, 3,557 local links in 81 files, 23 finite programs and five opening diagrams.
 
+## Verified checkpoint 89 · the second triple is forced
+
+**24 December 2026 UTC.** [JointForce.uppercase](TreeThree/JointBridge.lean) identifies the three elongated stars on turn 844,424,930,131,973 in every longest three-colour game and allows two shapes for the next turn. [The exchange](Elongated.md) uses the third move as a further restriction on all subsequent moves. [All three questions](TreeThree/JointSecond.lean) now have compulsory answers. The separate [finite calculation](TwoRows.md#what-the-remaining-question-controls) gives 35 omissions at $t+2$. The [delayed family](TreeThree/JointThird.lean) settles the $EYQ$ branch of O131 for all small $Q$. [Independent reviews](PRIOR_ART.md#the-forced-second-triple) cover the two arguments. Neither full bound changes. Main verification passed for 2,733 declarations and both focused lowercase statements. The research checks covered 287 entries, 3,623 local links in 82 files, 23 finite programs and five opening diagrams.
+
 ## Parallel investigations · drafts and finite tests
 
 - The [seven-entry reduction](SecondUpper.md) now passes Lean. The [two sizes of pack](TwoRows.md#packing-three-arms-or-two) now handle the larger star without needing the missing markers.
@@ -563,7 +567,7 @@ Together these leave [two possibilities](TwoRows.md) for turn 844,424,930,131,97
 ## Open work
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.
-2. Resolve the [two remaining triple maxima](Fusion.md#six-compulsory-blocks). Determine which of [two entries](TwoRows.md) can be second after the three stars by deciding whether $ZY^2$ appears in the uncapped game.
+2. Resolve the [two remaining triple maxima](Fusion.md#six-compulsory-blocks). Determine which of [two entries](Elongated.md) can be third after the three stars and three elongated stars.
 3. Find a [prefix meeting the active case](Counting.md) in every longest play, or build a globally optimal exception. The finite grid construction only gives a legal prefix.
 4. Verify [the finite-exponent induction](Normalize.md) and compare the structural and norm-based hierarchies at actual inputs. Check the [prior results](PRIOR_ART.md#other-formalizations) first.
 

@@ -17,6 +17,7 @@ import TreeThree.WordEscape
 import TreeThree.SixTests
 import TreeThree.SlotMinimum
 import TreeThree.TwoRows
+import TreeThree.JointBridge
 import TreeThree.TaxLeapFinal
 import TreeThree.ShiftTax
 import TreeThree.TagPeakFirst
@@ -276,6 +277,50 @@ open Lean
 #print axioms TreeThree.TwoRows.answers
 #check TreeThree.TwoRows.uppercase
 #print axioms TreeThree.TwoRows.uppercase
+#check TreeThree.JointWarm.actual
+#print axioms TreeThree.JointWarm.actual
+#check TreeThree.JointQuiet.choose
+#print axioms TreeThree.JointQuiet.choose
+#check TreeThree.JointQuiet.Image.reflect
+#print axioms TreeThree.JointQuiet.Image.reflect
+#check TreeThree.JointQuiet.code
+#print axioms TreeThree.JointQuiet.code
+#check TreeThree.UpperPack.make
+#print axioms TreeThree.UpperPack.make
+#check TreeThree.JointPack.Kit.reflect
+#print axioms TreeThree.JointPack.Kit.reflect
+#check TreeThree.JointPack.Kit.separate
+#print axioms TreeThree.JointPack.Kit.separate
+#check TreeThree.JointPack.plain
+#print axioms TreeThree.JointPack.plain
+#check TreeThree.JointPack.upper
+#print axioms TreeThree.JointPack.upper
+#check TreeThree.JointForce.exchange
+#print axioms TreeThree.JointForce.exchange
+#check TreeThree.JointForce.add
+#print axioms TreeThree.JointForce.add
+#check TreeThree.JointForce.repeatCode
+#print axioms TreeThree.JointForce.repeatCode
+#check TreeThree.JointForce.marked
+#print axioms TreeThree.JointForce.marked
+#check TreeThree.JointForce.out
+#print axioms TreeThree.JointForce.out
+#check TreeThree.JointForce.second
+#print axioms TreeThree.JointForce.second
+#check TreeThree.JointForce.answers
+#print axioms TreeThree.JointForce.answers
+#check TreeThree.ThirdShape.pick
+#print axioms TreeThree.ThirdShape.pick
+#check TreeThree.JointForce.delay
+#print axioms TreeThree.JointForce.delay
+#check TreeThree.JointForce.forced
+#print axioms TreeThree.JointForce.forced
+#check TreeThree.JointForce.thirdCost
+#print axioms TreeThree.JointForce.thirdCost
+#check TreeThree.JointForce.third
+#print axioms TreeThree.JointForce.third
+#check TreeThree.JointForce.uppercase
+#print axioms TreeThree.JointForce.uppercase
 #check TreeThree.ShiftTax.concatenate
 #print axioms TreeThree.ShiftTax.concatenate
 #check TreeThree.ShiftTax.capacity
@@ -573,6 +618,28 @@ run_cmd do
     CollectAxioms.collect ``TreeThree.TwoRows.second
     CollectAxioms.collect ``TreeThree.TwoRows.answers
     CollectAxioms.collect ``TreeThree.TwoRows.uppercase
+    CollectAxioms.collect ``TreeThree.JointWarm.actual
+    CollectAxioms.collect ``TreeThree.JointQuiet.choose
+    CollectAxioms.collect ``TreeThree.JointQuiet.Image.reflect
+    CollectAxioms.collect ``TreeThree.JointQuiet.code
+    CollectAxioms.collect ``TreeThree.UpperPack.make
+    CollectAxioms.collect ``TreeThree.JointPack.Kit.reflect
+    CollectAxioms.collect ``TreeThree.JointPack.Kit.separate
+    CollectAxioms.collect ``TreeThree.JointPack.plain
+    CollectAxioms.collect ``TreeThree.JointPack.upper
+    CollectAxioms.collect ``TreeThree.JointForce.exchange
+    CollectAxioms.collect ``TreeThree.JointForce.add
+    CollectAxioms.collect ``TreeThree.JointForce.repeatCode
+    CollectAxioms.collect ``TreeThree.JointForce.marked
+    CollectAxioms.collect ``TreeThree.JointForce.out
+    CollectAxioms.collect ``TreeThree.JointForce.second
+    CollectAxioms.collect ``TreeThree.JointForce.answers
+    CollectAxioms.collect ``TreeThree.ThirdShape.pick
+    CollectAxioms.collect ``TreeThree.JointForce.delay
+    CollectAxioms.collect ``TreeThree.JointForce.forced
+    CollectAxioms.collect ``TreeThree.JointForce.thirdCost
+    CollectAxioms.collect ``TreeThree.JointForce.third
+    CollectAxioms.collect ``TreeThree.JointForce.uppercase
     CollectAxioms.collect ``TreeThree.ShiftTax.concatenate
     CollectAxioms.collect ``TreeThree.ShiftTax.capacity
     CollectAxioms.collect ``TreeThree.ShiftTax.upper
