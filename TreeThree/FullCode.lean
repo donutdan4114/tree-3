@@ -79,11 +79,11 @@ private theorem forkTier (hd : 3 ≤ d) (low : ¬ E (full d i) A)
     · exact small
     exact high.degree
 
-private def spine (B : Tree 1) : {n : Nat} → (Fin n → Tree 1) → Tree 1
+def spine (B : Tree 1) : {n : Nat} → (Fin n → Tree 1) → Tree 1
   | 0, _ => B
   | n+1, f => fork (f 0) (spine B (fun j : Fin n => f j.succ))
 
-private theorem spineSize (B : Tree 1) (f : Fin n → Tree 1) :
+theorem spineSize (B : Tree 1) (f : Fin n → Tree 1) :
     (spine B f).n = B.n + ∑ j, ((f j).n+1) := by
   induction n with
   | zero => simp [spine]
@@ -123,7 +123,7 @@ private theorem Sub.cons {f : Fin (m+1) → Tree 1} {g : Fin (n+1) → Tree 1}
     | zero => exact h
     | succ j => simpa using s j
 
-private theorem spineIn (B : Tree 1) (f : Fin n → Tree 1) : E B (spine B f) := by
+theorem spineIn (B : Tree 1) (f : Fin n → Tree 1) : E B (spine B f) := by
   induction n with
   | zero => exact ProfileTrees.law.refl _
   | succ n ih =>
@@ -169,6 +169,13 @@ private theorem spineReflect {f : Fin m → Tree 1} {g : Fin n → Tree 1}
       apply ih rest
       rw [spine]
       exact h
+
+/-- A spine match reflects an embedding of the two nodes on the sides. -/
+theorem spineOrder {f : Fin m → Tree 1} {g : Fin n → Tree 1}
+    (avoid : ∀ j, ¬ E B (g j)) (e : E (spine B f) (spine B g)) :
+    E (node f) (node g) := by
+  obtain ⟨p,inj,h⟩ := spineReflect avoid e
+  exact align p inj h
 
 private theorem Sub.append {f : Fin m → Tree 1} {g : Fin n → Tree 1}
     {u : Fin a → Tree 1} {v : Fin b → Tree 1} (s : Sub f u) (t : Sub g v) :

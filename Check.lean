@@ -2972,6 +2972,45 @@ import TreeThree
 #print axioms TreeThree.MixedList.second
 #check TreeThree.MixedList.uppercase
 #print axioms TreeThree.MixedList.uppercase
+#print axioms TreeThree.FullCode.spineSize
+#print axioms TreeThree.FullCode.spineIn
+#print axioms TreeThree.FullCode.spineOrder
+#print axioms TreeThree.MixedDelay.delayed
+#print axioms TreeThree.PrefixReplay.replay
+#check TreeThree.PrefixReplay.Code.early
+#print axioms TreeThree.PrefixReplay.Code.early
+#check TreeThree.PrefixReplay.Delayed.forced
+#print axioms TreeThree.PrefixReplay.Delayed.forced
+#print axioms TreeThree.PrefixReplay.Delayed.second
+#print axioms TreeThree.SevenPath.pairSize
+#print axioms TreeThree.SevenPath.splitSize
+#print axioms TreeThree.SevenPath.pairHigh
+#print axioms TreeThree.SevenPath.splitHigh
+#print axioms TreeThree.SevenPath.noPair
+#print axioms TreeThree.SevenPath.noSplit
+#print axioms TreeThree.SevenPath.noPairSplit
+#print axioms TreeThree.SevenPath.compile
+#print axioms TreeThree.SevenSpine.markContains
+#print axioms TreeThree.SevenSpine.markInto
+#print axioms TreeThree.SevenSpine.markSize
+#print axioms TreeThree.SevenSpine.markCancel
+#print axioms TreeThree.SevenSpine.markAvoid
+#print axioms TreeThree.SevenSpine.compile
+#check TreeThree.SevenKit.path
+#print axioms TreeThree.SevenKit.path
+#check TreeThree.SevenKit.spine
+#print axioms TreeThree.SevenKit.spine
+#print axioms TreeThree.SevenKit.Kit.backPad
+#print axioms TreeThree.SevenKit.Kit.middle
+#print axioms TreeThree.SevenKit.Kit.omit
+#print axioms TreeThree.SevenKit.Kit.large
+#print axioms TreeThree.SevenKit.atIndex
+#check TreeThree.SevenKit.Kit.compare
+#print axioms TreeThree.SevenKit.Kit.compare
+#print axioms TreeThree.StarObstruction.returns
+#print axioms TreeThree.StarObstruction.seed
+#check TreeThree.StarObstruction.obstruction
+#print axioms TreeThree.StarObstruction.obstruction
 #print axioms TreeThree.ShiftTax.markerSize
 #print axioms TreeThree.ShiftTax.limited
 #print axioms TreeThree.ShiftTax.nodeFree

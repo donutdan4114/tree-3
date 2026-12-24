@@ -10,6 +10,8 @@ import TreeThree.OneArm
 import TreeThree.StarFinal
 import TreeThree.StarListFinal
 import TreeThree.MixedList
+import TreeThree.SevenKit
+import TreeThree.StarObstruction
 import TreeThree.TaxLeapFinal
 import TreeThree.ShiftTax
 import TreeThree.TagPeakFirst
@@ -165,6 +167,18 @@ open Lean
 #print axioms TreeThree.MixedList.second
 #check TreeThree.MixedList.uppercase
 #print axioms TreeThree.MixedList.uppercase
+#check TreeThree.PrefixReplay.Code.early
+#print axioms TreeThree.PrefixReplay.Code.early
+#check TreeThree.PrefixReplay.Delayed.forced
+#print axioms TreeThree.PrefixReplay.Delayed.forced
+#check TreeThree.SevenKit.path
+#print axioms TreeThree.SevenKit.path
+#check TreeThree.SevenKit.spine
+#print axioms TreeThree.SevenKit.spine
+#check TreeThree.SevenKit.Kit.compare
+#print axioms TreeThree.SevenKit.Kit.compare
+#check TreeThree.StarObstruction.obstruction
+#print axioms TreeThree.StarObstruction.obstruction
 #check TreeThree.ShiftTax.concatenate
 #print axioms TreeThree.ShiftTax.concatenate
 #check TreeThree.ShiftTax.capacity
@@ -410,6 +424,12 @@ run_cmd do
     CollectAxioms.collect ``TreeThree.MixedList.eleven
     CollectAxioms.collect ``TreeThree.MixedList.second
     CollectAxioms.collect ``TreeThree.MixedList.uppercase
+    CollectAxioms.collect ``TreeThree.PrefixReplay.Code.early
+    CollectAxioms.collect ``TreeThree.PrefixReplay.Delayed.forced
+    CollectAxioms.collect ``TreeThree.SevenKit.path
+    CollectAxioms.collect ``TreeThree.SevenKit.spine
+    CollectAxioms.collect ``TreeThree.SevenKit.Kit.compare
+    CollectAxioms.collect ``TreeThree.StarObstruction.obstruction
     CollectAxioms.collect ``TreeThree.ShiftTax.concatenate
     CollectAxioms.collect ``TreeThree.ShiftTax.capacity
     CollectAxioms.collect ``TreeThree.ShiftTax.upper

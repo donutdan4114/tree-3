@@ -1,4 +1,5 @@
 import TreeThree.MixedImage
+import TreeThree.PrefixReplay
 
 /-! Cost of the four encodings before and after the unary copies. -/
 noncomputable section
@@ -22,10 +23,6 @@ local notation "A" => (bush leaves)
 local notation "B" => (bush (leaves+1))
 local notation "D" => (full leaves 2)
 local notation "R" => (full leaves 6)
-
-set_option exponentiation.threshold 1000
-
-theorem positive : 0 < copies := Nat.pow_pos (by decide : 0 < 2)
 
 private theorem legalMap (ok : Three x) (e : Match x y) : Three y := by
   obtain ⟨f,inj,h⟩ := e
@@ -96,8 +93,6 @@ theorem Image.bound (kit : Kit c) (a : Image M c x p) :
     have := l.price
     omega
 
-open GlobalExchange
-open StarTypes (play length member)
 variable {s t : Nat} {xs : List Trio}
 
 theorem replay {b : Nat} (eq : copies = b) (kit : Kit c) (fit : E M D) (ok : Play s xs)
@@ -105,28 +100,8 @@ theorem replay {b : Nat} (eq : copies = b) (kit : Kit c) (fit : E M D) (ok : Pla
     (room : b*s+2*b ≤ t) :
     ∃ ys, Play t ys ∧ ys.length = b*xs.length ∧
       ∀ y ∈ ys, ∃ z ∈ xs, ∃ p, Image M c z p ∧ ∃ j, y = pad p j := by
-  induction xs generalizing s t with
-  | nil => exact ⟨[],trivial,by simp,by simp⟩
-  | cons x xs ih =>
-    obtain ⟨p,a⟩ := choose (c:=c) (has x List.mem_cons_self)
-    have bd := a.bound kit
-    rw [eq] at bd
-    have small := bd.trans (Nat.add_le_add_right (Nat.mul_le_mul_left b ok.1) b)
-    have first := play small room le_rfl
-    obtain ⟨ys,after,len,seen⟩ := ih (t:=t+(StarTypes.copies p b).length) ok.2.2
-      (fun u m => has u (List.mem_cons_of_mem _ m)) (by rw [length,Nat.mul_succ]; omega)
-    refine ⟨_,DecimalExchange.join first after ?_,?_,?_⟩
-    · intro u m v n e
-      obtain ⟨j,_,rfl⟩ := member m
-      obtain ⟨y,l,q,r,k,rfl⟩ := seen v n
-      exact ok.2.1 y l (a.reflect kit fit r e)
-    · rw [List.length_append,length,len,List.length_cons,Nat.mul_succ,Nat.add_comm]
-    intro y m
-    rcases List.mem_append.mp m with l|r
-    · obtain ⟨j,_,e⟩ := member l
-      exact ⟨x,List.mem_cons_self,p,a,j,e⟩
-    obtain ⟨u,h,w⟩ := seen _ r
-    exact ⟨u,List.mem_cons_of_mem _ h,w⟩
+  exact PrefixReplay.replay (I:=Image M c) (fun h => h.bound kit)
+    (fun h r e => h.reflect kit fit r e) eq ok (fun x m => choose (has x m)) room
 
 #print axioms positive
 #print axioms Image.eligible

@@ -1,6 +1,6 @@
 # Nonstar upper arms on the second move
 
-**Draft, 24 December 2026 UTC.** No Lean proof of this step. [Audit and related work](PRIOR_ART.md#eleven-and-seven). Start from [eleven candidates](SecondStar.md), with its notation and uncapped assumptions. This draft excludes the four remaining shapes $ACF$ for $C\in\{X,Y\}$ and $F\in\{UE,G(P_2)\}$. That leaves **seven candidates**
+**Draft, 24 December 2026 UTC.** The [two codes and the padded comparison](TreeThree/SevenKit.lean) pass Lean in the [simplified argument](#a-longer-delay-and-one-common-code). The full exchange and reduction to seven still need formal verification. [Audit and related work](PRIOR_ART.md#eleven-and-seven). Start from [eleven candidates](SecondStar.md), with its notation and uncapped assumptions. This draft excludes the four remaining shapes $ACF$ for $C\in\{X,Y\}$ and $F\in\{UE,G(P_2)\}$. That leaves **seven candidates**
 
 $$X^3,\ Y^3,\ EX^2,\ EXY,\ EY^2,\ AZX,\ AZY.$$
 
@@ -59,3 +59,17 @@ Put $a=|Q|-m$ (two or three). Row 1 costs $t+a$ at index $a$. Row 2 costs $t+a-2
 Every preliminary triple is all-high. The initial triple has two upper arms. Each subsequent triple has a unique upper arm missing from every $K$ output and a middle arm containing $C$. This blocks entry into all four image classes. The initial copied suffix requires at most $2^{600}(t+4)<2^{1000}$ and each group buys the next $2^{600}$ increase. Replacing two moves by this beginning and replaying the rest gives a strictly longer play, a contradiction.
 
 The proof does not cover $F=Z$. There the upper avoiders can have arbitrary structure with degree at most $m$. The current construction does not give an upper code missing the extra markers needed for the preliminary play.
+
+## A longer delay and one common code
+
+**Paper extension, 24 December 2026 UTC.** A blocker is any move matching a proposed target. With $k=2^{999t}$, the same proof applies to a blocker of $ACF$ at any index $p<k$. Every suffix move then avoids both $AE^2$ and $ACF$ by transitivity, even when the supposed blocker is smaller. The preliminary play above changes only in its last row. Substitute [StarWarm.payload](TreeThree/StarWarmPayload.lean) at allowance seven. Each $V$ has at least two vertices and degree at most six. Thus $H(V)$ contains $Y$ and misses $X$ and $E$. No fork in $V$ is needed. At $a+5+i$ the required cost is $t+a-2+|V_i|$ for $C=X$ and one less for $C=Y$. With $b=2^{600}$ descending copies, $b(t+p+3)\le2^{601+999t}\le2^{1000t}$ as in [the mixed delay](SecondStar.md#the-delay-checked-in-lean). The preliminary play exceeds the discarded length, so the same contradiction follows. Insertion at $k$ then forces every eligible predecessor of $ACF$ in the suffix.
+
+One can combine the two cases in which all arms miss $F$. In the $G(P_2)$ case use one map $f$ on all $F$-avoiders. A leaf becomes $A$, a pure star with $r\ge m$ leaves becomes $G(P_{r-m+2})$, and all other roots are retained with children recoded. This preserves presence or absence of $E$. In the $UE$ case take the raw input on middle arms and the binary spine on upper arms.
+
+Use these images unchanged for upper arms. For a middle input $T$, put the fork $[D_3,f(T)]$ under a root beside two new leaves. This wrapper of arity three still has to dive through any binary spine, and common-child cancellation applies twice. The shared code reflects comparisons including a wrapped middle source entering an upper target. The last two slots in a coded triple are both middle and contain $D_3$. The two other image classes are unchanged. These three classes suffice for the same exchange.
+
+The choice $F=Z$ remains open. [Review and search scope](PRIOR_ART.md#four-more-delayed-targets).
+
+[SevenPath](TreeThree/SevenPath.lean) and [SevenSpine](TreeThree/SevenSpine.lean) check the maps and prices. [SevenKit.Kit.compare](TreeThree/SevenKit.lean) checks the padded comparison of coded triples when the third target arm is middle. The terminal code can send $E$ to $F$ itself. Preservation of the degree threshold suffices. The target padding must stay on a middle slot. In the last image class, both unguarded slots miss $C$ and $E$. Consequently no **distinct** pair of slots can receive $C$ and $E$ there. Checking only that two copies of $C$ cannot enter would leave a gap.
+
+[PrefixReplay](TreeThree/PrefixReplay.lean) verifies the common argument turning a suitable code and preliminary play into a delay. Constructing these two inputs for the full three classes is the remaining formal step. The [draft on three unary extensions](CubeDelay.md) would independently eliminate $X^3$.

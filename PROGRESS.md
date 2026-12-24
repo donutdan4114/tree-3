@@ -515,6 +515,12 @@ Independently, the two calculations in [Shift](Shift.md) lower the full upper bo
 
 The main verification passed 2,456 distinct axiom checks, both focused lowercase statements and the finite regressions. The pinned TreeBounds comparison passed 183 checks. The address result is unchanged. The remaining maxima are still unknown.
 
+## Verified checkpoint 85 · common replay and a failed unary code
+
+24 December 2026 UTC. [PrefixReplay](TreeThree/PrefixReplay.lean) checks the replacement and insertion argument with an arbitrary protected sequence and a suitable suffix code. The [mixed proof](TreeThree/MixedDelay.lean) now uses this theorem. [SevenKit](TreeThree/SevenKit.lean) proves the common padded comparison of two arm codes. [StarObstruction](TreeThree/StarObstruction.lean) shows why one attempted encoding of trees missing an elongated leaf cannot work even with no price limit. The verified list at this checkpoint still has eleven entries and neither global endpoint changes. The main checks passed for 2,489 declarations and both focused lowercase statements. The research checks covered 274 entries and 3,410 local links.
+
+Two independent drafts would remove [four entries](SecondUpper.md) and [one more](CubeDelay.md). A separate [dichotomy](JointDelay.md) protects one family of shapes per optimum. It leaves open which family is protected. [The research index](RESEARCH.md#o--which-opening-can-attain-the-optimum) records O127–O132 including the two failed codes and the word obstruction. Individual coding lemmas have Lean proofs. The proposed six-entry list and dichotomy do not.
+
 ## Parallel investigations · drafts and finite tests
 
 - The [seven-entry reduction](SecondUpper.md) is still a paper argument. Its upper recoding lacks markers for a larger star. The [eleven-entry theorem](SecondStar.md) is now checked in Lean.

@@ -10,6 +10,8 @@ import TreeThree.OneArm
 import TreeThree.StarFinal
 import TreeThree.StarListFinal
 import TreeThree.MixedList
+import TreeThree.SevenKit
+import TreeThree.StarObstruction
 import TreeThree.TaxLeapFinal
 import TreeThree.ShiftTax
 import TreeThree.TagPeakFirst
