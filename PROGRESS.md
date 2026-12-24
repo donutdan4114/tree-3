@@ -529,6 +529,10 @@ Two independent drafts would remove [four entries](SecondUpper.md) and [one more
 
 A [fresh finite table](AfterStars.md#counting-and-identifying-the-short-list) distinguishes the six rows by the number of omissions at $t+2$ and by [three fixed questions](AfterStars.md#three-fixed-questions-on-six-rows). Removing $X^3$ rules out 201 and gives a minimum of 211 among 405 formal pairs. A separate agent reproduced the counts by a different enumeration. At this checkpoint the table and its attainability remain outside the Lean proof. The main checks passed for 2,596 declarations and both focused lowercase statements. The research checks covered 276 entries and 3,460 local links. See the [searches and limits](PRIOR_ART.md#counts-on-the-short-list).
 
+## Verified checkpoint 87 · three questions for six candidates
+
+24 December 2026 UTC. [SixTests.same](TreeThree/SixTests.lean) proves that in the uncapped Three block at the actual start two longest plays have the same second shape whenever they omit the same members of a fixed set of three triples. [The answer table](AfterStars.md#three-fixed-questions-on-six-rows) applies in both directions. The proof uses [arm comparisons](TreeThree/SixCompare.lean), [finite assignments](TreeThree/SixTable.lean) and [the layer criterion](TreeThree/SecondShadow.lean). The numbers of missing triples, the private questions and the seven-row calculation remain outside this verification. At this checkpoint no individual answer is verified. Neither global bound changes. The main checks passed for 2,608 declarations and both focused lowercase statements. The research checks covered 276 entries and 3,478 local links.
+
 ## Parallel investigations · drafts and finite tests
 
 - The [seven-entry reduction](SecondUpper.md) now passes Lean. Its upper recoding still lacks markers for a larger star. See [the remaining six entries](CubeDelay.md#six-possibilities-for-turn-844424930131973).

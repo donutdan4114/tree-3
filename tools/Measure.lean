@@ -14,6 +14,7 @@ import TreeThree.SevenKit
 import TreeThree.StarObstruction
 import TreeThree.SixList
 import TreeThree.WordEscape
+import TreeThree.SixTests
 import TreeThree.TaxLeapFinal
 import TreeThree.ShiftTax
 import TreeThree.TagPeakFirst
@@ -215,6 +216,20 @@ open Lean
 #print axioms TreeThree.WordObstruction.obstruction
 #check TreeThree.WordObstruction.escape
 #print axioms TreeThree.WordObstruction.escape
+#check TreeThree.SixTests.compare
+#print axioms TreeThree.SixTests.compare
+#check TreeThree.SixTests.lookup
+#print axioms TreeThree.SixTests.lookup
+#check TreeThree.SixTests.ready
+#print axioms TreeThree.SixTests.ready
+#check TreeThree.SixTests.response
+#print axioms TreeThree.SixTests.response
+#check TreeThree.SixTests.determine
+#print axioms TreeThree.SixTests.determine
+#check TreeThree.SixTests.recover
+#print axioms TreeThree.SixTests.recover
+#check TreeThree.SixTests.same
+#print axioms TreeThree.SixTests.same
 #check TreeThree.ShiftTax.concatenate
 #print axioms TreeThree.ShiftTax.concatenate
 #check TreeThree.ShiftTax.capacity
@@ -483,6 +498,13 @@ run_cmd do
     CollectAxioms.collect ``TreeThree.SixList.uppercase
     CollectAxioms.collect ``TreeThree.WordObstruction.obstruction
     CollectAxioms.collect ``TreeThree.WordObstruction.escape
+    CollectAxioms.collect ``TreeThree.SixTests.compare
+    CollectAxioms.collect ``TreeThree.SixTests.lookup
+    CollectAxioms.collect ``TreeThree.SixTests.ready
+    CollectAxioms.collect ``TreeThree.SixTests.response
+    CollectAxioms.collect ``TreeThree.SixTests.determine
+    CollectAxioms.collect ``TreeThree.SixTests.recover
+    CollectAxioms.collect ``TreeThree.SixTests.same
     CollectAxioms.collect ``TreeThree.ShiftTax.concatenate
     CollectAxioms.collect ``TreeThree.ShiftTax.capacity
     CollectAxioms.collect ``TreeThree.ShiftTax.upper

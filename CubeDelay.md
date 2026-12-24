@@ -19,7 +19,7 @@
 
 The arm budget on the second turn is $t+1$, five below the size of the full tree. The [first reduction](Thirteen.md) leaves thirteen possibilities. [The mixed exchange](SecondStar.md) eliminates $X^2Y$ and $XY^2$. [The nonstar upper exchange](SecondUpper.md) eliminates four more, leaving the table together with $X^3$. The proof below removes that last extra entry. It also shows that a longest play must contain $X^3$ later. This is a list of **necessary possibilities**. It does not establish which rows occur in an optimum.
 
-The [finite table](AfterStars.md#counting-and-identifying-the-short-list) gives three yes-or-no questions that distinguish the six possibilities. It also gives a different count of omissions at $t+2$ for each row. Those computations have no Lean certificate. The true answers for a longest play remain unknown.
+The [three fixed questions](AfterStars.md#three-fixed-questions-on-six-rows) at $t+2$ distinguish the six possibilities in this order. [Lean verifies the answers conditional on the row](TreeThree/SixTests.lean). The [finite table](AfterStars.md#counting-and-identifying-the-short-list) gives a different count of omissions at $t+2$ for each row. The counts have no Lean certificate. The true answers for a longest play remain unknown.
 
 ## One deficient slot
 

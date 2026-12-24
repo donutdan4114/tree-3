@@ -3135,6 +3135,25 @@ import TreeThree
 #print axioms TreeThree.WordObstruction.obstruction
 #check TreeThree.WordObstruction.escape
 #print axioms TreeThree.WordObstruction.escape
+#check TreeThree.SixTests.compare
+#print axioms TreeThree.SixTests.compare
+#print axioms TreeThree.SixTests.link
+#check TreeThree.SixTests.lookup
+#print axioms TreeThree.SixTests.lookup
+#print axioms TreeThree.SixTests.outside
+#print axioms TreeThree.SixTests.distinct
+#check TreeThree.SixTests.ready
+#print axioms TreeThree.SixTests.ready
+#print axioms TreeThree.SixTests.rowEq
+#print axioms TreeThree.SixTests.free
+#check TreeThree.SixTests.response
+#print axioms TreeThree.SixTests.response
+#check TreeThree.SixTests.determine
+#print axioms TreeThree.SixTests.determine
+#check TreeThree.SixTests.recover
+#print axioms TreeThree.SixTests.recover
+#check TreeThree.SixTests.same
+#print axioms TreeThree.SixTests.same
 #print axioms TreeThree.ShiftTax.markerSize
 #print axioms TreeThree.ShiftTax.limited
 #print axioms TreeThree.ShiftTax.nodeFree

@@ -4761,6 +4761,46 @@ TreeThree.WordObstruction.escape {d : ℕ} (hd : 3 ≤ d) :
               TreeThree.ProfileTrees.E (c T) (c U) → TreeThree.ProfileTrees.E T U) ∧
         ∃ T, TreeThree.StarObstruction.Domain d T ∧ TreeThree.ProfileTrees.E (TreeThree.StarForms.Elong d) (c T)
 'TreeThree.WordObstruction.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.SixTests.compare {k : ℕ} (hk : 6 ≤ k) (i j : Fin 5) :
+  TreeThree.ProfileTrees.E (TreeThree.SixTests.arm k i.castSucc) (TreeThree.SixTests.arm k j.succ) ↔
+    TreeThree.SixTests.hit i j = true
+'TreeThree.SixTests.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.SixTests.link' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.SixTests.lookup (r : TreeThree.SixList.Index) (j : Fin 3) :
+  TreeThree.SixTests.test (TreeThree.SixTests.source r) (TreeThree.SixTests.target j) ↔
+    TreeThree.SixTests.answers r j = true
+'TreeThree.SixTests.lookup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.SixTests.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.SixTests.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.SixTests.ready (j : Fin 3) :
+  TreeThree.TrioMore.Three (TreeThree.SixTests.question j) ∧
+    TreeThree.QuadPhase.cost (TreeThree.SixTests.question j) = TreeThree.Trio.initial + 2
+'TreeThree.SixTests.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.SixTests.rowEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.SixTests.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.SixTests.response {r : TreeThree.SixList.Index} {x y : TreeThree.QuadPhase.Trio}
+  {xs : List TreeThree.QuadPhase.Trio}
+  (opt : TreeThree.TrioNext.Opt TreeThree.Trio.initial TreeThree.TrioMore.Three (x :: y :: xs))
+  (h : TreeThree.MixOrder.Both y (TreeThree.SixList.row r)) (j : Fin 3) :
+  TreeThree.SixTests.Result (x :: y :: xs) j ↔ TreeThree.SixTests.answers r j = true
+'TreeThree.SixTests.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.SixTests.determine {x y : TreeThree.QuadPhase.Trio} {xs : List TreeThree.QuadPhase.Trio}
+  (opt : TreeThree.TrioNext.Opt TreeThree.Trio.initial TreeThree.TrioMore.Three (x :: y :: xs)) :
+  ∃! r, ∀ (j : Fin 3), TreeThree.SixTests.Result (x :: y :: xs) j ↔ TreeThree.SixTests.answers r j = true
+'TreeThree.SixTests.determine' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.SixTests.recover {x y : TreeThree.QuadPhase.Trio} {xs : List TreeThree.QuadPhase.Trio}
+  (opt : TreeThree.TrioNext.Opt TreeThree.Trio.initial TreeThree.TrioMore.Three (x :: y :: xs))
+  (r : TreeThree.SixList.Index)
+  (bits : ∀ (j : Fin 3), TreeThree.SixTests.Result (x :: y :: xs) j ↔ TreeThree.SixTests.answers r j = true) :
+  TreeThree.MixOrder.Both y (TreeThree.SixList.row r)
+'TreeThree.SixTests.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.SixTests.same {x y : TreeThree.QuadPhase.Trio} {xs : List TreeThree.QuadPhase.Trio}
+  {x' y' : TreeThree.QuadPhase.Trio} {ys : List TreeThree.QuadPhase.Trio}
+  (opt : TreeThree.TrioNext.Opt TreeThree.Trio.initial TreeThree.TrioMore.Three (x :: y :: xs))
+  (other : TreeThree.TrioNext.Opt TreeThree.Trio.initial TreeThree.TrioMore.Three (x' :: y' :: ys))
+  (bits : ∀ (j : Fin 3), TreeThree.SixTests.Result (x :: y :: xs) j ↔ TreeThree.SixTests.Result (x' :: y' :: ys) j) :
+  TreeThree.MixOrder.Both y y'
+'TreeThree.SixTests.same' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.ShiftTax.markerSize' depends on axioms: [propext, Quot.sound]
 'TreeThree.ShiftTax.limited' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.ShiftTax.nodeFree' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -4826,7 +4866,7 @@ TreeThree.ShiftTax.arithmetic :
         TreeThree.ShiftTax.arithmeticHigh < TreeThree.TaxLeap.Diagonal.arithmeticHigh
 'TreeThree.ShiftTax.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.ShiftTax.arithmeticPaid' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 2596 axiom checks.
+Passed 2608 axiom checks.
 structure FriedmanOrderBridge.Rooted (q : ℕ) : Type
 number of parameters: 1
 fields:

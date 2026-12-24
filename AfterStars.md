@@ -77,11 +77,22 @@ The seven numbers in the first column are distinct and consecutive. Thus even th
 
 ### Three fixed questions on six rows
 
-Ask which of the following cost-$t+2$ triples are absent. Each answer is 1 for absent and 0 for present.
+**Lean result for the six rows.** In an uncapped optimum at the actual start, ask which of the following cost-$t+2$ triples are absent throughout the block, up to mutual embedding. Each answer is 1 for absent and 0 for present.
 
 $$ZXY,\quad EXU(Y),\quad ZY^2.$$
 
-For the six rows after $X^3$ in table order the answers are $000,010,110,001,100,101$. Thus three fixed questions suffice. Two binary answers have only four outcomes. Every row also has at least one extension with a positive answer only on that row, so testing a **given** row takes just one carefully chosen question. The program verifies the incidence both by growing rows and by pruning questions.
+| Second triple | $ZXY$ absent | $EXU(Y)$ absent | $ZY^2$ absent |
+|---|---:|---:|---:|
+| $Y^3$ | 0 | 0 | 0 |
+| $EX^2$ | 0 | 1 | 0 |
+| $EXY$ | 1 | 1 | 0 |
+| $EY^2$ | 0 | 0 | 1 |
+| $AZX$ | 1 | 0 | 0 |
+| $AZY$ | 1 | 0 | 1 |
+
+The first move $AE^2$ misses all three questions. By [Second.selected](TreeThree/SecondShadow.lean), absence therefore says exactly that the second move embeds into the question. [SixCompare](TreeThree/SixCompare.lean) checks the 25 comparisons between possible input and target arms. For example, both $X$ and $Y$ enter $U(Y)$, while $E$ does not. [SixTable](TreeThree/SixTable.lean) tests all injective assignments of the three arms and proves the six answer rows are distinct. [SixTests.response and recover](TreeThree/SixTests.lean) prove both directions of the table. In particular the strings 011 and 111 are impossible. Any two longest plays with the same three answers agree on the second triple up to shape. This gives no individual answer yet.
+
+**Further finite observations.** Two binary answers have only four outcomes, so three are necessary if every formal row must be distinguished. Every row also has at least one extension with a positive answer only on that row, so testing a **given** row takes just one carefully chosen question. The program verifies the incidence both by growing rows and by pruning questions.
 
 With $X^3$ added back, the first and second rows both give $000$. A fourth fixed question about $X^2 U(X)$ separates them. Three fixed questions would need seven distinct three-bit strings, forcing at least three positive answers in each column. Only $ZXY$ can give three positives, and no question can give more. Questions outside the additional omissions have the same answer for every row and cannot help.
 
