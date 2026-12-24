@@ -1,8 +1,10 @@
 # One exceptional arm
 
-**Paper argument, 24 December 2026 UTC.** The [all-binary case](BinaryDelay.md) has a complete Lean proof. Here the other two arms are arbitrary. This extension and its [application to large stars](Balance.md) still need verification. See [review and sources](PRIOR_ART.md#mixed-residuals).
+**Verified in Lean, 24 December 2026 UTC.** The [earlier result](BinaryDelay.md) handles an entirely binary triple. Here the other two arms are arbitrary. See the [application to large stars](Balance.md) and [review and sources](PRIOR_ART.md#mixed-residuals).
 
-Use the same uncapped Three game, $t\ge42$, $b\ge64$, $K\ge t$, $C=(b+2)^{8b}$ and $C(K+2)\le L$ with $L$ from [BinaryDelay](BinaryDelay.md#a-stronger-threshold). We claim that **every** optimal play has the following properties.
+[Membership theorem](TreeThree/OneArm.lean) · [Reordering](TreeThree/MixOrder.lean) · [Grouping two arms](TreeThree/MixPair.lean) · [Copies](TreeThree/MixReplay.lean) · [Mixed replay](TreeThree/MixCode.lean)
+
+Use the same uncapped Three game, $t\ge42$, $b\ge64$, $K\ge t$, $C=(b+2)^{8b}$ and $C(K+2)\le L$ with $L$ from [BinaryDelay](BinaryDelay.md#a-stronger-threshold). **Every** optimal play has the following properties.
 
 * Every arm in the first $K-t$ moves is either nonbinary or larger than $b$.
 * Every eligible triple costing at most $K$ with **at least one** binary arm of size at most $b$ occurs up to mutual embedding.

@@ -1,18 +1,24 @@
-# A proposed first triple in the uncapped game
+# Three compulsory stars in the uncapped game
 
-**Paper argument for review, 24 December 2026 UTC. No Lean proof of the conclusion yet.** The claim concerns the first unresolved block of uppercase TREE(3). It would determine the first move in that block and the entire next layer of membership. The length would remain unknown. The [verified delay theorem](BinaryDelay.md) already gives part of the membership information.
+**Lean verifies the first move of the Three block and the entire next cost layer, 24 December 2026 UTC.** This is a statement about every optimum in the growing game. The second move and the block length are still unknown.
+
+[Actual Three game](TreeThree/StarOpening.lean) · [Return to the original colours](TreeThree/StarFinal.lean) · [Six omissions](TreeThree/StarChoice.lean) · [Verification transcript](verification.txt)
 
 Use the exact [Three rules](Counting.md). The three arms are unordered rooted trees of at least three vertices. Match by permutation and injective meet-preserving embeddings with moving roots. No earlier move may enter a later move. The allowance for total cost at index $i$ is $t+i$. Put
 
 $$m=281474976710655,\quad t=3m+2=844424930131967,\quad A=S_m,\quad E=S_{m+1},$$
 
-where $S_n$ is the star on $n$ vertices. The proposed unique opening up to shape is
+where $S_n$ is the star on $n$ vertices. The unique opening up to shape is
 
 $$\boxed{(A,E,E)}.$$
+
+In the [original uppercase game](TreeThree/StarFinal.lean) the move on turn 844,424,930,131,972 has a root, a four-vertex branch and the three stars. The two larger stars each have $2^{48}$ vertices. The four-vertex branch has a unary root above either a path or a fork of size three. [StarBridge.block](TreeThree/StarBridge.lean) extracts the entire optimal Three block in order from an arbitrary longest three-colour history, with a single choice of colours and side branch. The image adds exactly five vertices and reflects matching. The formal statements compare shapes by embeddings in both directions.
 
 [Part one](Balance.md) reduces the full-cost opening to $(A,C,D)$, where $C,D$ are one-vertex extensions of $A$. It uses [a mixed replay](OneArm.md), a rank code and a separate exchange when the opening has two arms equal to $A$. Here we eliminate every remaining pair except $E,E$.
 
 ## Three types of later moves
+
+[Classifying and reflecting the three types](TreeThree/StarTypes.lean) · [Building the longer play](TreeThree/StarTypesReplay.lean)
 
 Suppose $C\ne E$ after reordering. Call an arm high when it contains $A$. Put $d=m-1$, and let $D_j$ be the complete $d$-ary tree of height $j$ in vertices. Every one-vertex extension of $A$ other than $E$ enters $D_3$. We use $F_M(U)$ for a root on $M,U$ and the degree-$d$ [rank code](Balance.md#the-rank-code-with-the-same-degree-bound) at budget three, **without** the final unary padding. Write $K$ for this code. An input avoiding $D_3$ has rank at most two. Its output has rank six and degree at most $d$.
 
@@ -30,6 +36,8 @@ Within types 1 and 2 cancel the common fork guards. Within type 3 the only arm c
 Replace each move by $B=2^{600}$ copies, adding $j=B-1,\ldots,0$ unary parents to one guarded fork. This preserves all the arguments, including cancellation since the forks branch. Within a group total sizes strictly decrease. At original allowance $r$ every copy costs at most $Br+2B$. Indeed $|D_7|<d^7<2^{336}$ and the code uses at most $d$ such markers, a root and one list node on average per vertex. The sum of the two fixed arms' overheads, the guard and the marker is less than $B$.
 
 ## A long enough beginning
+
+The finite construction below explains the third exchange. The Lean proof uses the [shared beginning](#one-preliminary-play-suffices) below instead of the last three rows of the table.
 
 Write $X$ for adding a unary parent and $H(W)$ for the root on $m-2$ leaves and $W$. For the small-degree inputs below it contains $A$, misses $XA$ and $E$, and reflects comparisons. Begin as follows.
 
@@ -56,12 +64,12 @@ Thus the preliminary length exceeds $2^{1000}>B(t+3)$. The copied suffix starts 
 
 ### One preliminary play suffices
 
-A simplification from the paper review also covers both earlier exchanges in [Balance](Balance.md). After the $G_5$ row, replace all remaining rows by [Layers.blocks](TreeThree/Layers.lean) at parameters $1,2,13$ for $U$. Stop before the zero-fork layer. The initial proposal included that layer and would reach a singleton, making $H(U)=A$ and breaking the strict size test. Every preceding $U$ has degree at least five and the combs have degree at most two. This gives more than $2^{1000t}$ moves by [the earlier calculation](Balance.md#funding-the-replay-with-just-two-spare-vertices). Every move has three high arms with at least two strictly larger than $A$, as required in the two earlier arguments. The stronger conditions for the three types hold as well. One can thus dispense with both earlier preliminary constructions.
+[StarWarm.actual](TreeThree/StarWarm.lean) also covers both earlier exchanges in [Balance](Balance.md). After the $G_5$ row, replace all remaining rows by [Layers.blocks](TreeThree/Layers.lean) at parameters $1,2,13$ for $U$. The [payload proof](TreeThree/StarWarmPayload.lean) stops before the zero-fork layer. The initial proposal included that layer and would reach a singleton, making $H(U)=A$ and breaking the strict size test. Every preceding $U$ has degree at least five and the combs have degree at most two. This gives more than $2^{1000t}$ moves by [the earlier calculation](Balance.md#funding-the-replay-with-just-two-spare-vertices). Every move has three high arms with at least two strictly larger than $A$, as required in the two earlier arguments. The stronger conditions for the three types hold as well. One can thus dispense with both earlier preliminary constructions.
 
-## What would follow
+## The six omissions
 
 After $(A,E,E)$, every eligible shape at cost $t+1$ except those containing that triple is live and affordable. [Insertion](TreeThree/Insertion.lean) forces all live shapes. See [TagPeak.first](TreeThree/TagPeakLayer.lean) and [OpeningSix](TreeThree/OpeningSix.lean), where stars count leaves. Exactly six are omitted. Either extend $A$ by one vertex or extend one copy of $E$. The cost patterns differ and each star has three extensions as in [Balance](Balance.md#splitting-the-two-spare-vertices).
 
-This would agree with the proposed opening at the [two-step cap](Shadow.md) and disagree with the [three-step cap](Lookahead.md). The argument makes no use of either count. It does not determine the next move. The full rank code and both exchanges still need checking in Lean.
+This agrees with the proposed opening at the [two-step cap](Shadow.md) and disagrees with the [three-step cap](Lookahead.md). The argument makes no use of either count. It does not determine the next move. The [formal proof](TreeThree/StarOpening.lean) combines all three exchanges. The [separate cap calculations](Lookahead.md) remain drafts.
 
 [Review and search record](PRIOR_ART.md#the-proposed-star-opening)

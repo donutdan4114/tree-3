@@ -2,7 +2,7 @@
 
 **Draft, 24 December 2026 UTC.** The two small cases have separate computational checks. An independent audit checked the case splits and the shift, and a second program evaluated the reduced cases directly at the actual start. The general reduction remains a paper argument. [Second.threeCosts](TreeThree/SecondThird.lean) proves full costs for the first three moves when present. The counts below have no Lean certificate.
 
-The proposed result is that a local optimum at one cap can lose at the very next cap, including at the starting allowance $844424930131967$. These are paper arguments and finite checks. They do not identify the uncapped optimum.
+The proposed result is that a local optimum at one cap can lose at the very next cap, including at the starting allowance $844424930131967$. These are paper arguments and finite checks. A [separate Lean proof](StarOpening.md) now determines the uncapped first move at that start. It rules out both proposed three-step winners as real openings.
 
 ## Reproducible finite crossing
 
@@ -43,7 +43,7 @@ The full allowance is now available. Every remaining shape outside the forbidden
 
 ## Addendum. Uniform reduction to finitely many checks
 
-**Computer-assisted claim.** For every $m\ge4$ the displayed two winning prefixes are the complete list at cap $t+3$ and loss is exactly 199. The constrained choice $AB^2,D^3$ has minimum 201 for $m\ge5$ and 200 for $m=4$, with the same two minimizing third moves as above. A numerical consequence for the uncapped game is that any optimum omits at least 199 eligible shapes through $t+3$. If it omits exactly that many, the same two prefixes are the only possibilities. The loss expression counts mandatory omissions even without any cap. An optimum also selects every other eligible shape through $t+3$ because it is immediately affordable after $Z$ and could otherwise be inserted immediately before the first remaining shape embedding into it, or appended if there is none. Transitivity ensures legality, as in [Maxed.initial](TreeThree/Insertion.lean).
+**Computer-assisted claim.** For every $m\ge4$ the displayed two winning prefixes are the complete list at cap $t+3$ and loss is exactly 199. The constrained choice $AB^2,D^3$ has minimum 201 for $m\ge5$ and 200 for $m=4$, with the same two minimizing third moves as above. The earlier numerical consequence was that any uncapped optimum omits at least 199 eligible shapes through $t+3$. The [direct enumeration after the stars](AfterStars.md) now yields at least 201 at the actual start. If it omits exactly that many, the same two prefixes are the only possibilities. The loss expression counts mandatory omissions even without any cap. An optimum also selects every other eligible shape through $t+3$ because it is immediately affordable after $Z$ and could otherwise be inserted immediately before the first remaining shape embedding into it, or appended if there is none. Transitivity ensures legality, as in [Maxed.initial](TreeThree/Insertion.lean).
 
 At the actual start $m=281474976710655$ the third move under this cap has three star sizes $281474976710655,281474976710657,281474976710657$. Its first move includes a star on $844424930131961$ vertices. Extending the cap further may change all these choices.
 

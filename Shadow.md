@@ -1,6 +1,6 @@
 # Opening recognition and exact local shadow sizes
 
-**Draft for review, 24 December 2026 UTC.** The shadow theorem below is a paper calculation. It gives a necessary bound on omissions. Optimality of a first move minimizing the shadow remains open.
+**Draft for review, 24 December 2026 UTC.** The shadow theorem below is a paper calculation. It gives a necessary bound on omissions. A [separate Lean proof](StarOpening.md) now forces the balanced stars at the actual uncapped start. The joint optimum for two moves remains open there.
 
 ## Local extremum for Three
 

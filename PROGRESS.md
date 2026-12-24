@@ -493,14 +493,24 @@ The integrated runs passed 2,102 main axiom checks, both focused lowercase state
 
 The main and comparison runs passed 2,191 and 170 axiom checks respectively, plus both focused lowercase statements. The unchanged address transcript still matches the local reproduction. See [the searches](PRIOR_ART.md#compulsory-triples) and [fixed-input comparison](PRIOR_ART.md#the-variable-dimension-comparison).
 
+## Verified checkpoint 82 · a forced star opening without a cap
+
+24 December 2026 UTC. [StarOpening.uppercase](TreeThree/StarFinal.lean) describes the original tree on turn 844,424,930,131,972 in every longest game. [StarBridge.block](TreeThree/StarBridge.lean) locates the optimal Three list in order. Its first triple is forced up to shape. Two stars have $2^{48}$ vertices, one has $2^{48}-1$. At the next cost **exactly six shapes are missing**, precisely those containing the first triple. [StarOpening.actual](TreeThree/StarOpening.lean) uses the growing game throughout.
+
+[OneArm](OneArm.md) gives a larger family of compulsory triples. [Balance](Balance.md) proves every arm contains the smaller star for the first $t=844424930131967$ moves. The two spare vertices in the opening cannot be on the same arm. [The third exchange](StarOpening.md) forces them to be new root leaves. For the shared preliminary play, the initial suggestion to include the zero-fork layer led to a singleton and a failed strict-size condition. Stopping after the one-fork layer preserves the needed length. [StarWarm.combRow](TreeThree/StarWarmPayload.lean) checks that correction.
+
+The main run passed 2,338 axiom checks and both focused lowercase statements. No change to either global bound from checkpoint 81. See the [searches and reviewer questions](PRIOR_ART.md#the-proposed-star-opening). The first unresolved choice in this block is now the second triple.
+
 ## Parallel investigations · drafts and finite tests
 
-- [One binary arm](OneArm.md) and [larger degree thresholds](DegreeDelay.md) led to a draft [balance theorem](Balance.md) leaving two vertices beyond three stars. A second exchange splits them. A [third exchange](StarOpening.md) proposes the unique uncapped first triple and all six omissions at the next cost. The [rank test](tools/rank_code.py) checks 115,600 ordered pairs including both list orders for trees through size seven. The complete exchanges remain outside Lean.
+- [After the stars](AfterStars.md) uses the necessary conditions on the first three moves in a finite test at the actual input. It leaves 57 candidates for the second move. Among 12,156 candidate pairs the least loss through the next three allowances is 201. This has no Lean certificate and need not be attained by an optimum.
+
+- [The linear marker alternative](DegreeDelay.md) remains a draft. The [rank test](tools/rank_code.py) checks 115,600 ordered pairs including both list orders through size seven for the full-marker version. Lean checks the general full-marker theorem separately.
 - The [alternative alphabet](GraftVectors.md#using-the-optimal-weak-tail) using an optimal weak tail is still a draft.
 
 - [Fourth move](Fourth.md) gives an uncapped paper argument for full fourth cost and recovering three moves in Pair and Three for $t\ge30$. An internal review identified a missing case where a blocker has no exposed arm. Counting exclusive extensions excludes this case. The [local test](tools/fourth_fan.py) covers all 20,214 trees of sizes 8 through 13 and retains failures at sizes 5 through 7. The local lemma now passes Lean. Neither test verifies the exchanges.
 
-- [Three tests](ThreeTests.md) would replace the ten at cost $t+2$ when a largest arm has size at least six. The original path choice failed. All corrected pairs passed the independent pruning checks. The actual answers to the membership queries are unknown.
+- [Three tests](ThreeTests.md) would replace the ten at cost $t+2$ when a largest arm has size at least six. The original path choice failed. All corrected pairs passed the independent pruning checks. Individual answers at cost $t+2$ remain open outside the compulsory and excluded classes.
 - [A smaller ordinal code](PRIOR_ART.md#a-possible-change-to-the-independent-ordinal-code) for a different hierarchy needs a repair for fixed points. It supplies no verified change to the interval.
 
 - [The proposed two-step count](Shadow.md) is 40 omissions through the second increase at the actual Three start. [The three-step calculation](Lookahead.md) proposes 199 through the third with different winning openings. Full small cases at 14 and 17 and the stated boundary tests passed. A [second program](tools/compressed.py) now checks the reduced cases at the actual start directly. The exclusions and the shift from 45 passed a paper audit and still lack a Lean proof. [A proposed obstruction](Macaulay.md) distinguishes all sets from reachable ones. [Searches and limitations](PRIOR_ART.md#follow-up-on-the-three-capped-layers).
@@ -513,7 +523,7 @@ The main and comparison runs passed 2,191 and 170 axiom checks respectively, plu
 ## Open work
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.
-2. Resolve the [two remaining triple maxima](Fusion.md#six-compulsory-blocks). Verify [the proposed first triple](StarOpening.md) using a common preliminary play and the two rank budgets. Then study the second move.
+2. Resolve the [two remaining triple maxima](Fusion.md#six-compulsory-blocks). Use [the three stars](StarOpening.md) to constrain the second triple. Test which shapes can survive at cost $t+2$ in the uncapped game.
 3. Find a [prefix meeting the active case](Counting.md) in every longest play, or build a globally optimal exception. The finite grid construction only gives a legal prefix.
 4. Verify [the finite-exponent induction](Normalize.md) and compare the structural and norm-based hierarchies at actual inputs. Check the [prior results](PRIOR_ART.md#other-formalizations) first.
 

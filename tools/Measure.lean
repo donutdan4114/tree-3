@@ -6,6 +6,8 @@ import TreeThree.GraftWidth
 import TreeThree.VectorWidth
 import TreeThree.BinaryDelay
 import TreeThree.FourthFan
+import TreeThree.OneArm
+import TreeThree.StarFinal
 import TreeThree.TaxLeapFinal
 import TreeThree.TagPeakFirst
 import TreeThree.TagExactFinal
@@ -98,6 +100,38 @@ open Lean
 #print axioms TreeThree.VectorWidth.reserve
 #check TreeThree.VectorWidth.capacity
 #print axioms TreeThree.VectorWidth.capacity
+#check TreeThree.MixCode.longer
+#print axioms TreeThree.MixCode.longer
+#check TreeThree.OneArm.forced
+#print axioms TreeThree.OneArm.forced
+#check TreeThree.OneArm.actual
+#print axioms TreeThree.OneArm.actual
+#check TreeThree.FullCode.compileStrict
+#print axioms TreeThree.FullCode.compileStrict
+#check TreeThree.StarWarm.actual
+#print axioms TreeThree.StarWarm.actual
+#check TreeThree.StarHigh.high
+#print axioms TreeThree.StarHigh.high
+#check TreeThree.StarHigh.forced
+#print axioms TreeThree.StarHigh.forced
+#check TreeThree.StarSpare.split
+#print axioms TreeThree.StarSpare.split
+#check TreeThree.StarTypes.actual
+#print axioms TreeThree.StarTypes.actual
+#check TreeThree.StarChoice.choose
+#print axioms TreeThree.StarChoice.choose
+#check TreeThree.StarOpening.first
+#print axioms TreeThree.StarOpening.first
+#check TreeThree.StarOpening.next
+#print axioms TreeThree.StarOpening.next
+#check TreeThree.StarOpening.six
+#print axioms TreeThree.StarOpening.six
+#check TreeThree.StarOpening.actual
+#print axioms TreeThree.StarOpening.actual
+#check TreeThree.StarBridge.actual
+#print axioms TreeThree.StarBridge.actual
+#check TreeThree.StarOpening.uppercase
+#print axioms TreeThree.StarOpening.uppercase
 #check TreeThree.GuardTriple.actual
 #print axioms TreeThree.GuardTriple.actual
 #check TreeThree.GuardWidth.capacity
@@ -258,6 +292,7 @@ open Lean
 #print axioms TreeThree.Goucher.comparison
 
 -- Use the same traversal Lean uses to find axioms. Each constant is visited once.
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
@@ -299,6 +334,22 @@ run_cmd do
     CollectAxioms.collect ``TreeThree.VectorWidth.surplus
     CollectAxioms.collect ``TreeThree.VectorWidth.reserve
     CollectAxioms.collect ``TreeThree.VectorWidth.capacity
+    CollectAxioms.collect ``TreeThree.MixCode.longer
+    CollectAxioms.collect ``TreeThree.OneArm.forced
+    CollectAxioms.collect ``TreeThree.OneArm.actual
+    CollectAxioms.collect ``TreeThree.FullCode.compileStrict
+    CollectAxioms.collect ``TreeThree.StarWarm.actual
+    CollectAxioms.collect ``TreeThree.StarHigh.high
+    CollectAxioms.collect ``TreeThree.StarHigh.forced
+    CollectAxioms.collect ``TreeThree.StarSpare.split
+    CollectAxioms.collect ``TreeThree.StarTypes.actual
+    CollectAxioms.collect ``TreeThree.StarChoice.choose
+    CollectAxioms.collect ``TreeThree.StarOpening.first
+    CollectAxioms.collect ``TreeThree.StarOpening.next
+    CollectAxioms.collect ``TreeThree.StarOpening.six
+    CollectAxioms.collect ``TreeThree.StarOpening.actual
+    CollectAxioms.collect ``TreeThree.StarBridge.actual
+    CollectAxioms.collect ``TreeThree.StarOpening.uppercase
     CollectAxioms.collect ``TreeThree.GuardTriple.actual
     CollectAxioms.collect ``TreeThree.GuardWidth.capacity
     CollectAxioms.collect ``TreeThree.GuardWidth.advancement

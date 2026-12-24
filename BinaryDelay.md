@@ -34,4 +34,4 @@ For the budget, [BinaryFunding.supplyPays](src/BinaryFunding.lean) bounds $C(H+2
 
 Take the first $H-1-t$ moves. There are enough since the preliminary play alone reaches $L\ge H+2$. Every move in the prefix has a vertex with at least three children. It misses every all-binary target. Each such target costing at most $H-1$ remains eligible when the next allowance reaches that value. [Insertion](TreeThree/Insertion.lean) in an optimal suffix forces all of them to occur. This step would fail if the allowance were frozen earlier.
 
-[One binary arm](OneArm.md) and [much larger degree thresholds](DegreeDelay.md) are separate paper arguments.
+[One binary arm](OneArm.md) and the [actual large degree threshold](Balance.md) are also verified. The [linear marker alternative](DegreeDelay.md) remains a draft.

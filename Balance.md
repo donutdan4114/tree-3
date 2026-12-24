@@ -1,10 +1,12 @@
 # How close must the opening be to three stars?
 
-**Paper argument, 24 December 2026 UTC.** This note concerns the uncapped game at the actual starting cost. It goes beyond the [verified binary result](BinaryDelay.md) and depends on the mixed comparison in [OneArm](OneArm.md). It needs independent checking. [Sources and reviewer questions](PRIOR_ART.md#balanced-openings).
+**Verified in Lean at the actual uncapped input, 24 December 2026 UTC.** This extends the [binary result](BinaryDelay.md) by adapting [the two kinds of replay](OneArm.md). [Sources and reviewer questions](PRIOR_ART.md#balanced-openings).
+
+[Rank code](TreeThree/FullCode.lean) · [Individual arm bound](TreeThree/StarHigh.lean) · [Dividing the spare vertices](TreeThree/StarSpare.lean) · [Final opening](StarOpening.md)
 
 Put $m=281474976710655$, $t=3m+2$, $d=m-2$, $h=2t$. Write $A$ for the star of size $m$ with $d+1$ leaves. An arm is high if it contains $A$, equivalently if it has a vertex with at least $d+1$ children.
 
-**Claim.** In each of the first $t$ moves of every longest Three play all three arms are high. Every eligible triple costing at most $2t$ with even one arm of degree at most $d$ occurs. In particular the opening has just **two vertices** to spare beyond three copies of $A$. This would eliminate the unbalanced openings proposed for the [three-step cap](Lookahead.md) in the real game.
+**Theorem.** In each of the first $t$ moves of every longest Three play all three arms are high. Every eligible triple costing at most $2t$ with even one arm of degree at most $d$ occurs. In particular the opening has just **two vertices** to spare beyond three copies of $A$. This eliminates the unbalanced openings proposed for the [three-step cap](Lookahead.md) in the real game.
 
 ## The rank code with the same degree bound
 
@@ -16,7 +18,13 @@ Every code has degree at most $d$, rank exactly $2i$ and size strictly larger th
 
 Take $Q=D_{2h+1}$. Pad the budget-$h$ code with $2h+2$ unary parents. It now exceeds the height of $Q$ but has smaller rank, so the two are incomparable. Matching padded codes still compares their branching cores. Both types avoid $A$. Put $C=2^{500t}$. The size of $Q$ is less than $d^{2h+1}<2^{48(4t+1)}$. Per input vertex we spend at most $d$ markers no larger than $Q$, a root and at most one list node on average. Including the padding even $C/2$ times the original size suffices.
 
+### Conventions in Lean
+
+[FullCode.compileStrict](TreeThree/FullCode.lean) writes the leaf as the complete tree at index zero. Thus $D_j$ above has index $j-1$. [FullSize.fit](TreeThree/FullSize.lean) uses the slightly larger $D_{h+1}$ for domination. A single unary parent suffices for separation. The core strictly exceeds each child of $Q$ in size, so the padded code cannot enter $Q$ even at aligned roots. Conversely the branching root of $Q$ must pass the unary parent and the core misses $Q$ by rank. [StarHigh.make](TreeThree/StarHighKit.lean) also checks the smaller fee $d|Q|+4$, at most $2^{300t}$ at the actual input.
+
 ## Funding the replay with just two spare vertices
+
+Both exchanges use [one shared preliminary play](StarOpening.md#one-preliminary-play-suffices) in Lean. For clarity the original separate constructions are preserved here.
 
 Let $X$ add a unary parent. Let $g(W)$ add $d+1$ leaves to the root of $W$. This reflects embeddings by common-leaf cancellation at aligned roots. If the root dives, $W$ enters a child of the original target or a leaf, which also suffices. When $W$ is of degree at most three, $g(W)$ contains $A$ and avoids $XA$ because no proper subtree contains $A$.
 
@@ -48,4 +56,4 @@ Replay the suffix after a proposed $(A,A,B)$ once, in the original order.
 
 No preliminary move enters either type. The types miss each other by the same two tests. Within the first, both forks must take forks. Within the second, $R$ must take $R'$. It cannot dive into $B$ by size or into the original arms by avoidance of $B$. The marker takes the marker and the original arms compare. This gives a longer play since the new prefix pays for the overhead and the single discarded move.
 
-Every high tree of size $m+1$ is one of $E,XA,H(P_2)$. Indeed, either there is a vertex with $m$ children or exactly one vertex is left over from the star of degree $m-1$. It can lie above its centre or below a child. Thus the two arguments together would leave just **six unordered possibilities**, one $A$ and a pair chosen with repetition from these three trees. This includes the balanced star opening proposed at the [two-step cap](Shadow.md). A [further draft](StarOpening.md) addresses these six cases.
+Every high tree of size $m+1$ is one of $E,XA,H(P_2)$. Indeed, either there is a vertex with $m$ children or exactly one vertex is left over from the star of degree $m-1$. It can lie above its centre or below a child. Thus the two arguments together leave just **six unordered possibilities**, one $A$ and a pair chosen with repetition from these three trees. This includes the balanced star opening proposed at the [two-step cap](Shadow.md). The [last exchange](StarOpening.md) eliminates five of the six. [StarChoice.extension](TreeThree/StarChoice.lean) proves the required alternative by embedding either nonstar growth in one common height-three tree.

@@ -13,7 +13,7 @@ The estimates are deliberately loose. In the proof, d may be any integer between
 
 This allows d closer to t/3 by reducing P. It does not identify the opening.
 
-See the [Lean result for binary arms](BinaryDelay.md), the [stronger draft for one small-degree arm](Balance.md) and [prior work](PRIOR_ART.md#compulsory-triples).
+See the [Lean result for binary arms](BinaryDelay.md), the [stronger theorem at the actual input](Balance.md) and [prior work](PRIOR_ART.md#compulsory-triples).
 
 ## The encoding needed for paths alone
 

@@ -2725,3 +2725,166 @@ import TreeThree
 #print axioms TreeThree.VectorWidth.capacity
 #print axioms TreeThree.VectorWidth.previous
 #print axioms TreeThree.VectorWidth.localGap
+#print axioms TreeThree.FullCode.fullSize
+#print axioms TreeThree.FullCode.fullIn
+#print axioms TreeThree.FullCode.fullStrict
+#print axioms TreeThree.FullCode.fullDegree
+#check TreeThree.FullCode.compileStrict
+#print axioms TreeThree.FullCode.compileStrict
+#print axioms TreeThree.FullCode.compile
+#print axioms TreeThree.FullSize.fit
+#print axioms TreeThree.MixPair.packSize
+#print axioms TreeThree.MixPair.doubleSize
+#print axioms TreeThree.MixPair.reflect
+#print axioms TreeThree.MixPair.exclude
+#print axioms TreeThree.MixReplay.reflect
+#print axioms TreeThree.MixReplay.length
+#print axioms TreeThree.MixReplay.member
+#print axioms TreeThree.MixReplay.price
+#print axioms TreeThree.MixReplay.play
+#print axioms TreeThree.MixReplay.encode
+#print axioms TreeThree.MixReplay.replay
+#print axioms TreeThree.MixOrder.vec
+#print axioms TreeThree.MixOrder.either
+#print axioms TreeThree.MixOrder.both
+#print axioms TreeThree.MixOrder.orient
+#print axioms TreeThree.MixOrder.Both.price
+#print axioms TreeThree.MixOrder.Both.wrap
+#print axioms TreeThree.MixOrder.twoMissing
+#print axioms TreeThree.MixCode.choose
+#print axioms TreeThree.MixCode.reflect
+#print axioms TreeThree.MixCode.price
+#check TreeThree.MixCode.longer
+#print axioms TreeThree.MixCode.longer
+#print axioms TreeThree.OneArm.closed
+#print axioms TreeThree.OneArm.kit
+#print axioms TreeThree.OneArm.delay
+#check TreeThree.OneArm.forced
+#print axioms TreeThree.OneArm.forced
+#print axioms TreeThree.OneArm.eligible
+#print axioms TreeThree.OneArm.before
+#print axioms TreeThree.OneArm.through
+#print axioms TreeThree.OneArm.first
+#check TreeThree.OneArm.actual
+#print axioms TreeThree.OneArm.actual
+#print axioms TreeThree.StarWarm.price
+#print axioms TreeThree.StarWarm.reflect
+#print axioms TreeThree.StarWarm.high
+#print axioms TreeThree.StarWarm.more
+#print axioms TreeThree.StarWarm.avoid
+#print axioms TreeThree.StarWarm.noStem
+#print axioms TreeThree.StarWarm.noLarger
+#print axioms TreeThree.StarWarm.starInThree
+#print axioms TreeThree.StarWarm.combLow
+#print axioms TreeThree.StarWarm.mapped
+#print axioms TreeThree.StarWarm.graftPlay
+#print axioms TreeThree.StarWarm.smallNo
+#print axioms TreeThree.StarWarm.noSmall
+#print axioms TreeThree.StarWarm.tinyPlay
+#print axioms TreeThree.StarWarm.shortPlay
+#print axioms TreeThree.StarWarm.shortSize
+#print axioms TreeThree.StarWarm.tinySize
+#print axioms TreeThree.StarWarm.row5size
+#print axioms TreeThree.StarWarm.row5low
+#print axioms TreeThree.StarWarm.row5high
+#print axioms TreeThree.StarWarm.row5Play
+#print axioms TreeThree.StarWarm.combRow
+#print axioms TreeThree.StarWarm.payload
+#print axioms TreeThree.StarWarm.fitsA
+#print axioms TreeThree.StarWarm.notXA
+#print axioms TreeThree.StarWarm.notBX
+#print axioms TreeThree.StarWarm.moveCost
+#print axioms TreeThree.StarWarm.moveCancel
+#print axioms TreeThree.StarWarm.rowPlay
+#print axioms TreeThree.StarWarm.Good.three
+#print axioms TreeThree.StarWarm.openingGood
+#print axioms TreeThree.StarWarm.goodTail
+#print axioms TreeThree.StarWarm.goodMove
+#print axioms TreeThree.StarWarm.antiOpen
+#print axioms TreeThree.StarWarm.antiSecond
+#print axioms TreeThree.StarWarm.antiMove
+#print axioms TreeThree.StarWarm.general
+#check TreeThree.StarWarm.actual
+#print axioms TreeThree.StarWarm.actual
+#print axioms TreeThree.StarHigh.skipFull
+#print axioms TreeThree.StarHigh.above
+#print axioms TreeThree.StarHigh.fullBig
+#print axioms TreeThree.StarHigh.make
+#print axioms TreeThree.StarHigh.fullBound
+#print axioms TreeThree.StarHigh.feeBound
+#print axioms TreeThree.StarHigh.pay
+#print axioms TreeThree.StarHigh.highAt
+#check TreeThree.StarHigh.high
+#print axioms TreeThree.StarHigh.high
+#print axioms TreeThree.StarHigh.first
+#print axioms TreeThree.StarHigh.before
+#check TreeThree.StarHigh.forced
+#print axioms TreeThree.StarHigh.forced
+#print axioms TreeThree.StarSpare.packSize
+#print axioms TreeThree.StarSpare.unpack
+#print axioms TreeThree.StarSpare.send
+#print axioms TreeThree.StarSpare.High.map
+#print axioms TreeThree.StarSpare.Two.map
+#print axioms TreeThree.StarSpare.choose
+#print axioms TreeThree.StarSpare.Image.reflect
+#print axioms TreeThree.StarSpare.Image.avoid
+#print axioms TreeThree.StarSpare.Image.costBound
+#print axioms TreeThree.StarSpare.Image.allowed
+#print axioms TreeThree.StarSpare.replay
+#print axioms TreeThree.StarSpare.exclude
+#print axioms TreeThree.StarSpare.excludeFull
+#check TreeThree.StarSpare.split
+#print axioms TreeThree.StarSpare.split
+#print axioms TreeThree.StarChoice.extension
+#print axioms TreeThree.StarChoice.candidateCost
+#check TreeThree.StarChoice.choose
+#print axioms TreeThree.StarChoice.choose
+#print axioms TreeThree.StarChoice.layer
+#print axioms TreeThree.StarChoice.six
+#print axioms TreeThree.StarTypes.One.map
+#print axioms TreeThree.StarTypes.Two.map
+#print axioms TreeThree.StarTypes.Two.one
+#print axioms TreeThree.StarTypes.Large.map
+#print axioms TreeThree.StarTypes.Warm.map
+#print axioms TreeThree.StarTypes.price
+#print axioms TreeThree.StarTypes.lowFacts
+#print axioms TreeThree.StarTypes.plainFacts
+#print axioms TreeThree.StarTypes.pairFacts
+#print axioms TreeThree.StarTypes.lowCompare
+#print axioms TreeThree.StarTypes.plainCompare
+#print axioms TreeThree.StarTypes.kitExists
+#print axioms TreeThree.StarTypes.packLarge
+#print axioms TreeThree.StarTypes.pairCompare
+#print axioms TreeThree.StarTypes.choose
+#print axioms TreeThree.StarTypes.Recode.separate
+#print axioms TreeThree.StarTypes.Recode.reflect
+#print axioms TreeThree.StarTypes.Recode.eligible
+#print axioms TreeThree.StarTypes.padThree
+#print axioms TreeThree.StarTypes.Funded.pos
+#print axioms TreeThree.StarTypes.Recode.bound
+#print axioms TreeThree.StarTypes.length
+#print axioms TreeThree.StarTypes.member
+#print axioms TreeThree.StarTypes.play
+#print axioms TreeThree.StarTypes.replay
+#print axioms TreeThree.StarTypes.exclude
+#print axioms TreeThree.StarTypes.actualFunds
+#check TreeThree.StarTypes.actual
+#print axioms TreeThree.StarTypes.actual
+#print axioms TreeThree.StarTypes.actualFull
+#check TreeThree.StarOpening.first
+#print axioms TreeThree.StarOpening.first
+#check TreeThree.StarOpening.next
+#print axioms TreeThree.StarOpening.next
+#check TreeThree.StarOpening.six
+#print axioms TreeThree.StarOpening.six
+#check TreeThree.StarOpening.actual
+#print axioms TreeThree.StarOpening.actual
+#print axioms TreeThree.StarBridge.imageSize
+#print axioms TreeThree.StarBridge.imageOrder
+#print axioms TreeThree.StarBridge.block
+#check TreeThree.StarBridge.actual
+#print axioms TreeThree.StarBridge.actual
+#print axioms TreeThree.StarBridge.imageShape
+#print axioms TreeThree.StarBridge.forced
+#check TreeThree.StarOpening.uppercase
+#print axioms TreeThree.StarOpening.uppercase

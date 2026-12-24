@@ -1,6 +1,6 @@
 # Counting the end of the first unresolved block
 
-**Once the test below succeeds, one finite count and a yes/no question give the exact remaining length.** In the first of the [six compulsory blocks](Fusion.md#six-compulsory-blocks), the test is guaranteed to succeed by roughly one third of the way through. Our [earlier calculation](Refinement.md#what-remains-after-the-one-colour-block) still left a smaller optimization there. We do not know which earlier moves maximize the length, or how to evaluate the count at the actual scale.
+**Once the test below succeeds, one finite count and a yes/no question give the exact remaining length.** In the first of the [six compulsory blocks](Fusion.md#six-compulsory-blocks), the test is guaranteed to succeed by roughly one third of the way through. Our [earlier calculation](Refinement.md#what-remains-after-the-one-colour-block) still left a smaller optimization there. The [first move](StarOpening.md) is forced. How to choose the remaining moves and evaluate this count at the actual scale is open.
 
 ## Which game?
 

@@ -8,9 +8,11 @@
 
 ## What is known about the three-branch block?
 
-[The first three costs](TreeThree/SecondThird.lean) are exactly $t,t+1,t+2$, where $t=844424930131967$. [Two-move recovery](Second.md) and [at most ten tests](Probes.md) give recognition criteria. A [three-test argument](ThreeTests.md) is still at paper level. We have not proved which opening maximizes length. If the allowance stops at $t+1$, [OpeningSix.ceilingActual](TreeThree/OpeningSixCap.lean) gives the number of eligible shapes through the cap minus six. [SecondCap.optimalPair](TreeThree/SecondCap.lean) reduces the case of $t+2$ to minimizing omissions. The [proposed count](Shadow.md) and [larger cap](Lookahead.md) need further review. These results leave the global lower and upper endpoints unchanged.
+[The first three costs](TreeThree/SecondThird.lean) are exactly $t,t+1,t+2$, where $t=844424930131967$. [Two-move recovery](Second.md) and [at most ten tests](Probes.md) give recognition criteria. A [three-test argument](ThreeTests.md) is still at paper level. The [three-star theorem](StarOpening.md) determines the first shape independently of these criteria. If the allowance stops at $t+1$, [OpeningSix.ceilingActual](TreeThree/OpeningSixCap.lean) gives the number of eligible shapes through the cap minus six. [SecondCap.optimalPair](TreeThree/SecondCap.lean) reduces the case of $t+2$ to minimizing omissions. The [proposed count](Shadow.md) and [larger cap](Lookahead.md) need further review. These results leave the global lower and upper endpoints unchanged.
 
-[BinaryDelay.atStart](TreeThree/BinaryDelay.lean) forces every eligible all-binary triple of cost less than a tower of 844,424,930,131,937 twos in every optimum of Three at its actual start. The [delay argument](BinaryDelay.md) rules out such a first move. The [proposed star opening](StarOpening.md) remains a paper argument.
+[BinaryDelay.atStart](TreeThree/BinaryDelay.lean) forces every eligible all-binary triple of cost less than a tower of 844,424,930,131,937 twos in every optimum of Three at its actual start. The [delay argument](BinaryDelay.md) rules out such a first move. [OneArm.actual](TreeThree/OneArm.lean) extends this to **one** binary arm and includes the endpoint.
+
+[StarOpening.uppercase](TreeThree/StarFinal.lean) gives the shape of the tree on turn 844,424,930,131,972 of every longest three-colour game up to the indicated colour choices and four-vertex branch. Its three stars have $2^{48},2^{48},2^{48}-1$ vertices. [StarBridge.block](TreeThree/StarBridge.lean) relates the entire optimal Three list to the original history in order. [StarHigh.high and forced](TreeThree/StarHigh.lean) give an individual degree constraint on the first $t$ moves and a compulsory class through $2t$. [StarOpening.actual](TreeThree/StarOpening.lean) characterizes the entire layer at $t+1$ with exactly six omissions, with no cap. The second move remains open.
 
 ## Which opening wins?
 
@@ -26,7 +28,7 @@ After the one-colour game the triples have [six compulsory blocks](Fusion.md#six
 
 [TagExact.actual](TreeThree/TagExactFinal.lean) determines the rest of the first unresolved block from one finite count and the existence of a live move at the allowance once $M<3p+1688849860263914$. A [test on an intermediate size](Counting.md) can be used even if the maximum $M$ is unknown. This sharpens the [earlier thresholds](Refinement.md#what-remains-after-the-one-colour-block). The parity shortcut fails for some [legal prefixes](Counting.md#why-the-parity-assumption-matters).
 
-[TagPeak.probes](TreeThree/TagPeakFirst.lean) characterizes a proposed opening of Pair or Three by the absence of two specific extensions in a longest play. The set of shapes at the next cost also determines that opening. No such set has been evaluated for the first unresolved block.
+[TagPeak.probes](TreeThree/TagPeakFirst.lean) characterizes a proposed opening of Pair or Three by the absence of two specific extensions in a longest play. The set of shapes at the next cost also determines that opening. The [three-star theorem](StarOpening.md) now fixes this first layer.
 
 ## Latest lower estimate
 
