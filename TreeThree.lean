@@ -8,6 +8,7 @@ import TreeThree.BinaryDelay
 import TreeThree.FourthFan
 import TreeThree.OneArm
 import TreeThree.StarFinal
+import TreeThree.StarListFinal
 import TreeThree.TaxLeapFinal
 import TreeThree.TagPeakFirst
 import TreeThree.TagExactFinal

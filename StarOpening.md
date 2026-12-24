@@ -1,6 +1,6 @@
 # Three compulsory stars in the uncapped game
 
-**Lean verifies the first move of the Three block and the entire next cost layer, 24 December 2026 UTC.** This is a statement about every optimum in the growing game. The second move and the block length are still unknown.
+**Lean verifies the first move of the Three block and the entire next cost layer, 24 December 2026 UTC.** This is a statement about every optimum in the growing game. The second move and the block length are still unknown. [A further result](Thirteen.md) restricts the next triple to thirteen possibilities.
 
 [Actual Three game](TreeThree/StarOpening.lean) · [Return to the original colours](TreeThree/StarFinal.lean) · [Six omissions](TreeThree/StarChoice.lean) · [Verification transcript](verification.txt)
 
@@ -20,7 +20,7 @@ In the [original uppercase game](TreeThree/StarFinal.lean) the move on turn 844,
 
 [Classifying and reflecting the three types](TreeThree/StarTypes.lean) · [Building the longer play](TreeThree/StarTypesReplay.lean)
 
-Suppose $C\ne E$ after reordering. Call an arm high when it contains $A$. Put $d=m-1$, and let $D_j$ be the complete $d$-ary tree of height $j$ in vertices. Every one-vertex extension of $A$ other than $E$ enters $D_3$. We use $F_M(U)$ for a root on $M,U$ and the degree-$d$ [rank code](Balance.md#the-rank-code-with-the-same-degree-bound) at budget three, **without** the final unary padding. Write $K$ for this code. An input avoiding $D_3$ has rank at most two. Its output has rank six and degree at most $d$.
+Suppose $C\ne E$ after reordering. Call an arm high when it contains $A$. Put $d=m-1$, and let $D_j$ be the complete $d$-ary tree of height $j$ in vertices. Every one-vertex extension of $A$ other than $E$ enters $D_3$. We use $F_M(U)$ for a root on $M,U$ and the degree-$d$ [rank code](Balance.md#the-rank-code-with-the-same-degree-bound) at budget three, **without** the final unary padding. Write $K$ for this code. An input avoiding $D_3$ has rank at most two. Its output has rank six and degree at most $d$. The updated [Lean construction](TreeThree/StarTypesReplay.lean) first enlarges the input marker to $D_4$ and still uses $D_7$ as the output marker. Each arm known to enter $D_3$ enters $D_4$ as well. This allows the same proof to handle [variable heights](Thirteen.md#a-star-and-two-bounded-arms).
 
 Classify each move of the original suffix once.
 

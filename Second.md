@@ -1,5 +1,7 @@
 # One selected layer determines the first two moves
 
+For the actual uncapped Three input, the first triple is now [forced](StarOpening.md) and the second belongs to a [verified list of thirteen](Thirteen.md). The general recovery results below still apply.
+
 **Main results verified in Lean, 24 December 2026 UTC.** In the [two residual games](Counting.md), the ordered first two shapes of every longest play are determined by the shapes used two sizes above the starting allowance. See [the general proof including minimum starts](TreeThree/SecondMin.lean), [the formula for the missing shapes](TreeThree/SecondShadow.lean) and [the actual start](TreeThree/SecondActual.lean). The arguments below describe the ideas. The Lean proof handles the smallest starts [by exchange](TreeThree/SecondMinSwap.lean).
 
 [The third move](TreeThree/SecondThird.lean) must also use its entire allowance. Otherwise it would be ready one turn early and would coincide with the second move, which is forbidden. This stays true if any subset of the shapes above the third allowance is excluded. At the actual uncapped start of Three, a [separate argument](StarOpening.md) now forces the first shape. The second and third are unresolved.

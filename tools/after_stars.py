@@ -1,10 +1,30 @@
 """Uncapped Three. Enumerate a superset of optimal starts after the stars.
 
 Use the necessary conditions of StarOpening.actual, StarHigh.high and
-Second.threeCosts. Neither the cap optimum nor the m=45 reduction is used.
+Second.threeCosts. The smaller table also uses StarDelay.two and
+MiddleDelay.early. Neither the cap optimum nor the m=45 reduction is used.
 """
 from collections import Counter
-from compressed import adj, covers, layer, size, star, triple, up
+from functools import cache
+from compressed import adj, covers, layer, records, size, star, triple, up
+
+
+@cache
+def max_degree(c):
+    """Moving roots require checking all vertices of the arm."""
+    children = records[c]
+    return max([sum(n for _, n in children)] + [max_degree(u) for u, _ in children])
+
+
+def survives(row, m):
+    """Necessary delay tests on all-high rows outside the first cone."""
+    assert all(max_degree(c) >= m-1 for c in row)
+    upper = [c for c in row if max_degree(c) >= m]
+    assert len(upper) <= 1
+    if all(size[c] > m for c in row):
+        return True
+    return (sum(size[c] > m for c in row) == 2 and
+            len(upper) == 1 and size[upper[0]] > m+1)
 
 
 def check():
@@ -36,6 +56,12 @@ def check():
     assert min(widths) == 4 and max(widths) == 14
     print("Possible additional omission sets at t+2, by size:", sorted(Counter(widths).items()))
 
+    y_pool = {y for y in second if survives(y, m)}
+    z_pool = {z for z in third if survives(z, m)}
+    assert (len(y_pool), len(z_pool)) == (13, 75)
+    assert Counter(tuple(sorted(size[c]-m for c in z)) for z in z_pool) == {
+        (0, 1, 3): 18, (0, 2, 2): 18, (1, 1, 2): 39}
+    reduced = Counter()
     losses = Counter()
     best = set()
     for y, y1 in rows.items():
@@ -45,6 +71,8 @@ def check():
             assert layer(z) == t+2
             lost = (len(x1), len(x2 | covers(y)), len(x3 | y2 | covers(z)))
             losses[sum(lost)] += 1
+            if y in y_pool and z in z_pool:
+                reduced[sum(lost)] += 1
             if sum(lost) == 201:
                 assert lost == (6, 34, 161)
                 best.add((y, z))
@@ -53,6 +81,11 @@ def check():
     assert best == {(diag, triple(a, a, star(m+4))), (diag, triple(d, d, star(m+2)))}
     print("Candidate pairs:", sum(losses.values()), "loss range:", min(losses), max(losses))
     print("Minimizers in this finite superset:", len(best), "with losses 6, 34, 161.")
+    assert (sum(reduced.values()), min(reduced), max(reduced)) == (868, 201, 264)
+    assert {(y, z) for y, z in best if y in y_pool and z in z_pool} == {
+        (diag, triple(d, d, star(m+2)))}
+    print("After both delays: 13 second rows, 75 third rows, 868 pairs.")
+    print("Reduced range: 201 to 264. One pair remains at 201.")
     print("Attainability in an optimal uncapped play remains open.")
 
 

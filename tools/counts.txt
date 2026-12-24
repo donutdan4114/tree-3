@@ -151,28 +151,28 @@ Extra rows and score iteration         2      191       166       20
 Repeated upper charge                  1      486       438       41
 Path and star criterion                5      488       428       41
 Forced triples and fourth move         3      676       608       49
-Three-star opening                    19    3,041     2,746      203
+Three-star opening                    25    3,662     3,317      234
 Two moves and capped openings         25    3,021     2,780      154
 First move recovery                    4      432       400       20
 Residual shape counts and order        5      707       643       40
 One count for the suffix               3      301       270       19
 Guarded rows                          14    2,122     1,888      178
 Variable-depth upper bounds            9    1,252     1,101      108
-Project extension                    764   95,160    84,676    6,624
-Verification and measurement           3    3,363     3,270        2
+Project extension                    770   95,782    85,248    6,655
+Verification and measurement           3    3,430     3,337        2
 Imported Barstein source             169   19,275    17,196    1,530
-Core incl. imported files            936  117,798   105,142    8,156
+Core incl. imported files            942  118,487   105,781    8,187
 Separate TreeBounds comparison        32    6,460     5,670      576
 Separate address translation           1       67        60        3
-Total repository                     969  124,325   110,872    8,735
-Local transitive imports incl. main  883  109,737    97,671    7,762
+Total repository                     975  125,014   111,511    8,766
+Local transitive imports incl. main  889  110,358    98,242    7,793
 
 Lean axiom traversal                Files    Decls  Thm info
 Lower bound, dedicated               120    2,908     2,503
-Other extension files                611   13,306    10,813
+Other extension files                617   13,385    10,884
 Imported Barstein source             125    3,799     2,943
 Library dependencies                 332    8,707     5,711
-Total incl. libraries               1,188   28,720    21,970
+Total incl. libraries               1,194   28,799    22,041
 
 Physical source lines include whitespace and comments. Theorem/lemma counts
 are line-based estimates, including private declarations. The dependency

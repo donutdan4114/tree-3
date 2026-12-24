@@ -2,9 +2,10 @@ import TreeThree.FullCode
 import TreeThree.MixOrder
 import TreeThree.StarSpare
 
-/-! Separate the three possible residuals after a star and two
-one-vertex extensions, at least one of which fits the complete
-height-three tree on d branches. Copy index j pads just the last fork. -/
+/-! Separate three residuals after a star and two more arms, at
+least one of which fits the complete tree of edge height n+1.
+The other fits that tree or the next larger star. Copy index j pads
+just the last fork. -/
 noncomputable section
 namespace TreeThree.StarTypes
 open TreeResearch
@@ -19,7 +20,7 @@ open ArmReplay (stem stemIn stemSize stemCancel)
 open FullCode (full)
 open StarSpare (High)
 variable {A B C D P U V W T L U' V' W' L' : Tree 1} {x y p q : Trio}
-variable {d i j k b : Nat} {c : Tree 1 → Tree 1}
+variable {d n i j k b : Nat} {c : Tree 1 → Tree 1}
 
 def One (B : Tree 1) (x : Trio) := ∃ i, E B (x i)
 def Two (B : Tree 1) (x : Trio) := ∃ i j, i ≠ j ∧ E B (x i) ∧ E B (x j)
@@ -124,7 +125,7 @@ theorem plainFacts (hd : 3 ≤ d) (m : ¬ One (bush (d+1)) x) (j : Nat) :
 
 private theorem pairMiss (hd : 3 ≤ d) (u : ¬ E (bush (d+1)) U)
     (v : ¬ E (bush (d+1)) V) :
-    ¬ E (bush (d+1)) (pack (full d 6) U V) := by
+    ¬ E (bush (d+1)) (pack (full d (2*(n+1))) U V) := by
   apply noStar hd
   intro i
   rcases (by decide : ∀ i : Fin 3, i=0 ∨ i=1 ∨ i=2) i with rfl|rfl|rfl
@@ -141,17 +142,17 @@ private theorem pairFix (a : ¬ E B A) (r : ¬ E B (pack P U V)) {i : Fin 3}
 
 theorem pairFacts (hd : 3 ≤ d) (u : ¬ E (bush (d+1)) U) (v : ¬ E (bush (d+1)) V)
     (W j) :
-    let z := pad (pair (bush d) (bush (d+1)) (full d 6) U V W) j
+    let z := pad (pair (bush d) (bush (d+1)) (full d (2*(n+1))) U V W) j
     High (bush d) z ∧ One (bush (d+1)) z ∧ ¬ Large (bush d) z ∧ ¬ Two (bush (d+1)) z := by
   refine ⟨?_,⟨2,across (ProfileTrees.law.refl _) _⟩,fun h => Nat.lt_irrefl _ (h 0),?_⟩
   · intro i
     rcases (by decide : ∀ i : Fin 3, i=0 ∨ i=1 ∨ i=2) i with rfl|rfl|rfl
     · exact ProfileTrees.law.refl _
-    · exact ProfileTrees.law.trans (FullCode.fullIn (by omega : 0 < d) (by decide : 1 ≤ 6))
-        (child ![full d 6,U,V] 0)
+    · exact ProfileTrees.law.trans (FullCode.fullIn (by omega : 0 < d) (by omega : 1 ≤ 2*(n+1)))
+        (child ![full d (2*(n+1)),U,V] 0)
     exact across (RayShape.anyBush _ (Nat.le_succ d)) _
   rintro ⟨i,l,ne,e,f⟩
-  have pr := pairMiss hd u v
+  have pr := pairMiss (n:=n) hd u v
   exact ne ((pairFix (gap d) pr e).trans (pairFix (gap d) pr f).symm)
 
 theorem lowCompare (a : E A B) (m : ¬ E A L') (l : Both x ![L,U,V])
@@ -192,61 +193,58 @@ theorem plainCompare (e : Match (pad (plain A x) j) (pad (plain A y) k)) : Match
   rw [l,r] at h
   exact stemCancel h
 
-def factor (d : Nat) := d*(full d 6).n+2
+def factor (d n : Nat) := d*(full d (2*(n+1))).n+2
 
-structure Kit (d : Nat) (c : Tree 1 → Tree 1) : Prop where
+structure Kit (d n : Nat) (c : Tree 1 → Tree 1) : Prop where
   degree : 3 ≤ d
-  code : ∀ U, ¬ E (full d 2) U →
-    ¬ E (full d 6) (c U) ∧ ¬ E (bush (d+1)) (c U) ∧ (c U).n ≤ factor d*U.n
-  back : ∀ U V, ¬ E (full d 2) U → ¬ E (full d 2) V → E (c U) (c V) → E U V
+  code : ∀ U, ¬ E (full d (n+1)) U →
+    ¬ E (full d (2*(n+1))) (c U) ∧ ¬ E (bush (d+1)) (c U) ∧ (c U).n ≤ factor d n*U.n
+  back : ∀ U V, ¬ E (full d (n+1)) U → ¬ E (full d (n+1)) V → E (c U) (c V) → E U V
 
-theorem kitExists (hd : 3 ≤ d) : ∃ c, Kit d c := by
-  obtain ⟨c,g,h⟩ := FullCode.compile hd (by decide : 1 ≤ 3)
-  have miss (T) (m : ¬ E (full d 2) T) : ¬ E (full d 3) T :=
-    fun e => m (ProfileTrees.law.trans
-      (FullCode.fullIn (by omega : 0 < d) (by decide : 2 ≤ 3)) e)
-  exact ⟨c,hd,fun U m => (g U (miss U m)).2,fun U V a b => h U V (miss U a) (miss V b)⟩
+theorem kitExists (hd : 3 ≤ d) : ∃ c, Kit d n c := by
+  obtain ⟨c,g,h⟩ := FullCode.compile hd (by omega : 1 ≤ n+1)
+  exact ⟨c,hd,fun U m => (g U m).2,h⟩
 
-theorem packLarge (hd : 3 ≤ d) (U V) : (bush d).n < (pack (full d 6) U V).n := by
-  have s : (bush d).n ≤ (full d 6).n :=
-    ProfileTrees.mono (FullCode.fullIn (by omega : 0 < d) (by decide : 1 ≤ 6))
+theorem packLarge (hd : 3 ≤ d) (U V) : (bush d).n < (pack (full d (2*(n+1))) U V).n := by
+  have s : (bush d).n ≤ (full d (2*(n+1))).n :=
+    ProfileTrees.mono (FullCode.fullIn (by omega : 0 < d) (by omega : 1 ≤ 2*(n+1)))
   rw [MixPair.packSize]
   omega
 
-theorem pairCompare (kit : Kit d c) (a : Both x ![W,U,V]) (b : Both y ![W',U',V'])
-    (u : ¬ E (full d 2) U) (v : ¬ E (full d 2) V)
-    (u' : ¬ E (full d 2) U') (v' : ¬ E (full d 2) V')
-    (e : Match (pad (pair (bush d) (bush (d+1)) (full d 6) (c U) (c V) W) j)
-      (pad (pair (bush d) (bush (d+1)) (full d 6) (c U') (c V') W') k)) :
+theorem pairCompare (kit : Kit d n c) (a : Both x ![W,U,V]) (b : Both y ![W',U',V'])
+    (u : ¬ E (full d (n+1)) U) (v : ¬ E (full d (n+1)) V)
+    (u' : ¬ E (full d (n+1)) U') (v' : ¬ E (full d (n+1)) V')
+    (e : Match (pad (pair (bush d) (bush (d+1)) (full d (2*(n+1))) (c U) (c V) W) j)
+      (pad (pair (bush d) (bush (d+1)) (full d (2*(n+1))) (c U') (c V') W') k)) :
     Match x y := by
   obtain ⟨f,inj,s⟩ := e
   have o := s 2
-  have f2 := pairFix (gap d) (pairMiss kit.degree (kit.code U' u').2.1 (kit.code V' v').2.1)
+  have f2 := pairFix (gap d) (pairMiss (n:=n) kit.degree (kit.code U' u').2.1 (kit.code V' v').2.1)
     (ProfileTrees.law.trans (across (W:=W) (ProfileTrees.law.refl _) j) o)
   rw [f2] at o
   apply a.wrap b (stemCancel o)
   have g := s 1
   have f1 : f 1 = 1 := by
     have ne := inj.ne (by decide : (1 : Fin 3) ≠ 2)
-    by_contra n
+    by_contra neq
     have eq : f 1 = 0 := by omega
     rw [eq] at g
-    exact not_le_of_gt (packLarge kit.degree (c U) (c V)) (ProfileTrees.mono g)
+    exact not_le_of_gt (packLarge (n:=n) kit.degree (c U) (c V)) (ProfileTrees.mono g)
   rw [f1] at g
   rcases MixPair.reflect (kit.code U' u').1 (kit.code V' v').1 g with ⟨l,r⟩|⟨l,r⟩
   · exact .inl ⟨kit.back _ _ u u' l,kit.back _ _ v v' r⟩
   exact .inr ⟨kit.back _ _ u v' l,kit.back _ _ v u' r⟩
 
 /-- The comparison inside each class forgets the copy index. -/
-inductive Recode (d : Nat) (c : Tree 1 → Tree 1) (x : Trio) : Trio → Prop
+inductive Recode (d n : Nat) (c : Tree 1 → Tree 1) (x : Trio) : Trio → Prop
   | low {L U V} : Both x ![L,U,V] → (¬ E (bush d) L) →
-      Recode d c x (StarTypes.low (bush (d+1)) L U V)
-  | plain : (¬ One (bush (d+1)) x) → Recode d c x (StarTypes.plain (bush d) x)
-  | pair {W U V} : Both x ![W,U,V] → (¬ E (full d 2) U) → (¬ E (full d 2) V) →
-      Recode d c x (StarTypes.pair (bush d) (bush (d+1)) (full d 6) (c U) (c V) W)
+      Recode d n c x (StarTypes.low (bush (d+1)) L U V)
+  | plain : (¬ One (bush (d+1)) x) → Recode d n c x (StarTypes.plain (bush d) x)
+  | pair {W U V} : Both x ![W,U,V] → (¬ E (full d (n+1)) U) → (¬ E (full d (n+1)) V) →
+      Recode d n c x (StarTypes.pair (bush d) (bush (d+1)) (full d (2*(n+1))) (c U) (c V) W)
 
-theorem choose (a : E C (full d 2)) (b : E D (full d 2) ∨ E D (bush (d+1)))
-    (miss : ¬ Match ![bush d,C,D] x) : ∃ p, Recode d c x p := by
+theorem choose (a : E C (full d (n+1))) (b : E D (full d (n+1)) ∨ E D (bush (d+1)))
+    (miss : ¬ Match ![bush d,C,D] x) : ∃ p, Recode d n c x p := by
   by_cases all : High (bush d) x
   · rcases b with b|b
     · obtain ⟨_,_,_,h,u,v⟩ := MixOrder.twoMissing all miss a b
@@ -281,7 +279,7 @@ theorem choose (a : E C (full d 2)) (b : E D (full d 2) ∨ E D (bush (d+1)))
   obtain ⟨U,V,h⟩ := MixOrder.orient x i
   exact ⟨_,.low h m⟩
 
-theorem Recode.separate (r : Recode d c x p) (kit : Kit d c) (j : Nat) :
+theorem Recode.separate (r : Recode d n c x p) (kit : Kit d n c) (j : Nat) :
     ¬ Warm (bush d) (bush (d+1)) (pad p j) := by
   rintro ⟨a,h⟩
   cases r with
@@ -290,10 +288,10 @@ theorem Recode.separate (r : Recode d c x p) (kit : Kit d c) (j : Nat) :
     have no := (plainFacts kit.degree m j).2.2
     exact no (h.elim Two.one And.left)
   | pair _ u v =>
-    obtain ⟨_,_,s,t⟩ := pairFacts kit.degree (kit.code _ u).2.1 (kit.code _ v).2.1 _ j
+    obtain ⟨_,_,s,t⟩ := pairFacts (n:=n) kit.degree (kit.code _ u).2.1 (kit.code _ v).2.1 _ j
     exact h.elim t (fun g => s g.2)
 
-theorem Recode.reflect (kit : Kit d c) (l : Recode d c x p) (r : Recode d c y q)
+theorem Recode.reflect (kit : Kit d n c) (l : Recode d n c x p) (r : Recode d n c y q)
     (h : Match (pad p j) (pad q k)) : Match x y := by
   cases l with
   | @low L U V a m =>
@@ -302,17 +300,17 @@ theorem Recode.reflect (kit : Kit d c) (l : Recode d c x p) (r : Recode d c y q)
     | low b n => exact lowCompare (RayShape.anyBush _ (Nat.le_succ d)) n a b h
     | plain n => exact ((plainFacts kit.degree n k).2.2 two.one).elim
     | pair _ u v =>
-      exact ((pairFacts kit.degree (kit.code _ u).2.1 (kit.code _ v).2.1 _ k).2.2.2 two).elim
+      exact ((pairFacts (n:=n) kit.degree (kit.code _ u).2.1 (kit.code _ v).2.1 _ k).2.2.2 two).elim
   | plain m =>
     obtain ⟨all,large,_⟩ := plainFacts kit.degree m j
     cases r with
     | low _ n => exact ((lowFacts n _ _ _ k).1 (all.map h)).elim
     | plain _ => exact plainCompare h
     | pair _ u v =>
-      exact ((pairFacts kit.degree (kit.code _ u).2.1 (kit.code _ v).2.1 _ k).2.2.1
+      exact ((pairFacts (n:=n) kit.degree (kit.code _ u).2.1 (kit.code _ v).2.1 _ k).2.2.1
         (large.map h)).elim
   | @pair W U V a u v =>
-    obtain ⟨all,one,_⟩ := pairFacts kit.degree (kit.code _ u).2.1 (kit.code _ v).2.1 W j
+    obtain ⟨all,one,_⟩ := pairFacts (n:=n) kit.degree (kit.code _ u).2.1 (kit.code _ v).2.1 W j
     cases r with
     | low _ n => exact ((lowFacts n _ _ _ k).1 (all.map h)).elim
     | plain n => exact ((plainFacts kit.degree n k).2.2 (one.map h)).elim

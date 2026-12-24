@@ -8,6 +8,7 @@ import TreeThree.BinaryDelay
 import TreeThree.FourthFan
 import TreeThree.OneArm
 import TreeThree.StarFinal
+import TreeThree.StarListFinal
 import TreeThree.TaxLeapFinal
 import TreeThree.TagPeakFirst
 import TreeThree.TagExactFinal
@@ -132,6 +133,26 @@ open Lean
 #print axioms TreeThree.StarBridge.actual
 #check TreeThree.StarOpening.uppercase
 #print axioms TreeThree.StarOpening.uppercase
+#check TreeThree.StarDelay.early
+#print axioms TreeThree.StarDelay.early
+#check TreeThree.StarDelay.forced
+#print axioms TreeThree.StarDelay.forced
+#check TreeThree.StarDelay.target
+#print axioms TreeThree.StarDelay.target
+#check TreeThree.StarDelay.two
+#print axioms TreeThree.StarDelay.two
+#check TreeThree.MiddleDelay.early
+#print axioms TreeThree.MiddleDelay.early
+#check TreeThree.MiddleDelay.forced
+#print axioms TreeThree.MiddleDelay.forced
+#check TreeThree.StarSizes.second
+#print axioms TreeThree.StarSizes.second
+#check TreeThree.StarList.thirteen
+#print axioms TreeThree.StarList.thirteen
+#check TreeThree.StarList.second
+#print axioms TreeThree.StarList.second
+#check TreeThree.StarList.uppercase
+#print axioms TreeThree.StarList.uppercase
 #check TreeThree.GuardTriple.actual
 #print axioms TreeThree.GuardTriple.actual
 #check TreeThree.GuardWidth.capacity
@@ -350,6 +371,16 @@ run_cmd do
     CollectAxioms.collect ``TreeThree.StarOpening.actual
     CollectAxioms.collect ``TreeThree.StarBridge.actual
     CollectAxioms.collect ``TreeThree.StarOpening.uppercase
+    CollectAxioms.collect ``TreeThree.StarDelay.early
+    CollectAxioms.collect ``TreeThree.StarDelay.forced
+    CollectAxioms.collect ``TreeThree.StarDelay.target
+    CollectAxioms.collect ``TreeThree.StarDelay.two
+    CollectAxioms.collect ``TreeThree.MiddleDelay.early
+    CollectAxioms.collect ``TreeThree.MiddleDelay.forced
+    CollectAxioms.collect ``TreeThree.StarSizes.second
+    CollectAxioms.collect ``TreeThree.StarList.thirteen
+    CollectAxioms.collect ``TreeThree.StarList.second
+    CollectAxioms.collect ``TreeThree.StarList.uppercase
     CollectAxioms.collect ``TreeThree.GuardTriple.actual
     CollectAxioms.collect ``TreeThree.GuardWidth.capacity
     CollectAxioms.collect ``TreeThree.GuardWidth.advancement

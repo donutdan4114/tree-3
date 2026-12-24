@@ -501,9 +501,17 @@ The main and comparison runs passed 2,191 and 170 axiom checks respectively, plu
 
 The main run passed 2,338 axiom checks and both focused lowercase statements. No change to either global bound from checkpoint 81. See the [searches and reviewer questions](PRIOR_ART.md#the-proposed-star-opening). The first unresolved choice in this block is now the second triple.
 
+## Verified checkpoint 83 · thirteen entries for the following turn
+
+24 December 2026 UTC. [StarList.uppercase](TreeThree/StarListFinal.lean) restricts turn 844,424,930,131,973 in every longest play, with the same frame as the previous turn. The [explicit list](Thirteen.md) has seven entries with equal arm sizes and six with consecutive sizes. It covers every optimum. We do not know which entries are attained. [StarDelay](TreeThree/StarDelay.lean) and [MiddleDelay](TreeThree/MiddleDelay.lean) extend the two opening exchanges to a whole prefix, forcing two further classes of shapes to occur. The first allows an arbitrary third arm with two smaller stars through total cost $t+2^{999t}$. The second uses the full rank code at variable height. See the [internal reviews](PRIOR_ART.md#two-delays-after-the-stars).
+
+The main verification passed 2,364 distinct axiom checks and both focused lowercase statements. The separate comparison and address results are unchanged. Neither global endpoint changed at this checkpoint. The next target is a shorter list or a decision on the memberships that distinguish its entries.
+
 ## Parallel investigations · drafts and finite tests
 
-- [After the stars](AfterStars.md) uses the necessary conditions on the first three moves in a finite test at the actual input. It leaves 57 candidates for the second move. Among 12,156 candidate pairs the least loss through the next three allowances is 201. This has no Lean certificate and need not be attained by an optimum.
+- The [eleven-entry](SecondStar.md) and [seven-entry](SecondUpper.md) reductions have internal paper reviews. They still require Lean verification. The four-type argument breaks for a pure cube, and the upper recoding lacks the extra markers for a larger star.
+- [Omission questions](AfterStars.md#questions-about-the-57-formal-rows) over the original 57 rows give positive teaching dimension two, adaptive depth 21 and a lower bound of 27 fixed tests. These finite checks give no identification lower bound for the reduced list.
+- [After the stars](AfterStars.md) uses the necessary conditions on the first three moves in a finite test at the actual input. It initially left 57 candidates for the second move. The two delays now rule out 44 of them. Among 12,156 candidate pairs the least loss through the next three allowances is 201. Applying the same two delays to move three leaves [868 pairs](AfterStars.md#applying-both-delays-to-both-moves) and just one pair at 201. The numerical table has no Lean certificate and its minimum need not be attained by an optimum.
 
 - [The linear marker alternative](DegreeDelay.md) remains a draft. The [rank test](tools/rank_code.py) checks 115,600 ordered pairs including both list orders through size seven for the full-marker version. Lean checks the general full-marker theorem separately.
 - The [alternative alphabet](GraftVectors.md#using-the-optimal-weak-tail) using an optimal weak tail is still a draft.
@@ -523,7 +531,7 @@ The main run passed 2,338 axiom checks and both focused lowercase statements. No
 ## Open work
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.
-2. Resolve the [two remaining triple maxima](Fusion.md#six-compulsory-blocks). Use [the three stars](StarOpening.md) to constrain the second triple. Test which shapes can survive at cost $t+2$ in the uncapped game.
+2. Resolve the [two remaining triple maxima](Fusion.md#six-compulsory-blocks). Determine which of the [thirteen entries](Thirteen.md) can be second after the three stars. Test which shapes can survive at cost $t+2$ in the uncapped game.
 3. Find a [prefix meeting the active case](Counting.md) in every longest play, or build a globally optimal exception. The finite grid construction only gives a legal prefix.
 4. Verify [the finite-exponent induction](Normalize.md) and compare the structural and norm-based hierarchies at actual inputs. Check the [prior results](PRIOR_ART.md#other-formalizations) first.
 

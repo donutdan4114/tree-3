@@ -148,17 +148,23 @@ theorem Image.avoid (a : Image A B x u) (high : High A y) (large : Two A y) :
   | low i m => exact unguarded m (high.map h)
   | high _ _ => exact singleton _ _ (large.map h)
 
-theorem Image.costBound (a : Image A B x u) (small : B.n ≤ A.n+2) :
-    cost u ≤ cost x + 3*A.n+3 := by
+theorem Image.price (a : Image A B x u) :
+    cost u ≤ cost x + 2*A.n+B.n+1 := by
   cases a with
   | low i m =>
     have h := ArmReplay.price A id x i 0
     simp only [id] at h
+    have := B.nonempty
     omega
   | high _ _ =>
     change A.n+A.n+(pack B x).n ≤ _
     rw [packSize]
     omega
+
+theorem Image.costBound (a : Image A B x u) (small : B.n ≤ A.n+2) :
+    cost u ≤ cost x + 3*A.n+3 := by
+  have := a.price
+  omega
 
 theorem Image.allowed (a : Image A B x u) (ha : 3 ≤ A.n) (ok : Three x) :
     Three u := by
@@ -176,8 +182,8 @@ theorem Image.allowed (a : Image A B x u) (ha : 3 ≤ A.n) (ok : Three x) :
 
 /-- Replay one move for each move of the original suffix. Only an
 additive increase in the initial allowance is needed. -/
-theorem replay (small : B.n ≤ A.n+2) (ok : Play s xs)
-    (miss : ∀ x ∈ xs, ¬ Match ![A,A,B] x) (fit : s+3*A.n+3 ≤ t) :
+theorem replayWith (ok : Play s xs)
+    (miss : ∀ x ∈ xs, ¬ Match ![A,A,B] x) (fit : s+2*A.n+B.n+1 ≤ t) :
     ∃ ys, Play t ys ∧ ys.length = xs.length ∧ ∀ u ∈ ys, ∃ x ∈ xs, Image A B x u := by
   induction xs generalizing s t with
   | nil => exact ⟨[],trivial,rfl,by simp⟩
@@ -186,7 +192,7 @@ theorem replay (small : B.n ≤ A.n+2) (ok : Play s xs)
     obtain ⟨ys,play,len,all⟩ := ih (t:=t+1) ok.2.2
       (fun z m => miss z (List.mem_cons_of_mem _ m)) (by omega)
     refine ⟨u::ys,⟨?_,?_,play⟩,by rw [List.length_cons,List.length_cons,len],?_⟩
-    · have := h.costBound small
+    · have := h.price
       have := ok.1
       omega
     · intro v m e
@@ -197,6 +203,11 @@ theorem replay (small : B.n ≤ A.n+2) (ok : Play s xs)
     · exact ⟨_,List.mem_cons_self,h⟩
     obtain ⟨y,l,k⟩ := all v m
     exact ⟨y,List.mem_cons_of_mem _ l,k⟩
+
+theorem replay (small : B.n ≤ A.n+2) (ok : Play s xs)
+    (miss : ∀ x ∈ xs, ¬ Match ![A,A,B] x) (fit : s+3*A.n+3 ≤ t) :
+    ∃ ys, Play t ys ∧ ys.length = xs.length ∧ ∀ u ∈ ys, ∃ x ∈ xs, Image A B x u := by
+  exact replayWith ok miss (by omega)
 
 /-- A long preliminary play above the repeated minimum rules out every
 opening that embeds in the proposed triple. -/
@@ -307,8 +318,10 @@ theorem split (ha : 3 ≤ A.n) (start : t = 3*A.n+2)
 #print axioms choose
 #print axioms Image.reflect
 #print axioms Image.avoid
+#print axioms Image.price
 #print axioms Image.costBound
 #print axioms Image.allowed
+#print axioms replayWith
 #print axioms replay
 #print axioms exclude
 #print axioms excludeFull

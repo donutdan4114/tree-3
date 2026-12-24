@@ -2888,3 +2888,39 @@ import TreeThree
 #print axioms TreeThree.StarBridge.forced
 #check TreeThree.StarOpening.uppercase
 #print axioms TreeThree.StarOpening.uppercase
+#print axioms TreeThree.StarSpare.Image.price
+#print axioms TreeThree.StarSpare.replayWith
+#print axioms TreeThree.StarTypes.excludeAt
+#check TreeThree.StarDelay.target
+#print axioms TreeThree.StarDelay.target
+#print axioms TreeThree.StarDelay.exclude
+#print axioms TreeThree.StarDelay.room
+#check TreeThree.StarDelay.early
+#print axioms TreeThree.StarDelay.early
+#check TreeThree.StarDelay.forced
+#print axioms TreeThree.StarDelay.forced
+#print axioms TreeThree.StarDelay.onlyOne
+#check TreeThree.StarDelay.two
+#print axioms TreeThree.StarDelay.two
+#print axioms TreeThree.StarDelay.second
+#print axioms TreeThree.MiddleDelay.funds
+#print axioms TreeThree.MiddleDelay.delay
+#check TreeThree.MiddleDelay.early
+#print axioms TreeThree.MiddleDelay.early
+#check TreeThree.MiddleDelay.forced
+#print axioms TreeThree.MiddleDelay.forced
+#print axioms TreeThree.StarForms.elongatedSize
+#print axioms TreeThree.StarForms.classify
+#check TreeThree.StarSizes.second
+#print axioms TreeThree.StarSizes.second
+#print axioms TreeThree.StarList.armSize
+#print axioms TreeThree.StarList.label
+#check TreeThree.StarList.thirteen
+#print axioms TreeThree.StarList.thirteen
+#print axioms TreeThree.StarList.rowCost
+#print axioms TreeThree.StarList.equalArms
+#print axioms TreeThree.StarList.unequalArms
+#check TreeThree.StarList.second
+#print axioms TreeThree.StarList.second
+#check TreeThree.StarList.uppercase
+#print axioms TreeThree.StarList.uppercase
