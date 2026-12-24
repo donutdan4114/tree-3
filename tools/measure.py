@@ -15,7 +15,8 @@ spines = {m for m in local if m.startswith('TreeThree.Spine')}
 segments = {m for m in local if m.startswith('TreeThree.Segment')}
 bands = {m for m in local if m.startswith('TreeThree.Band')}
 sweeps = {m for m in local if m.startswith('TreeThree.AfterBand')}
-guards = {m for m in local if m.startswith('TreeThree.Guard') and m != 'TreeThree.GuardWindow'}
+guarded_rows = {m for m in local if m.startswith(('TreeThree.GuardPair','TreeThree.GuardTriple','TreeThree.GuardWidth'))}
+guards = {m for m in local if m.startswith('TreeThree.Guard') and m != 'TreeThree.GuardWindow'} - guarded_rows
 fans = {m for m in local if m.startswith('TreeThree.FanGuard')}
 highfans = {m for m in local if m.startswith('TreeThree.HighFan')}
 safe = {m for m in local if m.startswith(('TreeThree.Safe','TreeThree.T5')) and not m.startswith('TreeThree.T5Short')}
@@ -68,6 +69,8 @@ row('Path and star criterion', {m for m in local if m.startswith('TreeThree.Ray'
 row('First move recovery', {m for m in local if m.startswith('TreeThree.TagPeak') or m == 'TreeThree.RayExtend'})
 row('Residual shape counts and order', {m for m in local if m.startswith('TreeThree.TagTail')})
 row('One count for the suffix', {m for m in local if m.startswith('TreeThree.TagExact')})
+row('Guarded rows',guarded_rows)
+row('Variable-depth upper bounds',{m for m in local if m.startswith('TreeThree.TaxLeap')})
 row('Project extension',local)
 row('Verification and measurement',['Check','CheckWeak','Measure'])
 row('Imported Barstein source',src)
@@ -86,6 +89,8 @@ def visit(m):
     imports.add(m)
     for child in re.findall(r'^import\s+(\S+)',code[m],re.M):
         visit(child)
+visit('TreeThree.GuardWidth')
+visit('TreeThree.TaxLeapFinal')
 visit('TreeThree.TagPeakFirst')
 visit('TreeThree.TagExactFinal')
 visit('TreeThree.ExtraWidth')

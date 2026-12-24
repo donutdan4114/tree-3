@@ -1,3 +1,5 @@
+import TreeThree.GuardWidth
+import TreeThree.TaxLeapFinal
 import TreeThree.TagPeakFirst
 import TreeThree.TagExactFinal
 import TreeThree.ExtraWidth
@@ -15,6 +17,28 @@ import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
 open Lean
+#check TreeThree.GuardPair.allRows
+#print axioms TreeThree.GuardPair.allRows
+#check TreeThree.GuardTriple.actual
+#print axioms TreeThree.GuardTriple.actual
+#check TreeThree.GuardWidth.capacity
+#print axioms TreeThree.GuardWidth.capacity
+#check TreeThree.GuardWidth.advancement
+#print axioms TreeThree.GuardWidth.advancement
+#check TreeThree.GuardWidth.longerClock
+#print axioms TreeThree.GuardWidth.longerClock
+#check TreeThree.TaxLeap.paid
+#print axioms TreeThree.TaxLeap.paid
+#check TreeThree.TaxLeap.Diagonal.paid
+#print axioms TreeThree.TaxLeap.Diagonal.paid
+#check TreeThree.TaxLeap.Diagonal.arithmeticFull
+#print axioms TreeThree.TaxLeap.Diagonal.arithmeticFull
+#check TreeThree.TaxLeap.Diagonal.full
+#print axioms TreeThree.TaxLeap.Diagonal.full
+#check TreeThree.TaxLeap.Diagonal.upper
+#print axioms TreeThree.TaxLeap.Diagonal.upper
+#check TreeThree.TaxLeap.Diagonal.arithmetic
+#print axioms TreeThree.TaxLeap.Diagonal.arithmetic
 #check TreeThree.Profile.Maxed.above
 #print axioms TreeThree.Profile.Maxed.above
 #check TreeThree.TagPeak.atClosure
@@ -159,6 +183,17 @@ set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
   let (_, s) := ((do
+    CollectAxioms.collect ``TreeThree.GuardPair.allRows
+    CollectAxioms.collect ``TreeThree.GuardTriple.actual
+    CollectAxioms.collect ``TreeThree.GuardWidth.capacity
+    CollectAxioms.collect ``TreeThree.GuardWidth.advancement
+    CollectAxioms.collect ``TreeThree.GuardWidth.longerClock
+    CollectAxioms.collect ``TreeThree.TaxLeap.paid
+    CollectAxioms.collect ``TreeThree.TaxLeap.Diagonal.paid
+    CollectAxioms.collect ``TreeThree.TaxLeap.Diagonal.arithmeticFull
+    CollectAxioms.collect ``TreeThree.TaxLeap.Diagonal.full
+    CollectAxioms.collect ``TreeThree.TaxLeap.Diagonal.upper
+    CollectAxioms.collect ``TreeThree.TaxLeap.Diagonal.arithmetic
     CollectAxioms.collect ``TreeThree.Profile.Maxed.above
     CollectAxioms.collect ``TreeThree.TagPeak.atClosure
     CollectAxioms.collect ``TreeThree.TagPeak.iffNext

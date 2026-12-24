@@ -1,6 +1,6 @@
 # Improving the December 20 lower bound for TREE(3)
 
-**Latest comparison.** [Refined](Refinement.md) proves a larger successor step and a uniform upper estimate. See the shared build instructions below.
+**Latest comparison.** [Fresh](Fresh.md) improves both rounded endpoints and [Iteration](comparison/Iteration.lean) compares the new upper bound with the full December family. See the shared build instructions below.
 
 **Earlier comparison.** The [new bound](Fusion.md) replaces the level-six calculation by a complete successor step, retains the two finishing games and lowers both ceilings. This page records the earlier proof and the shared build instructions.
 
@@ -91,6 +91,6 @@ We have not determined which argument wins either comparison. Both the previous 
 
 ## Reproduction
 
-After the [main build](README.md#reproduce-the-verification), run `./comparison/verify.sh`. This is an optional, separate check with its own [transcript](comparison/verification.txt). The [script](comparison/verify.sh) accepts an existing ZIP path as an argument. Otherwise it downloads the [external archive](https://tree3-bounds.ryansim92.chatgpt.site/downloads/TREE3-Lean-Verification.zip), checks the pinned SHA-256 before extraction, compares package revisions and shares the existing dependencies. It builds the original library and checks the twenty extra files against it. The external library is not redistributed here.
+After the [main build](README.md#reproduce-the-verification), run `./comparison/verify.sh`. This is an optional, separate check with its own [transcript](comparison/verification.txt). The [script](comparison/verify.sh) accepts an existing ZIP path as an argument. Otherwise it downloads the [external archive](https://tree3-bounds.ryansim92.chatgpt.site/downloads/TREE3-Lean-Verification.zip), checks the pinned SHA-256 before extraction, compares package revisions and shares the existing dependencies. It builds the original library and checks the 29 extra files against it. The external library is not redistributed here.
 
 The archive identifies revision `58eb6dd0aa3abb2a77e619960c7528d063f0d065`. A later revision may change its download URL or checksum. The verified archive's SHA-256 is `aef2b30e91d6dee0c271a6255770892e3c36225a5a72841b2ae7f3345ec137a3`.

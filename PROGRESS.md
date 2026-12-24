@@ -4,7 +4,7 @@ The [research index](RESEARCH.md) groups attempts by question, including failed 
 
 ## Status
 
-**TREE(3) is still unevaluated.** The long-term objective is an exact evaluation with a checked Lean proof. [Turn twelve](Twelve.md) is forced in both optimal rows. It begins a longest one-colour game. [The exact length of that block](WeakOpening.md) is now verified as 844,424,930,131,960. [The transition](TreeThree/WeakBlock.lean) fixes two consecutive sizes in every optimum. [The latest interval](Refinement.md) strictly improves both endpoints, with [a separate arithmetic upper estimate](TreeThree/TaxNext.lean).
+**TREE(3) is still unevaluated.** The long-term objective is an exact evaluation with a checked Lean proof. [Turn twelve](Twelve.md) is forced in both optimal rows. It begins a longest one-colour game. [The exact length of that block](WeakOpening.md) is now verified as 844,424,930,131,960. [The transition](TreeThree/WeakBlock.lean) fixes two consecutive sizes in every optimum. [The latest interval](Fresh.md) strictly improves both endpoints, with [a separate arithmetic upper estimate](TreeThree/TaxLeapFinal.lean).
 
 ## Verified checkpoint 1
 
@@ -451,7 +451,19 @@ The [first move](TreeThree/TagPeakFirst.lean) is determined up to mutual embeddi
 
 **Verification on 24 December 2026 UTC.** Two working copies sharing dependency caches gave identical [core](verification.txt) and [comparison](comparison/verification.txt) reports, with 1,886 main declarations, two focused weak results and 93 comparison checks. The [source count](tools/counts.txt) separates the 85,037 lines of core extensions from the 4,278 lines of the comparison. The [index](RESEARCH.md) records 213 routes, including failures and draft arguments.
 
+## Verified checkpoint 75 · a longer guaranteed play
+
+A guard from the optimal weak game permits [all tag rows](TreeThree/GuardPair.lean). The [three-arm version](TreeThree/GuardTriplePlay.lean) fits the first unresolved allowance with one vertex left. Two more Pair stages raise the [reserve](TreeThree/GuardWidth.lean). The [four-child clock](comparison/CubeBuild.lean) supplies $F_{\omega^3}$ for the original linear fee. [Fresh.full](comparison/Fresh.lean) beats $F_{\omega^3+1}(Z)$ at the full 20 December input. [The review](PRIOR_ART.md#four-way-markers-and-the-register-clock) records earlier separator and spine constructions.
+
+## Verified checkpoint 76 · two improvements to each upper estimate
+
+[Trim](comparison/Trim.lean) and [TrimSeed](comparison/TrimSeed.lean) charge more growth per initial turn and lower the call threshold from four to three. [TaxLeap](TreeThree/TaxLeap.lean) and [its second diagonal](TreeThree/TaxLeapFinal.lean) reduce the local ceiling twice, including its arithmetic version. [Fresh.separation](comparison/Fresh.lean) proves both rounded endpoints improve on [4a069b9](https://github.com/donutdan4114/tree-3/commit/4a069b9). [Iteration](comparison/Iteration.lean) gives the stronger comparison with the December family at the same ceiling. [Proof guide](Fresh.md) · [Review](PRIOR_ART.md#three-successive-diagonal-iterations-of-the-endgame-score)
+
+**Checks on 24 December 2026 UTC.** Two working copies sharing dependency caches gave matching reports for [1,957 main checks and two focused weak results](verification.txt), [141 comparison checks](comparison/verification.txt) and [source counts](tools/counts.txt). The exact value of TREE(3) remains open.
+
 ## Parallel investigations · drafts and finite tests
+
+- [Recovering two moves](Second.md) from cost $t+2$ uses a minimum exposed arm, counts multiplicities and treats both minimum allowances by exchange. [Ten tests](Probes.md) suffice on paper for one candidate at the actual allowance. [Independent checks](PRIOR_ART.md#recovery-from-cost-t2) include a legal example showing why optimality matters. These are draft arguments. The selected layer is unknown.
 
 - [Equal-dimensional independent labels](Decomposition.md#equal-dimensions-and-independent-labels) reduce on paper to a labelled antichain theorem of León Sánchez and Ovchinnikov. The greedy list projects because a first offending vector could be improved by moving one unit from slack. Arbitrary antichains need not project. The resulting existence argument does not yet show every optimum is separated.
 

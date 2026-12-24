@@ -139,4 +139,61 @@ TreeBounds.Normalize.crossings {w : O → ℕ} {g : O → ℕ → ℕ} (r : Rule
 'TreeBounds.Normalize.agreesSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeBounds.Normalize.reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeBounds.Normalize.crossings' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 93 comparison axiom checks.
+'TreeBounds.Trim.turnGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Trim.strictLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Trim.strictCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Trim.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Trim.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Trim.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.TrimSeed.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.TrimSeed.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.TrimSeed.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.TrimSeed.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.TrimSeed.turnGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.TrimSeed.strictLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.TrimSeed.strictCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.TrimSeed.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.TrimSeed.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.TrimSeed.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.TrimSeed.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.TrimSeed.strictCeiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Cube.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Cube.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Cube.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Cube.faster' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Cube.input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Cube.warm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Cube.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Cube.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Cube.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Cube.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Cube.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Cube.successor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Fresh.possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Fresh.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Fresh.lowerGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Fresh.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeBounds.Fresh.paper {x : ℕ} (h : (Standard.F (S 3))^[3] 3 ≤ x) : lift high < Compare.F x
+TreeBounds.Fresh.interval :
+  Refined.low < low ∧ low ≤ FriedmanOrderBridge.TREE 3 ∧ FriedmanOrderBridge.TREE 3 ≤ high ∧ high < Refined.high
+TreeBounds.Fresh.separation :
+  score^[bank] Refined.low < low ∧
+    low ≤ FriedmanOrderBridge.TREE 3 ∧ FriedmanOrderBridge.TREE 3 ≤ high ∧ lift (lift high) ≤ Refined.high
+TreeBounds.Fresh.full : Cube.call^[Direct.count Direct.Z] Direct.Z < low ∧ F (Order.succ Cube.target) Direct.Z < low
+'TreeBounds.Fresh.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Fresh.paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Fresh.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Fresh.paidAgain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Fresh.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Fresh.ceilingGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Fresh.upperGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Fresh.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Fresh.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Fresh.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeBounds.Iteration.paper {x : ℕ} (h : (Standard.F (S 3))^[3] 3 ≤ x) : thrice^[count x] high < Compare.F x
+TreeBounds.Iteration.fixed {x : ℕ} (hx : limit ≤ x) : self thrice high < Compare.F x
+'TreeBounds.Iteration.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Iteration.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Iteration.paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Iteration.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 141 comparison axiom checks.

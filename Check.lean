@@ -2371,3 +2371,85 @@ import TreeThree
 #print axioms TreeThree.TagPeak.onlyOne
 #check TreeThree.TagPeak.actual
 #print axioms TreeThree.TagPeak.actual
+
+-- Guarded lower bounds and two variable-depth upper comparisons
+#print axioms TreeThree.GuardPair.forkSize
+#print axioms TreeThree.GuardPair.cancel
+#print axioms TreeThree.GuardPair.dive
+#print axioms TreeThree.GuardPair.reject
+#print axioms TreeThree.GuardPair.reflect
+#print axioms TreeThree.GuardPair.blocks
+#check TreeThree.GuardPair.allRows
+#print axioms TreeThree.GuardPair.allRows
+#print axioms TreeThree.GuardPair.rowsFrom
+#print axioms TreeThree.GuardPair.rows
+#print axioms TreeThree.GuardTriple.price
+#print axioms TreeThree.GuardTriple.reflect
+#print axioms TreeThree.GuardTriple.play
+#print axioms TreeThree.GuardTriple.funded
+#print axioms TreeThree.GuardTriple.blocks
+#check TreeThree.GuardTriple.allRows
+#print axioms TreeThree.GuardTriple.allRows
+#check TreeThree.GuardTriple.actual
+#print axioms TreeThree.GuardTriple.actual
+#print axioms TreeThree.GuardWidth.longer
+#print axioms TreeThree.GuardWidth.previous
+#print axioms TreeThree.GuardWidth.rich
+#print axioms TreeThree.GuardWidth.middleFunds
+#print axioms TreeThree.GuardWidth.firstStage
+#print axioms TreeThree.GuardWidth.reserve
+#check TreeThree.GuardWidth.advancement
+#print axioms TreeThree.GuardWidth.advancement
+#print axioms TreeThree.GuardWidth.capacity
+#print axioms TreeThree.GuardWidth.longerClock
+#print axioms TreeThree.TaxLeap.scale
+#print axioms TreeThree.TaxLeap.supply
+#print axioms TreeThree.TaxLeap.realize
+#print axioms TreeThree.TaxLeap.global
+#print axioms TreeThree.TaxLeap.moreBound
+#print axioms TreeThree.TaxLeap.oneJump
+#print axioms TreeThree.TaxLeap.twoJumps
+#print axioms TreeThree.TaxLeap.growth
+#print axioms TreeThree.TaxLeap.sufficient
+#print axioms TreeThree.TaxLeap.headroom
+#print axioms TreeThree.TaxLeap.reach
+#print axioms TreeThree.TaxLeap.capacity
+#print axioms TreeThree.TaxLeap.constraint
+#print axioms TreeThree.TaxLeap.exactGrid
+#print axioms TreeThree.TaxLeap.upper
+#print axioms TreeThree.TaxLeap.strict
+#check TreeThree.TaxLeap.repeated
+#print axioms TreeThree.TaxLeap.repeated
+#print axioms TreeThree.TaxLeap.arithmeticRepeated
+#print axioms TreeThree.TaxLeap.arithmetic
+#print axioms TreeThree.TaxLeap.paid
+#print axioms TreeThree.TaxLeap.arithmeticPaid
+#print axioms TreeThree.TaxLeap.Guard.guarded
+#print axioms TreeThree.TaxLeap.Guard.outer
+#print axioms TreeThree.TaxLeap.Guard.store
+#print axioms TreeThree.TaxLeap.Guard.bareWrap
+#print axioms TreeThree.TaxLeap.Guard.supply
+#print axioms TreeThree.TaxLeap.Guard.global
+#print axioms TreeThree.TaxLeap.Diagonal.replay
+#print axioms TreeThree.TaxLeap.Diagonal.achieve
+#print axioms TreeThree.TaxLeap.Diagonal.global
+#print axioms TreeThree.TaxLeap.Diagonal.fits
+#print axioms TreeThree.TaxLeap.Diagonal.headroom
+#print axioms TreeThree.TaxLeap.Diagonal.mono
+#print axioms TreeThree.TaxLeap.Diagonal.capacity
+#print axioms TreeThree.TaxLeap.Diagonal.constraint
+#print axioms TreeThree.TaxLeap.Diagonal.gapBound
+#check TreeThree.TaxLeap.Diagonal.upper
+#print axioms TreeThree.TaxLeap.Diagonal.upper
+#print axioms TreeThree.TaxLeap.Diagonal.exactGrid
+#check TreeThree.TaxLeap.Diagonal.full
+#print axioms TreeThree.TaxLeap.Diagonal.full
+#print axioms TreeThree.TaxLeap.Diagonal.arithmeticFull
+#print axioms TreeThree.TaxLeap.Diagonal.repeated
+#print axioms TreeThree.TaxLeap.Diagonal.arithmeticRepeated
+#print axioms TreeThree.TaxLeap.Diagonal.strict
+#check TreeThree.TaxLeap.Diagonal.arithmetic
+#print axioms TreeThree.TaxLeap.Diagonal.arithmetic
+#check TreeThree.TaxLeap.Diagonal.paid
+#print axioms TreeThree.TaxLeap.Diagonal.paid
+#print axioms TreeThree.TaxLeap.Diagonal.arithmeticPaid

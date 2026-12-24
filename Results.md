@@ -2,7 +2,7 @@
 
 **Uppercase TREE(3) remains unknown. Lowercase tree(3) is exactly 844,424,930,131,960.** See the [five-page note](paper/weak-tree.pdf) and [focused theorem statements](CheckWeak.lean). Lean verifies exactly two optimal openings through turn twelve, strictly tighter bounds on both sides, the exact comb endpoint, and a product identity. The product encodes a search that has not been evaluated at the full horizon. Priority relative to earlier work is unresolved.
 
-[Refined.interval and separation](comparison/Refined.lean) improve the two rounded endpoints from [Fusion](Fusion.md). [The new guide](Refinement.md) gives the exact inequalities and limitations. [Earlier proofs of lowercase tree(3)](PRIOR_ART.md#other-formalizations) include Dstty's complete November Lean proof. [Address.upper](address/Bridge.lean) verifies the weak premise used by another project. Its uppercase bounds use different growth conventions.
+[Fresh.interval and separation](comparison/Fresh.lean) improve the two rounded endpoints from [Refined](Refinement.md). [The new guide](Fresh.md) gives the exact inequalities and limitations. [Earlier proofs of lowercase tree(3)](PRIOR_ART.md#other-formalizations) include Dstty's complete November Lean proof. [Address.upper](address/Bridge.lean) verifies the weak premise used by another project. Its uppercase bounds use different growth conventions.
 
 [Fusion.interval](comparison/Fusion.lean) improves both ends of [Linked.interval](comparison/Linked.lean), which combined two earlier approaches. [Direct.manuscript](comparison/Direct.lean) and [Sharper.comparison](comparison/Sharper.lean) compare directly with the 20 December manuscript. [Prior work and possible reviewers](PRIOR_ART.md) identifies antecedents and open priority questions.
 
@@ -24,7 +24,7 @@ After the one-colour game the triples have [six compulsory blocks](Fusion.md#six
 
 ## Latest lower estimate
 
-[Refined.full](comparison/Refined.lean) beats $F_{\omega^2+1}(Z)$, including the extra $\lfloor(\log_2 Z)/4\rfloor$ repetitions of $F_{\omega^2}$ beyond the first $Z$. The [nested clock](comparison/NestedClock.lean) uses the previous starting allowance. The [lower gap](Refinement.md#paying-for-the-lower-endpoint) measures improvement after both finishing games.
+[Fresh.full](comparison/Fresh.lean) beats $F_{\omega^3+1}(Z)$, including the extra $\lfloor(\log_2 Z)/4\rfloor$ repetitions of $F_{\omega^3}$ beyond the first $Z$. The [four-child clock](comparison/CubeBuild.lean) uses the previous starting allowance. A [guard from the first weak tree](TreeThree/GuardTriplePlay.lean) fits the initial triple budget with one vertex left. [GuardWidth](TreeThree/GuardWidth.lean) carries this through two more Pair games. [The final comparison](Fresh.md#computing-the-lower-endpoint) measures the improvement after rounding.
 
 ### Preceding estimates
 
@@ -74,13 +74,13 @@ The [research note](paper/markers.pdf) shows how one extra short branch changes 
 
 ## Uniform upper comparison
 
-[Refined.uniform and paper](comparison/Refined.lean) improve the entire family in §21 of the 20 December manuscript. At the new upper bound $U$, $U$ successive iterations of the endgame score still fall below every estimate in that family. [Compact](comparison/Compact.lean) uses a finite minimum to avoid an assumption of global monotonicity.
+[Iteration.uniform and fixed](comparison/Iteration.lean) compare the new upper endpoint to the entire family in §21 of the 20 December manuscript. Each of four successive operations replaces a function $h$ by $x\mapsto h^{[x]}(x)$. Even the fourth rule built from the endgame score and applied to the new upper bound still falls below every estimate in the family. [Detailed comparison](Fresh.md#comparison-with-the-december-family).
 
 The [comparison of growth conventions](Normalize.md) is verified through $\omega^2$ and its finite successors. The further extension up to $\omega^\omega$ remains a draft. The full ordinal intervals are still unranked.
 
 ## Arithmetic upper bounds
 
-[TaxNext.growth and arithmetic](TreeThree/TaxNext.lean) improve the preceding arithmetic upper bound, with a corresponding comparison of symbolic ceilings. [The proof guide](Refinement.md#a-uniform-upper-bound) explains the repetition count.
+[TaxLeap](TreeThree/TaxLeap.lean) and [TaxLeap.Diagonal](TreeThree/TaxLeapFinal.lean) give successive improvements of the symbolic and arithmetic ceilings. [The guide](Fresh.md#two-smaller-estimates-from-the-local-games) explains the two different choices of depth.
 
 [DoubleTax.arithmetic](TreeThree/DoubleTax.lean) lowers the previous arithmetic ceiling, and [DoubleTax.repeated](TreeThree/DoubleTax.lean) proves that even applying the previous cost rule $A$ times to the new symbolic ceiling $A$ stays within the old symbolic ceiling. The [combined upper bound](Fusion.md#lowering-both-ceilings) also uses a smaller ordinal index than the December manuscript's main upper estimate.
 

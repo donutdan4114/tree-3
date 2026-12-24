@@ -112,4 +112,6 @@ Every optimum starts at full cost. A cheaper opening could be extended and the e
 
 This characterizes an opening from partial information about the whole play. It does not tell us which two shapes are absent in an optimum. Also, earlier moves could already have excluded one of the two tests, so the argument cannot simply be repeated after each move.
 
+A [subsequent draft](Second.md) accounts for a single earlier forbidden triple. It proposes recovery of both moves from the selected layer at cost $t+2$. A separate [ten-test argument](Probes.md) treats one proposed opening at that cost. Neither extension has been verified in Lean.
+
 [Prior work on recovery](PRIOR_ART.md#recovering-the-initial-move-in-pair-or-three) · [Research index](RESEARCH.md) · [Verification](verification.txt)

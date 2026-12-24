@@ -23,7 +23,7 @@ NOTES = ["RESEARCH.md", "AGENTS.md", "README.md", "PROGRESS.md", "Joint.md",
          "OpeningShift.md", "Inversion.md", "Hyper.md", "Eight.md", "Pure.md",
          "Nine.md", "Ceiling.md", "Ten.md", "Repeated.md", "Eleven.md", "Twelve.md",
          "WeakOpening.md", "Trio.md", "Fusion.md", "Refinement.md", "Comparison.md",
-         "Counting.md", "Normalize.md", "PRIOR_ART.md"]
+         "Fresh.md", "Second.md", "Probes.md", "Counting.md", "Normalize.md", "PRIOR_ART.md"]
 
 
 def heading_ids(path):
@@ -35,7 +35,7 @@ def heading_ids(path):
 def routes():
     """Catch lost entries, duplicated identifiers, and missing evidence."""
     note = (ROOT / "RESEARCH.md").read_text()
-    sections = {"E": 14, "O": 96, "L": 50, "U": 41, "P": 12}
+    sections = {"E": 14, "O": 100, "L": 56, "U": 48, "P": 12}
     existing = {f"{k}{n}" for k, last in sections.items() for n in range(1, last + 1)}
     found = set()
     section = None
@@ -82,7 +82,7 @@ def main():
     for name in ["profile_experiment", "automata_experiment", "packages_experiment",
                  "d_skeleton", "after_d", "d_payload", "tuple_words", "row_shift",
                  "ninth", "complex_ninth", "ninth_replay", "tenth",
-                 "weak_openings", "suffix_examples"]:
+                 "weak_openings", "suffix_examples", "two_moves", "opening_probes"]:
         program = ROOT / "tools" / f"{name}.py"
         print(f"Running {program.name}", flush=True)
         subprocess.run([sys.executable, "-B", str(program)], cwd=ROOT, check=True)

@@ -1,5 +1,7 @@
 # Tighter bounds for TREE(3) and two reductions of the remaining games
 
+**Historical comparison.** [The next proof](Fresh.md) improves both endpoints below. The names and formulas here describe the previous interval.
+
 **The exact value is open.** Write $N=\mathrm{TREE}(3)$. Starting from the entire lower bound $Z$ of [*Two bounds for TREE(3)*, 20 December 2026, Theorem 1](https://tree3-bounds.ryansim92.chatgpt.site/downloads/Two-Bounds-for-TREE3.pdf#page=2), apply $F_{\omega^2}$ to the current number $Z$ times. This still gives less than our new lower bound $L$. On the upper side, the new bound $U$ improves **every input** in [the family on page 63](https://tree3-bounds.ryansim92.chatgpt.site/downloads/Two-Bounds-for-TREE3.pdf#page=63).
 
 [Both endpoints in Lean](comparison/Refined.lean) · [Verification transcript](comparison/verification.txt) · [Build instructions](Comparison.md#reproduction) · [Prior work and review questions](PRIOR_ART.md)
