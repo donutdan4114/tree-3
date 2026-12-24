@@ -1,6 +1,6 @@
 # The first two choices after the stars
 
-**Finite calculation, 24 December 2026 UTC.** [A stronger theorem](Thirteen.md) now rules out 44 of the 57 rows below. We retain the original set for reproducibility. The lower estimate over a superset remains valid. The [first move](StarOpening.md) and [high-arm condition](TreeThree/StarHigh.lean) are Lean theorems for the actual uncapped Three game. The enumeration below uses those theorems. It has no Lean certificate. A candidate means only that it passes the stated necessary tests.
+**Finite calculation, 24 December 2026 UTC.** [The latest theorem](TreeThree/SixList.lean) rules out 51 of the 57 rows below. See [the new table](#counting-and-identifying-the-short-list) for the resulting six possibilities. We retain the original set for reproducibility. The lower estimate over a superset remains valid. The [first move](StarOpening.md) and [high-arm condition](TreeThree/StarHigh.lean) are Lean theorems for the actual uncapped Three game. The enumeration below uses those theorems. It has no Lean certificate. A candidate means only that it passes the stated necessary tests.
 
 Let $t=3m+2$ with $m=2^{48}-1$, $A=S_m$, $E=S_{m+1}$ and $X=(A,E,E)$. Stars here count vertices. At costs $t+1,t+2$ the second and third moves $Y,Z$ use the full allowances by [Second.threeCosts](TreeThree/SecondThird.lean). Each arm contains $A$ by [StarHigh.high](TreeThree/StarHigh.lean). From $(A,A,A)$ these moves can therefore be reached by adding just three or four vertices respectively.
 
@@ -55,4 +55,36 @@ These checks leave 13 second rows and 75 third rows. The latter split into 39 wi
 
 $$Y=(U(A),U(A),U(A)),\qquad Z=(U(A),U(A),S_{m+2})$$
 
-remains at 201. Thus if a longest uncapped play realizes 201, this pair is necessary. Whether that happens remains open. The numerical range and uniqueness in the table are Python results. [Review and search record](PRIOR_ART.md#the-reduced-loss-table).
+remains at 201. Thus if a longest uncapped play realizes 201, this pair is necessary. [The unary cube delay](CubeDelay.md) now excludes this last pair as well. The numerical range and uniqueness in the table are Python results. [Review and search record](PRIOR_ART.md#the-reduced-loss-table).
+
+## Counting and identifying the short list
+
+**Finite check at the actual input, 24 December 2026 UTC.** In this section use the arm names of [SecondStar](SecondStar.md). Here $X$ is the unary extension of $A$, $Y$ extends one leaf of $A$, and $Z$ is the star on $m+2$ vertices. This differs from the triple variables in the earlier sections. The game is uncapped, with a moving root, unordered arms and the same one-vertex increase per turn. All tests below concern **formal candidates**, including any rows that turn out to be impossible in an optimal play.
+
+[short_list.py](tools/short_list.py) starts with the [seven rows](SecondUpper.md) and the same 75 third rows as before. The first data column counts all omissions at cost $t+2$, including the 30 forced by $AEE$. The second counts compatible third rows. Each of the final two columns sums the omissions at costs $t+1,t+2,t+3$, taking the minimum or maximum over those third rows. The new tests concern the second move. A third move has higher cost and cannot embed into any cost-$t+1$ target.
+
+| Second triple | Missing at $t+2$ | Compatible thirds | Least loss | Greatest loss |
+|---|---:|---:|---:|---:|
+| $X^3$ | 34 | 71 | 201 | 211 |
+| $Y^3$ | 35 | 70 | 211 | 220 |
+| $EX^2$ | 36 | 69 | 216 | 224 |
+| $EXY$ | 40 | 65 | 248 | 256 |
+| $EY^2$ | 37 | 68 | 225 | 234 |
+| $AZX$ | 38 | 67 | 226 | 235 |
+| $AZY$ | 39 | 66 | 232 | 242 |
+
+The seven numbers in the first column are distinct and consecutive. Thus even the **number** missing at $t+2$ identifies the second move if we know it is among these rows. No actual count for a longest play follows. Removing $X^3$ eliminates every pair attaining 201. Of the 405 pairs left from 476, the only pairs attaining 211 start with $Y^3$ and continue with $ZX^2$ or $ZY^2$. Both have losses $6,35,170$. We have no argument that an optimal continuation attains 211.
+
+### Three fixed questions on six rows
+
+Ask which of the following cost-$t+2$ triples are absent. Each answer is 1 for absent and 0 for present.
+
+$$ZXY,\quad EXU(Y),\quad ZY^2.$$
+
+For the six rows after $X^3$ in table order the answers are $000,010,110,001,100,101$. Thus three fixed questions suffice. Two binary answers have only four outcomes. Every row also has at least one extension with a positive answer only on that row, so testing a **given** row takes just one carefully chosen question. The program verifies the incidence both by growing rows and by pruning questions.
+
+With $X^3$ added back, the first and second rows both give $000$. A fourth fixed question about $X^2 U(X)$ separates them. Three fixed questions would need seven distinct three-bit strings, forcing at least three positive answers in each column. Only $ZXY$ can give three positives, and no question can give more. Questions outside the additional omissions have the same answer for every row and cannot help.
+
+Three **adaptive** questions suffice even on all seven rows. First ask about $ZXY$. A positive answer leaves $EXY,AZX,AZY$, which two private questions separate. A negative answer leaves $X^3,Y^3,EX^2,EY^2$. Ask about $Y^2G(P_2)$, where $G(P_2)$ extends one leaf of $E$. A positive answer leaves $Y^3,EY^2$, and a negative one leaves $X^3,EX^2$. Use a private question within the remaining pair. The lower bound again follows from the number of outcomes. None of these information bounds proves that every row occurs in a longest history.
+
+[Review, limitations and prior work](PRIOR_ART.md#counts-on-the-short-list).

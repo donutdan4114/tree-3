@@ -12,6 +12,8 @@ import TreeThree.StarListFinal
 import TreeThree.MixedList
 import TreeThree.SevenKit
 import TreeThree.StarObstruction
+import TreeThree.SixList
+import TreeThree.WordEscape
 import TreeThree.TaxLeapFinal
 import TreeThree.ShiftTax
 import TreeThree.TagPeakFirst
@@ -179,6 +181,40 @@ open Lean
 #print axioms TreeThree.SevenKit.Kit.compare
 #check TreeThree.StarObstruction.obstruction
 #print axioms TreeThree.StarObstruction.obstruction
+#check TreeThree.SevenTarget.code
+#print axioms TreeThree.SevenTarget.code
+#check TreeThree.SevenWarm.path
+#print axioms TreeThree.SevenWarm.path
+#check TreeThree.SevenWarm.spine
+#print axioms TreeThree.SevenWarm.spine
+#check TreeThree.SevenList.delay
+#print axioms TreeThree.SevenList.delay
+#check TreeThree.SevenList.forced
+#print axioms TreeThree.SevenList.forced
+#check TreeThree.SevenList.seven
+#print axioms TreeThree.SevenList.seven
+#check TreeThree.SevenList.second
+#print axioms TreeThree.SevenList.second
+#check TreeThree.SevenList.uppercase
+#print axioms TreeThree.SevenList.uppercase
+#check TreeThree.UnaryCube.code
+#print axioms TreeThree.UnaryCube.code
+#check TreeThree.UnaryWarm.actual
+#print axioms TreeThree.UnaryWarm.actual
+#check TreeThree.SixList.delayed
+#print axioms TreeThree.SixList.delayed
+#check TreeThree.SixList.forced
+#print axioms TreeThree.SixList.forced
+#check TreeThree.SixList.six
+#print axioms TreeThree.SixList.six
+#check TreeThree.SixList.second
+#print axioms TreeThree.SixList.second
+#check TreeThree.SixList.uppercase
+#print axioms TreeThree.SixList.uppercase
+#check TreeThree.WordObstruction.obstruction
+#print axioms TreeThree.WordObstruction.obstruction
+#check TreeThree.WordObstruction.escape
+#print axioms TreeThree.WordObstruction.escape
 #check TreeThree.ShiftTax.concatenate
 #print axioms TreeThree.ShiftTax.concatenate
 #check TreeThree.ShiftTax.capacity
@@ -430,6 +466,23 @@ run_cmd do
     CollectAxioms.collect ``TreeThree.SevenKit.spine
     CollectAxioms.collect ``TreeThree.SevenKit.Kit.compare
     CollectAxioms.collect ``TreeThree.StarObstruction.obstruction
+    CollectAxioms.collect ``TreeThree.SevenTarget.code
+    CollectAxioms.collect ``TreeThree.SevenWarm.path
+    CollectAxioms.collect ``TreeThree.SevenWarm.spine
+    CollectAxioms.collect ``TreeThree.SevenList.delay
+    CollectAxioms.collect ``TreeThree.SevenList.forced
+    CollectAxioms.collect ``TreeThree.SevenList.seven
+    CollectAxioms.collect ``TreeThree.SevenList.second
+    CollectAxioms.collect ``TreeThree.SevenList.uppercase
+    CollectAxioms.collect ``TreeThree.UnaryCube.code
+    CollectAxioms.collect ``TreeThree.UnaryWarm.actual
+    CollectAxioms.collect ``TreeThree.SixList.delayed
+    CollectAxioms.collect ``TreeThree.SixList.forced
+    CollectAxioms.collect ``TreeThree.SixList.six
+    CollectAxioms.collect ``TreeThree.SixList.second
+    CollectAxioms.collect ``TreeThree.SixList.uppercase
+    CollectAxioms.collect ``TreeThree.WordObstruction.obstruction
+    CollectAxioms.collect ``TreeThree.WordObstruction.escape
     CollectAxioms.collect ``TreeThree.ShiftTax.concatenate
     CollectAxioms.collect ``TreeThree.ShiftTax.capacity
     CollectAxioms.collect ``TreeThree.ShiftTax.upper

@@ -4,7 +4,7 @@ The [research index](RESEARCH.md) groups attempts by question, including failed 
 
 ## Status
 
-**TREE(3) is still unevaluated.** The long-term objective is an exact evaluation with a checked Lean proof. [Turn twelve](Twelve.md) is forced in both optimal rows. It begins a longest one-colour game. [The exact length of that block](WeakOpening.md) is now verified as 844,424,930,131,960. [The transition](TreeThree/WeakBlock.lean) fixes two consecutive sizes in every optimum. [The latest interval](Shift.md) lowers the upper end while keeping the [variable-dimension lower bound](GraftVectors.md). [Eleven candidates](SecondStar.md) remain for the second triple.
+**TREE(3) is still unevaluated.** The long-term objective is an exact evaluation with a checked Lean proof. [Turn twelve](Twelve.md) is forced in both optimal rows. It begins a longest one-colour game. [The exact length of that block](WeakOpening.md) is now verified as 844,424,930,131,960. [The transition](TreeThree/WeakBlock.lean) fixes two consecutive sizes in every optimum. [The latest interval](Shift.md) lowers the upper end while keeping the [variable-dimension lower bound](GraftVectors.md). [Six candidates](CubeDelay.md#six-possibilities-for-turn-844424930131973) remain for the second triple.
 
 **Resumed on the destination Mac on 24 December 2026 UTC.** The earlier pause followed checkpoints 77 and 78. See [checkpoint 79](#verified-checkpoint-79--a-preliminary-game-inside-three) and the [new research entries](RESEARCH.md#o--which-opening-can-attain-the-optimum).
 
@@ -521,11 +521,19 @@ The main verification passed 2,456 distinct axiom checks, both focused lowercase
 
 Two independent drafts would remove [four entries](SecondUpper.md) and [one more](CubeDelay.md). A separate [dichotomy](JointDelay.md) protects one family of shapes per optimum. It leaves open which family is protected. [The research index](RESEARCH.md#o--which-opening-can-attain-the-optimum) records O127–O132 including the two failed codes and the word obstruction. Individual coding lemmas have Lean proofs. The proposed six-entry list and dichotomy do not.
 
+## Verified checkpoint 86 · six candidates and a word obstruction
+
+24 December 2026 UTC. [SevenList.uppercase](TreeThree/SevenList.lean) eliminates the four nonstar upper extensions. [SixList.uppercase](TreeThree/SixList.lean) also eliminates the three unary extensions together. This leaves [six possibilities](CubeDelay.md#six-possibilities-for-turn-844424930131973) for turn 844,424,930,131,973 in every longest game. At the Three start all five newly excluded targets must occur after the first $2^{999t}$ moves. The proofs also cover eligible predecessors under the target. Neither global endpoint changes. We still lack the exact second move and the lengths of the residual games.
+
+[WordObstruction](TreeThree/WordObstruction.lean) rules out reflections into words of uniformly degree-bounded elongated-leaf avoiders, independent of length. [WordEscape](TreeThree/WordEscape.lean) gives a linear-cost map when the elongated pattern is allowed in some outputs. The [two-family dichotomy](JointDelay.md) remains on paper.
+
+A [fresh finite table](AfterStars.md#counting-and-identifying-the-short-list) distinguishes the six rows by the number of omissions at $t+2$ and by [three fixed questions](AfterStars.md#three-fixed-questions-on-six-rows). Removing $X^3$ rules out 201 and gives a minimum of 211 among 405 formal pairs. A separate agent reproduced the counts by a different enumeration. At this checkpoint the table and its attainability remain outside the Lean proof. The main checks passed for 2,596 declarations and both focused lowercase statements. The research checks covered 276 entries and 3,460 local links. See the [searches and limits](PRIOR_ART.md#counts-on-the-short-list).
+
 ## Parallel investigations · drafts and finite tests
 
-- The [seven-entry reduction](SecondUpper.md) is still a paper argument. Its upper recoding lacks markers for a larger star. The [eleven-entry theorem](SecondStar.md) is now checked in Lean.
+- The [seven-entry reduction](SecondUpper.md) now passes Lean. Its upper recoding still lacks markers for a larger star. See [the remaining six entries](CubeDelay.md#six-possibilities-for-turn-844424930131973).
 - [Omission questions](AfterStars.md#questions-about-the-57-formal-rows) over the original 57 rows give positive teaching dimension two, adaptive depth 21 and a lower bound of 27 fixed tests. These finite checks give no identification lower bound for the reduced list.
-- [After the stars](AfterStars.md) uses the necessary conditions on the first three moves in a finite test at the actual input. It initially left 57 candidates for the second move. The first two delays ruled out 44 of them. The mixed delay rules out another two. Among 12,156 candidate pairs the least loss through the next three allowances is 201. Applying the same two delays to move three leaves [868 pairs](AfterStars.md#applying-both-delays-to-both-moves) and just one pair at 201. The numerical table has no Lean certificate and its minimum need not be attained by an optimum.
+- [After the stars](AfterStars.md) uses the necessary conditions on the first three moves in a finite test at the actual input. It initially left 57 candidates for the second move. The first two delays ruled out 44 of them. The later delays rule out another seven. Among 12,156 candidate pairs the least loss through the next three allowances is 201. Applying the same two delays to move three leaves [868 pairs](AfterStars.md#applying-both-delays-to-both-moves) and just one pair at 201. [The latest table](AfterStars.md#counting-and-identifying-the-short-list) excludes that pair.
 
 - [The linear marker alternative](DegreeDelay.md) remains a draft. The [rank test](tools/rank_code.py) checks 115,600 ordered pairs including both list orders through size seven for the full-marker version. Lean checks the general full-marker theorem separately.
 - The [alternative alphabet](GraftVectors.md#using-the-optimal-weak-tail) using an optimal weak tail is still a draft.
@@ -545,7 +553,7 @@ Two independent drafts would remove [four entries](SecondUpper.md) and [one more
 ## Open work
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.
-2. Resolve the [two remaining triple maxima](Fusion.md#six-compulsory-blocks). Determine which of the [eleven entries](SecondStar.md) can be second after the three stars. Test which shapes can survive at cost $t+2$ in the uncapped game.
+2. Resolve the [two remaining triple maxima](Fusion.md#six-compulsory-blocks). Determine which of the [six entries](CubeDelay.md#six-possibilities-for-turn-844424930131973) can be second after the three stars. Test which shapes can survive at cost $t+2$ in the uncapped game.
 3. Find a [prefix meeting the active case](Counting.md) in every longest play, or build a globally optimal exception. The finite grid construction only gives a legal prefix.
 4. Verify [the finite-exponent induction](Normalize.md) and compare the structural and norm-based hierarchies at actual inputs. Check the [prior results](PRIOR_ART.md#other-formalizations) first.
 

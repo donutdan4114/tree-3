@@ -37,7 +37,7 @@ def heading_ids(path):
 def routes():
     """Catch lost entries, duplicated identifiers, and missing evidence."""
     note = (ROOT / "RESEARCH.md").read_text()
-    sections = {"E": 14, "O": 132, "L": 65, "U": 51, "P": 12}
+    sections = {"E": 14, "O": 134, "L": 65, "U": 51, "P": 12}
     existing = {f"{k}{n}" for k, last in sections.items() for n in range(1, last + 1)}
     found = set()
     section = None
@@ -85,7 +85,7 @@ def main():
                  "d_skeleton", "after_d", "d_payload", "tuple_words", "row_shift",
                  "ninth", "complex_ninth", "ninth_replay", "tenth",
                  "weak_openings", "suffix_examples", "two_moves", "opening_probes",
-                 "third_probe", "fourth_fan", "rank_code", "after_stars", "star_queries", "compressed"]:
+                 "third_probe", "fourth_fan", "rank_code", "after_stars", "star_queries", "short_list", "compressed"]:
         program = ROOT / "tools" / f"{name}.py"
         print(f"Running {program.name}", flush=True)
         subprocess.run([sys.executable, "-B", str(program)], cwd=ROOT, check=True)

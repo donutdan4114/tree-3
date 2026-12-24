@@ -17,7 +17,7 @@ The first triple is $AEE$. Products denote unordered triples. The second has tot
 
 [StarList.thirteen and second](TreeThree/StarList.lean) give an index of cardinality thirteen and prove coverage up to mutual embedding. All rows have full cost. The theorem does not assert that there are thirteen different optimal moves. [StarBridge.block](TreeThree/StarBridge.lean) transports the ordered plays. The two original turns have a root and side branch in addition to the three arms, accounting for five extra vertices.
 
-[The mixed delay](SecondStar.md) now rules out $X^2Y$ and $XY^2$ in Lean. A [further argument](SecondUpper.md) to reach seven remains on paper.
+[The mixed delay](SecondStar.md) rules out $X^2Y$ and $XY^2$. [Four nonstar upper extensions](SecondUpper.md) and [the unary cube](CubeDelay.md) bring the verified list down to six.
 
 ## Why the list is short
 

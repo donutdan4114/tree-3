@@ -3011,6 +3011,130 @@ import TreeThree
 #print axioms TreeThree.StarObstruction.seed
 #check TreeThree.StarObstruction.obstruction
 #print axioms TreeThree.StarObstruction.obstruction
+#print axioms TreeThree.SevenTarget.separation
+#print axioms TreeThree.SevenTarget.patch
+#print axioms TreeThree.SevenTarget.ending
+#print axioms TreeThree.SevenTarget.safe
+#print axioms TreeThree.SevenTarget.choose
+#print axioms TreeThree.SevenTarget.avoid
+#print axioms TreeThree.SevenTarget.Image.separate
+#print axioms TreeThree.SevenTarget.Image.reflect
+#print axioms TreeThree.SevenTarget.rowBound
+#print axioms TreeThree.SevenTarget.fee
+#print axioms TreeThree.SevenTarget.Image.bound
+#print axioms TreeThree.SevenTarget.Image.legal
+#check TreeThree.SevenTarget.code
+#print axioms TreeThree.SevenTarget.code
+#print axioms TreeThree.SevenWarm.Tagged.first
+#print axioms TreeThree.SevenWarm.Tagged.separate
+#print axioms TreeThree.SevenWarm.tagged
+#print axioms TreeThree.SevenWarm.smaller
+#print axioms TreeThree.SevenWarm.rows
+#print axioms TreeThree.SevenWarm.simple
+#print axioms TreeThree.SevenWarm.extra
+#check TreeThree.SevenWarm.spine
+#print axioms TreeThree.SevenWarm.spine
+#check TreeThree.SevenWarm.path
+#print axioms TreeThree.SevenWarm.path
+#print axioms TreeThree.SevenList.both
+#check TreeThree.SevenList.delay
+#print axioms TreeThree.SevenList.delay
+#check TreeThree.SevenList.forced
+#print axioms TreeThree.SevenList.forced
+#check TreeThree.SevenList.seven
+#print axioms TreeThree.SevenList.seven
+#print axioms TreeThree.SevenList.rowCost
+#check TreeThree.SevenList.second
+#print axioms TreeThree.SevenList.second
+#print axioms TreeThree.SevenList.transferList
+#check TreeThree.SevenList.uppercase
+#print axioms TreeThree.SevenList.uppercase
+#print axioms TreeThree.UnaryCube.encode
+#print axioms TreeThree.UnaryCube.Spine.reflect
+#print axioms TreeThree.UnaryCube.Spine.large
+#print axioms TreeThree.UnaryCube.highY
+#print axioms TreeThree.UnaryCube.Spine.miss
+#print axioms TreeThree.UnaryCube.Spine.size
+#print axioms TreeThree.UnaryCube.choose
+#print axioms TreeThree.UnaryCube.codedHigh
+#print axioms TreeThree.UnaryCube.codedFew
+#print axioms TreeThree.UnaryCube.Image.separate
+#print axioms TreeThree.UnaryCube.Image.reflect
+#print axioms TreeThree.UnaryCube.Image.bound
+#print axioms TreeThree.UnaryCube.Image.legal
+#check TreeThree.UnaryCube.code
+#print axioms TreeThree.UnaryCube.code
+#print axioms TreeThree.UnaryWarm.aSize
+#print axioms TreeThree.UnaryWarm.bSize
+#print axioms TreeThree.UnaryWarm.jSize
+#print axioms TreeThree.UnaryWarm.dSize
+#print axioms TreeThree.UnaryWarm.rSize
+#print axioms TreeThree.UnaryWarm.pSize
+#print axioms TreeThree.UnaryWarm.qSize
+#print axioms TreeThree.UnaryWarm.zSize
+#print axioms TreeThree.UnaryWarm.intoGraft
+#print axioms TreeThree.UnaryWarm.ad
+#print axioms TreeThree.UnaryWarm.dr
+#print axioms TreeThree.UnaryWarm.dp
+#print axioms TreeThree.UnaryWarm.dq
+#print axioms TreeThree.UnaryWarm.dz
+#print axioms TreeThree.UnaryWarm.rp
+#print axioms TreeThree.UnaryWarm.rq
+#print axioms TreeThree.UnaryWarm.pq
+#print axioms TreeThree.UnaryWarm.rz
+#print axioms TreeThree.UnaryWarm.pz
+#print axioms TreeThree.UnaryWarm.qz
+#print axioms TreeThree.UnaryWarm.lastCancel
+#print axioms TreeThree.UnaryWarm.zCancel
+#print axioms TreeThree.UnaryWarm.Quiet.low
+#print axioms TreeThree.UnaryWarm.quietA
+#print axioms TreeThree.UnaryWarm.quietNode
+#print axioms TreeThree.UnaryWarm.Quiet.graft
+#print axioms TreeThree.UnaryWarm.Quiet.up
+#print axioms TreeThree.UnaryWarm.quietZ
+#print axioms TreeThree.UnaryWarm.markB
+#print axioms TreeThree.UnaryWarm.markJ
+#print axioms TreeThree.UnaryWarm.markD
+#print axioms TreeThree.UnaryWarm.markR
+#print axioms TreeThree.UnaryWarm.markP
+#print axioms TreeThree.UnaryWarm.markQ
+#print axioms TreeThree.UnaryWarm.markZ
+#print axioms TreeThree.UnaryWarm.Mark.same
+#print axioms TreeThree.UnaryWarm.Mark.high
+#print axioms TreeThree.UnaryWarm.Mark.hit
+#print axioms TreeThree.UnaryWarm.tally
+#print axioms TreeThree.UnaryWarm.Tally.good
+#print axioms TreeThree.UnaryWarm.Tally.same
+#print axioms TreeThree.UnaryWarm.Tally.start
+#print axioms TreeThree.UnaryWarm.Run.fresh
+#print axioms TreeThree.UnaryWarm.Run.add
+#print axioms TreeThree.UnaryWarm.cost3
+#print axioms TreeThree.UnaryWarm.start
+#print axioms TreeThree.UnaryWarm.rows
+#print axioms TreeThree.UnaryWarm.initial
+#print axioms TreeThree.UnaryWarm.warm
+#check TreeThree.UnaryWarm.actual
+#print axioms TreeThree.UnaryWarm.actual
+#check TreeThree.SixList.delayed
+#print axioms TreeThree.SixList.delayed
+#check TreeThree.SixList.forced
+#print axioms TreeThree.SixList.forced
+#check TreeThree.SixList.six
+#print axioms TreeThree.SixList.six
+#print axioms TreeThree.SixList.rowCost
+#check TreeThree.SixList.second
+#print axioms TreeThree.SixList.second
+#check TreeThree.SixList.uppercase
+#print axioms TreeThree.SixList.uppercase
+#print axioms TreeThree.WordObstruction.endIn
+#print axioms TreeThree.WordObstruction.back
+#print axioms TreeThree.WordObstruction.starMiss
+#print axioms TreeThree.WordObstruction.closed
+#print axioms TreeThree.WordObstruction.bounded
+#check TreeThree.WordObstruction.obstruction
+#print axioms TreeThree.WordObstruction.obstruction
+#check TreeThree.WordObstruction.escape
+#print axioms TreeThree.WordObstruction.escape
 #print axioms TreeThree.ShiftTax.markerSize
 #print axioms TreeThree.ShiftTax.limited
 #print axioms TreeThree.ShiftTax.nodeFree

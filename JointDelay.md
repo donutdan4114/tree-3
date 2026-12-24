@@ -1,6 +1,6 @@
 # Two families of early moves cannot coexist
 
-**Paper argument, 24 December 2026 UTC.** No Lean certificate yet. The unconditional delay of three elongated stars remains open.
+**Paper argument, 24 December 2026 UTC.** The dichotomy has no Lean certificate. The [obstruction for words](#words-of-avoiders) below is verified separately. The unconditional delay of three elongated stars remains open.
 
 Use uncapped Three at $m=2^{48}-1$, $d=m-1$, $t=3m+2=844424930131967$. Each unlabelled arm has at least three vertices. At index $i$ starting at zero, the sum is at most $t+i$. Match arms by a permutation and injective meet-preserving embeddings with moving roots. Let $A,E,Z$ be stars on $m,m+1,m+2$ vertices respectively. Let $U$ add a unary parent, $H(V)$ make a root with $d-1$ leaf children and one child $V$, and $P_j$ be a path on $j$ vertices. Write $Y=H(P_2)$. Juxtaposition denotes an unordered triple. Say that a move blocks a target if it embeds into the target.
 
@@ -82,7 +82,7 @@ The argument does not select which branch of the dichotomy occurs or decide the 
 
 ## Words of avoiders
 
-**Separate argument.** Take $d\ge3$ and let the input class consist of all trees containing $A$ and missing $Y$. Could we encode one input tree as a word of $Y$-avoiders of uniformly bounded degree? In a comparison between words each source letter must embed into a distinct target letter, in order. Assume any such comparison reflects to an embedding of the original trees. The lengths can be arbitrary. The letters need not contain $A$.
+**Separate Lean result.** See [WordObstruction.obstruction](TreeThree/WordObstruction.lean) and [WordObstruction.escape](TreeThree/WordEscape.lean). Take $d\ge3$ and let the input class consist of all trees containing $A$ and missing $Y$. Could we encode one input tree as a word of $Y$-avoiders of uniformly bounded degree? In a comparison between words each source letter must embed into a distinct target letter, in order. Assume any such comparison reflects to an embedding of the original trees. The lengths can be arbitrary. The letters need not contain $A$.
 
 Choose $b\ge d$ strictly above the alleged degree bound. Place the letters, in order, as side branches on a binary spine ending in the $b$-leaf star. The spine contains $A$ and misses $Y$. The fork degree is too small for the root of $Y$ and the terminal has no extended leaf. It misses the $(b+1)$-leaf star too. Any comparison of spines reflects a subsequence comparison of letters. A continuation cannot enter a side since it contains the terminal star, and no nonempty spine fits in that terminal by size.
 
