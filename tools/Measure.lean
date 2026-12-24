@@ -25,6 +25,7 @@ import TreeThree.MiddleLength
 import TreeThree.OneSpare
 import TreeThree.PairStartSharp
 import TreeThree.OneCoverTwo
+import TreeThree.UpperStepsBridge
 import TreeThree.TaxLeapFinal
 import TreeThree.ShiftTax
 import TreeThree.TagPeakFirst
@@ -526,6 +527,28 @@ open Lean
 #print axioms TreeThree.OneCover.twoRows
 #check TreeThree.OneCover.twoLength
 #print axioms TreeThree.OneCover.twoLength
+#check TreeThree.UpperSteps.actual
+#print axioms TreeThree.UpperSteps.actual
+#check TreeThree.UpperSteps.choices
+#print axioms TreeThree.UpperSteps.choices
+#check TreeThree.UpperSteps.thinOrder
+#print axioms TreeThree.UpperSteps.thinOrder
+#check TreeThree.UpperSteps.thinOpt
+#print axioms TreeThree.UpperSteps.thinOpt
+#check TreeThree.UpperSteps.rows
+#print axioms TreeThree.UpperSteps.rows
+#check TreeThree.UpperSteps.longer
+#print axioms TreeThree.UpperSteps.longer
+#check TreeThree.UpperSteps.openAfter
+#print axioms TreeThree.UpperSteps.openAfter
+#check TreeThree.UpperSteps.stages
+#print axioms TreeThree.UpperSteps.stages
+#check TreeThree.UpperSteps.fourth
+#print axioms TreeThree.UpperSteps.fourth
+#check TreeThree.UpperSteps.fourthCost
+#print axioms TreeThree.UpperSteps.fourthCost
+#check TreeThree.UpperSteps.uppercase
+#print axioms TreeThree.UpperSteps.uppercase
 #check TreeThree.ShiftTax.concatenate
 #print axioms TreeThree.ShiftTax.concatenate
 #check TreeThree.ShiftTax.capacity
@@ -944,6 +967,17 @@ run_cmd do
     CollectAxioms.collect ``TreeThree.OneCover.length
     CollectAxioms.collect ``TreeThree.OneCover.twoRows
     CollectAxioms.collect ``TreeThree.OneCover.twoLength
+    CollectAxioms.collect ``TreeThree.UpperSteps.actual
+    CollectAxioms.collect ``TreeThree.UpperSteps.choices
+    CollectAxioms.collect ``TreeThree.UpperSteps.thinOrder
+    CollectAxioms.collect ``TreeThree.UpperSteps.thinOpt
+    CollectAxioms.collect ``TreeThree.UpperSteps.rows
+    CollectAxioms.collect ``TreeThree.UpperSteps.longer
+    CollectAxioms.collect ``TreeThree.UpperSteps.openAfter
+    CollectAxioms.collect ``TreeThree.UpperSteps.stages
+    CollectAxioms.collect ``TreeThree.UpperSteps.fourth
+    CollectAxioms.collect ``TreeThree.UpperSteps.fourthCost
+    CollectAxioms.collect ``TreeThree.UpperSteps.uppercase
     CollectAxioms.collect ``TreeThree.ShiftTax.concatenate
     CollectAxioms.collect ``TreeThree.ShiftTax.capacity
     CollectAxioms.collect ``TreeThree.ShiftTax.upper

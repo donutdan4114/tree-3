@@ -563,6 +563,10 @@ Together these leave [two possibilities](TwoRows.md) for turn 844,424,930,131,97
 
 **24 December 2026 UTC.** [The upper cut now applies above a variable least upper](TreeThree/LeastOffer.lean) under closure and the small-size and cover conditions in [the proof note](OneCover.md). [A different argument](TreeThree/OneCoverOpen.lean) forces a first cover when just one exists and only one extra vertex is available. This proves [one fixed row](TreeThree/OneCoverRow.lean) and [two successive rows](TreeThree/OneCoverTwo.lean) for the chain cases under the stated assumptions. [Separate reviews](PRIOR_ART.md#one-cover-and-two-successive-rows) found related protected comparisons and vector rows. The application to the upper shapes in part III of the five-row proposal, the pair lengths and the other compulsory games remain open. The full interval is unchanged.
 
+## Verified checkpoint 95 · two parents over the large star
+
+**24 December 2026 UTC.** [The fourth triple](FourthStar.md) is forced on original turn 844424930131975. The alternative would leave two [entire optimal rows](TreeThree/UpperStepsThin.lean). [A short replacement](TreeThree/UpperStepsLong.lean) keeps them both while gaining a move. [The remaining strict game](TreeThree/UpperStepsFourth.lean) now has every occurrence of $E$ at depth one. [Prior work](PRIOR_ART.md#the-fourth-triple) includes the longer exchange proposed here earlier. This proves the first shape comparison of the five-row proposal. The other comparisons and the underlying pair lengths remain open. The full bounds are unchanged.
+
 ## Parallel investigations · drafts and finite tests
 
 - [Five upper rows](FiveUpper.md) would reduce the product to iterating a function built from one pair problem. [A separate tail estimate](NarrowRays.md) allows an arbitrary prefix. Both are paper arguments.

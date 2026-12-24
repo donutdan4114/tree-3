@@ -1,0 +1,81 @@
+import TreeThree.UpperStepsFourth
+import TreeThree.DoubleStarBridge
+
+/-! The first four triples in a common colour frame. -/
+noncomputable section
+namespace TreeThree.UpperSteps
+open TreeResearch
+open StarWarm (leaves)
+open GlobalExchange FundingShapes
+open FriedmanOrderBridge (TREE)
+open StarBridge (Same image imageOrder)
+open StarChoice (candidate)
+open Shift (Payload)
+open JointForce (thirdRow thirdCost second)
+open QuadPhase (Trio Match)
+open TrioMore (Three)
+
+private theorem transfer {d : Fin 3} {a : Fin 2} {w : Bi} {x y : Trio} {T : Tree 3}
+    (p : Payload w) (both : MixOrder.Both x y) (h : Same (image d a w x) T) :
+    Same (image d a w y) T :=
+  ⟨ProfileTrees.law.trans ((imageOrder d a p).mpr both.2) h.1,
+    ProfileTrees.law.trans h.2 ((imageOrder d a p).mpr both.1)⟩
+
+theorem fourthCost {k} (eq : k = leaves-1) :
+    QuadPhase.cost (term k (double k)) = Trio.initial+3 := by
+  rw [term,UnaryWarm.cost3,UnaryWarm.jSize]
+  have := sizes k
+  have : Trio.initial = 3*k+8 := by subst k; decide
+  omega
+
+theorem uppercase {moves : List (Tree 3)} (legal : TreeLegal 1 moves)
+    (opt : moves.length = TREE 3) :
+    ∃ (d : Fin 3) (a : Fin 2) (w : Bi) (T U V W : Tree 3), Payload w ∧
+      moves[844424930131971]? = some T ∧ Same (image d a w candidate) T ∧
+      moves[844424930131972]? = some U ∧ U.n = 844424930131973 ∧
+      Same (image d a w (TwoRows.row false)) U ∧
+      moves[844424930131973]? = some V ∧ V.n = 844424930131974 ∧
+      Same (image d a w (thirdRow (leaves-1) false)) V ∧
+      moves[844424930131974]? = some W ∧ W.n = 844424930131975 ∧
+      Same (image d a w (term (leaves-1) (double (leaves-1)))) W := by
+  obtain ⟨x,xs,play,ok,len,d,a,w,p,pre,T,ts,post,e,size,links,pos,h⟩ :=
+    StarBridge.block legal opt
+  have o := TrioNext.ofMaximum (TrioMore.tripleSpec _) play ok len
+  have one := transfer p (StarOpening.first o) h
+  have ht : 42 ≤ Trio.initial := by decide
+  have reach := BinaryDelay.reach ht
+  have long := BinaryDelay.length ht o
+  match xs with
+  | [] => rw [List.length_cons,List.length_nil] at long; omega
+  | [_] => rw [List.length_cons,List.length_cons,List.length_nil] at long; omega
+  | [_,_] => simp only [List.length_cons,List.length_nil] at long; omega
+  | y::z::q::ys =>
+    have both : MixOrder.Both z (thirdRow (leaves-1) false) := DoubleStar.third rfl o
+    have forced := fourth (k:=leaves-1) rfl o
+    cases links with
+    | cons _ tail =>
+      cases tail with
+      | @cons _ U _ rest hu last =>
+        cases last with
+        | @cons _ V _ _ hv last' =>
+          cases last' with
+          | @cons _ W _ _ hw _ =>
+            have four := transfer p forced hw
+            have sz : W.n = (image d a w (term (leaves-1) (double (leaves-1)))).n :=
+              le_antisymm (ProfileTrees.mono four.2) (ProfileTrees.mono four.1)
+            rw [StarBridge.imageSize _ _ p,fourthCost rfl] at sz
+            have two := transfer p (second o) hu
+            have three := transfer p both hv
+            have u : U.n = (image d a w (TwoRows.row false)).n :=
+              le_antisymm (ProfileTrees.mono two.2) (ProfileTrees.mono two.1)
+            have v : V.n = (image d a w (thirdRow (leaves-1) false)).n :=
+              le_antisymm (ProfileTrees.mono three.2) (ProfileTrees.mono three.1)
+            rw [StarBridge.imageSize _ _ p,TwoRows.rowCost] at u
+            rw [StarBridge.imageSize _ _ p,thirdCost rfl] at v
+            refine ⟨d,a,w,T,U,V,W,p,pos,one,?_,u,two,?_,v,three,?_,sz,four⟩ <;>
+              rw [e,List.getElem?_append_right (by omega),size] <;> rfl
+
+#print axioms fourthCost
+#print axioms uppercase
+end TreeThree.UpperSteps
+end

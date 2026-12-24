@@ -2,7 +2,7 @@
 
 **24 December 2026 UTC.** Suppose one tree must come from an upper class and the other two from a middle class. Give the player just one vertex to spend above the three minima. [Every longest play spends it on the upper tree](TreeThree/OneCoverOpen.lean) under the hypotheses below. Even a single available extension is enough. If that extension is below every larger upper, this resolves the entire upper choice. The exact length then requires just one pair length.
 
-This note gives the Lean results needed for the size-one and size-two steps of [the five-row proposal](FiveUpper.md). The application to the specific upper shapes in part III of that proposal is still open. Neither endpoint of the TREE(3) interval changes.
+This note gives the Lean results needed for the size-one and size-two steps of [the five-row proposal](FiveUpper.md). [The first application in III.a](FourthStar.md) is verified. The subsequent upper choices remain open. Neither endpoint of the TREE(3) interval changes.
 
 ## Game and exact formulas
 

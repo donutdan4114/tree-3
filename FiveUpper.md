@@ -1,6 +1,6 @@
 # Eliminating the entire upper arm
 
-24 December 2026 UTC. Proposed theorem with [independent paper review](PRIOR_ART.md#eliminating-the-upper-arm). Use [the marked division](MarkedBlock.md) and [the pair packets](MiddlePairs.md). [Lean verifies the division in I under closure above the least tree and the needed one- and two-unit pair cases](OneCover.md) in the physical upper domains with the stated hypotheses. The general scalar result of II and the application in III remain drafts. No assertion of priority. No improvement of a global TREE(3) bound.
+24 December 2026 UTC. Proposed theorem with [independent paper review](PRIOR_ART.md#eliminating-the-upper-arm). Use [the marked division](MarkedBlock.md) and [the pair packets](MiddlePairs.md). [Lean verifies the division in I under closure above the least tree and the needed one- and two-unit pair cases](OneCover.md) in the physical upper domains with the stated hypotheses. [Lean also verifies the conclusion of III.a](FourthStar.md) using a shorter exchange. The general scalar result of II and the remaining applications in III are drafts. No assertion of priority. No improvement of a global TREE(3) bound.
 
 ## Result
 
@@ -144,6 +144,8 @@ By MarkedCut.product and MarkedCut.order the product starts at $t+2=3b+1$ with u
 
 ### III.a After $Z$
 
+[UpperSteps.stages](TreeThree/UpperStepsFourth.lean) proves this step directly for every actual optimal Three play, using the verified decomposition. [A shorter replacement](FourthStar.md#why-branching-loses-a-turn) suffices for the contradiction below.
+
 Every occurrence of $E$ is a terminal star. A vertex with at least $d+1$ children cannot have more than $d+1$ by exclusion of $Z$, or have a nonleaf child by exclusion of $Y$. Its $d+1$ children are therefore all tips. Since the upper strictly exceeds $E$, every such upper takes $UE$. There is precisely one spare unit at $t+3$ over $(UE,Y,Y)$. The covers of $UE$ in this domain are $U^2E$ and $[E,\ell]$, by the position of the spare vertex outside a terminal star. I rules out an upper $UE$ first, so one of these covers occurs with $Y,Y$.
 
 If $[E,\ell]$ comes first, every surviving upper consists of a unary chain above a single $E$. Indeed any branching ancestor of an $E$ would admit $[E,\ell]$. Write the upper $U^{i+1}E$. The remaining normalized product is II with $k=2,n=2$. It must start with $i=2$ and $Y,Y$, and then use only $i\le1$.
@@ -183,6 +185,6 @@ A pure order argument for II that sorts any product with a chain is false for **
 
 ## Verification priorities
 
-1. Apply [the verified one-cover and two-row results](OneCover.md) to the specific residuals in III. Check upper membership, closure, covers, comparison by size in the chain cases and the gains from replacing the other choices.
+1. Apply [the verified one-cover and two-row results](OneCover.md) to the specific residuals in III.b and III.c. Check upper membership, closure, covers, comparison by size in the chain cases and the gains from replacing the other choices.
 2. For the general scalar statement of II beyond this application, the single-middle case and arbitrary initial budgets remain to be verified.
 3. Evaluate the still unknown $a(r)$. The particularly small first input is $r=2$. The [sharper division](PairThreshold.md) now applies at that input. The strictly larger pair game remains open. This work does not replace an evaluation by an unevaluated search or claim a global solution.

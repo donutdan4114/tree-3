@@ -3677,6 +3677,49 @@ import TreeThree
 #print axioms TreeThree.OneCover.twoRows
 #check TreeThree.OneCover.twoLength
 #print axioms TreeThree.OneCover.twoLength
+#print axioms TreeThree.UpperSteps.afterOf
+#check TreeThree.UpperSteps.actual
+#print axioms TreeThree.UpperSteps.actual
+#print axioms TreeThree.UpperSteps.base
+#print axioms TreeThree.UpperSteps.above
+#print axioms TreeThree.UpperSteps.domain
+#print axioms TreeThree.UpperSteps.childOver
+#print axioms TreeThree.UpperSteps.unary
+#print axioms TreeThree.UpperSteps.deep
+#check TreeThree.UpperSteps.choices
+#print axioms TreeThree.UpperSteps.choices
+#print axioms TreeThree.UpperSteps.thinBase
+#print axioms TreeThree.UpperSteps.Thin.more
+#print axioms TreeThree.UpperSteps.thinDomain
+#print axioms TreeThree.UpperSteps.Thin.step
+#check TreeThree.UpperSteps.thinOrder
+#print axioms TreeThree.UpperSteps.thinOrder
+#check TreeThree.UpperSteps.thinOpt
+#print axioms TreeThree.UpperSteps.thinOpt
+#print axioms TreeThree.UpperSteps.low
+#print axioms TreeThree.UpperSteps.lowFork
+#print axioms TreeThree.UpperSteps.leafCase
+#print axioms TreeThree.UpperSteps.edgeCase
+#print axioms TreeThree.UpperSteps.sideCase
+#print axioms TreeThree.UpperSteps.sizes
+#print axioms TreeThree.UpperSteps.separate
+#print axioms TreeThree.UpperSteps.avoid
+#print axioms TreeThree.UpperSteps.inGame
+#check TreeThree.UpperSteps.rows
+#print axioms TreeThree.UpperSteps.rows
+#print axioms TreeThree.UpperSteps.termFixed
+#check TreeThree.UpperSteps.longer
+#print axioms TreeThree.UpperSteps.longer
+#check TreeThree.UpperSteps.openAfter
+#print axioms TreeThree.UpperSteps.openAfter
+#check TreeThree.UpperSteps.stages
+#print axioms TreeThree.UpperSteps.stages
+#check TreeThree.UpperSteps.fourth
+#print axioms TreeThree.UpperSteps.fourth
+#check TreeThree.UpperSteps.fourthCost
+#print axioms TreeThree.UpperSteps.fourthCost
+#check TreeThree.UpperSteps.uppercase
+#print axioms TreeThree.UpperSteps.uppercase
 #print axioms TreeThree.ShiftTax.markerSize
 #print axioms TreeThree.ShiftTax.limited
 #print axioms TreeThree.ShiftTax.nodeFree
