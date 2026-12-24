@@ -32,6 +32,7 @@ import TreeThree.StrictSeedsProbe
 import TreeThree.InsideBridge
 import TreeThree.InsideNext
 import TreeThree.InsideFiveBridge
+import TreeThree.FanRows
 import TreeThree.TaxLeapFinal
 import TreeThree.ShiftTax
 import TreeThree.TagPeakFirst
@@ -691,6 +692,30 @@ open Lean
 #print axioms TreeThree.InsideDepth.uppercase
 #check TreeThree.InsideDepth.inAll
 #print axioms TreeThree.InsideDepth.inAll
+#check TreeThree.FanCut.code
+#print axioms TreeThree.FanCut.code
+#check TreeThree.FanCut.bound
+#print axioms TreeThree.FanCut.bound
+#check TreeThree.FanCut.pay
+#print axioms TreeThree.FanCut.pay
+#check TreeThree.FanCut.exactSingle
+#print axioms TreeThree.FanCut.exactSingle
+#check TreeThree.FanCut.exactPair
+#print axioms TreeThree.FanCut.exactPair
+#check TreeThree.FanCut.exactRest
+#print axioms TreeThree.FanCut.exactRest
+#check TreeThree.FanCut.forced
+#print axioms TreeThree.FanCut.forced
+#check TreeThree.FanCut.mandatory
+#print axioms TreeThree.FanCut.mandatory
+#check TreeThree.FanCut.fixedRow
+#print axioms TreeThree.FanCut.fixedRow
+#check TreeThree.FanCut.pairRow
+#print axioms TreeThree.FanCut.pairRow
+#check TreeThree.FanCut.five
+#print axioms TreeThree.FanCut.five
+#check TreeThree.FanCut.uppercase
+#print axioms TreeThree.FanCut.uppercase
 #check TreeThree.ShiftTax.concatenate
 #print axioms TreeThree.ShiftTax.concatenate
 #check TreeThree.ShiftTax.capacity
@@ -1188,6 +1213,18 @@ run_cmd do
     CollectAxioms.collect ``TreeThree.InsideDepth.five
     CollectAxioms.collect ``TreeThree.InsideDepth.uppercase
     CollectAxioms.collect ``TreeThree.InsideDepth.inAll
+    CollectAxioms.collect ``TreeThree.FanCut.code
+    CollectAxioms.collect ``TreeThree.FanCut.bound
+    CollectAxioms.collect ``TreeThree.FanCut.pay
+    CollectAxioms.collect ``TreeThree.FanCut.exactSingle
+    CollectAxioms.collect ``TreeThree.FanCut.exactPair
+    CollectAxioms.collect ``TreeThree.FanCut.exactRest
+    CollectAxioms.collect ``TreeThree.FanCut.forced
+    CollectAxioms.collect ``TreeThree.FanCut.mandatory
+    CollectAxioms.collect ``TreeThree.FanCut.fixedRow
+    CollectAxioms.collect ``TreeThree.FanCut.pairRow
+    CollectAxioms.collect ``TreeThree.FanCut.five
+    CollectAxioms.collect ``TreeThree.FanCut.uppercase
     CollectAxioms.collect ``TreeThree.ShiftTax.concatenate
     CollectAxioms.collect ``TreeThree.ShiftTax.capacity
     CollectAxioms.collect ``TreeThree.ShiftTax.upper

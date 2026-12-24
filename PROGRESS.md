@@ -587,6 +587,10 @@ Together these leave [two possibilities](TwoRows.md) for turn 844,424,930,131,97
 
 **24 December 2026 UTC.** The strict part of every pair row has [at least $3+2^{1000t}$ terms](TreeThree/InsideDepth.lean). [Lean proves](TreeThree/InsideFiveBridge.lean) that every middle tree up to size $V=b+5+2^{1000t}$ occurs with $Y$ and each of the five different fixed uppers in every longest TREE(3) history. This includes the complete configurations in [InsideFull](TreeThree/InsideFull.lean) through $20t+1$ full levels. [The recurrence for the compulsory count](InsideFive.md) is paper arithmetic checked on small cases. The first strict continuation starts with [two known sizes](TreeThree/InsideNext.lean). Its shapes, the added lengths at larger sizes and the other maxima remain open. See the [source review](PRIOR_ART.md#compulsory-families-in-five-rows). Neither global bound changes.
 
+## Verified checkpoint 101 · forced order in all five single-tree segments
+
+**24 December 2026 UTC.** [The avoidance code](TreeThree/FanFinal.lean) preserves a limit on the number of nonleaf children at degree-$d$ sites. [Three comb tests](TreeThree/FanBound.lean) and [the pruning exchange](TreeThree/FanPay.lean) force an exact split in the whole middle class from $s\ge1000d$, $d\ge7$. [Every optimum](TreeThree/FanOrder.lean) has $d$ nonempty descending blocks. Each is optimal at its actual start and spends that allowance on its first move. [The positional correspondence](TreeThree/FanRows.lean) gives five such segments in every longest original play, totaling $1,407,374,883,553,270$ blocks. See [the recurrence](FanCut.md) and [source review](PRIOR_ART.md#descending-levels-in-five-rows). The strict prefixes, fixed-level lengths and unmarked remainder are open. The run passed 3,375 main axiom checks, both focused lowercase statements and all 34 research programs. Neither global bound changes.
+
 ## Parallel investigations · drafts and finite tests
 
 - The [general scalar claim](FiveUpper.md) beyond the cases used for the verified formula and [the tail estimate](NarrowRays.md) for an arbitrary prefix are paper arguments.
@@ -617,7 +621,7 @@ Together these leave [two possibilities](TwoRows.md) for turn 844,424,930,131,97
 ## Open work
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.
-2. Resolve the [two remaining triple maxima](Fusion.md#six-compulsory-blocks). Evaluate the [product and remainder](MarkedBlock.md). Use [the fivefold reduction](FivePair.md) to target the [strict pair game](PairThreshold.md) at two spare vertices. Use [the forced pair](InsideOpening.md) to restrict all later terms. Separate the contribution of terms beyond [the known size range](InsideFive.md). Evaluate the remaining strict and single-tree games and seek a recurrence with known initial data.
+2. Resolve the [two remaining triple maxima](Fusion.md#six-compulsory-blocks). Evaluate the [product and remainder](MarkedBlock.md). Evaluate the [single-tree levels](FanCut.md) at the allowances reached. Use [the fivefold reduction](FivePair.md) to target the [strict pair game](PairThreshold.md) at two spare vertices. Use [the forced pair](InsideOpening.md) to restrict all later terms. Separate the contribution of terms beyond [the known size range](InsideFive.md). Evaluate the remaining strict and single-tree games and seek a recurrence with known initial data.
 3. Find a [prefix meeting the active case](Counting.md) in every longest play, or build a globally optimal exception. The finite grid construction only gives a legal prefix.
 4. Verify [the finite-exponent induction](Normalize.md) and compare the structural and norm-based hierarchies at actual inputs. Check the [prior results](PRIOR_ART.md#other-formalizations) first.
 

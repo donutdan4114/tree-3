@@ -32,6 +32,7 @@ import TreeThree.StrictSeedsProbe
 import TreeThree.InsideBridge
 import TreeThree.InsideNext
 import TreeThree.InsideFiveBridge
+import TreeThree.FanRows
 import TreeThree.TaxLeapFinal
 import TreeThree.ShiftTax
 import TreeThree.TagPeakFirst

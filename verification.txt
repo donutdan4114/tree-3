@@ -6735,6 +6735,207 @@ TreeThree.InsideDepth.inAll {n : ℕ} {T W : TreeResearch.Tree 1} {a : Fin 2} {c
   TreeThree.Profile.Present TreeThree.ProfileTrees.E moves
     (TreeThree.StarBridge.image c a w ![W, TreeThree.StarWarm.J (n + 1), T])
 'TreeThree.InsideDepth.inAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.bushIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.FanCut.bound {d j s : ℕ} (hd : 7 ≤ d) (hj : 2 ≤ j) (le : j ≤ d) (large : 1000 * d ≤ s)
+  (compile : TreeThree.FanCut.Compilation d j) : TreeThree.FanCut.ChartBound d j s
+'TreeThree.FanCut.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.chargeBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.stateCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanChart.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanChart.compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanChart.load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanChart.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanChart.paid' depends on axioms: [propext, Quot.sound]
+'TreeThree.FanCut.rateRoom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.Low.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.Low.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.dMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.dSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.dive' depends on axioms: [propext, Quot.sound]
+'TreeThree.FanCut.own' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.towerPays' depends on axioms: [propext, Quot.sound]
+'TreeThree.FanCut.compileAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.biggerStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.elongated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.middleClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.firstClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.lowerClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.upperClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.belowClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.pairLevels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.restLevels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.stateSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.FanCut.code {d j : ℕ} (hd : 7 ≤ d) (hj : 2 ≤ j) (le : j ≤ d) : TreeThree.FanCut.Compilation d j
+'TreeThree.FanCut.code' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.FanCut.pay {d : ℕ} (hd : 7 ≤ d) (j s : ℕ) (hj : 2 ≤ j) (le : j ≤ d) (large : 1000 * d ≤ s) :
+  GlobalExchange.Affordable s (TreeThree.FanCut.classAt d j) (TreeThree.FanCut.below d j)
+'TreeThree.FanCut.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.FanCut.exactSingle {d s : ℕ} (hd : 7 ≤ d) (large : 1000 * d ≤ s) :
+  GlobalExchange.peak s (TreeThree.MarkedCut.mid (d - 1)) = TreeThree.FanCut.blocks d d s
+'TreeThree.FanCut.exactSingle' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.FanCut.exactPair {n r : ℕ} (eq : n + 1 = TreeThree.StarWarm.leaves - 1) (lo : 2 ≤ r) :
+  ∃ p,
+    TreeThree.Trio.Maximum (TreeThree.MiddleSingle.Large (n + 1)) (3 * (n + 4) + r) p ∧
+      1000 * (n + 2) ≤ n + 4 + r + p ∧
+        TreeThree.FivePair.pairs r = p + TreeThree.FanCut.blocks (n + 2) (n + 2) (n + 4 + r + p)
+'TreeThree.FanCut.exactPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.FanCut.exactRest {n : ℕ} (eq : n + 1 = TreeThree.StarWarm.leaves - 1) :
+  ∃ g,
+    TreeThree.Trio.Maximum (TreeThree.Inside.Rest n) (3 * (n + 4) + 3) g ∧
+      1000 * (n + 2) ≤ n + 4 + 3 + g ∧
+        TreeThree.FivePair.pairs 2 = 1 + g + TreeThree.FanCut.blocks (n + 2) (n + 2) (n + 4 + 3 + g)
+'TreeThree.FanCut.exactRest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.rowIn' depends on axioms: [propext, Quot.sound]
+'TreeThree.FanCut.rowEnd' depends on axioms: [propext, Quot.sound]
+'TreeThree.FanCut.rowOut' depends on axioms: [propext, Quot.sound]
+'TreeThree.FanCut.highSlot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.takeSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.frameSafe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.frameMatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.frameLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.frameSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.frameContains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.headerLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.headerRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.headerReflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.headerExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.headerSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.TrioTest.map' depends on axioms: [propext, Quot.sound]
+'TreeThree.FanCut.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.packedEq' depends on axioms: [propext, Quot.sound]
+'TreeThree.FanCut.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.Level.ofReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.familyHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.lowLeaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.lowGraft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.lowD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.bumpLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.bumpWide' depends on axioms: [propext, Quot.sound]
+'TreeThree.FanCut.bumpStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.bumpIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.bumpSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.baseLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.baseIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.baseChild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.baseSize' depends on axioms: [propext, Quot.sound]
+'TreeThree.FanCut.splitMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.belowPacked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.edgePacked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.underPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.extendLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.fullBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.FanCut.forced {d j s : ℕ} {xs : List (TreeResearch.Tree 1)} (hd : 7 ≤ d) (lo : 1 ≤ j) (le : j ≤ d)
+  (large : 1000 * d ≤ s) (opt : TreeThree.Phase.Best s (TreeThree.FanCut.classAt d j) xs) :
+  TreeThree.FanCut.Ordered d j s xs
+'TreeThree.FanCut.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.FanCut.mandatory {d s : ℕ} {xs : List (TreeResearch.Tree 1)} (hd : 7 ≤ d) (large : 1000 * d ≤ s)
+  (opt : TreeThree.Phase.Best s (TreeThree.MarkedCut.mid (d - 1)) xs) : TreeThree.FanCut.Ordered d d s xs
+'TreeThree.FanCut.mandatory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.Served.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.served' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.servedPlain' depends on axioms: [propext, Quot.sound]
+'TreeThree.FanCut.Served.align' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.affordable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.codingPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.replaceRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.FanCut.fixedRow {n : ℕ} {W : TreeResearch.Tree 1} {r s : ℕ} {xs : List TreeThree.QuadPhase.Trio}
+  (eq : n + 1 = TreeThree.StarWarm.leaves - 1) (w : TreeThree.MarkedCut.top (n + 1) W) (lo : 2 ≤ r)
+  (fee : s + (n + 4) = 3 * (n + 4) + r + W.n)
+  (opt : TreeThree.TrioNext.Opt s (TreeThree.LeastUpper.Fixed (n + 1) W) xs) : TreeThree.FanCut.Row n r W xs
+'TreeThree.FanCut.fixedRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.FanCut.pairRow {n r : ℕ} {xs : List TreeThree.QuadPhase.Trio} (eq : n + 1 = TreeThree.StarWarm.leaves - 1)
+  (lo : 2 ≤ r) (opt : TreeThree.TrioNext.Opt (3 * (n + 4) + r) (TreeThree.MiddleCut.Pairs (n + 1)) xs) :
+  TreeThree.FanCut.Row n r (TreeThree.StarWarm.B (n + 1)) xs
+'TreeThree.FanCut.pairRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.Written.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.assignSubset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.noEdgeFits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.regularSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.nonleafBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.regularFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.FanCut.five {n : ℕ} {x y : TreeThree.QuadPhase.Trio} {xs : List TreeThree.QuadPhase.Trio}
+  (eq : n + 1 = TreeThree.StarWarm.leaves - 1)
+  (opt : TreeThree.TrioNext.Opt TreeThree.Trio.initial TreeThree.TrioMore.Three (x :: y :: xs)) :
+  TreeThree.FanCut.Layout n (x :: y :: xs)
+'TreeThree.FanCut.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.FanCut.uppercase {moves : List (TreeResearch.Tree 3)} (legal : TreeResearch.TreeLegal 1 moves)
+  (opt : moves.length = FriedmanOrderBridge.TREE 3) :
+  ∃ c a w trios pre part post,
+    TreeThree.Shift.Payload w ∧
+      moves = pre ++ (part ++ post) ∧
+        pre.length = 844424930131971 ∧
+          TreeThree.TrioNext.Opt TreeThree.Trio.initial TreeThree.TrioMore.Three trios ∧
+            TreeThree.FanCut.Layout (TreeThree.StarWarm.leaves - 2) trios ∧
+              List.Forall₂ (fun x U => TreeThree.StarBridge.Same (TreeThree.StarBridge.image c a w x) U) trios part
+'TreeThree.FanCut.uppercase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.arity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.bigD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.Domain.down' depends on axioms: [propext, Quot.sound]
+'TreeThree.FanCut.State.hn' depends on axioms: [propext, Quot.sound]
+'TreeThree.FanCut.State.ha' depends on axioms: [propext, Quot.sound]
+'TreeThree.FanCut.State.an' depends on axioms: [propext, Quot.sound]
+'TreeThree.FanCut.State.nd' depends on axioms: [propext, Quot.sound]
+'TreeThree.FanCut.State.ad' depends on axioms: [propext, Quot.sound]
+'TreeThree.FanCut.State.ab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.State.bc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.State.ba' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.State.cb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.State.zc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.State.lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.State.lc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.State.lz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.State.wb' depends on axioms: [propext, Quot.sound]
+'TreeThree.FanCut.State.wc' depends on axioms: [propext, Quot.sound]
+'TreeThree.FanCut.tagHas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.tagFee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.tagPayload' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.tagReflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.tagAvoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.prepReflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.Low.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.Low.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.Low.stem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.Low.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.tagLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.prepLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.familyAbove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.familyInside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.familyBeside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.domAbove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.domInside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.domBeside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.testPast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.testLeaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.dLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.testRootLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.testRootReflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.testCrownSize' depends on axioms: [propext, Quot.sound]
+'TreeThree.FanCut.patternCost' depends on axioms: [propext, Quot.sound]
+'TreeThree.FanCut.patternReflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.underPattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.State.place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.State.label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.State.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.State.write' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.Labels.miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.Labels.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.Labels.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.Labels.cost' depends on axioms: [propext, Quot.sound]
+'TreeThree.FanCut.Labels.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.FanCut.Written.info' depends on axioms: [propext, Quot.sound]
 'TreeThree.ShiftTax.markerSize' depends on axioms: [propext, Quot.sound]
 'TreeThree.ShiftTax.limited' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.ShiftTax.nodeFree' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -6800,7 +7001,7 @@ TreeThree.ShiftTax.arithmetic :
         TreeThree.ShiftTax.arithmeticHigh < TreeThree.TaxLeap.Diagonal.arithmeticHigh
 'TreeThree.ShiftTax.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.ShiftTax.arithmeticPaid' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 3216 axiom checks.
+Passed 3375 axiom checks.
 structure FriedmanOrderBridge.Rooted (q : ℕ) : Type
 number of parameters: 1
 fields:
