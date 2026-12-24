@@ -24,7 +24,8 @@ second = {m for m in local if m.startswith('TreeThree.DiagonalNext') and m not i
 hyper = {m for m in local if m.startswith('TreeThree.Hyper')
          and m not in {'TreeThree.HyperWindow', 'TreeThree.HyperBridge', 'TreeThree.HyperFinal', 'TreeThree.HyperCycles'}}
 pure = {'TreeThree.'+m for m in ('WidePure','PureBudget','PureGrowth','PureLevels','PureFinal')}
-dedicated |= pure | hyper | second | boost | highfans | safe | fans | spines | segments | bands | sweeps | guards
+width = {m for m in local if m.startswith('TreeThree.WidthBoost')}
+dedicated |= width | pure | hyper | second | boost | highfans | safe | fans | spines | segments | bands | sweeps | guards
 def row(label, keys):
     text = ''.join(code[k]+'\n' for k in keys)
     lines = sum(len(code[k].splitlines()) for k in keys)
@@ -45,9 +46,12 @@ row('Diagonal replay',boost)
 row('Second diagonal',second)
 row('Nested replays',hyper)
 row('Green side game and comparison',pure)
+row('Repeated side games',width)
 row('Lower bound, dedicated',dedicated)
 row('Ninth move and tie', {m for m in local if m.startswith(('TreeThree.Nine','TreeThree.Ninth','TreeThree.Twin')) and m != 'TreeThree.TwinInterval'})
-row('New ceiling and combined interval', {m for m in local if m.startswith('TreeThree.UpperGhost') or m == 'TreeThree.TwinInterval'})
+row('Single shift and prior interval', {m for m in local if m.startswith('TreeThree.UpperGhost') or m == 'TreeThree.TwinInterval'})
+row('Repeated inversions and interval', {m for m in local if m.startswith(('TreeThree.UpperShift','TreeThree.UpperIter')) or m == 'TreeThree.Repeated'})
+row('Three marked phases and turn ten', {m for m in local if m.startswith(('TreeThree.MarkedNext','TreeThree.SimplePhase','TreeThree.Ten')) or m in {'TreeThree.OpenFormula','TreeThree.SharedFinish','TreeThree.GreenForests'}})
 row('Project extension',local)
 row('Verification and measurement',['Check','Measure'])
 row('Imported Barstein source',src)
@@ -58,6 +62,7 @@ def visit(m):
     imports.add(m)
     for child in re.findall(r'^import\s+(\S+)',code[m],re.M):
         visit(child)
+visit('TreeThree.Repeated')
 visit('TreeThree.PureFinal')
 visit('TreeThree.HyperSpread')
 row('Local transitive imports incl. main',imports)
@@ -67,7 +72,7 @@ for line in (base/'deps.log').read_text().splitlines():
         _,md,total,thms=line.split()
         assert md not in deps
         deps[md]=int(total),int(thms)
-assert pure | {'TreeThree.Goucher', 'TreeThree.SpineGap','TreeThree.BandTail','TreeThree.AfterBand','TreeThree.Guard','TreeThree.FanGuard','TreeThree.SafeBoost','TreeThree.HighFan','TreeThree.BoostNext','TreeThree.DiagonalNext','TreeThree.HyperBound','TreeThree.HyperSpread'} <= deps.keys() and (module.keys() & deps.keys()) <= imports
+assert pure | {'TreeThree.Repeated','TreeThree.WidthBoostRoll','TreeThree.UpperIterFinal','TreeThree.Goucher', 'TreeThree.SpineGap','TreeThree.BandTail','TreeThree.AfterBand','TreeThree.Guard','TreeThree.FanGuard','TreeThree.SafeBoost','TreeThree.HighFan','TreeThree.BoostNext','TreeThree.DiagonalNext','TreeThree.HyperBound','TreeThree.HyperSpread'} <= deps.keys() and (module.keys() & deps.keys()) <= imports
 print('\nLean axiom traversal                Files    Decls  Thm info')
 def used(label,keys):
     keys = set(keys) & deps.keys()

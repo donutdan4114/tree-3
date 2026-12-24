@@ -4,7 +4,7 @@ The [research index](RESEARCH.md) groups attempts by question, including failed 
 
 ## Status
 
-**TREE(3) is still unevaluated.** The long-term objective is an exact evaluation with a checked Lean proof. [The latest opening theorem](Nine.md) proves the two rows tie and fixes turn nine. [The current interval](TreeThree/TwinInterval.lean) retains the checkpoint 48 lower bound and [reduces the upper bound](Ceiling.md).
+**TREE(3) is still unevaluated.** The long-term objective is an exact evaluation with a checked Lean proof. [The tenth tree](Ten.md) is forced in both optimal rows. [The latest interval](TreeThree/Repeated.lean) strictly improves both endpoints, with [a separate arithmetic version](Repeated.md#an-alternative-with-just-arithmetic).
 
 ## Verified checkpoint 1
 
@@ -313,7 +313,7 @@ TREE(3) remains unevaluated. At this checkpoint the full verification transcript
 ## Verified checkpoint 51 · a smaller upper bound
 
 - The [terminal encoding](TreeThree/UpperGhostRaw.lean) permits a spare expression before every encoded continuation after only seven moves. [UpperGhost.middle](TreeThree/UpperGhostRoom.lean) uses it to bound the entire game by the old ceiling for the binary start minus six.
-- [UpperGhost.roundedJump](TreeThree/UpperGhost.lean) beats the previous upper bound even after $\lfloor M/8\rfloor$ diagonal tower operations, with $M$ the old binary-start ceiling. [Twin.interval](TreeThree/TwinInterval.lean) combines this with the current lower result. [Ceiling.md](Ceiling.md) describes the two inversions. Priority and independent review remain open.
+- [UpperGhost.roundedJump](TreeThree/UpperGhost.lean) beats the previous upper bound even after $\lfloor M/8\rfloor$ diagonal tower operations, with $M$ the old binary-start ceiling. [Twin.interval](TreeThree/TwinInterval.lean) combines this with the checkpoint 48 lower result. [Ceiling.md](Ceiling.md) describes the two inversions. Priority and independent review remain open.
 
 ## Checks for checkpoints 49 to 51
 
@@ -322,6 +322,24 @@ The working tree and a separate build with freshly compiled project and upstream
 ## Turn ten · finite test
 
 [The marked pools](tools/tenth.py) have 140 shapes in each row. The test verifies all 19,600 ordered comparisons per direction and direct counterexamples to exchanging the tags across an interleaved pair. Every smaller shape has an affordable proper enlargement. The remaining 88 full-size possibilities have one through five sides. These counts are separate from the unbounded Lean theorems.
+
+## Verified checkpoint 52 · a longer play
+
+[WidthBoost.equality](TreeThree/WidthBoostBridge.lean) proves that projecting the previous count to a possible endgame score left the guarantee unchanged. The new gain comes from [playing that whole guarantee inside a marked block](TreeThree/WidthBoostRoll.lean) and repeatedly using two more side games at a time. Decreasing the length of a fixed path separates consecutive stages. When only one fixed path remains, the free side needs extra green parents as well. [The cost proof](TreeThree/WidthBoostMath.lean) lets the replay depth change between pairs.
+
+## Verified checkpoint 53 · many upper inversions
+
+[Two expression coordinates](TreeThree/UpperShiftRoom.lean) allow a sequence of extra moves before the real play in all four upper calculations. [Fourteen stages](TreeThree/UpperShiftGap.lean) cover the old lower endpoint. [Repeated.comparison](TreeThree/Repeated.lean) proves the new upper estimate remains below the previous one even after $4L+19$ diagonal tower operations, with $L$ the checkpoint 48 lower bound. The lower comparison repeats $x\mapsto x+R_{4+x}(x)$ more times than a tower of 65,538 twos. The [guide](Repeated.md) separates the stronger symbolic interval from its arithmetic corollary.
+
+## Verified checkpoint 54 · the tenth tree and the two copies of the continuation
+
+- [MarkedNext.phases](TreeThree/MarkedNextWide.lean) orders every optimal marked block by the number of sides beside the tag. The three parts have at least three, exactly two, and at most one. The simple part ends in [two fixed moves](TreeThree/SimplePhaseOptimal.lean).
+- [TenOpening.optimal](TreeThree/TenFinal.lean) forces the tenth tree in the original game. It has a green root, one copy of the pattern passed over on turn four, and five green leaves. [The exclusions](Ten.md) replace each losing first forest with a longer legal history.
+- [GreenForests.residual and formula](TreeThree/TenFinal.lean) reduce the next part to a forest game with widths three and four and total allowance six. The same continuation appears twice. The remaining maxima are unknown.
+
+## Checks for checkpoints 52 to 54
+
+The working tree and a separate build with freshly compiled project and upstream sources gave identical verification transcripts and measurement reports using Lean 4.19.0 and the same cached dependencies. All 1,503 axiom checks, 12 guards and three regression programs passed. [The measurement report](tools/counts.txt) records 68,814 physical lines in 554 extension files. The [research checks](tools/check_research.py) cover 137 entries, 12 finite programs and three opening diagrams. The [finite test](tools/tenth.py) finds seven triples and three quadruples at full cost six for the next forest. None has been shown optimal at that turn.
 
 ## Parallel investigations · drafts and finite tests
 
@@ -333,8 +351,8 @@ The working tree and a separate build with freshly compiled project and upstream
 ## Open work
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.
-2. Evaluate the [common marked maximum](Nine.md#what-remains-to-evaluate) from turn ten. A marked tree now has a single tag, with an unrestricted pure forest or one clean blue side and at most one green companion. Keep the [earlier counterexamples](Eight.md#the-ninth-turn) for prefixes before turn nine.
-3. Test the descending pure side widths in [L26](RESEARCH.md#l--how-much-play-can-we-guarantee). Try increasing the depth during a replay while protecting the outer marker. Test the possibility of replacing the extra leaf in [HighExtra](TreeThree/HighExtra.lean) by a longer branch without creating a comparison. Compare the resulting upper formula to the distinct variant in [UpperResearch.md](UpperResearch.md).
-4. Test longer lists of unused expressions in [the upper calculation](Ceiling.md) and whether an extra allowance permits another inversion. Investigate how much of the product calculation can be eliminated analytically. Compare with other work before claiming priority.
+2. Evaluate the [remaining green forest game](Ten.md#what-remains-to-evaluate) with widths three and four. Compare the ten full-size possibilities at turn eleven. Check the [proposed encodings](Ten.md#next-test) against the cost-six restriction.
+3. Try further width-four blocks before the [descending paths](Repeated.md#how-the-longer-play-fits). Keep the earlier forbidden embeddings and the prepayment of each seed shift.
+4. Test a larger starting allowance in one of the two [upper-bound coordinates](Repeated.md#the-upper-calculation). Compare with the distinct variant in [UpperResearch.md](UpperResearch.md) and external work before claiming priority.
 
 The source snapshot excludes downloaded tools, dependency caches and build products.

@@ -48,6 +48,29 @@ def main():
     widths = Counter(len(t[1])-1 for t in pools[0] if size(t) == 10)
     assert [counts[k] for k in range(4, 11)] == [1, 1, 2, 5, 12, 31, 88]
     assert widths == {1: 51, 2: 32, 3: 3, 4: 1, 5: 1}
+    # Test the remaining shapes at cost 5 and 6. The theorem proving
+    # that every optimum uses the five-leaf forest is in Tenth.lean.
+    def wide(n):
+        return {xs for xs in forests(n) if len(xs) >= 3 and not any(map(zeros, xs))}
+
+    first = wide(5)
+    winner = (G,)*5
+    assert winner in first and len(first) == 5
+    assert Counter(len(xs) for xs in first) == {3: 3, 4: 1, 5: 1}
+    for z, pool, row in zip(tags, pools, rows, strict=True):
+        assert {green(z, *xs) for xs in first} == {
+            t for t in pool if size(t) == 10 and len(t[1]) >= 4
+        }
+        turn10 = green(z, *winner)
+        possible = set()
+        for xs in wide(6):
+            turn11 = green(z, *xs)
+            assert size(turn11) == 11 and ideal(turn11).isdisjoint(row)
+            assert direct(turn10, turn11) == (turn10 in ideal(turn11)) == (len(xs) >= 5)
+            if len(xs) <= 4:
+                possible.add(xs)
+        assert Counter(len(xs) for xs in possible) == {3: 7, 4: 3}
+    print("Full-size wide forests per row on turns 10 and 11:", len(first), len(possible))
     print("Marked shapes at sizes four to ten:", [counts[k] for k in range(4, 11)])
     print("Full shapes by number of sides:", sorted(widths.items()))
     print("Ordered pairs per direction:", len(pools[0])**2)

@@ -1,12 +1,12 @@
 # TREE(3) · Verified results and the remaining problem
 
-**The exact integer remains unknown.** Lean verifies exactly two optimal openings through turn nine, strictly tighter bounds on both sides, the exact comb endpoint, and a product identity. The product encodes a search that has not been evaluated at the full horizon. Priority relative to earlier work is unresolved.
+**The exact integer remains unknown.** Lean verifies exactly two optimal openings through turn ten, strictly tighter bounds on both sides, the exact comb endpoint, and a product identity. The product encodes a search that has not been evaluated at the full horizon. Priority relative to earlier work is unresolved.
 
 ## Which opening wins?
 
 [Forced.three](TreeThree/Forced.lean) proves that every optimum starts with a singleton, a same-colour edge in a second colour, and a fork whose root has the second colour and whose two leaves have the third. [The fourth move](Forced.md) is either a path or a fork with a single edge above it. [Blocks.all](TreeThree/Blocks.lean) forces an uninterrupted final colour block in every optimum for every alphabet with at least three colours.
 
-[Fifth.three](TreeThree/FifthFull.lean) forces the next tree given the fourth. [Fifth.tie](TreeThree/FifthClocks.lean) proves that a tie in the restricted game is equivalent to a tie in the unrestricted game. The [delay theorem](Fifth.md) limits the first possible turn for each other four-vertex alternative. [Seventh.three](TreeThree/Seventh.lean) forces the sixth and seventh moves as well. The [opening guide](Seven.md) explains both strict comparisons. [EightFinal.three and tree](TreeThree/EightFinal.lean) fix the eighth tree in each row. [Nine.three](TreeThree/Ninth.lean) forces the ninth tree, a green root with two copies of the unused pattern. [Twin.realized](TreeThree/TwinFinal.lean) proves **both rows attain TREE(3)**. The [opening guide](Nine.md) explains the strict losses, the tie, and the exact decomposition into three still unknown lengths. [Changing the starting allowance by one](OpeningShift.md) suffices to compare the two games in either direction. [ShiftBounds.jump](TreeThree/ShiftBounds.lean) quantifies the effect relative to TREE(3).
+[Fifth.three](TreeThree/FifthFull.lean) forces the next tree given the fourth. [Fifth.tie](TreeThree/FifthClocks.lean) proves that a tie in the restricted game is equivalent to a tie in the unrestricted game. The [delay theorem](Fifth.md) limits the first possible turn for each other four-vertex alternative. [Seventh.three](TreeThree/Seventh.lean) forces the sixth and seventh moves as well. The [opening guide](Seven.md) explains both strict comparisons. [EightFinal.three and tree](TreeThree/EightFinal.lean) fix the eighth tree in each row. [Nine.three](TreeThree/Ninth.lean) forces the ninth tree, a green root with two copies of the unused pattern. [Twin.realized](TreeThree/TwinFinal.lean) proves **both rows attain TREE(3)**. The [opening guide](Nine.md) explains the strict losses, the tie, and the first decomposition into three lengths. [TenOpening.optimal](TreeThree/TenFinal.lean) forces the tenth move, one copy of the unused pattern and five green leaves below a green root. The [forest reduction](Ten.md#what-remains-to-evaluate) now starts at total cost six and permits only three or four green sides. [Changing the starting allowance by one](OpeningShift.md) suffices to compare the two games in either direction. [ShiftBounds.jump](TreeThree/ShiftBounds.lean) quantifies the effect relative to TREE(3).
 
 ## Which turns are fixed?
 
@@ -14,7 +14,9 @@
 
 ## Latest lower estimate
 
-[PureFinal.fixed](TreeThree/PureFinal.lean) starts with the full lower endpoint $L$ from the nested construction below. [A green side game](Pure.md) gives a new lower bound strictly above $L+R_{2^{999}+4}(L)$, with $R_0$ the tower rule. The [latest combined interval](TreeThree/TwinInterval.lean) retains this lower bound and reduces the upper endpoint.
+[Repeated.comparison](TreeThree/Repeated.lean) starts at the entire lower bound from PureFinal. Repeat the operation $x\mapsto x+R_{4+x}(x)$ at least as many times as a tower of 65,538 twos. The [new guarantee](Repeated.md) is larger still. [Repeated.arithmetic](TreeThree/Repeated.lean) gives a separate version with arithmetic endpoints.
+
+[PureFinal.fixed](TreeThree/PureFinal.lean) starts with the full lower endpoint $L$ from the nested construction below. [A green side game](Pure.md) gives a new lower bound strictly above $L+R_{2^{999}+4}(L)$, with $R_0$ the tower rule. The [preceding combined interval](TreeThree/TwinInterval.lean) retained this lower bound and reduced the upper endpoint.
 
 [Nested replays](Hyper.md) increase the depth with the size of the seed. Start with a function that builds a tower of one more two than its input. Four times, replace the function by a rule that applies it to the input as many times as the value of that input. [HyperFinal.interval](TreeThree/HyperFinal.lean) proves that applying the resulting rule to the previous projected lower endpoint still falls strictly below the new guarantee. [HyperBound.lowerAt](TreeThree/HyperBound.lean) also proves a family of direct bounds for every depth up to the seed.
 
@@ -56,7 +58,9 @@ The [research note](paper/markers.pdf) shows how one extra short branch changes 
 
 ## Arithmetic upper bounds
 
-[UpperGhost.rounding and roundedJump](TreeThree/UpperGhost.lean) give the [current upper estimate](Ceiling.md). Let $M$ be the four-label ceiling for the binary start. The whole game now satisfies $\mathrm{TREE}(3)+6\le M$. Round $M-6$ down to an endgame score. After $\lfloor M/8\rfloor$ iterations of the diagonal tower operation this rounded ceiling is still below its predecessor.
+The [repeated inversion](Repeated.md#the-upper-calculation) replaces the single inversion below. The symbolic count uses a one-colour maximum. The arithmetic version uses $4K+20$ inversions with $K$ a tower of 65,538 twos. Both improve the following ceiling.
+
+[UpperGhost.rounding and roundedJump](TreeThree/UpperGhost.lean) give the [single-shift upper estimate](Ceiling.md). Let $M$ be the four-label ceiling for the binary start. The whole game now satisfies $\mathrm{TREE}(3)+6\le M$. Round $M-6$ down to an endgame score. After $\lfloor M/8\rfloor$ iterations of the diagonal tower operation this rounded ceiling is still below its predecessor.
 
 The [spare turn](ExtraCap.md) is available under four different estimates. The [preceding upper calculation](Inversion.md) uses it to insert seven trees and then a binary game with initial allowance eight. [CapFinal.interval](TreeThree/CapFinal.lean) compares the new ceiling with the two previous ones.
 

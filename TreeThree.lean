@@ -1,3 +1,5 @@
+import TreeThree.Repeated
+import TreeThree.TenFinal
 import TreeThree.TwinInterval
 import TreeThree.PureFinal
 import TreeThree.CapFinal

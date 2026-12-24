@@ -1,6 +1,8 @@
 # A smaller upper bound for TREE(3)
 
-**The new ceiling is below the previous one by at least $\lfloor M/8\rfloor$ iterations of a repeated power-tower calculation.** Here $M$ is an explicit integer defined below. In particular $M\ge\mathrm{TREE}(3)+6$. The proof measures how much we reduced our upper estimate. It leaves the distance to TREE(3) unknown.
+The [repeated inversion proof](Repeated.md) strictly improves the ceiling derived here. The estimate below is the reference point for that comparison.
+
+**This ceiling is below the previous one by at least $\lfloor M/8\rfloor$ iterations of a repeated power-tower calculation.** Here $M$ is an explicit integer defined below. In particular $M\ge\mathrm{TREE}(3)+6$. The proof measures how much we reduced our upper estimate. It leaves the distance to TREE(3) unknown.
 
 ## The comparison
 
@@ -18,7 +20,7 @@ $$
 \boxed{\mathrm{TREE}(3)\le U_3\le M-6,\qquad D^{[\lfloor M/8\rfloor]}(U_3)<U_2.}
 $$
 
-[UpperGhost.rounding and roundedJump](TreeThree/UpperGhost.lean) give both halves. [Twin.interval](TreeThree/TwinInterval.lean) includes the [current lower comparison](Pure.md). The upper calculation does not assume the new tie theorem. It uses a separate argument about the first seven moves.
+[UpperGhost.rounding and roundedJump](TreeThree/UpperGhost.lean) give both halves. [Twin.interval](TreeThree/TwinInterval.lean) includes the [lower comparison at that step](Pure.md). The upper calculation does not assume the opening tie theorem. It uses a separate argument about the first seven moves.
 
 ## Finding room for one more move
 

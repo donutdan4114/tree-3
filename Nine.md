@@ -64,11 +64,11 @@ $$
 s=10+H,\qquad W=s+A(s),\qquad \mathrm{TREE}(3)=W+P(W)-1.
 $$
 
-Each maximum still needs an evaluation. The two competing opening histories have disappeared from the calculation. The next structural problem is the marked game alone, where the sides are either entirely green or consist of one clean blue-containing tree with at most one pure companion. No comparison of publication priority follows from these proofs.
+The [next proof](Ten.md) splits the marked game into three optimal parts and identifies its first move. The remaining formula still contains game maxima. No comparison of publication priority follows from these proofs.
 
 
 ## The next finite test
 
 [The turn-ten program](tools/tenth.py) uses the marked classification and checks all 19,600 ordered pairs among 140 affordable marked shapes in each direction. Every marked shape with fewer than ten vertices has a legal enlargement by one vertex within this pool. A longest marked play cannot begin with such a shape because one could insert the enlargement immediately before it. The argument is [formalized for an arbitrary game](TreeThree/NineTime.lean) in `NineTime.maximal`. The enumeration itself is a Python test.
 
-The 88 full-size shapes split by number of sides. There are 51 with one side, 32 with two, three with three, one with four and one with five. They are candidates only. We have not determined which can begin a longest marked game.
+The 88 full-size shapes split by number of sides. There are 51 with one side, 32 with two, three with three, one with four and one with five. [Tenth.first](TreeThree/Tenth.lean) and [TenOpening.optimal](TreeThree/TenFinal.lean) now show that only the five-side shape can begin a longest marked game.

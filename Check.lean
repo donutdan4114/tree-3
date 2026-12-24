@@ -1763,3 +1763,156 @@ import TreeThree
 #print axioms TreeThree.UpperGhost.roundedJump
 #check TreeThree.Twin.interval
 #print axioms TreeThree.Twin.interval
+
+-- Project both longer plays and repeated upper inversions
+#print axioms TreeThree.WidthBoost.endgame
+#print axioms TreeThree.WidthBoost.pureClock
+#print axioms TreeThree.WidthBoost.recorded
+#print axioms TreeThree.WidthBoost.exactFloor
+#check TreeThree.WidthBoost.equality
+#print axioms TreeThree.WidthBoost.equality
+#print axioms TreeThree.WidthBoost.reach
+#print axioms TreeThree.WidthBoost.global
+#print axioms TreeThree.WidthBoost.seed
+#print axioms TreeThree.WidthBoost.reserve
+#print axioms TreeThree.WidthBoost.depth
+#print axioms TreeThree.WidthBoost.firstBlock
+#print axioms TreeThree.WidthBoost.fee
+#print axioms TreeThree.WidthBoost.availableTurns
+#print axioms TreeThree.WidthBoost.secondBlock
+#print axioms TreeThree.WidthBoost.loaded
+#print axioms TreeThree.WidthBoost.marginAt
+#print axioms TreeThree.WidthBoost.margin
+#print axioms TreeThree.WidthBoost.gap
+#print axioms TreeThree.WidthBoost.rowTwo
+#print axioms TreeThree.WidthBoost.triples
+#print axioms TreeThree.WidthBoost.tripleStart
+#print axioms TreeThree.WidthBoost.pairs
+#print axioms TreeThree.WidthBoost.ample
+#print axioms TreeThree.WidthBoost.roll
+#print axioms TreeThree.WidthBoost.many
+#print axioms TreeThree.UpperShift.forest
+#print axioms TreeThree.UpperShift.grant
+#print axioms TreeThree.UpperShift.realRoom
+#print axioms TreeThree.UpperShift.warmLeg
+#print axioms TreeThree.UpperShift.protect
+#print axioms TreeThree.UpperShift.reflect
+#print axioms TreeThree.UpperShift.shorten
+#print axioms TreeThree.UpperShift.funded
+#print axioms TreeThree.UpperShift.blocks
+#print axioms TreeThree.UpperShift.paid
+#print axioms TreeThree.UpperShift.more
+#print axioms TreeThree.UpperShift.huge
+#print axioms TreeThree.UpperShift.room
+#print axioms TreeThree.UpperShift.scale
+#print axioms TreeThree.UpperShift.projected
+#check TreeThree.UpperShift.gap
+#print axioms TreeThree.UpperShift.gap
+#print axioms TreeThree.UpperIter.step
+#print axioms TreeThree.UpperIter.history
+#print axioms TreeThree.UpperIter.recover
+#print axioms TreeThree.UpperIter.recoverMany
+#print axioms TreeThree.UpperIter.bound
+#print axioms TreeThree.UpperIter.round
+#print axioms TreeThree.UpperIter.separation
+#print axioms TreeThree.UpperIter.distance
+#print axioms TreeThree.UpperIter.budget
+#print axioms TreeThree.UpperIter.enclosure
+#check TreeThree.UpperIter.gap
+#print axioms TreeThree.UpperIter.gap
+#print axioms TreeThree.UpperIter.improvement
+#print axioms TreeThree.Repeated.initial
+#print axioms TreeThree.Repeated.large
+#print axioms TreeThree.Repeated.enough
+#print axioms TreeThree.Repeated.advance
+#print axioms TreeThree.Repeated.follow
+#print axioms TreeThree.Repeated.improve
+#print axioms TreeThree.Repeated.floor
+#print axioms TreeThree.Repeated.lowerBound
+#print axioms TreeThree.Repeated.ceiling
+#print axioms TreeThree.Repeated.fixedGap
+#print axioms TreeThree.Repeated.upperGap
+#print axioms TreeThree.Repeated.diagonalGap
+#check TreeThree.Repeated.interval
+#print axioms TreeThree.Repeated.interval
+#check TreeThree.Repeated.arithmetic
+#print axioms TreeThree.Repeated.arithmetic
+#check TreeThree.Repeated.comparison
+#print axioms TreeThree.Repeated.comparison
+
+-- Three marked phases and two copies of the same continuation
+#print axioms TreeThree.MarkedNext.testSize
+#print axioms TreeThree.MarkedNext.simpleCases
+#print axioms TreeThree.MarkedNext.Piece.reflect
+#print axioms TreeThree.MarkedNext.replay
+#print axioms TreeThree.MarkedNext.padded
+#print axioms TreeThree.MarkedNext.affordable
+#print axioms TreeThree.MarkedNext.split
+#print axioms TreeThree.MarkedNext.sorted
+#print axioms TreeThree.MarkedNext.first
+#print axioms TreeThree.MarkedNext.duoValid
+#print axioms TreeThree.MarkedNext.wideValid
+#print axioms TreeThree.MarkedNext.duoCases
+#print axioms TreeThree.MarkedNext.Item.reflect
+#print axioms TreeThree.MarkedNext.replayDouble
+#print axioms TreeThree.MarkedNext.funded
+#print axioms TreeThree.MarkedNext.early
+#print axioms TreeThree.MarkedNext.widthAffordable
+#print axioms TreeThree.MarkedNext.wideCases
+#print axioms TreeThree.MarkedNext.splitWide
+#print axioms TreeThree.MarkedNext.sortedWide
+#check TreeThree.MarkedNext.phases
+#print axioms TreeThree.MarkedNext.phases
+#print axioms TreeThree.MarkedNext.tenth
+#print axioms TreeThree.SimplePhase.unpack
+#print axioms TreeThree.SimplePhase.pack
+#print axioms TreeThree.SimplePhase.exactAll
+#check TreeThree.SimplePhase.optimal
+#print axioms TreeThree.SimplePhase.optimal
+#print axioms TreeThree.SimplePhase.realize
+#print axioms TreeThree.OpenFormula.split
+#print axioms TreeThree.SharedFinish.openRun
+#print axioms TreeThree.SharedFinish.marked
+#check TreeThree.SharedFinish.formula
+#print axioms TreeThree.SharedFinish.formula
+#print axioms TreeThree.SharedFinish.strict
+#print axioms TreeThree.SharedFinish.same
+#print axioms TreeThree.GreenForests.compare
+#print axioms TreeThree.GreenForests.pack
+#print axioms TreeThree.GreenForests.unpack
+#print axioms TreeThree.GreenForests.spec
+#check TreeThree.GreenForests.tenth
+#print axioms TreeThree.GreenForests.tenth
+#print axioms TreeThree.GreenForests.independent
+#print axioms TreeThree.GreenForests.project
+#print axioms TreeThree.GreenForests.replay
+#print axioms TreeThree.TenOpening.forced
+#print axioms TreeThree.TenOpening.first
+#check TreeThree.TenOpening.three
+#print axioms TreeThree.TenOpening.three
+#print axioms TreeThree.TenOpening.doubleTie
+#check TreeThree.TenOpening.forest
+#print axioms TreeThree.TenOpening.forest
+
+-- The forced tenth move and the remaining forest game
+#print axioms TreeThree.Tenth.run
+#print axioms TreeThree.Tenth.warm
+#print axioms TreeThree.Tenth.denyTriple
+#print axioms TreeThree.Tenth.noTall
+#print axioms TreeThree.Tenth.Edge.classify
+#print axioms TreeThree.Tenth.Edge.reflect
+#print axioms TreeThree.Tenth.noEdges
+#print axioms TreeThree.Tenth.Four.classify
+#print axioms TreeThree.Tenth.Four.reflect
+#print axioms TreeThree.Tenth.noFour
+#print axioms TreeThree.Tenth.first
+#print axioms TreeThree.Tenth.marked
+#print axioms TreeThree.TenOpening.tenth
+#check TreeThree.TenOpening.optimal
+#print axioms TreeThree.TenOpening.optimal
+#print axioms TreeThree.GreenForests.five
+#print axioms TreeThree.GreenForests.lead
+#print axioms TreeThree.GreenForests.remove
+#print axioms TreeThree.GreenForests.residual
+#check TreeThree.GreenForests.formula
+#print axioms TreeThree.GreenForests.formula
