@@ -1,5 +1,7 @@
 # Three compulsory stages and tighter bounds for TREE(3)
 
+[The six-block refinement](Fusion.md#six-compulsory-blocks) splits the first group below into three and the second into two. [The latest interval](Fusion.md#the-combined-interval) improves both endpoints.
+
 **In every longest game, three groups of moves end on trees of 11, 10 and 8 vertices, in that order.** Each next group opens by using every available vertex. We know exactly when the first group begins. We do not yet know when any of them ends.
 
 The same analysis [raises the guaranteed length](#a-longer-play). A separate [upper-bound argument](#a-smaller-ceiling) lowers the ceiling. These comparisons are with [this project's preceding interval](Repeated.md). For a comparison with the lower bound in *Two bounds for TREE(3)* see [the separate proof](Comparison.md). [Prior work](PRIOR_ART.md) discusses overlap.

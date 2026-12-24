@@ -35,4 +35,46 @@ TreeBounds.Linked.rowCount : Ladder.depth = 422212465065981
 'TreeBounds.Linked.rowCount' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeBounds.Linked.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeBounds.Linked.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 22 comparison axiom checks.
+'TreeBounds.LocalCarrier.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeBounds.Sharper.family {a : O} {x : ℕ} (ha : cut ≤ a) (small : a ≤ index) (hx : threshold ≤ x) :
+  TREE 3 < Standard.F a x
+TreeBounds.Sharper.comparison :
+  FriedmanOrderBridge.TREE 3 < high ∧
+    high < Compare.F (Compare.F 3) ∧ (Standard.F cut)^[high] high < Compare.F (Compare.F 3)
+'TreeBounds.Sharper.prepaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Sharper.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Sharper.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Sharper.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Sharper.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Sharper.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.CombClock.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.CombClock.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.CombClock.doubleOmega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.CombClock.strict_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Diagonal.stepBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Diagonal.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Diagonal.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Diagonal.simulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Diagonal.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeBounds.Fusion.interval :
+  max Trio.lower (Compare.improved + 1) < score first ∧
+    score first ≤ FriedmanOrderBridge.TREE 3 ∧
+      FriedmanOrderBridge.TREE 3 ≤ score finalIndex ∧ score finalIndex < min SelfPaid.high (Compare.F (Compare.F 3) - 1)
+TreeBounds.Fusion.indices : first ≤ TREEn.u 0 ∧ TREEn.u 0 ≤ finalIndex
+'TreeBounds.Fusion.drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Fusion.indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Fusion.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Fusion.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Fusion.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Fusion.possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Fusion.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Fusion.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Fusion.improves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Fusion.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Fusion.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeBounds.Direct.manuscript :
+  F (Order.succ (ω + ω)) Z < TreeThree.Bracket.score first ∧ TreeThree.Bracket.score first ≤ FriedmanOrderBridge.TREE 3
+'TreeBounds.Direct.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Direct.manuscript' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Direct.atInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 52 comparison axiom checks.

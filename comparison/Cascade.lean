@@ -77,7 +77,7 @@ private def Ready (x n : ℕ) (s : State) : Prop :=
   ∃ (h : Seen s) (xs : List (Tree 3)),
     n ≤ xs.length ∧ Legal xs ∧ needed h + 1000 * (fuel x s.2 - 20) ≤ 1 + xs.length ∧ Free xs s
 
-private theorem ordered {s t : State} {a : Seen s} {b : Seen t}
+theorem ordered {s t : State} {a : Seen s} {b : Seen t}
     {u v : Tree 3} (hu : encodes a u) (hv : encodes b v) (e : Embeds u v) :
     stackRank s.1 ≤ stackRank t.1 := by
   rcases hu with ⟨p, _, rfl⟩

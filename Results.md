@@ -2,7 +2,7 @@
 
 **Uppercase TREE(3) remains unknown. Lowercase tree(3) is exactly 844,424,930,131,960.** See the [five-page note](paper/weak-tree.pdf) and [focused theorem statements](CheckWeak.lean). Lean verifies exactly two optimal openings through turn twelve, strictly tighter bounds on both sides, the exact comb endpoint, and a product identity. The product encodes a search that has not been evaluated at the full horizon. Priority relative to earlier work is unresolved.
 
-[Linked.interval](comparison/Linked.lean) combines the [two local improvements](Trio.md) with the [December comparison](Comparison.md). [Linked.direct](comparison/Linked.lean) proves the stronger guarantee even at the earlier paper's exact input. [Attribution and potential reviewers](PRIOR_ART.md) includes the 6 December proof of the weak equality and the previous opening construction.
+[Fusion.interval](comparison/Fusion.lean) improves both ends of [Linked.interval](comparison/Linked.lean), which combined two earlier approaches. [Direct.manuscript](comparison/Direct.lean) and [Sharper.comparison](comparison/Sharper.lean) compare directly with the 20 December manuscript. [Prior work and possible reviewers](PRIOR_ART.md) identifies antecedents and open priority questions.
 
 ## Which opening wins?
 
@@ -14,11 +14,11 @@
 
 [Phases](Phases.md) proves that every optimum has the same phase boundaries and ends with exactly $(N+1)/2$ single-colour paths of consecutive decreasing sizes. [PhaseBounds](PhaseBounds.md) gives lower and upper estimates for the three unknown starting turns $W,v,u$. The upper estimates for $W$ and $v$ lie strictly below the inherited ceiling for $u$. [FourInterval](TreeThree/FourInterval.lean) adds a new ceiling from turn 6. The [first refinement](Interval.md) gives strictly better bounds on both sides of all three phase starts relative to that estimate. The [one-fork classification](TwoCoordinates.md) gives exactly two possible histories for the last $3(N+1)/4$ trees at fixed final colour.
 
-After the one-colour game the triples have [three successive optimal stages](TreeThree/TrioLength.lean). In every optimum [their final moves](TreeThree/TrioFinal.lean) have 11, 10 and 8 vertices including the frame. Each next turn uses the full allowance. The stage lengths are unevaluated.
+After the one-colour game the triples have [six compulsory blocks](Fusion.md#six-compulsory-blocks). [TrioMore.sizes](TreeThree/TrioMoreFinal.lean) proves that their final trees have 14, 13, 11, 12, 10 and 8 vertices in that order. The next turn after each uses all available vertices. The [recurrence](TreeThree/TrioMoreNatural.lean) still requires two restricted maxima and values of the weak function.
 
 ## Latest lower estimate
 
-The [external comparison](Comparison.md) starts at the full number $Z$ in the 20 December revision of *Two bounds for TREE(3)*. Even applying that paper's $f_6$ to $Z$ repeatedly for $\lfloor Z/2\rfloor+1$ steps remains below TREE(3). Separately, [Trio.comparison](TreeThree/TrioInterval.lean) applies the tower-based operation of Repeated more than $R_5(R_2(281474976710628))$ times to the previous local bound. The combined lower estimate takes the maximum. Which formula gives the larger number remains open.
+For $Z$ the entire lower estimate in [the December manuscript](https://tree3-bounds.ryansim92.chatgpt.site/downloads/Two-Bounds-for-TREE3.pdf#page=2), [Direct.extra](comparison/Direct.lean) proves that $Z+\lfloor(\log_2 Z)/4\rfloor$ applications of $F_{\omega+\omega}$ starting at $Z$ still give a value strictly below our new lower endpoint. [The proof](Fusion.md) uses a clock with a variable number of digits and counts changes in both the counter and the stack. [PhaseBudget.comparison](TreeThree/PhaseBudget.lean) separately improves the local guarantee without the external dependency.
 
 ### Preceding estimates
 
@@ -66,7 +66,7 @@ The [research note](paper/markers.pdf) shows how one extra short branch changes 
 
 ## Arithmetic upper bounds
 
-[SelfPaid.arithmetic](TreeThree/SelfPaidBound.lean) lowers the ceiling by [encoding additional moves](Trio.md#a-smaller-ceiling) in the earlier auxiliary game. The [joint theorem](comparison/Linked.lean) also uses the structural hierarchy ceiling from the 20 December paper.
+[DoubleTax.arithmetic](TreeThree/DoubleTax.lean) lowers the previous arithmetic ceiling, and [DoubleTax.repeated](TreeThree/DoubleTax.lean) proves that even applying the previous cost rule $A$ times to the new symbolic ceiling $A$ stays within the old symbolic ceiling. The [combined upper bound](Fusion.md#lowering-both-ceilings) also uses a smaller ordinal index than the December manuscript's main upper estimate.
 
 The [repeated inversion](Repeated.md#the-upper-calculation) replaces the single inversion below. The symbolic count uses a one-colour maximum. The arithmetic version uses $4K+20$ inversions with $K$ a tower of 65,538 twos. Both improve the following ceiling.
 

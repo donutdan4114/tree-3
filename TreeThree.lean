@@ -1,3 +1,6 @@
+import TreeThree.TrioMoreNatural
+import TreeThree.PhaseBudget
+import TreeThree.DoubleTax
 import TreeThree.TrioInterval
 import TreeThree.WeakBlock
 import TreeThree.Twelve

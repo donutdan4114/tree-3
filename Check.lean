@@ -2187,3 +2187,56 @@ import TreeThree
 #print axioms TreeThree.SelfPaid.comparison
 #check TreeThree.SelfPaid.arithmetic
 #print axioms TreeThree.SelfPaid.arithmetic
+
+-- Six compulsory blocks and stronger bounds on both sides
+#print axioms TreeThree.TrioMore.split
+#print axioms TreeThree.TrioMore.cutMiddle
+#print axioms TreeThree.TrioMore.cutThick
+#print axioms TreeThree.TrioMore.price
+#print axioms TreeThree.TrioMore.shift
+#print axioms TreeThree.TrioMore.lastLength
+#print axioms TreeThree.TrioMore.largePairIff
+#print axioms TreeThree.TrioMore.largeTripleIff
+#print axioms TreeThree.TrioMore.pairEq
+#print axioms TreeThree.TrioMore.tripleEq
+#check TreeThree.TrioMore.thickLength
+#print axioms TreeThree.TrioMore.thickLength
+#check TreeThree.TrioMore.middleLength
+#print axioms TreeThree.TrioMore.middleLength
+#print axioms TreeThree.TrioMore.terminal
+#print axioms TreeThree.TrioMore.middleSizes
+#print axioms TreeThree.TrioMore.thickSizes
+#check TreeThree.TrioMore.sizes
+#print axioms TreeThree.TrioMore.sizes
+#check TreeThree.TrioMore.tripleSpec
+#print axioms TreeThree.TrioMore.tripleSpec
+#check TreeThree.TrioMore.pairSpec
+#print axioms TreeThree.TrioMore.pairSpec
+#print axioms TreeThree.TrioMore.twoEq
+#print axioms TreeThree.TrioMore.threeEq
+#check TreeThree.TrioMore.length
+#print axioms TreeThree.TrioMore.length
+#check TreeThree.PhaseBudget.formula
+#print axioms TreeThree.PhaseBudget.formula
+#print axioms TreeThree.PhaseBudget.rise
+#print axioms TreeThree.PhaseBudget.shift
+#print axioms TreeThree.PhaseBudget.capacity
+#print axioms TreeThree.PhaseBudget.wideFits
+#print axioms TreeThree.PhaseBudget.route
+#print axioms TreeThree.PhaseBudget.paid
+#check TreeThree.PhaseBudget.comparison
+#print axioms TreeThree.PhaseBudget.comparison
+#check TreeThree.PhaseBudget.fixed
+#print axioms TreeThree.PhaseBudget.fixed
+#print axioms TreeThree.DoubleTax.capacity
+#print axioms TreeThree.DoubleTax.before
+#print axioms TreeThree.DoubleTax.constraint
+#check TreeThree.DoubleTax.double
+#print axioms TreeThree.DoubleTax.double
+#check TreeThree.DoubleTax.repeated
+#print axioms TreeThree.DoubleTax.repeated
+#print axioms TreeThree.DoubleTax.exactGrid
+#check TreeThree.DoubleTax.comparison
+#print axioms TreeThree.DoubleTax.comparison
+#check TreeThree.DoubleTax.arithmetic
+#print axioms TreeThree.DoubleTax.arithmetic

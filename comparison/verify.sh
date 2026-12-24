@@ -27,7 +27,7 @@ def revisions(folder):
 if revisions(pathlib.Path('.')) != revisions(dest/'TREE3Lean'):
     sys.exit('Package revisions differ. Review before sharing built libraries.')
 PY
-lake build TreeThree.TrioInterval > "$scratch/local-build.log" 2>&1 || {
+lake build TreeThree.PhaseBudget TreeThree.DoubleTax > "$scratch/local-build.log" 2>&1 || {
   tail -40 "$scratch/local-build.log" >&2
   exit 1
 }
@@ -40,7 +40,7 @@ lake build TreeBounds > "$scratch/library-build.log" 2>&1 || {
 }
 lean --version
 export LEAN_PATH="$PWD:$root/.lake/build/lib/lean:${LEAN_PATH:-}"
-for name in Fourth Surplus Ladder Cascade Compare Transfer Reverse Linked; do
+for name in Fourth Surplus Ladder Cascade Compare Transfer Reverse Linked Carrier Sharper CombClock Diagonal Fusion Direct; do
   cp "$root/comparison/$name.lean" .
   lake env lean -o "$name.olean" "$name.lean" >> "$scratch/check.log" 2>&1 || {
     cat "$scratch/check.log" >&2
@@ -57,7 +57,13 @@ if 'warning:' in s or 'error:' in s:
 names = {'Fourth':'opening large affordable', 'Ladder':'opening large',
          'Surplus':'strong bound', 'Cascade':'strong half outruns',
          'Compare':'comparison atInput', 'Reverse':'le', 'Transfer':'reflect legal le',
-         'Linked':'colours oneColour weakThree rowCount interval direct'}
+         'Linked':'colours oneColour weakThree rowCount interval direct',
+         'LocalCarrier':'map',
+         'Sharper':'prepaid family short comparison upper spread',
+         'CombClock':'block linear doubleOmega strict_gain',
+         'Diagonal':'stepBound gap strict simulation pay',
+         'Fusion':'cost possible gap early improves lift bound drop indices comparison interval',
+         'Direct':'atInput manuscript extra'}
 for group, theorems in names.items():
     for theorem in theorems.split():
         line = f"'TreeBounds.{group}.{theorem}' depends on axioms: [propext, Classical.choice, Quot.sound]"

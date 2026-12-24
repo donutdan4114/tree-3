@@ -1,5 +1,7 @@
 # Improving the December 20 lower bound for TREE(3)
 
+**Earlier comparison.** The [new bound](Fusion.md) replaces the level-six calculation by a complete successor step, retains the two finishing games and lowers both ceilings. This page records the earlier proof and the shared build instructions.
+
 Let $Z$ be the lower estimate in [*Two bounds for TREE(3)*, revision of 20 December 2026](https://tree3-bounds.ryansim92.chatgpt.site/downloads/Two-Bounds-for-TREE3.pdf#page=2). **Start at the full number $Z$. Apply that paper's level-six function to it, then to the result, and continue for $\lfloor Z/2\rfloor+1$ applications. The result is still strictly below TREE(3).** We also retain a long opening in addition to that number.
 
 [Linked.direct](comparison/Linked.lean) checks this against the same ordinal notation and fundamental sequences. The comparison concerns one displayed bound. No claim of a best known bound follows. The paper already contains ingredients for improvements, including a single level-six step. [Prior work](PRIOR_ART.md) separates those ingredients from the repeated calculation.
@@ -83,6 +85,6 @@ We have not determined which argument wins either comparison. Both the previous 
 
 ## Reproduction
 
-After the [main build](README.md#reproduce-the-verification), run `./comparison/verify.sh`. This is an optional, separate check with its own [transcript](comparison/verification.txt). The [script](comparison/verify.sh) accepts an existing ZIP path as an argument. Otherwise it downloads the [external archive](https://tree3-bounds.ryansim92.chatgpt.site/downloads/TREE3-Lean-Verification.zip), checks the pinned SHA-256 before extraction, compares package revisions and shares the existing dependencies. It builds the original library and checks the eight extra files against it. The external library is not redistributed here.
+After the [main build](README.md#reproduce-the-verification), run `./comparison/verify.sh`. This is an optional, separate check with its own [transcript](comparison/verification.txt). The [script](comparison/verify.sh) accepts an existing ZIP path as an argument. Otherwise it downloads the [external archive](https://tree3-bounds.ryansim92.chatgpt.site/downloads/TREE3-Lean-Verification.zip), checks the pinned SHA-256 before extraction, compares package revisions and shares the existing dependencies. It builds the original library and checks the fourteen extra files against it. The external library is not redistributed here.
 
 The archive identifies revision `58eb6dd0aa3abb2a77e619960c7528d063f0d065`. A later revision may change its download URL or checksum. The verified archive's SHA-256 is `aef2b30e91d6dee0c271a6255770892e3c36225a5a72841b2ae7f3345ec137a3`.

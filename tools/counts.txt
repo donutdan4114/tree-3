@@ -142,21 +142,24 @@ Turn twelve and the partition game     9      985       878       59
 Weak tree(3) and the transition       39    4,470     3,947      287
 Duplicated and nested markers          8      892       779       76
 Three stages and interval             18    1,707     1,494      121
+Six compulsory blocks                  8    1,181     1,055       71
+Two-stage lower reserve                1      183       155       23
+Diagonal upper inversion               1      349       299       43
 Final replay and upper bound           6      736       653       53
-Project extension                    655   79,863    70,930    5,558
-Verification and measurement           3    2,365     2,278        2
+Project extension                    665   81,579    72,442    5,695
+Verification and measurement           3    2,448     2,360        2
 Imported Barstein source             169   19,275    17,196    1,530
-Core incl. imported files            827  101,503    90,404    7,090
-Separate TreeBounds comparison         8      888       782       63
-Total repository                     835  102,391    91,186    7,153
-Local transitive imports incl. main  774   94,460    83,945    6,696
+Core incl. imported files            837  103,302    91,998    7,227
+Separate TreeBounds comparison        14    2,443     2,162      193
+Total repository                     851  105,745    94,160    7,420
+Local transitive imports incl. main  784   96,173    85,454    6,833
 
 Lean axiom traversal                Files    Decls  Thm info
 Lower bound, dedicated               120    2,905     2,500
-Other extension files                502   10,521     8,346
+Other extension files                512   10,870     8,649
 Imported Barstein source             125    3,795     2,939
-Library dependencies                 314    8,012     5,208
-Total incl. libraries               1,061   25,233    18,993
+Library dependencies                 314    8,020     5,213
+Total incl. libraries               1,071   25,590    19,301
 
 Physical source lines include whitespace and comments. Theorem/lemma counts
 are line-based estimates, including private declarations. The dependency

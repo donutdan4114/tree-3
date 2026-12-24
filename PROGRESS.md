@@ -398,6 +398,23 @@ The working tree and a separate build with freshly compiled project and upstream
 - [Two translations and a joint theorem](comparison/Linked.lean) establish equality of the two uppercase and weak functions at all natural arguments. This transports the exact weak value and proves a single interval using both projects. The [proof and build guide](Comparison.md) explains which numerical comparisons remain open.
 - Two builds using a shared dependency cache gave matching [main reports](verification.txt) and [comparison reports](comparison/verification.txt). The core extension now has 79,863 lines in 655 Lean files and 1,738 distinct main axiom checks plus the two focused statements. The eight-file comparison adds 888 lines and 22 separate checks. See [source counts](tools/counts.txt). The external archive is a separately downloaded dependency.
 
+## Verified checkpoint 64 · six compulsory blocks
+
+- [Every optimum](TreeThree/TrioMoreFinal.lean) has six consecutive blocks starting immediately after turn 844,424,930,131,971. Their last moves have 14, 13, 11, 12, 10 and 8 vertices. Each new block and the next game start at full allowance. The [exchange](TreeThree/TrioMoreCut.lean) permits several incomparable minimal shapes.
+- An edge can replace a singleton for one extra vertex. The [unframed formula](TreeThree/TrioMoreNatural.lean) reduces the triple length from allowance 27 onward to two stricter maxima and the weak function. The larger arguments of these functions remain unevaluated.
+
+## Verified checkpoint 65 · a full successor at the paper's lower estimate
+
+- A [duplicated tag](comparison/CombClock.lean) buys variable clock widths without increasing the initial price. The previous clock pays for the new one. [Recolouring and reflection](comparison/Carrier.lean) place the physical simulation inside the two-branch stage. [PhaseBudget](TreeThree/PhaseBudget.lean) independently funds more local jumps and retains both finishing games.
+- Counting counter increments alone leaves fewer than $Z$ guaranteed iterations after shifting the seed from 20 to the December lower bound $Z$. [Counting the stack as well](comparison/Diagonal.lean) covers at least $Z+\lfloor(\log_2 Z)/4\rfloor$ calls at $Z$. [Direct.manuscript](comparison/Direct.lean) proves the full successor comparison. The [review](PRIOR_ART.md#full-successor-comparison) found earlier stack and clock constructions. Priority for the full inequality remains unknown.
+
+## Verified checkpoint 66 · both endpoints move inward
+
+- [Sharper](comparison/Sharper.lean) charges each reset to its preceding low block. Four initial calls bound the spelling of a smaller outer index. This gives a strictly smaller ceiling at the same argument used in the manuscript's main upper estimate.
+- [DoubleTax](TreeThree/DoubleTax.lean) bounds the number of extra turns forced in an auxiliary game, then inverts two costs on the endgame score grid. Even applying the previous cost to the new local ceiling as many times as the ceiling itself stays within the old one.
+- [Fusion.interval](comparison/Fusion.lean) strictly improves both ends of checkpoint 63. [The proof guide](Fusion.md) distinguishes the arithmetic upper estimate from the symbolic bounds. A [separate prior-work search](PRIOR_ART.md#tighter-interval-and-six-compulsory-blocks) identified antecedents and possible reviewers. No outreach.
+- On 24 December 2026 UTC, two working copies sharing the package cache produced matching [core](verification.txt) and [external](comparison/verification.txt) reports. There are 1,776 main checks, two focused checks and 52 comparison checks. The [source report](tools/counts.txt) counts 81,579 lines in the 665-file extension and 2,443 lines in the 14-file comparison. No downloaded source from the comparison archive is included.
+
 ## Parallel investigations · drafts and finite tests
 
 - [Equal-dimensional independent labels](Decomposition.md#equal-dimensions-and-independent-labels) reduce on paper to a labelled antichain theorem of León Sánchez and Ovchinnikov. The greedy list projects because a first offending vector could be improved by moving one unit from slack. Arbitrary antichains need not project. The resulting existence argument does not yet show every optimum is separated.
@@ -408,8 +425,8 @@ The working tree and a separate build with freshly compiled project and upstream
 ## Open work
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.
-2. Evaluate the all-large and one-singleton [triple games](Trio.md) or force their first moves. The exchange rule for singleton counts is now proved.
-3. Reuse the larger [nested marker play](Trio.md#a-longer-play) as an opening for the [ordinal calculation](Comparison.md), or recover a final one-colour tail. Prove separation from every carrier.
-4. Identify the limiting step in [the new upper estimate](Trio.md#a-smaller-ceiling) and compare its value with the structural upper theorem from the external source.
+2. Resolve the [two remaining triple maxima](Fusion.md#six-compulsory-blocks). The next exchange must distinguish three-vertex chains from forks.
+3. Test nesting [duplicated tags](comparison/CombClock.lean) under the same degree and price restrictions.
+4. Check if the first two funding calls in [Sharper](comparison/Sharper.lean) or the repeat allowance in [DoubleTax](TreeThree/DoubleTax.lean) can be improved.
 
 The source snapshot excludes downloaded tools, dependency caches and build products.

@@ -1,6 +1,6 @@
 # Prior work and possible reviewers
 
-**Review of 24 December 2026 UTC.** Separate research agents searched for the exact weak value, compulsory phases, both endpoints, the ordinal comparison and the translation between libraries. The dates below are those given by the sources. The searches found an earlier exact weak result. The most useful item for outside review may be the [strict comparison at the original input](Comparison.md). We found no earlier statement of that full inequality. Absence from these searches does not establish priority.
+**Review of 24 December 2026 UTC.** Separate research agents searched for the exact weak value, compulsory phases, both endpoints, the ordinal comparison and the translation between libraries. The dates below are those given by the sources. The searches found an earlier exact weak result. The [full successor comparison](#full-successor-comparison) and [smaller upper index](#tighter-interval-and-six-compulsory-blocks) are priorities for independent review. We found no earlier statement of that full inequality. Absence from these searches does not establish priority.
 
 ## Who could check each result?
 
@@ -8,6 +8,9 @@ These are possible contacts, with public professional or project links. No one h
 
 | Result | Potential reviewer and contact route | Focused question |
 | --- | --- | --- |
+| [Successor lower bound](comparison/Direct.lean) and [smaller outer index](comparison/Sharper.lean) | [Ryan Simonelli](https://www.ryansimonelli.com/) and [Sylvain Schmitz](https://www.irif.fr/en/users/schmitz/index) | Is there an earlier cost-preserving simulation with the same clock level? Does an existing argument already pay for the reset and give the four-call cutoff? |
+| [Variable-width clock](comparison/CombClock.lean) | [Philippe Schnoebelen](https://lsv.ens-paris-saclay.fr/~phs/) | Is the duplicated tag and unchanged physical starting allowance already known for this embedding order? |
+| [Six compulsory blocks](TreeThree/TrioMoreFinal.lean) and [two successive inversions](TreeThree/DoubleTax.lean) | [Geir Barstein](https://no.linkedin.com/posts/gbarstein_the-arithmetic-structure-of-friedmans-tree-activity-7539940765431554049-JPfm) and [A. R. Balasubramanian](https://arbalan96.github.io/) | Is there a prior theorem covering exchanges with incomparable three-vertex trees or the repeated cost at the new ceiling? |
 | [Stronger ordinal estimate](comparison/Linked.lean) and [earlier weak proof](https://tree3-bounds.ryansim92.chatgpt.site/other-results/#weak-tree-three) | [Ryan Simonelli](https://www.ryansimonelli.com/) · [academic CV, p. 1](https://www.ryansimonelli.com/uploads/1/3/3/4/133499356/ryan_simonelli_-_cv_87.pdf#page=1) | Does a later version already carry each clock's surplus forward? Is a full Lean upper proof of weak three available elsewhere? |
 | [Exact lowercase value](CheckWeak.lean) | [Mark Giroux](https://arxiv.org/abs/2601.19658) · use the submission history's author contact | Does the indexed statement match Conjecture 10? Are other solutions known? |
 | [Nonstar cutoff](TreeThree/Twelve.lean) and early lower bounds | [Takayuki Kihara](https://www.math.mi.i.nagoya-u.ac.jp/~kihara/index.html) · university contact | Which early Japanese or Googology sources should receive credit? Is a better nonstar bound known? |
@@ -17,6 +20,84 @@ These are possible contacts, with public professional or project links. No one h
 | [Equality of the two Lean models](comparison/Linked.lean) | [Jeremy Avigad](https://www.contrib.andrew.cmu.edu/~avigad/) · university page, advisor for [a Lean formalization of Kruskal's theorem](https://www.andrew.cmu.edu/user/avigad/Students/wu_thesis.pdf#page=1) | Can an independent reader check the handling of unordered siblings, movable roots and sizes? |
 
 If sharing material is authorized later, identify the exact commit, the theorem and its assumptions, the prior work and the role of AI. Ask a narrow question about independent verification. The owner makes no claim of mathematical authorship.
+
+## Tighter interval and six compulsory blocks
+
+**Prior-work check, 24 December 2026 UTC.** No matching combined statements surfaced in this search. Each result uses substantial earlier work. The comparisons below concern the [20 December release](https://tree3-bounds.ryansim92.chatgpt.site/review/) of *Two bounds for TREE(3)*, credited to ChatGPT prompted by Ryan Simonelli. The separately checked [Lean archive](https://tree3-bounds.ryansim92.chatgpt.site/downloads/TREE3-Lean-Verification.zip) still matched that release when checked.
+
+**Lower bound.** [§12, p. 34](https://tree3-bounds.ryansim92.chatgpt.site/downloads/Two-Bounds-for-TREE3.pdf#page=34) already separates three or more side branches from two. [§16, p. 43](https://tree3-bounds.ryansim92.chatgpt.site/downloads/Two-Bounds-for-TREE3.pdf#page=43) gives the cost of the two-register simulation. [§22](https://tree3-bounds.ryansim92.chatgpt.site/downloads/Two-Bounds-for-TREE3.pdf#page=64) studies the rank of the corresponding class without size control. [Deedlit](https://mathoverflow.net/a/95588) and [Barstein, §5](https://hexagonmath.org/pdf/2612.03285v1#page=8) use terminal one-colour games.
+
+The specific result to compare is the composition. [LocalCarrier.map](comparison/Carrier.lean) fits the entire physical simulation into the two-branch maximum at the same starting allowance. [Trio.formula](TreeThree/TrioLength.lean) takes the optimal wider opening first and leaves two complete [SharedFinish.run](TreeThree/SharedFinish.lean) stages afterwards. The mapping alone gives a non-strict inequality. [Fusion](comparison/Fusion.lean) uses a certified lower estimate for the width to choose a finite range of affordable inputs. With $p=\max(\mathrm{Trio.lower},\mathrm{Compare.improved}+1)$ its strict comparison is $p<\mathrm{finish}(\mathrm{Fusion.lower})<\mathrm{TREE}(3)$. It also places $\mathrm{climb}(p)$ strictly below the new bound. The optimal opening remains symbolic.
+
+**Additional turns.** [PhaseBudget.comparison](TreeThree/PhaseBudget.lean) uses $b=\lfloor\mathrm{single}/8\rfloor$ additional jumps within the two-branch phase. Even $b$ iterations of the earlier climb on Trio.lower fall strictly below boost. One further climb from boost falls below finish(boost), which is strictly below TREE(3). [Goucher’s Theorem 1](https://cp4space.hatsya.com/2020/07/24/fast-growing-functions-revisited/) already iterates weak games. This particular allowance and preservation of both finishing games are the features to check.
+
+**Clock precedents.** [Figueira, Figueira, Schmitz and Schnoebelen, §6](https://arxiv.org/pdf/1007.2989#page=10) already construct long lexicographically decreasing vector sequences. [Barstein, §2.1](https://hexagonmath.org/pdf/2612.03285v1#page=4) compares equal-fork combs coordinatewise and [§6.2, p. 13](https://hexagonmath.org/pdf/2612.03285v1#page=13) encodes tags and vectors as combs. [TreeBounds.DigitClock.schedule](https://tree3-bounds.ryansim92.chatgpt.site/source/?file=TreeBounds/DigitClock.lean) already handles any finite level. The physical [arm construction](https://tree3-bounds.ryansim92.chatgpt.site/source/?file=TreeBounds/ArmClock.lean) in [Lemma 6, p. 41](https://tree3-bounds.ryansim92.chatgpt.site/downloads/Two-Bounds-for-TREE3.pdf#page=41) uses eight arms for level six. This project already duplicated markers to isolate successive [weak games](TreeThree/TwinRunPlay.lean).
+
+**Linear starting cost.** [CombClock.strong and doubleOmega](comparison/CombClock.lean) use the original eight-arm block to fund a second block. Its clock has one ternary root with two identical tag combs and one data comb, each binary. Lowering the tag allows a fresh choice of data width. The degree gap prevents any starter clock from embedding into a second-block clock after the [carrier reflection](https://tree3-bounds.ryansim92.chatgpt.site/source/?file=TreeBounds/Carriers.lean). For fixed registers and $u\ge1000$, the initial allowance $\mathrm{coreCost}+1000(u+10)$ suffices for more than
+
+$$
+J(u)=F_{\omega+u}(u)=F_{\omega+\omega}(u)
+$$
+
+turns. These are two names for the same guarantee by the [fundamental sequence rule, p. 20](https://tree3-bounds.ryansim92.chatgpt.site/downloads/Two-Bounds-for-TREE3.pdf#page=20). CombClock.strict_diagonal and strict_gain give $F_6(u)\le F_u(u)=F_\omega(u)<J(u)$ here. The fixed-register result covers the [two clock copies in this carrier](https://tree3-bounds.ryansim92.chatgpt.site/source/?file=TreeBounds/StandardClock.lean). Lemma 6 also discusses one and three copies. The result to check for priority is the combination of fixed registers, variable widths, degree restriction and this exact cost.
+
+**Earlier calculation.** The counter alone supports $z-x+1$ applications with $z=f_D(x)$. In the [earlier proof](comparison/Compare.lean) the terminal guarantee was $g=F_6^{[z-x+1]}(20)$. [Diagonal.gap](comparison/Diagonal.lean) proves $F_\omega^{[g]}(g)$ is below the new guarantee for the same input. [Fusion.gap](comparison/Fusion.lean) carries the comparison across the maximum over the old funded range. See the full successor argument below for the actual number of applications.
+
+**Upper bound.** Write $D=S_3+S_0$ and $t=f_D(3)$ using the revised structural sequences. [§21, p. 63](https://tree3-bounds.ryansim92.chatgpt.site/downloads/Two-Bounds-for-TREE3.pdf#page=63) already gives $\mathrm{TREE}(3)<f_D(x)$ for every $x\ge f_{S_3}^{[6]}(3)$, including $f_{S_3+2}(3)$. The [5 December draft, p. 24](https://tree3-bounds.ryansim92.chatgpt.site/downloads/archive/2026-12-05/Two-Bounds-for-TREE3.pdf#page=24) already uses the [maximum bounded spelling](https://tree3-bounds.ryansim92.chatgpt.site/source/?file=TreeBounds/Notation.lean) $M$. Related precedent includes [Schmitz, Lemma 3.1](https://arxiv.org/pdf/1407.5896#page=11) below $\varepsilon_0$ with different norms.
+
+[Sharper.prepaid and family](comparison/Sharper.lean) let each low block cover the following reset. Put $k=f_{S_3}^{[4]}(3)$ and $a=M(D,k)<D$. At the first high coordinate $h<S_0$, the residual index satisfies $J(h)\le a$. Other endings have separate estimates. This yields $\mathrm{TREE}(3)<f_b(x)$ throughout $a\le b\le D$, $x\ge k$. At the **same** $t$, writing $H=f_a(t)$, the gap includes $f_a^{[H]}(H)<f_D(t)$. This improves the main theorem’s displayed endpoint without assuming monotonicity in either variable. Avoid ranking bounds with different inputs without a separate proof. The unrestricted rank in §22 is unaffected.
+
+**Local upper bound.** [Barstein, Theorem 1.1 and §8](https://hexagonmath.org/pdf/2612.03285v1#page=1) gives the arithmetic form of the possible values. His [later paper](https://hexagonmath.org/pdf/2612.04253v1#page=1) studies divisors of nearby integers. [SelfPaid](TreeThree/SelfPaidBound.lean) already inverts an increasing cost $\tau$ on [this project's score grid](TreeThree/Bracket.lean). In [DoubleTax](TreeThree/DoubleTax.lean), put $L(g)(y)=g^{[\lfloor y/2\rfloor+1]}(y)$, $g_0=\tau$ and $g_{i+1}=L(L(g_i))$. One sweep is $s(x)=g_{x-1}^{[x]}(x)$ for $x\ge1$. Write $r(x)=s^{[\lfloor x/40\rfloor]}(x)$.
+
+The candidate advance is the capacity estimate $\tau(r(x))+11\le\mathrm{peak}(x,\mathrm{Open})$ for $x\ge1000$ and its use to show $\tau(r(N))\le\mathrm{Repeated.newHigh}$ for $N=\mathrm{TREE}(3)$. Inverting $\tau$ and then $r$ on the grid gives $A=\mathrm{DoubleTax.high}$, $A_0=\mathrm{SelfPaid.high}$ with
+
+$$
+N\le A<A_0,\qquad \tau^{[A]}(A)\le r(A)\le A_0.
+$$
+
+The iteration count is the **new upper bound itself**. DoubleTax.exactGrid gives $r(\mathrm{score}(j))\le A_0$ exactly when $\mathrm{score}(j)\le A$. The derivation leaves open which of those scores can be attained. The separate arithmetic-only version also improves strictly.
+
+**Both endpoints.** The earlier [Linked.interval](comparison/Linked.lean) already combines arithmetic and ordinal estimates. Write $B=f_a(t)$, $B_0=f_D(t)$, $C=\min(A,B-1,f_a(k)-1)$ and $L_*=\mathrm{finish}(\mathrm{Fusion.lower})$. With $i=\mathrm{last}(L_*)+1$ and $j=\mathrm{last}(C)$ from [Bracket.inverse](TreeThree/Bracket.lean), [Fusion.interval](comparison/Fusion.lean) gives
+
+$$
+p<\mathrm{score}(i)\le N\le\mathrm{score}(j)<\min(A_0,B_0-1).
+$$
+
+The first score is the next one after $L_*$. The last is the greatest score at most $C$. The [local improvement](TreeThree/DoubleTax.lean) gives $A<A_0$, while the [same-input ordinal comparison](comparison/Sharper.lean) gives $B-1<B_0-1$. These two strict comparisons ensure the upper endpoint improves whichever old bound was smaller. Including $f_a(k)-1$ requires only the upper estimate at $k$. The argument leaves the relative size of the three new upper estimates open. The numerical improvements are the results to assess for priority. Taking the minimum and rounding to the grid are elementary.
+
+**Triple phases.** [§12, p. 32](https://tree3-bounds.ryansim92.chatgpt.site/downloads/Two-Bounds-for-TREE3.pdf#page=32) uses paths of sizes three, two and one in a particular play. [Barstein, Lemma 2.2](https://hexagonmath.org/pdf/2612.03285v1#page=3) uses an exchange under an affordability hypothesis. [§6](https://hexagonmath.org/pdf/2612.03285v1#page=12) includes pruning and replay. [§7](https://hexagonmath.org/pdf/2612.03285v1#page=17) studies triples of integers. [Balasubramanian and Schmidt, §4](https://drops.dagstuhl.de/storage/00lipics/lipics-vol380-lics2026/html/LIPIcs.LICS.2026.11/LIPIcs.LICS.2026.11.html) give multiset residual bounds.
+
+For framed starts at least 31, [cutMiddle](TreeThree/TrioMorePair.lean) and [cutThick](TreeThree/TrioMoreTriple.lean) force the following order in every optimum of the respective restricted games. First each nonsingleton arm has at least three vertices. Then at least one arm is an edge on every remaining turn. The middle game has one singleton throughout. The thick game has none. Both pieces are optimal at their respective starts. [Replacing a fixed edge with a singleton](TreeThree/TrioMoreShift.lean) saves one vertex, yielding [exact recurrences](TreeThree/TrioMoreLength.lean) from shared allowance 26. Writing $T,M,P,Q$ for thick, middle, pair and triple, and $w$ for the weak game, these are
+
+$$
+T(t)=Q(t)+M(t+Q(t)-1),\qquad M(t)+1=P(t)+w(t+P(t)-4) \quad(t\ge26).
+$$
+
+[TrioMore.sizes](TreeThree/TrioMoreFinal.lean) identifies the six **terminal** sizes $14,13,11,12,10,8$ in every optimal TREE(3) play. These blocks start at turn 844,424,930,131,972 after a nine-vertex tree. Each block starts at full allowance, as does the next move after the sixth block. This refines [Trio.sizes](TreeThree/TrioFinal.lean), which already gave the third, fifth and sixth endpoints.
+
+[TrioMore.length in TrioMoreNatural](TreeThree/TrioMoreNatural.lean) is the corresponding unframed calculation for every $t\ge27$. The maximum length is $T(t)+M(t+T(t))+w(t+T(t)+M(t+T(t))-3)$ after expanding $T,M$ by the recurrences. The two residual maxima are ordinary unordered triples, either three arms of size at least three or one singleton and two arms of size at least three. The singleton costs one vertex. This and the six endpoints share one decomposition. They leave $P,Q,w$ to evaluate.
+
+**Possible reviewers.** [Ryan Simonelli](https://www.ryansimonelli.com/) for both comparisons and version history, [Sylvain Schmitz](https://www.irif.fr/en/users/schmitz/index) for ordinal control, [Philippe Schnoebelen](https://lsv.ens-paris-saclay.fr/~phs/) for variable-width counters, [Geir Barstein](https://no.linkedin.com/posts/gbarstein_the-arithmetic-structure-of-friedmans-tree-activity-7539940765431554049-JPfm) and [A. R. Balasubramanian](https://arbalan96.github.io/) for triple exchanges. Barstein is also a candidate for the arithmetic bound. No contacts made.
+
+Web, arXiv, GitHub and MathOverflow searches included “TREE(3) upper bound Veblen”, “TreeBounds”, “Simonelli”, “Barstein”, “one-colour games”, “controlled bad sequences exchange”, “normed maximal ordinal”, “multiset tree length”, “Dickson Ackermann lower bounds”, “duplicated binary clock”, “ω+ω”, “14,13,11,12,10,8”, “SelfPaid”, “DoubleTax”, “score criterion” and “inverse upper bound”. Recent sources and informal discussions are incompletely indexed. Priority remains open.
+
+### Full successor comparison
+
+**Stack estimate.** Write $\ell(n)=\lfloor\log_2 n\rfloor$. The [20 December paper, §14](https://tree3-bounds.ryansim92.chatgpt.site/downloads/Two-Bounds-for-TREE3.pdf#page=37) already specifies the [three stack instructions](https://tree3-bounds.ryansim92.chatgpt.site/source/?file=TreeBounds/StandardRunGrade.lean). For current value $v$ and stack length $m$, [Diagonal.stepBound](comparison/Diagonal.lean) uses $W(v,m)=v+\ell(v+m)$. Popping zero preserves $v+m$ and increases $v$ by one. The other instructions keep $v$ fixed and at most double $v+m$. Thus $W$ increases by at most one per instruction. The [initial one-call stack](https://tree3-bounds.ryansim92.chatgpt.site/source/?file=TreeBounds/VariableStart.lean) and empty final stack give a clock count
+
+$$
+q=W(z,0)-W(x,1)+1=z+\ell(z)-x-\ell(x+1)+1.
+$$
+
+Here $z=f_D(x)$ uses the structural sequences and $J=F_{\omega+\omega}$ uses TreeBounds.paperSystem. The extra one counts the terminal block. At the original [§16 starting cost](https://tree3-bounds.ryansim92.chatgpt.site/downloads/Two-Bounds-for-TREE3.pdf#page=43), the updated simulation gives more than $J^{[q]}(20)$ moves.
+
+**Why a full successor fits.** For $x\ge6$, [finite-level comparison](https://tree3-bounds.ryansim92.chatgpt.site/source/?file=TreeBounds/StructuralGrowth.lean) gives $z\ge F_3(x)\ge F_2(F_2(x))\ge 2^{8x}$ since $F_2(u)=u2^u$. Thus $\ell(z)\ge8x$ and $\ell(x+1)\le x$. For $u\ge20$, $J(u)\ge4u$. The first $\lfloor\ell(z)/2\rfloor+1$ iterations from 20 already exceed $z$, leaving at least $z+\lfloor\ell(z)/4\rfloor$ more. Taking $x=w(w(w(3)))$ and $Z=f_D(x)$, the [successor rule](https://tree3-bounds.ryansim92.chatgpt.site/source/?file=TreeBounds/Hierarchy.lean), monotonicity of $J$ and [funded opening and score](comparison/Fusion.lean) give the comparison in [Direct.manuscript and Direct.extra](comparison/Direct.lean)
+
+$$
+F_{\omega+\omega+1}(Z)=J^{[Z]}(Z)\le J^{[Z+\lfloor\ell(Z)/4\rfloor]}(Z)<\mathrm{score}(i)\le\mathrm{TREE}(3).
+$$
+
+**Prior work.** [Schmitz, Appendix A.7.2](https://lsv.ens-paris-saclay.fr/Publis/PAPERS/PDF/complex-schmitz13.pdf#page=31) discusses the Cichoń hierarchy for counting Hardy steps, whose limit clause adds no step. The candidate contribution here is counting additional explicit stack expansions and converting them into this fixed-input TREE(3) inequality. The manuscript already includes a clock at every state. Its [terminal estimate](https://tree3-bounds.ryansim92.chatgpt.site/downloads/Two-Bounds-for-TREE3.pdf#page=43) exceeds $F_6(p)$ for $p\ge Z$. The project's [earlier half-count argument](comparison/Cascade.lean) already shifts an iteration from 20 to the full output. No matching successor claim surfaced in the [release](https://tree3-bounds.ryansim92.chatgpt.site/review/) or in web and arXiv searches for “TREE(3)”, “ω+ω+1”, “ω·2+1”, “two registers”, “stack length”, “Hardy computation steps” and “clock”. The [build record](comparison/verification.txt) includes the checks for both inequalities. Independent review is pending.
 
 ## Exact lowercase value and the first twelve moves
 
