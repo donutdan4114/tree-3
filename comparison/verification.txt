@@ -196,4 +196,17 @@ TreeBounds.Iteration.fixed {x : ℕ} (hx : limit ≤ x) : self thrice high < Com
 'TreeBounds.Iteration.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeBounds.Iteration.paper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeBounds.Iteration.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 141 comparison axiom checks.
+TreeBounds.Prefix.interval :
+  Fresh.low < low ∧ low ≤ FriedmanOrderBridge.TREE 3 ∧ FriedmanOrderBridge.TREE 3 ≤ Fresh.high
+TreeBounds.Prefix.separation :
+  GuardTriple.gain^[7] GuardWidth.bank < bank ∧
+    score^[bank] Fresh.low < low ∧ low ≤ FriedmanOrderBridge.TREE 3 ∧ FriedmanOrderBridge.TREE 3 ≤ Fresh.high
+'TreeBounds.Prefix.funds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Prefix.oldCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Prefix.possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Prefix.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Prefix.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Prefix.lowerGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Prefix.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.Prefix.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 149 comparison axiom checks.

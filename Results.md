@@ -2,13 +2,13 @@
 
 **Uppercase TREE(3) remains unknown. Lowercase tree(3) is exactly 844,424,930,131,960.** See the [five-page note](paper/weak-tree.pdf) and [focused theorem statements](CheckWeak.lean). Lean verifies exactly two optimal openings through turn twelve, strictly tighter bounds on both sides, the exact comb endpoint, and a product identity. The product encodes a search that has not been evaluated at the full horizon. Priority relative to earlier work is unresolved.
 
-[Fresh.interval and separation](comparison/Fresh.lean) improve the two rounded endpoints from [Refined](Refinement.md). [The new guide](Fresh.md) gives the exact inequalities and limitations. [Earlier proofs of lowercase tree(3)](PRIOR_ART.md#other-formalizations) include Dstty's complete November Lean proof. [Address.upper](address/Bridge.lean) verifies the weak premise used by another project. Its uppercase bounds use different growth conventions.
+[Fresh.interval and separation](comparison/Fresh.lean) improve the two rounded endpoints from [Refined](Refinement.md). [The previous guide](Fresh.md) gives the exact inequalities and limitations. [Earlier proofs of lowercase tree(3)](PRIOR_ART.md#other-formalizations) include Dstty's complete November Lean proof. [Address.upper](address/Bridge.lean) verifies the weak premise used by another project. Its uppercase bounds use different growth conventions.
 
 [Fusion.interval](comparison/Fusion.lean) improves both ends of [Linked.interval](comparison/Linked.lean), which combined two earlier approaches. [Direct.manuscript](comparison/Direct.lean) and [Sharper.comparison](comparison/Sharper.lean) compare directly with the 20 December manuscript. [Prior work and possible reviewers](PRIOR_ART.md) identifies antecedents and open priority questions.
 
 ## What is known about the three-branch block?
 
-[The first three costs](TreeThree/SecondThird.lean) are exactly $t,t+1,t+2$, where $t=844424930131967$. [Two-move recovery](Second.md) and [at most ten tests](Probes.md) give recognition criteria. We have not proved which opening maximizes length. If the allowance stops at $t+1$, [OpeningSix.ceilingActual](TreeThree/OpeningSixCap.lean) gives the number of eligible shapes through the cap minus six. [SecondCap.optimalPair](TreeThree/SecondCap.lean) reduces the case of $t+2$ to minimizing omissions. The [proposed count](Shadow.md) and [larger cap](Lookahead.md) need further review. These results leave the global lower and upper endpoints unchanged.
+[The first three costs](TreeThree/SecondThird.lean) are exactly $t,t+1,t+2$, where $t=844424930131967$. [Two-move recovery](Second.md) and [at most ten tests](Probes.md) give recognition criteria. A [three-test argument](ThreeTests.md) is still at paper level. We have not proved which opening maximizes length. If the allowance stops at $t+1$, [OpeningSix.ceilingActual](TreeThree/OpeningSixCap.lean) gives the number of eligible shapes through the cap minus six. [SecondCap.optimalPair](TreeThree/SecondCap.lean) reduces the case of $t+2$ to minimizing omissions. The [proposed count](Shadow.md) and [larger cap](Lookahead.md) need further review. These results leave the global lower and upper endpoints unchanged.
 
 ## Which opening wins?
 
@@ -27,6 +27,8 @@ After the one-colour game the triples have [six compulsory blocks](Fusion.md#six
 [TagPeak.probes](TreeThree/TagPeakFirst.lean) characterizes a proposed opening of Pair or Three by the absence of two specific extensions in a longest play. The set of shapes at the next cost also determines that opening. No such set has been evaluated for the first unresolved block.
 
 ## Latest lower estimate
+
+[Prefix.interval and separation](comparison/Prefix.lean) improve the full lower endpoint from Fresh while retaining its upper bound. The [preliminary play](Prefix.md) fits a second complete weak game at offset three into a construction for the first unresolved block. Its initial triple saturates the budget. No assertion that it is an optimal triple follows.
 
 [Fresh.full](comparison/Fresh.lean) beats $F_{\omega^3+1}(Z)$, including the extra $\lfloor(\log_2 Z)/4\rfloor$ repetitions of $F_{\omega^3}$ beyond the first $Z$. The [four-child clock](comparison/CubeBuild.lean) uses the previous starting allowance. A [guard from the first weak tree](TreeThree/GuardTriplePlay.lean) fits the initial triple budget with one vertex left. [GuardWidth](TreeThree/GuardWidth.lean) carries this through two more Pair games. [The final comparison](Fresh.md#computing-the-lower-endpoint) measures the improvement after rounding.
 

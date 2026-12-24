@@ -2548,3 +2548,36 @@ import TreeThree
 #print axioms TreeThree.Second.threeCosts
 #check TreeThree.Second.thirdActual
 #print axioms TreeThree.Second.thirdActual
+#print axioms TreeThree.GuardPrefix.extend
+#print axioms TreeThree.GuardPrefix.weakStep
+#print axioms TreeThree.GuardPrefix.price
+#print axioms TreeThree.GuardPrefix.reflect
+#print axioms TreeThree.GuardPrefix.separate
+#print axioms TreeThree.GuardPrefix.pack
+#check TreeThree.GuardPrefix.prepend
+#print axioms TreeThree.GuardPrefix.prepend
+#print axioms TreeThree.GuardPrefix.startCost
+#print axioms TreeThree.GuardPrefix.seed
+#print axioms TreeThree.GuardPrefix.bound
+#check TreeThree.GuardPrefix.actual
+#print axioms TreeThree.GuardPrefix.actual
+#print axioms TreeThree.PrefixWidth.count
+#print axioms TreeThree.PrefixWidth.mono
+#print axioms TreeThree.PrefixWidth.grow
+#print axioms TreeThree.PrefixWidth.more
+#print axioms TreeThree.PrefixWidth.ahead
+#print axioms TreeThree.PrefixWidth.pairSteps
+#print axioms TreeThree.PrefixWidth.earlier
+#print axioms TreeThree.PrefixWidth.steps
+#print axioms TreeThree.PrefixWidth.larger
+#print axioms TreeThree.PrefixWidth.budgetGain
+#print axioms TreeThree.PrefixWidth.rich
+#check TreeThree.PrefixWidth.surplus
+#print axioms TreeThree.PrefixWidth.surplus
+#print axioms TreeThree.PrefixWidth.firstStage
+#print axioms TreeThree.PrefixWidth.reserve
+#print axioms TreeThree.PrefixWidth.budget
+#print axioms TreeThree.PrefixWidth.capacity
+#print axioms TreeThree.PrefixWidth.localGap
+#check TreeThree.PrefixWidth.scoreGap
+#print axioms TreeThree.PrefixWidth.scoreGap

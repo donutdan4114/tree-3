@@ -27,7 +27,7 @@ def revisions(folder):
 if revisions(pathlib.Path('.')) != revisions(dest/'TREE3Lean'):
     sys.exit('Package revisions differ. Review before sharing built libraries.')
 PY
-lake build TreeThree.ScoreRun TreeThree.GuardWidth TreeThree.TaxLeapFinal > "$scratch/local-build.log" 2>&1 || {
+lake build TreeThree.ScoreRun TreeThree.PrefixWidth TreeThree.TaxLeapFinal > "$scratch/local-build.log" 2>&1 || {
   tail -40 "$scratch/local-build.log" >&2
   exit 1
 }
@@ -40,7 +40,7 @@ lake build TreeBounds > "$scratch/library-build.log" 2>&1 || {
 }
 lean --version
 export LEAN_PATH="$PWD:$root/.lake/build/lib/lean:${LEAN_PATH:-}"
-for name in Fourth Surplus Ladder Cascade Compare Transfer Reverse Linked Carrier Sharper CombClock NestedClock Diagonal Fusion Direct ScoreCost Compact Square Refined Normalize Trim TrimSeed CubeLine CubeIndex CubeCost CubeBuild CubeEngine Fresh Iteration; do
+for name in Fourth Surplus Ladder Cascade Compare Transfer Reverse Linked Carrier Sharper CombClock NestedClock Diagonal Fusion Direct ScoreCost Compact Square Refined Normalize Trim TrimSeed CubeLine CubeIndex CubeCost CubeBuild CubeEngine Fresh Iteration Prefix; do
   cp "$root/comparison/$name.lean" .
   lake env lean -o "$name.olean" "$name.lean" >> "$scratch/check.log" 2>&1 || {
     cat "$scratch/check.log" >&2
@@ -54,7 +54,8 @@ import sys
 s = Path(sys.argv[1]).read_text()
 if 'warning:' in s or 'error:' in s:
     sys.exit('Unexpected Lean diagnostic.')
-names = {'Iteration':'cover uniform paper fixed',
+names = {'Prefix':'funds oldCap possible early lower lowerGap interval separation',
+         'Iteration':'cover uniform paper fixed',
          'Trim':'turnGap strictLimit strictCut tight universal reduction',
          'TrimSeed':'barrier sharp reach seed turnGap strictLimit strictCut tight universal reduction twice strictCeiling',
          'Cube':'read decode entry faster input warm cover build cube pay strict successor',

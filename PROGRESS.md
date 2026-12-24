@@ -4,9 +4,9 @@ The [research index](RESEARCH.md) groups attempts by question, including failed 
 
 ## Status
 
-**TREE(3) is still unevaluated.** The long-term objective is an exact evaluation with a checked Lean proof. [Turn twelve](Twelve.md) is forced in both optimal rows. It begins a longest one-colour game. [The exact length of that block](WeakOpening.md) is now verified as 844,424,930,131,960. [The transition](TreeThree/WeakBlock.lean) fixes two consecutive sizes in every optimum. [The latest interval](Fresh.md) strictly improves both endpoints, with [a separate arithmetic upper estimate](TreeThree/TaxLeapFinal.lean).
+**TREE(3) is still unevaluated.** The long-term objective is an exact evaluation with a checked Lean proof. [Turn twelve](Twelve.md) is forced in both optimal rows. It begins a longest one-colour game. [The exact length of that block](WeakOpening.md) is now verified as 844,424,930,131,960. [The transition](TreeThree/WeakBlock.lean) fixes two consecutive sizes in every optimum. [The latest interval](Prefix.md) raises the [previous lower bound](Fresh.md), with [a separate arithmetic upper estimate](TreeThree/TaxLeapFinal.lean).
 
-**Paused on 24 December 2026 UTC.** Checkpoints 77 and 78 cover three full moves, recovery of two moves and the exact loss of six shapes under a one-step cap. The global bounds are unchanged since checkpoint 76. Resume with the [open checks](PRIOR_ART.md#pending-checks-on-three-moves) and [entries O101–O106](RESEARCH.md#o--which-opening-can-attain-the-optimum).
+**Resumed on the destination Mac on 24 December 2026 UTC.** The earlier pause followed checkpoints 77 and 78. See [checkpoint 79](#verified-checkpoint-79--a-preliminary-game-inside-three) and the [new research entries](RESEARCH.md#o--which-opening-can-attain-the-optimum).
 
 ## Verified checkpoint 1
 
@@ -471,9 +471,22 @@ A guard from the optimal weak game permits [all tag rows](TreeThree/GuardPair.le
 
 [OpeningSix.sharp](TreeThree/OpeningSix.lean) proves that a full Three opening at $t\ge10$ with $3$ not dividing $t$ excludes at least six shapes one vertex larger. Two different sizes of stars, one repeated, attain six. [OpeningSix.ceilingMax](TreeThree/OpeningSixCap.lean) gives the maximum when the allowance stops there. [SecondCap](TreeThree/SecondCap.lean) reduces the case of two increases to minimizing two omission counts. This does not sharpen the interval for uppercase TREE(3).
 
+## Verified checkpoint 79 · a preliminary game inside Three
+
+On 24 December 2026 UTC the clean arm64 macOS checkout at d939f6c reproduced the main 2,037 axiom checks and two focused statements, 141 comparison checks and the address bridge byte for byte. Python 3.11.2 passed 236 research entries, 2,754 links and the finite regressions. Lean 4.19.0 and the original dependency lock are unchanged.
+
+[GuardPrefix.prepend and actual](TreeThree/GuardPrefix.lean) fit a cost-five preliminary game into three forks sharing the first tag. It earns one move plus a full weak game at parameter three. The first triple costs exactly the available allowance. The argument is a construction, with no claim of optimality. [PrefixWidth.surplus](TreeThree/PrefixWidth.lean) gives more than seven iterations of the earlier growth rule on the previous reserve. [Prefix.separation](comparison/Prefix.lean) transfers this to a strictly larger rounded global lower bound while retaining the previous upper bound. [Guide](Prefix.md) · [earlier constructions and reviewers](PRIOR_ART.md#three-forks-before-two).
+
+The expanded verification passed 2,066 main axiom checks, both focused lowercase statements and 149 comparison checks. See the [main](verification.txt) and [comparison](comparison/verification.txt) transcripts. The address proof is unchanged.
+
 ## Parallel investigations · drafts and finite tests
 
-- [The proposed two-step count](Shadow.md) is 40 omissions through the second increase at the actual Three start. [The three-step calculation](Lookahead.md) proposes 199 through the third with different winning openings. Full small cases at 14 and 17 and the stated boundary tests passed. The argument extending those checks to the actual start needs independent review. [A proposed obstruction](Macaulay.md) distinguishes all sets from reachable ones. [Review status](PRIOR_ART.md#pending-checks-on-three-moves) records outstanding searches. Resume by checking the case reductions and the shift from 45 before relying on them.
+- [Fourth move](Fourth.md) gives an uncapped paper argument for full fourth cost and recovering three moves in Pair and Three for $t\ge30$. An internal review identified a missing case where a blocker has no exposed arm. Counting exclusive extensions excludes this case. The [local test](tools/fourth_fan.py) covers all 20,214 trees of sizes 8 through 13 and retains failures at sizes 5 through 7. It does not test the exchanges.
+
+- [Three tests](ThreeTests.md) would replace the ten at cost $t+2$ when a largest arm has size at least six. The original path choice failed. All corrected pairs passed the independent pruning checks. The actual answers to the membership queries are unknown.
+- [A smaller ordinal code](PRIOR_ART.md#a-possible-change-to-the-independent-ordinal-code) for a different hierarchy needs a repair for fixed points. It supplies no verified change to the interval.
+
+- [The proposed two-step count](Shadow.md) is 40 omissions through the second increase at the actual Three start. [The three-step calculation](Lookahead.md) proposes 199 through the third with different winning openings. Full small cases at 14 and 17 and the stated boundary tests passed. A [second program](tools/compressed.py) now checks the reduced cases at the actual start directly. The exclusions and the shift from 45 passed a paper audit and still lack a Lean proof. [A proposed obstruction](Macaulay.md) distinguishes all sets from reachable ones. [Searches and limitations](PRIOR_ART.md#follow-up-on-the-three-capped-layers).
 
 - [Equal-dimensional independent labels](Decomposition.md#equal-dimensions-and-independent-labels) reduce on paper to a labelled antichain theorem of León Sánchez and Ovchinnikov. The greedy list projects because a first offending vector could be improved by moving one unit from slack. Arbitrary antichains need not project. The resulting existence argument does not yet show every optimum is separated.
 

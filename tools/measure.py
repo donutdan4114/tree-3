@@ -15,7 +15,7 @@ spines = {m for m in local if m.startswith('TreeThree.Spine')}
 segments = {m for m in local if m.startswith('TreeThree.Segment')}
 bands = {m for m in local if m.startswith('TreeThree.Band')}
 sweeps = {m for m in local if m.startswith('TreeThree.AfterBand')}
-guarded_rows = {m for m in local if m.startswith(('TreeThree.GuardPair','TreeThree.GuardTriple','TreeThree.GuardWidth'))}
+guarded_rows = {m for m in local if m.startswith(('TreeThree.GuardPair','TreeThree.GuardTriple','TreeThree.GuardWidth','TreeThree.GuardPrefix','TreeThree.PrefixWidth'))}
 guards = {m for m in local if m.startswith('TreeThree.Guard') and m != 'TreeThree.GuardWindow'} - guarded_rows
 fans = {m for m in local if m.startswith('TreeThree.FanGuard')}
 highfans = {m for m in local if m.startswith('TreeThree.HighFan')}
@@ -93,6 +93,7 @@ def visit(m):
 visit('TreeThree.OpeningSixCap')
 visit('TreeThree.SecondThird')
 visit('TreeThree.GuardWidth')
+visit('TreeThree.PrefixWidth')
 visit('TreeThree.TaxLeapFinal')
 visit('TreeThree.TagPeakFirst')
 visit('TreeThree.TagExactFinal')

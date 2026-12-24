@@ -1,6 +1,7 @@
 import TreeThree.OpeningSixCap
 import TreeThree.SecondThird
 import TreeThree.GuardWidth
+import TreeThree.PrefixWidth
 import TreeThree.TaxLeapFinal
 import TreeThree.TagPeakFirst
 import TreeThree.TagExactFinal
@@ -47,6 +48,14 @@ open Lean
 #print axioms TreeThree.Second.selectedThird
 #check TreeThree.GuardPair.allRows
 #print axioms TreeThree.GuardPair.allRows
+#check TreeThree.GuardPrefix.prepend
+#print axioms TreeThree.GuardPrefix.prepend
+#check TreeThree.GuardPrefix.actual
+#print axioms TreeThree.GuardPrefix.actual
+#check TreeThree.PrefixWidth.surplus
+#print axioms TreeThree.PrefixWidth.surplus
+#check TreeThree.PrefixWidth.scoreGap
+#print axioms TreeThree.PrefixWidth.scoreGap
 #check TreeThree.GuardTriple.actual
 #print axioms TreeThree.GuardTriple.actual
 #check TreeThree.GuardWidth.capacity
@@ -225,6 +234,10 @@ run_cmd do
     CollectAxioms.collect ``TreeThree.Second.thirdActual
     CollectAxioms.collect ``TreeThree.Second.selectedThird
     CollectAxioms.collect ``TreeThree.GuardPair.allRows
+    CollectAxioms.collect ``TreeThree.GuardPrefix.prepend
+    CollectAxioms.collect ``TreeThree.GuardPrefix.actual
+    CollectAxioms.collect ``TreeThree.PrefixWidth.surplus
+    CollectAxioms.collect ``TreeThree.PrefixWidth.scoreGap
     CollectAxioms.collect ``TreeThree.GuardTriple.actual
     CollectAxioms.collect ``TreeThree.GuardWidth.capacity
     CollectAxioms.collect ``TreeThree.GuardWidth.advancement

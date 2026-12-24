@@ -3807,7 +3807,56 @@ TreeThree.Second.thirdActual {xs : List TreeThree.QuadPhase.Trio}
         TreeThree.QuadPhase.cost y = TreeThree.Trio.initial + 1 ∧
           TreeThree.QuadPhase.cost z = TreeThree.Trio.initial + 2
 'TreeThree.Second.thirdActual' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 2037 axiom checks.
+'TreeThree.GuardPrefix.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GuardPrefix.weakStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GuardPrefix.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GuardPrefix.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GuardPrefix.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GuardPrefix.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.GuardPrefix.prepend {x y t s : ℕ} {xs : List TreeThree.QuadPhase.Trio} (ok : TreeThree.QuadPhase.Play s xs)
+  (hy : 10 ≤ y) (fit : 3 * x + 6 + s ≤ t) (paid : 3 * x + 3 * y + 13 ≤ t + xs.length) :
+  ∃ zs,
+    TreeThree.QuadPhase.Play t zs ∧
+      (∀ z ∈ zs, TreeThree.TrioMore.Three z) ∧
+        xs.length +
+              (4 * TreeThree.MarkerGrowth.iterate TreeThree.GuardTriple.gain (TreeThree.GoucherRuns.weak x) y + 6) ≤
+            zs.length ∧
+          ∃ A, A.n = x + 1 ∧ ∃ tail, zs = List.map (TreeThree.GuardPrefix.wrap A) xs ++ tail
+'TreeThree.GuardPrefix.prepend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GuardPrefix.startCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GuardPrefix.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.GuardPrefix.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.GuardPrefix.actual :
+  TreeThree.GoucherRuns.weak 3 + 1 + (4 * TreeThree.GuardPrefix.length + 6) ≤
+    TreeThree.TrioMore.triple TreeThree.Trio.initial
+'TreeThree.GuardPrefix.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PrefixWidth.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PrefixWidth.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PrefixWidth.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PrefixWidth.more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PrefixWidth.ahead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PrefixWidth.pairSteps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PrefixWidth.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PrefixWidth.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PrefixWidth.larger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PrefixWidth.budgetGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PrefixWidth.rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.PrefixWidth.surplus :
+  TreeThree.MarkerGrowth.iterate TreeThree.GuardTriple.gain 7 TreeThree.GuardWidth.bank < TreeThree.PrefixWidth.bank
+'TreeThree.PrefixWidth.surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PrefixWidth.firstStage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PrefixWidth.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PrefixWidth.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PrefixWidth.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.PrefixWidth.localGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.PrefixWidth.scoreGap :
+  TreeThree.MarkerGrowth.iterate TreeThree.Bracket.score TreeThree.PrefixWidth.bank
+        (TreeThree.Bracket.score
+          (TreeThree.Bracket.last (TreeThree.PhaseBudget.finish TreeThree.GuardWidth.extend) + 1)) ≤
+      TreeThree.PhaseBudget.finish TreeThree.PrefixWidth.extend ∧
+    TreeThree.PhaseBudget.finish TreeThree.PrefixWidth.extend < FriedmanOrderBridge.TREE 3
+'TreeThree.PrefixWidth.scoreGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 2066 axiom checks.
 structure FriedmanOrderBridge.Rooted (q : ℕ) : Type
 number of parameters: 1
 fields:
