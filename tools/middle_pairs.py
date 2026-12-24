@@ -1,6 +1,7 @@
 # Independent finite checks for the second cuts, 24 December 2026 UTC.
 # Each tree is represented by its integer index in an interned table.
 from functools import lru_cache
+from sys import argv
 from itertools import product, combinations_with_replacement
 from collections import Counter
 shape = []
@@ -110,14 +111,21 @@ def count(m):
                     right=(a,U(z,d-1))
                     assert not pair((U(r),U(r)),right)
                     ct['fillers']+=1
-                    terms.append((case,w,t,v,left,right))
-        for ca,w,t,v,l,_ in terms:
+                    # Keep all ten upper inputs for price and filler checks.
+                    # Use two for pairwise comparisons unless explicitly expanded.
+                    if "--all-uppers" in argv or w in W[::5]:
+                        terms.append((case,w,t,v,left,right))
+        emb.cache_clear()
+        for row,(ca,w,t,v,l,_) in enumerate(terms):
+            if row % 256 == 0 and emb.cache_info().currsize > 1000000:
+                emb.cache_clear()
             for cb,ww,tt,vv,_,rgt in terms:
                 if ca!=cb: ct['cross']+=1
                 if pair(l,rgt):
                     assert ca==cb and emb(w,ww) and pair((t,v),(tt,vv))
                     ct['hit']+=1
         ct['ordered']+=len(terms)**2
+        emb.cache_clear()
     for D in M:
         b=m+1
         u=max(4*b+5,b+size[D])
@@ -143,6 +151,8 @@ for m in (5,8,12,20):
     print(m,ct)
     total+=ct
 print('total',total)
+assert total['ordered']==(186366000 if '--all-uppers' in argv else 7454640)
+assert (total['fillers'],total['pair-ordered'],total['pair-fillers'])==(69160,174540,2724)
 m=2**48-1;d=m-1;t=3*m+2
 for s in (2*t,2*t+1,2**80,2**600,2**1200):
     L=s-5*m-17

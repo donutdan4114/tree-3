@@ -21,6 +21,7 @@ import TreeThree.JointBridge
 import TreeThree.DoubleStarLayer
 import TreeThree.DoubleStarBridge
 import TreeThree.MarkedLength
+import TreeThree.MiddleLength
 import TreeThree.TaxLeapFinal
 import TreeThree.ShiftTax
 import TreeThree.TagPeakFirst
@@ -394,6 +395,74 @@ open Lean
 #print axioms TreeThree.MarkedCut.stages
 #check TreeThree.MarkedCut.length
 #print axioms TreeThree.MarkedCut.length
+#check TreeThree.MiddleCut.expand
+#print axioms TreeThree.MiddleCut.expand
+#check TreeThree.MiddleCut.reserve
+#print axioms TreeThree.MiddleCut.reserve
+#check TreeThree.MiddleCut.warm
+#print axioms TreeThree.MiddleCut.warm
+#check TreeThree.MiddlePacket.Hback
+#print axioms TreeThree.MiddlePacket.Hback
+#check TreeThree.MiddlePacket.Kback
+#print axioms TreeThree.MiddlePacket.Kback
+#check TreeThree.MiddlePacket.Image.make
+#print axioms TreeThree.MiddlePacket.Image.make
+#check TreeThree.MiddlePacket.Image.price
+#print axioms TreeThree.MiddlePacket.Image.price
+#check TreeThree.MiddlePacket.Image.separate
+#print axioms TreeThree.MiddlePacket.Image.separate
+#check TreeThree.MiddlePacket.Image.reflect
+#print axioms TreeThree.MiddlePacket.Image.reflect
+#check TreeThree.MiddleCut.replay
+#print axioms TreeThree.MiddleCut.replay
+#check TreeThree.MiddleCut.fillerOrder
+#print axioms TreeThree.MiddleCut.fillerOrder
+#check TreeThree.MiddleCut.payRows
+#print axioms TreeThree.MiddleCut.payRows
+#check TreeThree.MiddleCut.delayed
+#print axioms TreeThree.MiddleCut.delayed
+#check TreeThree.MiddleCut.afford
+#print axioms TreeThree.MiddleCut.afford
+#check TreeThree.MiddleCut.split
+#print axioms TreeThree.MiddleCut.split
+#check TreeThree.MiddleCut.many
+#print axioms TreeThree.MiddleCut.many
+#check TreeThree.MiddleCut.stages
+#print axioms TreeThree.MiddleCut.stages
+#check TreeThree.MiddleCut.least
+#print axioms TreeThree.MiddleCut.least
+#check TreeThree.MiddleCut.last
+#print axioms TreeThree.MiddleCut.last
+#check TreeThree.MiddleCut.forcedAt
+#print axioms TreeThree.MiddleCut.forcedAt
+#check TreeThree.MiddleCut.forced
+#print axioms TreeThree.MiddleCut.forced
+#check TreeThree.MiddleSingle.reserve
+#print axioms TreeThree.MiddleSingle.reserve
+#check TreeThree.MiddleSingle.replay
+#print axioms TreeThree.MiddleSingle.replay
+#check TreeThree.MiddleSingle.affordable
+#print axioms TreeThree.MiddleSingle.affordable
+#check TreeThree.MiddleSingle.split
+#print axioms TreeThree.MiddleSingle.split
+#check TreeThree.MiddleSingle.encode
+#print axioms TreeThree.MiddleSingle.encode
+#check TreeThree.MiddleSingle.decode
+#print axioms TreeThree.MiddleSingle.decode
+#check TreeThree.MiddleSingle.maximum
+#print axioms TreeThree.MiddleSingle.maximum
+#check TreeThree.MiddleSingle.length
+#print axioms TreeThree.MiddleSingle.length
+#check TreeThree.MiddleSingle.factor
+#print axioms TreeThree.MiddleSingle.factor
+#check TreeThree.MiddleCut.parts
+#print axioms TreeThree.MiddleCut.parts
+#check TreeThree.MiddleCut.endpoint
+#print axioms TreeThree.MiddleCut.endpoint
+#check TreeThree.MiddleCut.factor
+#print axioms TreeThree.MiddleCut.factor
+#check TreeThree.MiddleCut.length
+#print axioms TreeThree.MiddleCut.length
 #check TreeThree.ShiftTax.concatenate
 #print axioms TreeThree.ShiftTax.concatenate
 #check TreeThree.ShiftTax.capacity
@@ -748,6 +817,40 @@ run_cmd do
     CollectAxioms.collect ``TreeThree.MarkedCut.last
     CollectAxioms.collect ``TreeThree.MarkedCut.stages
     CollectAxioms.collect ``TreeThree.MarkedCut.length
+    CollectAxioms.collect ``TreeThree.MiddleCut.expand
+    CollectAxioms.collect ``TreeThree.MiddleCut.reserve
+    CollectAxioms.collect ``TreeThree.MiddleCut.warm
+    CollectAxioms.collect ``TreeThree.MiddlePacket.Hback
+    CollectAxioms.collect ``TreeThree.MiddlePacket.Kback
+    CollectAxioms.collect ``TreeThree.MiddlePacket.Image.make
+    CollectAxioms.collect ``TreeThree.MiddlePacket.Image.price
+    CollectAxioms.collect ``TreeThree.MiddlePacket.Image.separate
+    CollectAxioms.collect ``TreeThree.MiddlePacket.Image.reflect
+    CollectAxioms.collect ``TreeThree.MiddleCut.replay
+    CollectAxioms.collect ``TreeThree.MiddleCut.fillerOrder
+    CollectAxioms.collect ``TreeThree.MiddleCut.payRows
+    CollectAxioms.collect ``TreeThree.MiddleCut.delayed
+    CollectAxioms.collect ``TreeThree.MiddleCut.afford
+    CollectAxioms.collect ``TreeThree.MiddleCut.split
+    CollectAxioms.collect ``TreeThree.MiddleCut.many
+    CollectAxioms.collect ``TreeThree.MiddleCut.stages
+    CollectAxioms.collect ``TreeThree.MiddleCut.least
+    CollectAxioms.collect ``TreeThree.MiddleCut.last
+    CollectAxioms.collect ``TreeThree.MiddleCut.forcedAt
+    CollectAxioms.collect ``TreeThree.MiddleCut.forced
+    CollectAxioms.collect ``TreeThree.MiddleSingle.reserve
+    CollectAxioms.collect ``TreeThree.MiddleSingle.replay
+    CollectAxioms.collect ``TreeThree.MiddleSingle.affordable
+    CollectAxioms.collect ``TreeThree.MiddleSingle.split
+    CollectAxioms.collect ``TreeThree.MiddleSingle.encode
+    CollectAxioms.collect ``TreeThree.MiddleSingle.decode
+    CollectAxioms.collect ``TreeThree.MiddleSingle.maximum
+    CollectAxioms.collect ``TreeThree.MiddleSingle.length
+    CollectAxioms.collect ``TreeThree.MiddleSingle.factor
+    CollectAxioms.collect ``TreeThree.MiddleCut.parts
+    CollectAxioms.collect ``TreeThree.MiddleCut.endpoint
+    CollectAxioms.collect ``TreeThree.MiddleCut.factor
+    CollectAxioms.collect ``TreeThree.MiddleCut.length
     CollectAxioms.collect ``TreeThree.ShiftTax.concatenate
     CollectAxioms.collect ``TreeThree.ShiftTax.capacity
     CollectAxioms.collect ``TreeThree.ShiftTax.upper

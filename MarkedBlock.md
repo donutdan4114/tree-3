@@ -43,4 +43,4 @@ Finally, replacing either part by a longer play could only make any retained lat
 
 ## What is left
 
-The equation eliminates all choices about how to mix the two games. Neither $M$ nor $N$ has been evaluated. The [next two proposed divisions](MiddlePairs.md) would isolate a game with only one varying tree. [An independent approach](Rays.md) counts long final segments from the live shapes at a given prefix. Both proposals still need formal verification. Neither changes the global bounds. See the [source and proof review](PRIOR_ART.md#the-cut-at-the-first-unmarked-triple).
+The equation eliminates all choices about how to mix the two games. Neither $M$ nor $N$ has been evaluated. The [next two divisions](MiddlePairs.md) now isolate a game with only one varying tree. [An independent approach](Rays.md) counts long final segments from the live shapes at a given prefix. The counting extension still needs formal verification. Neither route changes the global bounds. See the [source and proof review](PRIOR_ART.md#the-cut-at-the-first-unmarked-triple).

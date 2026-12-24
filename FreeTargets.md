@@ -1,5 +1,7 @@
 # Two free middle targets
 
+**Later result.** [A different argument](MiddlePairs.md#which-targets-are-now-compulsory) verifies a larger range with no size limits on the two free arms. It uses the product division. The independent route below retains its draft status.
+
 **Draft, 24 December 2026 UTC.** Extend the [family $EYM$](Elongated.md#a-delayed-family-and-the-third-triple) to two variable targets, independently of [the third move](ThirdStar.md). Use the same actual uncapped Three game, $m=2^{48}-1$, $d=m-1$, $t=3m+2$, $K=2^{999t}$. The three arm sizes are at least three and sum to at most $t+i$ from index zero. Comparisons are unordered moving-root meet-preserving injections. Keep the notation $A,E,Y,U$ from those notes.
 
 **Proposed result.** Whenever $M,N$ both miss $E$ and each has size at most $2^{590}$, no blocker of $EMN$ occurs before $K$ in any optimum. In particular the unique upper arm at indices $2$ through $t-1$ cannot be the plain star $E$. Otherwise take the two actual middle arms as $M,N$. Both have sizes below $2t$ and the move would block itself.

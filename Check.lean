@@ -3431,6 +3431,139 @@ import TreeThree
 #print axioms TreeThree.MarkedCut.stages
 #check TreeThree.MarkedCut.length
 #print axioms TreeThree.MarkedCut.length
+#print axioms TreeThree.MiddleCut.Raised.map
+#print axioms TreeThree.MiddleCut.raised
+#print axioms TreeThree.MiddleCut.bTop
+#print axioms TreeThree.MiddleCut.literal
+#print axioms TreeThree.MiddleCut.Pairs.orient
+#check TreeThree.MiddleCut.expand
+#print axioms TreeThree.MiddleCut.expand
+#print axioms TreeThree.MiddleCut.productThree
+#print axioms TreeThree.MiddleCut.between
+#print axioms TreeThree.MiddleCut.shrink
+#check TreeThree.MiddleCut.reserve
+#print axioms TreeThree.MiddleCut.reserve
+#check TreeThree.MiddleCut.warm
+#print axioms TreeThree.MiddleCut.warm
+#print axioms TreeThree.MiddlePacket.codePrice
+#print axioms TreeThree.MiddlePacket.codeB
+#print axioms TreeThree.MiddlePacket.codeG
+#print axioms TreeThree.MiddlePacket.codeBack
+#print axioms TreeThree.MiddlePacket.Gsize
+#print axioms TreeThree.MiddlePacket.Rsize
+#print axioms TreeThree.MiddlePacket.Btop
+#print axioms TreeThree.MiddlePacket.Gmid
+#print axioms TreeThree.MiddlePacket.stemMid
+#print axioms TreeThree.MiddlePacket.Rmid
+#print axioms TreeThree.MiddlePacket.forkMid
+#print axioms TreeThree.MiddlePacket.packMid
+#print axioms TreeThree.MiddlePacket.Hmid
+#print axioms TreeThree.MiddlePacket.Kmid
+#print axioms TreeThree.MiddlePacket.slotMid
+#print axioms TreeThree.MiddlePacket.Hbig
+#print axioms TreeThree.MiddlePacket.slotBig
+#print axioms TreeThree.MiddlePacket.inSlot
+#print axioms TreeThree.MiddlePacket.Hmiss
+#check TreeThree.MiddlePacket.Hback
+#print axioms TreeThree.MiddlePacket.Hback
+#check TreeThree.MiddlePacket.Kback
+#print axioms TreeThree.MiddlePacket.Kback
+#print axioms TreeThree.MiddlePacket.raw
+#check TreeThree.MiddlePacket.Image.make
+#print axioms TreeThree.MiddlePacket.Image.make
+#print axioms TreeThree.MiddlePacket.Image.choose
+#print axioms TreeThree.MiddlePacket.Image.step
+#print axioms TreeThree.MiddlePacket.Raw.arms
+#print axioms TreeThree.MiddlePacket.Image.literal
+#print axioms TreeThree.MiddlePacket.Image.product
+#print axioms TreeThree.MiddlePacket.Raw.price
+#check TreeThree.MiddlePacket.Image.price
+#print axioms TreeThree.MiddlePacket.Image.price
+#print axioms TreeThree.MiddlePacket.Raw.separate
+#check TreeThree.MiddlePacket.Image.separate
+#print axioms TreeThree.MiddlePacket.Image.separate
+#print axioms TreeThree.MiddlePacket.Raw.reflect
+#print axioms TreeThree.MiddlePacket.reflect
+#check TreeThree.MiddlePacket.Image.reflect
+#print axioms TreeThree.MiddlePacket.Image.reflect
+#print axioms TreeThree.MiddleCut.pairsOfLiteral
+#check TreeThree.MiddleCut.replay
+#print axioms TreeThree.MiddleCut.replay
+#print axioms TreeThree.MiddleCut.fillerPairs
+#print axioms TreeThree.MiddleCut.fillerPrice
+#check TreeThree.MiddleCut.fillerOrder
+#print axioms TreeThree.MiddleCut.fillerOrder
+#print axioms TreeThree.MiddleCut.fillerPlay
+#print axioms TreeThree.MiddleCut.fee
+#print axioms TreeThree.MiddleCut.early
+#check TreeThree.MiddleCut.payRows
+#print axioms TreeThree.MiddleCut.payRows
+#print axioms TreeThree.MiddleCut.separate
+#check TreeThree.MiddleCut.delayed
+#print axioms TreeThree.MiddleCut.delayed
+#check TreeThree.MiddleCut.afford
+#print axioms TreeThree.MiddleCut.afford
+#check TreeThree.MiddleCut.split
+#print axioms TreeThree.MiddleCut.split
+#check TreeThree.MiddleCut.many
+#print axioms TreeThree.MiddleCut.many
+#check TreeThree.MiddleCut.stages
+#print axioms TreeThree.MiddleCut.stages
+#print axioms TreeThree.MiddleCut.stopOK
+#check TreeThree.MiddleCut.least
+#print axioms TreeThree.MiddleCut.least
+#check TreeThree.MiddleCut.last
+#print axioms TreeThree.MiddleCut.last
+#print axioms TreeThree.MiddleCut.never
+#check TreeThree.MiddleCut.forcedAt
+#print axioms TreeThree.MiddleCut.forcedAt
+#check TreeThree.MiddleCut.forced
+#print axioms TreeThree.MiddleCut.forced
+#print axioms TreeThree.MiddleSingle.Tall.map
+#print axioms TreeThree.MiddleSingle.tall
+#print axioms TreeThree.MiddleSingle.lineCost
+#print axioms TreeThree.MiddleSingle.lineOK
+#print axioms TreeThree.MiddleSingle.lineMap
+#print axioms TreeThree.MiddleSingle.lineBack
+#print axioms TreeThree.MiddleSingle.Single.view
+#print axioms TreeThree.MiddleSingle.expand
+#print axioms TreeThree.MiddleSingle.shrinkArm
+#print axioms TreeThree.MiddleSingle.shrink
+#check TreeThree.MiddleSingle.reserve
+#print axioms TreeThree.MiddleSingle.reserve
+#print axioms TreeThree.MiddleSingle.Fill.single
+#print axioms TreeThree.MiddleSingle.filler
+#print axioms TreeThree.MiddleSingle.image
+#print axioms TreeThree.MiddleSingle.Image.price
+#print axioms TreeThree.MiddleSingle.Image.reflect
+#print axioms TreeThree.MiddleSingle.Image.shield
+#check TreeThree.MiddleSingle.replay
+#print axioms TreeThree.MiddleSingle.replay
+#check TreeThree.MiddleSingle.affordable
+#print axioms TreeThree.MiddleSingle.affordable
+#check TreeThree.MiddleSingle.split
+#print axioms TreeThree.MiddleSingle.split
+#print axioms TreeThree.MiddleSingle.armSpec
+#check TreeThree.MiddleSingle.encode
+#print axioms TreeThree.MiddleSingle.encode
+#check TreeThree.MiddleSingle.decode
+#print axioms TreeThree.MiddleSingle.decode
+#check TreeThree.MiddleSingle.maximum
+#print axioms TreeThree.MiddleSingle.maximum
+#check TreeThree.MiddleSingle.length
+#print axioms TreeThree.MiddleSingle.length
+#check TreeThree.MiddleSingle.factor
+#print axioms TreeThree.MiddleSingle.factor
+#print axioms TreeThree.MiddleSingle.factorMax
+#print axioms TreeThree.MiddleCut.enough
+#check TreeThree.MiddleCut.parts
+#print axioms TreeThree.MiddleCut.parts
+#check TreeThree.MiddleCut.endpoint
+#print axioms TreeThree.MiddleCut.endpoint
+#check TreeThree.MiddleCut.factor
+#print axioms TreeThree.MiddleCut.factor
+#check TreeThree.MiddleCut.length
+#print axioms TreeThree.MiddleCut.length
 #print axioms TreeThree.ShiftTax.markerSize
 #print axioms TreeThree.ShiftTax.limited
 #print axioms TreeThree.ShiftTax.nodeFree

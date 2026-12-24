@@ -1,6 +1,26 @@
-# Two more proposed divisions inside the marked block
+# From a product of three trees to one varying tree
 
-Paper proof for review, 24 December 2026 UTC. The cited ingredients already have Lean proofs. The assembly and the new packet comparisons below still need verification.
+**24 December 2026 UTC.** [Lean proves two more compulsory divisions](TreeThree/MiddleLength.lean) of the [marked product](MarkedBlock.md). The distinguished arm finishes all its strictly larger terms before becoming the plain star $E$. From then on, both remaining arms finish their strictly larger terms before either can equal the elongated star $Y$. Only one arm can still change at the end.
+
+## The length equation
+
+Put $b=2^{48}$ and $t=3b-1$. A middle tree contains $Y$ and avoids $E$. Let $W(u)$ denote the maximum length on single middle trees at initial allowance $u$. The product after the first two moves has maximum length $M$. Compute its three parts in this order.
+
+| Length | What varies | Allowance at the start |
+| --- | --- | --- |
+| $a$ | A designated arm strictly larger than $E$ and two middle trees | $t+2$ |
+| $p$ | Two middle trees strictly larger than $Y$, with $E$ fixed | $t+2+a-b$ for the pair |
+| $q$ | One middle tree, with $E,Y$ fixed | $t+2+a+p-2b$ for that tree |
+
+[MiddleCut.parts, factor and length](TreeThree/MiddleLength.lean) and [MiddleSingle.maximum](TreeThree/MiddleSingle.lean) give
+
+$$
+q=W(t+2+a+p-2b),\qquad M=a+p+q,\qquad Q(t)=2+M+N.
+$$
+
+$N$ is the unmarked remainder at allowance $t+2+M$. The Lean statements retain the fixed $E$ in the pair cost. The table deducts its $b$ vertices. This is an exact reduction. The lengths $a,p,q,N$ are still unknown. [A further paper argument](FiveUpper.md) would express the whole product through five calls to the same pair function.
+
+**The endpoints of the first part are fixed.** It starts with $ZYY$ and ends with $U(E)YY$. Indeed, [UpperStar.star](TreeThree/UpperStar.lean) shows that a later designated arm missing $U(E)$ would be a star. Being strictly larger than $E$, it would receive $Z$, impossible after $ZYY$. Thus $U(E)YY$ fits every remaining term of that part. It is immediately affordable and compulsory, so it must be last. [Proof of minimality](TreeThree/MiddleEnd.lean) and [transfer to every optimum](TreeThree/MiddleLength.lean).
 
 ## Statement
 
@@ -13,7 +33,7 @@ Use [the verified cut](MarkedBlock.md) after $AEE$ into the marked block and the
 
 Indeed, at most one arm can take $E$, by $AEE$. Some arm misses $Y$, by $YYY$. This is exactly the one upper arm, so it must be matched to the upper arm. The converse is automatic. In particular this formulation includes the third move $ZYY$. It does not need to identify that move.
 
-**Claim.** Every optimal play of this product consists of a separately optimal block with $|W|>|E|$, followed by a separately optimal block with $W=E$. The first $W=E$ occurs at allowance strictly greater than $2^{999t}$. Equivalently, with $a$ the first block's optimal length, the product has length
+**First division.** [MiddleCut.split](TreeThree/MiddleSplit.lean) proves that every optimal play of this product consists of a separately optimal block with $|W|>|E|$, followed by a separately optimal block with $W=E$. The first $W=E$ occurs at allowance strictly greater than $2^{999t}$. Equivalently, with $a$ the first block's optimal length, the product has length
 $$
 a+\operatorname{pair}_{\mathcal M}(t+2+a-(m+1)),
 $$
@@ -54,9 +74,9 @@ If the old cost is $n$, the first image costs at most $dn+(m+1)+2g+r+3+j$, the s
 
 ## Reaching the required budget
 
-For $s\le 2^{999t}$ discard the entire proposed product prefix through the first literal $E$. JointWarm.rows supplies a play of length at least $2^{1000t}$ starting at $t+2$ with all upper arms strictly larger than $E$ and all middle arms in $\mathcal M$. No term there embeds into a replay term. This is longer than the discarded prefix, and the allowance after it exceeds $d(s+1)+4s$ since $(2d+4)s<2^{50}s\le 2^{999t+50}$. Appending the replay contradicts optimality, even if the old tail was empty.
+For $s<2t$ discard the whole product prefix through the first literal $E$. [JointWarm.rows](TreeThree/JointWarmRows.lean) supplies a play of length at least $2^{1000t}$ from $t+2$ with designated arms strictly larger than $E$. No such arm enters a replay term. This beats the discarded prefix and pays for replay since $d(s+1)+4s\le 2^{50}s<2^{1000t}$. [MiddleCut.delayed](TreeThree/MiddleOffer.lean) handles even an empty old tail.
 
-For $s>2^{999t}$ suppose some later term $x=(W,T,V)$ has $|W|>m+1$ and cost greater than $s$. Keep the original product prefix strictly before $(E,C,D)$. Interpolate $E\le W$ to a tree $W_0$ of size $m+2$ between them by MarkedPruning.interpolate. Then $(W_0,Y,Y)$ has cost $3m+4$ and embeds into $x$. Apply MarkedTrim.chain to get $s-3m-3$ terms between these triples, at decreasing costs starting with $s$. Each has an upper arm larger than $E$, contains the two $Y$ arms in distinct slots, and is in the product by comparison with $x$. The retained prefix cannot enter these terms because it did not enter $x$.
+For $s\ge2t$ suppose some later term $x=(W,T,V)$ has $|W|>m+1$ and cost greater than $s$. Keep the original product prefix strictly before $(E,C,D)$. Interpolate $E\le W$ to a tree $W_0$ of size $m+2$ between them by MarkedPruning.interpolate. Then $(W_0,Y,Y)$ has cost $3m+4$ and embeds into $x$. Apply MarkedTrim.chain to get $s-3m-3$ terms between these triples, at decreasing costs starting with $s$. Each has an upper arm larger than $E$, contains the two $Y$ arms in distinct slots, and is in the product by comparison with $x$. The retained prefix cannot enter these terms because it did not enter $x$.
 
 The new allowance is $2s-3m-3$. Next play filler terms
 $$
@@ -72,11 +92,11 @@ This alone exceeds the replay budget, so appending the replay makes the game str
 
 ## Scope
 
-The argument does not use an assumption that either $C$ or $D$ is a literal $Y$. The earlier $EYM$ delay by itself need not cover the first literal upper arm. This proof uses two different images to handle both possible failures of a pair match. A [paper review](PRIOR_ART.md#two-divisions-inside-the-product) found no gap. The new claims have no Lean certificate. Neither global TREE(3) bound is changed.
+The argument does not use an assumption that either $C$ or $D$ is a literal $Y$. The earlier $EYM$ delay by itself need not cover the first literal upper arm. This proof uses two different images to handle both possible failures of a pair match. A [paper review](PRIOR_ART.md#two-divisions-inside-the-product) found no gap. See [packet reflection](TreeThree/MiddlePacket.lean), [copies](TreeThree/MiddleReplay.lean), [two descending stems](TreeThree/MiddleRows.lean), [payment](TreeThree/MiddlePay.lean) and [the exchange](TreeThree/MiddleOffer.lean). Neither global TREE(3) bound is changed.
 
 ## Further cut of the resulting pair game
 
-An additional paper argument applies to the second block after stripping its fixed $E$ arm. Write $b=|Y|=m+1$. For **every** starting pair budget $v\ge 4b+5$, each optimal unordered pair play on $\mathcal M$ splits into pairs with both arms strictly larger than $Y$, followed by pairs with a literal $Y$. The latter is simply the single-arm game on $\mathcal M$ after deducting $b$ from its budget. The threshold holds at the second block's actual start by the preceding delay.
+[MiddleSingle.split](TreeThree/MiddleSingleSplit.lean) applies to the second block after stripping its fixed $E$ arm. Write $b=|Y|=m+1$. For **every** starting pair budget $v\ge 4b+5$, each optimal unordered pair play on $\mathcal M$ splits into pairs with both arms strictly larger than $Y$, followed by pairs with a literal $Y$. The latter is simply the single-arm game on $\mathcal M$ after deducting $b$ from its budget. The threshold holds at the second block's actual start by the preceding delay.
 
 To prove this, let $(Y,D)$ be the first literal-$Y$ pair, at current pair budget $u\ge v$. Every subsequent pair $(T,V)$ misses $D$ on both arms, since both take $Y$. Suppose a later pair with two strictly larger arms costs more than $u$. Prune both its arms to size $b+1$ while retaining $Y$, then interpolate to obtain $u-2b-1$ pairs at descending costs from $u$ through $2b+2$. This preserves membership in $\mathcal M$ because it contains the interval from $Y$ to each member. As before these pairs avoid the prefix before $(Y,D)$. One can also use MarkedTrim.chain with the fixed $E$ component retained throughout.
 
@@ -88,8 +108,8 @@ They fit because $b+|D|\le u$ and $u\ge4b+5$. There are $2b+3$ terms. No earlier
 
 In particular the original product after $AEE,YYY$ splits at two fixed cuts into a strict-upper product, a two-strict middle pair game and a one-variable middle game. All three parts are independently optimal at their successive starting allowances, and can be concatenated. This last argument works more generally with any class of finite rooted trees with a least element under embedding, closed under unary parents, the displayed ternary packet, and interpolation above the minimum.
 
-## Consequences to check
+## Which targets are now compulsory
 
-If the two cuts hold, the first part alone has length at least $2^{1000t}$ by [JointWarm.rows](TreeThree/JointWarmRows.lean). Thus the first literal $E$ in the product has allowance at least $t+2+2^{1000t}$. Any target $EMN$ with both other arms missing $E$ then avoids every earlier blocker, regardless of their sizes. The original $AEE$ needs two copies of $E$, $YYY$ cannot enter $E$, and no strict upper arm has a destination. By insertion, every such eligible target affordable at the cut occurs in the full Three game. This would remove the arm-size limit in [the earlier proposal](FreeTargets.md) on delaying blockers.
+By [MiddleCut.many](TreeThree/MiddleSplit.lean), the first part alone has length at least $2^{1000t}$ by [JointWarm.rows](TreeThree/JointWarmRows.lean). Thus the first literal $E$ in the product has allowance at least $t+2+2^{1000t}$. Any target $EMN$ with both other arms missing $E$ then avoids every earlier blocker, regardless of their sizes. The original $AEE$ needs two copies of $E$, $YYY$ cannot enter $E$, and no strict upper arm has a destination. By insertion, every such eligible target affordable at the cut occurs in the full Three game. [MiddleCut.forcedAt and forced](TreeThree/MiddleFree.lean) prove this even for eligible predecessors of those targets. In particular all such predecessors of cost at most $t+2+2^{1000t}$ occur after at least $2^{1000t}$ product moves. This removes the individual arm-size limits in [the earlier proposal](FreeTargets.md) on delaying blockers.
 
-[Finite checks](tools/middle_pairs.py) exercise the packet comparisons and their prices for $m=5,8,12,20$, including the unrestricted slot holding a copy of the guard itself. Run them separately with `python3 -B tools/middle_pairs.py`. These tests cannot establish the cuts.
+[Finite checks](tools/middle_pairs.py) exercise the packet comparisons and their prices for $m=5,8,12,20$, including the unrestricted slot holding a copy of the guard itself. Run them separately with `python3 -B tools/middle_pairs.py`. The default uses all ten upper samples for price and filler checks and two for pairwise comparisons. An optional `--all-uppers` run increases those comparison counts by a factor of 25. It is expensive. The two default comparison totals were 7,454,640 and 174,540. These tests cannot establish the cuts.
