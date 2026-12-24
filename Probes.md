@@ -1,6 +1,6 @@
 # Ten tests two costs above the opening
 
-**Paper result, 24 December 2026 UTC.** This argument has not been verified in Lean. In the first unresolved Three block, the starting allowance is $t=844424930131967$. Given a proposed first shape $Z$ of cost $t$, construct at most **ten** shapes of cost $t+2=844424930131969$. In any longest play, $Z$ is the first move exactly when **none** of those test shapes occurs anywhere in the play. The tests depend only on $Z$. They do not require knowing the second move or enumerating the rest of the selected layer.
+**Verified in Lean, 24 December 2026 UTC.** See [SecondProbe.ten, three and actual](TreeThree/SecondTen.lean) and [the menu construction](TreeThree/SecondMenu.lean). In the first unresolved Three block, the starting allowance is $t=844424930131967$. Given a proposed first shape $Z$ of cost $t$, construct at most **ten** shapes of cost $t+2=844424930131969$. In any longest play, $Z$ is the first move exactly when **none** of those test shapes occurs anywhere in the play. The tests depend only on $Z$. They do not require knowing the second move or enumerating the rest of the selected layer.
 
 This is a different test from the two one-vertex extensions at cost $t+1$ in [Counting.md](Counting.md). It uses a layer one cost farther away. A membership test still requires information about the longest play. The result by itself does not decide which opening is best.
 

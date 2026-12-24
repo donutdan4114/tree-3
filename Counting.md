@@ -112,6 +112,6 @@ Every optimum starts at full cost. A cheaper opening could be extended and the e
 
 This characterizes an opening from partial information about the whole play. It does not tell us which two shapes are absent in an optimum. Also, earlier moves could already have excluded one of the two tests, so the argument cannot simply be repeated after each move.
 
-A [subsequent draft](Second.md) accounts for a single earlier forbidden triple. It proposes recovery of both moves from the selected layer at cost $t+2$. A separate [ten-test argument](Probes.md) treats one proposed opening at that cost. Neither extension has been verified in Lean.
+[Recovery of both moves](Second.md) from the selected shapes at cost $t+2$ and [ten tests for a proposed opening](Probes.md) are now verified in Lean. [Freezing the allowance after one increase](TreeThree/OpeningSixCap.lean) gives an exact answer at the actual Three start, the population of shapes through that cap less six. [Larger caps](Lookahead.md) can change which opening wins.
 
 [Prior work on recovery](PRIOR_ART.md#recovering-the-initial-move-in-pair-or-three) · [Research index](RESEARCH.md) · [Verification](verification.txt)

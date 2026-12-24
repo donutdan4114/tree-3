@@ -6,6 +6,10 @@
 
 [Fusion.interval](comparison/Fusion.lean) improves both ends of [Linked.interval](comparison/Linked.lean), which combined two earlier approaches. [Direct.manuscript](comparison/Direct.lean) and [Sharper.comparison](comparison/Sharper.lean) compare directly with the 20 December manuscript. [Prior work and possible reviewers](PRIOR_ART.md) identifies antecedents and open priority questions.
 
+## What is known about the three-branch block?
+
+[The first three costs](TreeThree/SecondThird.lean) are exactly $t,t+1,t+2$, where $t=844424930131967$. [Two-move recovery](Second.md) and [at most ten tests](Probes.md) give recognition criteria. We have not proved which opening maximizes length. If the allowance stops at $t+1$, [OpeningSix.ceilingActual](TreeThree/OpeningSixCap.lean) gives the number of eligible shapes through the cap minus six. [SecondCap.optimalPair](TreeThree/SecondCap.lean) reduces the case of $t+2$ to minimizing omissions. The [proposed count](Shadow.md) and [larger cap](Lookahead.md) need further review. These results leave the global lower and upper endpoints unchanged.
+
 ## Which opening wins?
 
 [Forced.three](TreeThree/Forced.lean) proves that every optimum starts with a singleton, a same-colour edge in a second colour, and a fork whose root has the second colour and whose two leaves have the third. [The fourth move](Forced.md) is either a path or a fork with a single edge above it. [Blocks.all](TreeThree/Blocks.lean) forces an uninterrupted final colour block in every optimum for every alphabet with at least three colours.

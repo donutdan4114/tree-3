@@ -1,3 +1,5 @@
+import TreeThree.OpeningSixCap
+import TreeThree.SecondThird
 import TreeThree.GuardWidth
 import TreeThree.TaxLeapFinal
 import TreeThree.TagPeakFirst
@@ -17,6 +19,32 @@ import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
 open Lean
+#check TreeThree.Second.sameLive
+#print axioms TreeThree.Second.sameLive
+#check TreeThree.SecondLift.above
+#print axioms TreeThree.SecondLift.above
+#check TreeThree.SecondMin.twoReady
+#print axioms TreeThree.SecondMin.twoReady
+#check TreeThree.SecondMin.opening
+#print axioms TreeThree.SecondMin.opening
+#check TreeThree.Second.actual
+#print axioms TreeThree.Second.actual
+#check TreeThree.SecondProbe.actual
+#print axioms TreeThree.SecondProbe.actual
+#check TreeThree.OpeningSix.sharp
+#print axioms TreeThree.OpeningSix.sharp
+#check TreeThree.OpeningSix.ceilingActual
+#print axioms TreeThree.OpeningSix.ceilingActual
+#check TreeThree.SecondCap.optimalPair
+#print axioms TreeThree.SecondCap.optimalPair
+#check TreeThree.SecondCap.three
+#print axioms TreeThree.SecondCap.three
+#check TreeThree.Second.threeCosts
+#print axioms TreeThree.Second.threeCosts
+#check TreeThree.Second.thirdActual
+#print axioms TreeThree.Second.thirdActual
+#check TreeThree.Second.selectedThird
+#print axioms TreeThree.Second.selectedThird
 #check TreeThree.GuardPair.allRows
 #print axioms TreeThree.GuardPair.allRows
 #check TreeThree.GuardTriple.actual
@@ -183,6 +211,19 @@ set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
   let (_, s) := ((do
+    CollectAxioms.collect ``TreeThree.Second.sameLive
+    CollectAxioms.collect ``TreeThree.SecondLift.above
+    CollectAxioms.collect ``TreeThree.SecondMin.twoReady
+    CollectAxioms.collect ``TreeThree.SecondMin.opening
+    CollectAxioms.collect ``TreeThree.Second.actual
+    CollectAxioms.collect ``TreeThree.SecondProbe.actual
+    CollectAxioms.collect ``TreeThree.OpeningSix.sharp
+    CollectAxioms.collect ``TreeThree.OpeningSix.ceilingActual
+    CollectAxioms.collect ``TreeThree.SecondCap.optimalPair
+    CollectAxioms.collect ``TreeThree.SecondCap.three
+    CollectAxioms.collect ``TreeThree.Second.threeCosts
+    CollectAxioms.collect ``TreeThree.Second.thirdActual
+    CollectAxioms.collect ``TreeThree.Second.selectedThird
     CollectAxioms.collect ``TreeThree.GuardPair.allRows
     CollectAxioms.collect ``TreeThree.GuardTriple.actual
     CollectAxioms.collect ``TreeThree.GuardWidth.capacity

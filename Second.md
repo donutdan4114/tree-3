@@ -1,6 +1,8 @@
 # One selected layer determines the first two moves
 
-Paper proof for review, 24 December 2026 UTC. This argument has not been checked in Lean. It concerns the exact residual games in [Counting.md](Counting.md).
+**Main results verified in Lean, 24 December 2026 UTC.** In the [two residual games](Counting.md), the ordered first two shapes of every longest play are determined by the shapes used two sizes above the starting allowance. See [the general proof including minimum starts](TreeThree/SecondMin.lean), [the formula for the missing shapes](TreeThree/SecondShadow.lean) and [the actual start](TreeThree/SecondActual.lean). The arguments below describe the ideas. The Lean proof handles the smallest starts [by exchange](TreeThree/SecondMinSwap.lean).
+
+[The third move](TreeThree/SecondThird.lean) must also use its entire allowance. Otherwise it would be ready one turn early and would coincide with the second move, which is forbidden. This stays true if any subset of the shapes above the third allowance is excluded. We still do not know the three shapes that win without a cap.
 
 ## Claim
 

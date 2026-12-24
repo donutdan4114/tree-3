@@ -2453,3 +2453,98 @@ import TreeThree
 #check TreeThree.TaxLeap.Diagonal.paid
 #print axioms TreeThree.TaxLeap.Diagonal.paid
 #print axioms TreeThree.TaxLeap.Diagonal.arithmeticPaid
+
+-- Recovering the opening and counting exclusions in capped plays.
+#print axioms TreeThree.OpeningSix.upper
+#check TreeThree.OpeningSix.sharp
+#print axioms TreeThree.OpeningSix.sharp
+#print axioms TreeThree.OpeningSix.actual
+#print axioms TreeThree.OpeningSix.count
+#print axioms TreeThree.OpeningSix.ceilingMax
+#check TreeThree.OpeningSix.ceilingActual
+#print axioms TreeThree.OpeningSix.ceilingActual
+#print axioms TreeThree.OpeningSix.oneSlot
+#print axioms TreeThree.OpeningSix.lower
+#print axioms TreeThree.OpeningSix.star
+#print axioms TreeThree.OpeningSix.choices
+#check TreeThree.Second.actual
+#print axioms TreeThree.Second.actual
+#print axioms TreeThree.Second.putCancel
+#print axioms TreeThree.Second.slotSizes
+#print axioms TreeThree.Second.obstruction
+#print axioms TreeThree.Second.between
+#print axioms TreeThree.Second.secondCost
+#print axioms TreeThree.SecondCap.firstCatalog
+#print axioms TreeThree.SecondCap.secondCatalog
+#print axioms TreeThree.SecondCap.capCatalog
+#print axioms TreeThree.SecondCap.fill
+#print axioms TreeThree.SecondCap.fixed
+#print axioms TreeThree.SecondCap.prefixUnder
+#print axioms TreeThree.SecondCap.prefixOf
+#print axioms TreeThree.SecondCap.exactLength
+#print axioms TreeThree.SecondCap.minimizes
+#check TreeThree.SecondCap.optimalPair
+#print axioms TreeThree.SecondCap.optimalPair
+#print axioms TreeThree.SecondCap.certificate
+#check TreeThree.SecondCap.three
+#print axioms TreeThree.SecondCap.three
+#print axioms TreeThree.SecondProbe.twice
+#print axioms TreeThree.SecondProbe.forced
+#print axioms TreeThree.SecondProbe.twiceLift
+#print axioms TreeThree.SecondLift.critical
+#print axioms TreeThree.SecondLift.unequal
+#print axioms TreeThree.SecondLift.two
+#check TreeThree.SecondLift.above
+#print axioms TreeThree.SecondLift.above
+#print axioms TreeThree.SecondLift.tripleTwo
+#print axioms TreeThree.SecondLift.pairTwo
+#print axioms TreeThree.SecondLift.extraDegree
+#print axioms TreeThree.SecondLift.shortGrowth
+#print axioms TreeThree.SecondLift.shortDegree
+#print axioms TreeThree.SecondLift.triple
+#print axioms TreeThree.SecondLift.branchEscape
+#print axioms TreeThree.SecondLift.unaryEscape
+#print axioms TreeThree.SecondLift.escape
+#print axioms TreeThree.SecondMenu.menu
+#print axioms TreeThree.SecondMin.root
+#print axioms TreeThree.SecondMin.suffixUnique
+#check TreeThree.SecondMin.twoReady
+#print axioms TreeThree.SecondMin.twoReady
+#check TreeThree.SecondMin.opening
+#print axioms TreeThree.SecondMin.opening
+#print axioms TreeThree.SecondMin.distinctSlots
+#print axioms TreeThree.SecondMin.eitherRich
+#print axioms TreeThree.SecondMin.noSwap
+#print axioms TreeThree.SecondProbe.mixedGood
+#print axioms TreeThree.SecondProbe.mixedFree
+#print axioms TreeThree.SecondRay.reciprocalUp
+#print axioms TreeThree.SecondRay.removeLeaf
+#print axioms TreeThree.SecondRay.reciprocalLeaf
+#print axioms TreeThree.SecondRay.distinguish
+#print axioms TreeThree.SecondRay.plain
+#print axioms TreeThree.Second.uniqueFull
+#print axioms TreeThree.Second.readyFull
+#print axioms TreeThree.Second.suffixUnique
+#print axioms TreeThree.Second.twoReady
+#print axioms TreeThree.Second.Outside.ready
+#print axioms TreeThree.Second.selected
+#print axioms TreeThree.Second.shadow
+#print axioms TreeThree.Second.root
+#print axioms TreeThree.Second.opening
+#print axioms TreeThree.Second.common
+#print axioms TreeThree.Second.liveTop
+#print axioms TreeThree.Second.aligned
+#check TreeThree.Second.sameLive
+#print axioms TreeThree.Second.sameLive
+#print axioms TreeThree.SecondProbe.ten
+#print axioms TreeThree.SecondProbe.three
+#check TreeThree.SecondProbe.actual
+#print axioms TreeThree.SecondProbe.actual
+#print axioms TreeThree.Second.thirdCost
+#check TreeThree.Second.selectedThird
+#print axioms TreeThree.Second.selectedThird
+#print axioms TreeThree.Second.thirdSwap
+#check TreeThree.Second.threeCosts
+#print axioms TreeThree.Second.threeCosts
+#check TreeThree.Second.thirdActual
+#print axioms TreeThree.Second.thirdActual

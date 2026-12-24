@@ -6,6 +6,8 @@ The [research index](RESEARCH.md) groups attempts by question, including failed 
 
 **TREE(3) is still unevaluated.** The long-term objective is an exact evaluation with a checked Lean proof. [Turn twelve](Twelve.md) is forced in both optimal rows. It begins a longest one-colour game. [The exact length of that block](WeakOpening.md) is now verified as 844,424,930,131,960. [The transition](TreeThree/WeakBlock.lean) fixes two consecutive sizes in every optimum. [The latest interval](Fresh.md) strictly improves both endpoints, with [a separate arithmetic upper estimate](TreeThree/TaxLeapFinal.lean).
 
+**Paused on 24 December 2026 UTC.** Checkpoints 77 and 78 cover three full moves, recovery of two moves and the exact loss of six shapes under a one-step cap. The global bounds are unchanged since checkpoint 76. Resume with the [open checks](PRIOR_ART.md#pending-checks-on-three-moves) and [entries O101–O106](RESEARCH.md#o--which-opening-can-attain-the-optimum).
+
 ## Verified checkpoint 1
 
 The project uses Friedman's convention with moving roots, unordered siblings, one-based size budgets and label-preserving injections that preserve binary meets. The theorem statements live in [TreeThree.lean](TreeThree.lean).
@@ -461,9 +463,17 @@ A guard from the optimal weak game permits [all tag rows](TreeThree/GuardPair.le
 
 **Checks on 24 December 2026 UTC.** Two working copies sharing dependency caches gave matching reports for [1,957 main checks and two focused weak results](verification.txt), [141 comparison checks](comparison/verification.txt) and [source counts](tools/counts.txt). The exact value of TREE(3) remains open.
 
+## Verified checkpoint 77 · recovering the first two triples
+
+[SecondMin.opening](TreeThree/SecondMin.lean) covers Pair and Three including allowances 7 and 9. Two longest plays with at least two moves agree on their ordered first two shapes exactly when they agree on which shapes occur at cost $t+2$. [Ten tests](TreeThree/SecondTen.lean) suffice for one candidate at the actual Three start. [The third cost](TreeThree/SecondThird.lean) is also full even with arbitrary exclusions above that cost. The selected shapes remain unknown.
+
+## Verified checkpoint 78 · six omissions
+
+[OpeningSix.sharp](TreeThree/OpeningSix.lean) proves that a full Three opening at $t\ge10$ with $3$ not dividing $t$ excludes at least six shapes one vertex larger. Two different sizes of stars, one repeated, attain six. [OpeningSix.ceilingMax](TreeThree/OpeningSixCap.lean) gives the maximum when the allowance stops there. [SecondCap](TreeThree/SecondCap.lean) reduces the case of two increases to minimizing two omission counts. This does not sharpen the interval for uppercase TREE(3).
+
 ## Parallel investigations · drafts and finite tests
 
-- [Recovering two moves](Second.md) from cost $t+2$ uses a minimum exposed arm, counts multiplicities and treats both minimum allowances by exchange. [Ten tests](Probes.md) suffice on paper for one candidate at the actual allowance. [Independent checks](PRIOR_ART.md#recovery-from-cost-t2) include a legal example showing why optimality matters. These are draft arguments. The selected layer is unknown.
+- [The proposed two-step count](Shadow.md) is 40 omissions through the second increase at the actual Three start. [The three-step calculation](Lookahead.md) proposes 199 through the third with different winning openings. Full small cases at 14 and 17 and the stated boundary tests passed. The argument extending those checks to the actual start needs independent review. [A proposed obstruction](Macaulay.md) distinguishes all sets from reachable ones. [Review status](PRIOR_ART.md#pending-checks-on-three-moves) records outstanding searches. Resume by checking the case reductions and the shift from 45 before relying on them.
 
 - [Equal-dimensional independent labels](Decomposition.md#equal-dimensions-and-independent-labels) reduce on paper to a labelled antichain theorem of León Sánchez and Ovchinnikov. The greedy list projects because a first offending vector could be improved by moving one unit from slack. Arbitrary antichains need not project. The resulting existence argument does not yet show every optimum is separated.
 
