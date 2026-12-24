@@ -28,6 +28,7 @@ import TreeThree.OneCoverTwo
 import TreeThree.UpperStepsBridge
 import TreeThree.SideStepsBridge
 import TreeThree.SingleSideBridge
+import TreeThree.StrictSeedsProbe
 import TreeThree.TaxLeapFinal
 import TreeThree.ShiftTax
 import TreeThree.TagPeakFirst
@@ -607,6 +608,22 @@ open Lean
 #print axioms TreeThree.SingleSide.rows
 #check TreeThree.SingleSide.uppercase
 #print axioms TreeThree.SingleSide.uppercase
+#check TreeThree.StrictSeeds.oneOf
+#print axioms TreeThree.StrictSeeds.oneOf
+#check TreeThree.StrictSeeds.opening
+#print axioms TreeThree.StrictSeeds.opening
+#check TreeThree.StrictSeeds.unique
+#print axioms TreeThree.StrictSeeds.unique
+#check TreeThree.StrictSeeds.legal
+#print axioms TreeThree.StrictSeeds.legal
+#check TreeThree.StrictSeeds.count
+#print axioms TreeThree.StrictSeeds.count
+#check TreeThree.StrictSeeds.occurs
+#print axioms TreeThree.StrictSeeds.occurs
+#check TreeThree.StrictSeeds.onlySpike
+#print axioms TreeThree.StrictSeeds.onlySpike
+#check TreeThree.StrictSeeds.recognize
+#print axioms TreeThree.StrictSeeds.recognize
 #check TreeThree.ShiftTax.concatenate
 #print axioms TreeThree.ShiftTax.concatenate
 #check TreeThree.ShiftTax.capacity
@@ -1064,6 +1081,14 @@ run_cmd do
     CollectAxioms.collect ``TreeThree.SingleSide.sixthSeventh
     CollectAxioms.collect ``TreeThree.SingleSide.rows
     CollectAxioms.collect ``TreeThree.SingleSide.uppercase
+    CollectAxioms.collect ``TreeThree.StrictSeeds.oneOf
+    CollectAxioms.collect ``TreeThree.StrictSeeds.opening
+    CollectAxioms.collect ``TreeThree.StrictSeeds.unique
+    CollectAxioms.collect ``TreeThree.StrictSeeds.legal
+    CollectAxioms.collect ``TreeThree.StrictSeeds.count
+    CollectAxioms.collect ``TreeThree.StrictSeeds.occurs
+    CollectAxioms.collect ``TreeThree.StrictSeeds.onlySpike
+    CollectAxioms.collect ``TreeThree.StrictSeeds.recognize
     CollectAxioms.collect ``TreeThree.ShiftTax.concatenate
     CollectAxioms.collect ``TreeThree.ShiftTax.capacity
     CollectAxioms.collect ``TreeThree.ShiftTax.upper

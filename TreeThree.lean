@@ -28,6 +28,7 @@ import TreeThree.OneCoverTwo
 import TreeThree.UpperStepsBridge
 import TreeThree.SideStepsBridge
 import TreeThree.SingleSideBridge
+import TreeThree.StrictSeedsProbe
 import TreeThree.TaxLeapFinal
 import TreeThree.ShiftTax
 import TreeThree.TagPeakFirst

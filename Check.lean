@@ -3823,6 +3823,35 @@ import TreeThree
 #print axioms TreeThree.SingleSide.pairCost
 #check TreeThree.SingleSide.uppercase
 #print axioms TreeThree.SingleSide.uppercase
+#print axioms TreeThree.StrictSeeds.select
+#check TreeThree.StrictSeeds.oneOf
+#print axioms TreeThree.StrictSeeds.oneOf
+#print axioms TreeThree.StrictSeeds.size
+#print axioms TreeThree.StrictSeeds.valid
+#print axioms TreeThree.StrictSeeds.below
+#print axioms TreeThree.StrictSeeds.cover
+#print axioms TreeThree.StrictSeeds.sorted
+#check TreeThree.StrictSeeds.opening
+#print axioms TreeThree.StrictSeeds.opening
+#print axioms TreeThree.StrictSeeds.lowerBound
+#print axioms TreeThree.StrictSeeds.distinct
+#check TreeThree.StrictSeeds.unique
+#print axioms TreeThree.StrictSeeds.unique
+#check TreeThree.StrictSeeds.legal
+#print axioms TreeThree.StrictSeeds.legal
+#check TreeThree.StrictSeeds.count
+#print axioms TreeThree.StrictSeeds.count
+#check TreeThree.StrictSeeds.occurs
+#print axioms TreeThree.StrictSeeds.occurs
+#print axioms TreeThree.StrictSeeds.tripleSize
+#print axioms TreeThree.StrictSeeds.childSize
+#print axioms TreeThree.StrictSeeds.extendsSpike
+#print axioms TreeThree.StrictSeeds.tripleBig
+#print axioms TreeThree.StrictSeeds.childHit
+#check TreeThree.StrictSeeds.onlySpike
+#print axioms TreeThree.StrictSeeds.onlySpike
+#check TreeThree.StrictSeeds.recognize
+#print axioms TreeThree.StrictSeeds.recognize
 #print axioms TreeThree.ShiftTax.markerSize
 #print axioms TreeThree.ShiftTax.limited
 #print axioms TreeThree.ShiftTax.nodeFree

@@ -6436,6 +6436,51 @@ TreeThree.SingleSide.uppercase {moves : List (TreeResearch.Tree 3)} (legal : Tre
                                                   (TreeThree.SingleSide.label (TreeThree.StarWarm.leaves - 1) b 4)))
                                               Z
 'TreeThree.SingleSide.uppercase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.StrictSeeds.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.StrictSeeds.oneOf {n : ℕ} {T : TreeResearch.Tree 1} (h : TreeThree.PairStart.Big (n + 1) T) :
+  TreeThree.ProfileTrees.E (TreeThree.PairStart.dd (n + 1)) T ∨
+    TreeThree.ProfileTrees.E (TreeThree.StrictSeeds.spike n) T ∨
+      TreeThree.ProfileTrees.E (TreeThree.PairStart.aa (n + 1)) T ∨
+        TreeThree.ProfileTrees.E (TreeThree.PairStart.ff (n + 1)) T
+'TreeThree.StrictSeeds.oneOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.StrictSeeds.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.StrictSeeds.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.StrictSeeds.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.StrictSeeds.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.StrictSeeds.sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.StrictSeeds.opening {n : ℕ} {xs : List TreeThree.QuadPhase.Trio} (eq : n + 1 = TreeThree.StarWarm.leaves - 1)
+  (opt : TreeThree.TrioNext.Opt (3 * (n + 1 + 3) + 2) (TreeThree.MiddleCut.Pairs (n + 1)) xs) :
+  ∃ x tail i j, xs = x :: tail ∧ i ≤ j ∧ TreeThree.MixOrder.Both x (TreeThree.StrictSeeds.pair n i j)
+'TreeThree.StrictSeeds.opening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.StrictSeeds.lowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.StrictSeeds.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.StrictSeeds.unique {n : ℕ} (hn : 5 ≤ n) {i j a b : Fin 4} (l : i ≤ j) (r : a ≤ b)
+  (m : TreeThree.QuadPhase.Match (TreeThree.StrictSeeds.pair n i j) (TreeThree.StrictSeeds.pair n a b)) : i = a ∧ j = b
+'TreeThree.StrictSeeds.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.StrictSeeds.legal {n : ℕ} (hn : 5 ≤ n) (i j : Fin 4) :
+  TreeThree.MiddleSingle.Large (n + 1) (TreeThree.StrictSeeds.pair n i j) ∧
+    TreeThree.QuadPhase.cost (TreeThree.StrictSeeds.pair n i j) = 3 * (n + 1 + 3) + 2
+'TreeThree.StrictSeeds.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.StrictSeeds.count : Fintype.card { p // p.1 ≤ p.2 } = 10
+'TreeThree.StrictSeeds.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.StrictSeeds.occurs {n : ℕ} {xs : List TreeThree.QuadPhase.Trio} (hn : 5 ≤ n)
+  (opt : TreeThree.TrioNext.Opt (3 * (n + 1 + 3) + 2) (TreeThree.MiddleCut.Pairs (n + 1)) xs) (i j : Fin 4) :
+  ∃ x ∈ xs, TreeThree.MixOrder.Both x (TreeThree.StrictSeeds.pair n i j)
+'TreeThree.StrictSeeds.occurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.StrictSeeds.tripleSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.StrictSeeds.childSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.StrictSeeds.extendsSpike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.StrictSeeds.tripleBig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.StrictSeeds.childHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.StrictSeeds.onlySpike {n : ℕ} {i : Fin 4}
+  (e : TreeThree.ProfileTrees.E (TreeThree.StrictSeeds.form (n + 1) i) (TreeThree.StrictSeeds.triple n)) : i = 0
+'TreeThree.StrictSeeds.onlySpike' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.StrictSeeds.recognize {n : ℕ} {x : TreeThree.QuadPhase.Trio} {xs : List TreeThree.QuadPhase.Trio}
+  (eq : n + 2 = TreeThree.StarWarm.leaves - 1)
+  (opt : TreeThree.TrioNext.Opt (3 * (n + 2 + 3) + 2) (TreeThree.MiddleCut.Pairs (n + 2)) (x :: xs)) :
+  TreeThree.MixOrder.Both x (TreeThree.StrictSeeds.pair (n + 1) 0 0) ↔
+    ¬TreeThree.Profile.Present TreeThree.QuadPhase.Match (x :: xs) (TreeThree.StrictSeeds.probe n)
+'TreeThree.StrictSeeds.recognize' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.ShiftTax.markerSize' depends on axioms: [propext, Quot.sound]
 'TreeThree.ShiftTax.limited' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.ShiftTax.nodeFree' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -6501,7 +6546,7 @@ TreeThree.ShiftTax.arithmetic :
         TreeThree.ShiftTax.arithmeticHigh < TreeThree.TaxLeap.Diagonal.arithmeticHigh
 'TreeThree.ShiftTax.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.ShiftTax.arithmeticPaid' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 3095 axiom checks.
+Passed 3116 axiom checks.
 structure FriedmanOrderBridge.Rooted (q : ℕ) : Type
 number of parameters: 1
 fields:
