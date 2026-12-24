@@ -7,7 +7,7 @@ base = Path('work')
 src = {p.relative_to('src').with_suffix('').as_posix().replace('/','.'):p for p in Path('src').rglob('*.lean')}
 local = {p.with_suffix('').as_posix().replace('/','.'):p for p in Path('TreeThree').rglob('*.lean')}
 local['TreeThree'] = Path('TreeThree.lean')
-module = src | local | {'Check':Path('Check.lean'), 'Measure':Path('tools/Measure.lean')}
+module = src | local | {'Check':Path('Check.lean'), 'CheckWeak':Path('CheckWeak.lean'), 'Measure':Path('tools/Measure.lean')}
 assert all(f.is_file() for f in module.values())
 code = {m:p.read_text() for m,p in module.items()}
 dedicated = {m for m in local if m.startswith('TreeThree.Goucher') or m == 'TreeThree.Surplus'}
@@ -54,8 +54,9 @@ row('Repeated inversions and interval', {m for m in local if m.startswith(('Tree
 row('Three marked phases and turn ten', {m for m in local if m.startswith(('TreeThree.MarkedNext','TreeThree.SimplePhase','TreeThree.Ten')) or m in {'TreeThree.OpenFormula','TreeThree.SharedFinish','TreeThree.GreenForests'}})
 row('Turn eleven and the one-colour block', {m for m in local if m.startswith(('TreeThree.Eleven','TreeThree.QuadPhase','TreeThree.GreenStem'))})
 row('Turn twelve and the partition game', {m for m in local if m.startswith(('TreeThree.Twelve','TreeThree.Young','TreeThree.StarFirst'))})
+row('Weak tree(3) and the transition', {m for m in local if m.startswith('TreeThree.Weak')})
 row('Project extension',local)
-row('Verification and measurement',['Check','Measure'])
+row('Verification and measurement',['Check','CheckWeak','Measure'])
 row('Imported Barstein source',src)
 row('Total repository',module)
 imports=set()

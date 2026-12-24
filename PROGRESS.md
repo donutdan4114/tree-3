@@ -4,7 +4,7 @@ The [research index](RESEARCH.md) groups attempts by question, including failed 
 
 ## Status
 
-**TREE(3) is still unevaluated.** The long-term objective is an exact evaluation with a checked Lean proof. [Turn twelve](Twelve.md) is forced in both optimal rows. It begins a longest one-colour game. [A proposed exact length for that block](WeakOpening.md) awaits verification. [The latest interval](TreeThree/Repeated.lean) strictly improves both endpoints, with [a separate arithmetic version](Repeated.md#an-alternative-with-just-arithmetic).
+**TREE(3) is still unevaluated.** The long-term objective is an exact evaluation with a checked Lean proof. [Turn twelve](Twelve.md) is forced in both optimal rows. It begins a longest one-colour game. [The exact length of that block](WeakOpening.md) is now verified as 844,424,930,131,960. [The transition](TreeThree/WeakBlock.lean) fixes two consecutive sizes in every optimum. [The latest interval](TreeThree/Repeated.lean) strictly improves both endpoints, with [a separate arithmetic version](Repeated.md#an-alternative-with-just-arithmetic).
 
 ## Verified checkpoint 1
 
@@ -354,10 +354,22 @@ The working tree and a separate build with freshly compiled project and upstream
 - [Twelve.weakFirst and optimal](TreeThree/Twelve.lean) give the 196,604 ceiling for nonstar starts and force both rows through turn twelve. The formal proof uses the one-colour lower bound from checkpoint 55. There is no assumption about the proposed upper bound after the star.
 - Verification and measurement agree between two builds. The transcript records 1,561 axiom checks. The total extension now comprises 584 Lean files and 72,056 lines. The research suite checks 146 entries, 13 finite programs and five diagrams.
 
-## Draft · binary trees after the star
+## Earlier draft · binary trees after the star, resolved by checkpoint 57
 
 - [WeakOpening.md](WeakOpening.md) proposes a matching upper bound for lowercase tree(3). The argument reflects unaffordable pairs when the first path is played. Small recurrences suffice for the needed stem budgets, so it avoids assuming the full sorted-triple formula. The new case analysis and the general interleaving arguments still need verification.
 - [Finite checks](tools/weak_openings.py) confirm the tables, eight structural tests on binary trees up to 17 vertices, and three long-play prefixes with matching residuals through size 15. The initial test incorrectly required a cherry child even for unary roots after the leaf-and-fork move. The corrected test applies that restriction to branching roots. These experiments cannot prove the upper bound.
+
+## Verified checkpoint 57 · exact lowercase tree(3)
+
+- [WeakExact.upper](TreeThree/WeakExact.lean) gives the universal upper bound. Together with [GreenStem.giroux](TreeThree/GreenStem.lean) it proves equality. [The indexed statement](TreeThree/WeakIndexed.lean) needs no internal maximum or enumeration. The [short review file](CheckWeak.lean) displays both claims directly.
+- The proof covers six and seven binary representatives including moves below budget. [Two layers](TreeThree/WeakLayers.lean) give sharp bounds at the small allowances actually needed. A single row above them sometimes varies in the stem and sometimes in the long arm. [The corrected encoding](TreeThree/WeakStemBase.lean) separates those cases. [The path argument](TreeThree/WeakPathsCharge.lean) handles all interleavings by constructing two separate extensions of a nonpath prefix.
+- The [research note](paper/weak-tree.pdf), [source](paper/weak-tree.tex) and [companion proof](WeakOpening.md) explain which auxiliary estimates differ in Lean. No priority claim or independent review is implied.
+
+## Verified checkpoint 58 · two consecutive sizes in uppercase TREE(3)
+
+- [WeakBlock.last, split and jump](TreeThree/WeakBlock.lean) show that the last frame with a single varying branch has nine vertices. It is turn 844,424,930,131,971. The next tree uses all 844,424,930,131,972 vertices. The triple allowance after removing the fixed pattern and root is 844,424,930,131,967.
+- Two builds using a shared external dependency cache produced identical reports. The full run passed 1,653 distinct axiom checks, the two focused statements and the three regression programs. The 39 new Lean modules contain 4,470 lines. The total project extension now contains 76,527 lines across 623 files.
+- The uppercase interval is unchanged. The indexed experiments and proofs O67–O75 record the gains and limitations.
 
 ## Parallel investigations · drafts and finite tests
 
@@ -369,7 +381,7 @@ The working tree and a separate build with freshly compiled project and upstream
 ## Open work
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.
-2. Evaluate [the mandatory one-colour game](Eleven.md) and the game of triples that follows it. Formalize the [small recurrences](WeakOpening.md#a-finite-calculation-for-the-required-stem-budgets), path pairing and binary cases.
+2. Determine the first optimal triple at [the known allowance](Eleven.md#what-remains-to-evaluate) or prove an exchange rule for the number of singleton components. Establish how much of the allowance a replay would require.
 3. Try further width-four blocks before the [descending paths](Repeated.md#how-the-longer-play-fits). Keep the earlier forbidden embeddings and the prepayment of each seed shift.
 4. Test a larger starting allowance in one of the two [upper-bound coordinates](Repeated.md#the-upper-calculation). Compare with the distinct variant in [UpperResearch.md](UpperResearch.md) and external work before claiming priority.
 

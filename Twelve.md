@@ -47,6 +47,6 @@ Order the occupied groups by first appearance. If the earlier groups contain $m$
 
 The formal proof uses [row and column comparisons](TreeThree/YoungProfiles.lean), [bounds for interleaved groups](TreeThree/YoungLines.lean), [three-row estimates](TreeThree/YoungTriple.lean) and [Young.bound](TreeThree/Young.lean). [Twelve.choose](TreeThree/Twelve.lean) transports the conclusion back to the changing side.
 
-## What is still conjectural?
+## Where the block ends
 
-A [separate draft](WeakOpening.md) proposes that the star construction already gives the exact one-colour maximum. The proof of turn twelve uses **only the two checked inequalities** above. The proposed matching upper bound for the star branch has not been verified in Lean. Even if confirmed, it would evaluate just one part of [the remaining calculation](Eleven.md#what-remains-to-evaluate) for uppercase TREE(3).
+The proof of turn twelve uses only the two checked inequalities above. The [matching upper bound](WeakOpening.md) now also gives the exact duration of the one-colour game. [WeakBlock.jump](TreeThree/WeakBlock.lean) fixes the last turn of the block at 844,424,930,131,971, with nine vertices. Its successor uses all 844,424,930,131,972 vertices. The following [game of triples](Eleven.md#what-remains-to-evaluate) remains unevaluated.

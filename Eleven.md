@@ -1,6 +1,6 @@
 # The eleventh tree and the next 844 trillion moves
 
-In every longest play of uppercase TREE(3), turn eleven has the same shape once you know which of two trees was used on turn four. **From turn twelve onward, at least 844,424,930,131,960 consecutive trees can change in just one branch.** Those changing branches, in order, form a longest play of the one-colour game usually written $\mathrm{tree}(3)$.
+In every longest play of uppercase TREE(3), turn eleven has the same shape once you know which of two trees was used on turn four. **From turn twelve onward, exactly 844,424,930,131,960 consecutive trees share a fixed frame with just one varying branch.** Those changing branches, in order, form a longest play of the one-colour game usually written $\mathrm{tree}(3)$.
 
 ![The two optimal openings. The last column has the blue-rooted pattern skipped on turn four, two green paths of size two and two green leaves.](paper/eleven.svg)
 
@@ -23,9 +23,16 @@ Why must there be just one varying side? A green tree of size at least two conta
 
 ## How long is the block?
 
-The inequality $w\ge844{,}424{,}930{,}131{,}960$ appears in [Giroux, Theorem 8 and section 4.3](https://arxiv.org/pdf/2601.19658#page=4). We reproduce the number in [GreenStem.giroux](TreeThree/GreenStem.lean). This is a lower bound for the **one-colour** game. Its role here is to give a minimum duration for a particular block in **every** longest three-colour game.
+The inequality $w\ge844{,}424{,}930{,}131{,}960$ appears in [Giroux, Theorem 8 and section 4.3](https://arxiv.org/pdf/2601.19658#page=4). We reproduce the number in [GreenStem.giroux](TreeThree/GreenStem.lean). The [matching upper bound](WeakOpening.md) now gives equality. [WeakIndexed.three](TreeThree/WeakIndexed.lean) states the result without using an optimization function.
 
 The witness starts with a three-leaf star, then a root with a cherry and a leaf as children. Next come trees with exactly one fork. Code each by the number $a$ of vertices above the fork and arm lengths $1+b,1+c$ with $b\le c$. The size is $3+a+b+c$. At allowance six we have $a+b+c\le3$. Use the four stem lengths $3,2,1,0$ in that order, playing the [sorted-pair construction](TreeThree/SortedPairs.lean) at each length. The [four layers](TreeThree/GreenStemLevels.lean) give 422,212,465,065,976 trees. End with 422,212,465,065,982 paths in decreasing order of size. The two opening moves and the two counts sum to the stated bound. This calculation needs only the construction for the sorted pairs.
+
+[WeakBlock.last](TreeThree/WeakBlock.lean) locates the nine-vertex frame with four leaves next to $z$. It fits every other frame in the block and could be appended if absent. It must therefore occur last. The triple game that follows is nonempty. A first triple below budget could be preceded by an enlargement, so its first move uses all available vertices. [WeakBlock.jump](TreeThree/WeakBlock.lean) gives the resulting consecutive sizes in the original game, using zero-based list indices.
+
+| One-based turn | Total vertices |
+| ---: | ---: |
+| 844,424,930,131,971 | 9 |
+| 844,424,930,131,972 | 844,424,930,131,972 |
 
 ## Why the opening is forced
 
@@ -37,7 +44,7 @@ Suppose the first triple appears at turn $j$. Join its three sides below a new g
 
 The [comparison proof](TreeThree/ElevenReplayCode.lean) shows that an embedding between codes forces an embedding of the original frames. The three markers and five new vertices cost at most $3(j-4)+5$ extra. Thus the whole list **after** the first triple can be [replayed as triples](TreeThree/ElevenReplay.lean) starting at $4j-6$.
 
-We already have a legal [initial list](TreeThree/ElevenWarm.lean) with at least $2+w$ moves, all with at least four sides. None can fit a triple. If $j\le211{,}106{,}232{,}532{,}994$, that list reaches allowance $4j-6$ or more, so putting the replay after it would beat the optimum. [Eleven.late](TreeThree/ElevenFirst.lean) rules this out. This provisional estimate will be superseded by the exact block length.
+We already have a legal [initial list](TreeThree/ElevenWarm.lean) with at least $2+w$ moves, all with at least four sides. None can fit a triple. If $j\le211{,}106{,}232{,}532{,}994$, that list reaches allowance $4j-6$ or more, so putting the replay after it would beat the optimum. [Eleven.late](TreeThree/ElevenFirst.lean) rules this out. This provisional estimate suffices to prove the separation without assuming the exact block length.
 
 ### Choose the quadruple
 
@@ -68,4 +75,10 @@ $$
 
 The first two moves are turns ten and eleven. After the $w$ moves with one varying side the next turn is $12+w$. Remove the root and the four vertices of $z$ to get the triple allowance $7+w$.
 
-In the [notation of the previous reduction](Ten.md#what-remains-to-evaluate), put $x=5+\ell+b(10+\ell)$. Then [Eleven.formula](TreeThree/ElevenFinal.lean) gives $\mathrm{TREE}(3)=F(F(x)+7)-1$. The remaining maxima include the triple game, the two-side game and the games defining $F$. Even an exact evaluation of $w$ alone would leave uppercase TREE(3) unresolved.
+Substituting the proved value of $w$ gives [WeakBlock.forest](TreeThree/WeakBlock.lean).
+
+$
+\ell=844\,424\,930\,131\,962+Q(844\,424\,930\,131\,967).
+$
+
+In the [notation of the previous reduction](Ten.md#what-remains-to-evaluate), put $x=5+\ell+b(10+\ell)$. Then [Eleven.formula](TreeThree/ElevenFinal.lean) gives $\mathrm{TREE}(3)=F(F(x)+7)-1$. The remaining maxima include the triple game, the two-side game and the games defining $F$. [WeakBlock.formula](TreeThree/WeakBlock.lean) substitutes the evaluated term throughout. Uppercase TREE(3) remains unresolved.

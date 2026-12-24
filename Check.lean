@@ -1985,3 +1985,105 @@ import TreeThree
 #print axioms TreeThree.Twelve.starts
 #check TreeThree.Twelve.optimal
 #print axioms TreeThree.Twelve.optimal
+
+-- Exact weak tree(3) and the compulsory transition in uppercase TREE(3)
+#print axioms TreeThree.WeakCount.charge
+#print axioms TreeThree.WeakCount.lines
+#print axioms TreeThree.WeakCount.plane
+#print axioms TreeThree.WeakLayers.lines
+#print axioms TreeThree.WeakLayers.lineFirst
+#print axioms TreeThree.WeakLayers.oneFirst
+#print axioms TreeThree.WeakLayers.zeroFirst
+#print axioms TreeThree.WeakLayers.H9
+#print axioms TreeThree.WeakLayers.H5
+#print axioms TreeThree.WeakLayers.H8
+#print axioms TreeThree.WeakLayers.H4
+#print axioms TreeThree.WeakLayers.upper
+#print axioms TreeThree.WeakLayers.nine
+#print axioms TreeThree.WeakLayers.five
+#print axioms TreeThree.WeakLayers.eight
+#print axioms TreeThree.WeakLayers.four
+#print axioms TreeThree.WeakLayers.ninePlain
+#print axioms TreeThree.WeakLayers.eightPlain
+#print axioms TreeThree.WeakRoot.lineFirst
+#print axioms TreeThree.WeakRoot.pairFirst
+#print axioms TreeThree.WeakRoot.upper
+#print axioms TreeThree.WeakRoot.twelve
+#print axioms TreeThree.WeakRoot.eight
+#print axioms TreeThree.WeakRoot.fourteen
+#print axioms TreeThree.WeakRoot.nine
+#print axioms TreeThree.WeakRoot.thirteen
+#print axioms TreeThree.WeakRoot.eleven
+#print axioms TreeThree.WeakRoot.twentyThree
+#print axioms TreeThree.WeakRoot.seven
+#print axioms TreeThree.WeakRoot.eightThree
+#print axioms TreeThree.WeakRoot.ten
+#print axioms TreeThree.WeakRoot.twenty
+#print axioms TreeThree.WeakTree.normalize
+#print axioms TreeThree.WeakTree.doubleCase
+#print axioms TreeThree.WeakTree.leftCase
+#print axioms TreeThree.WeakTree.rightCase
+#print axioms TreeThree.WeakTree.fifth
+#print axioms TreeThree.WeakTree.sixth
+#print axioms TreeThree.WeakTree.afterDouble
+#print axioms TreeThree.WeakTree.afterLeft
+#print axioms TreeThree.WeakTree.afterRight
+#print axioms TreeThree.WeakStem.rootThree
+#print axioms TreeThree.WeakStem.twoPlanes
+#print axioms TreeThree.WeakStem.capped
+#print axioms TreeThree.WeakStem.unrestricted
+#check TreeThree.WeakStem.sharp
+#print axioms TreeThree.WeakStem.sharp
+#print axioms TreeThree.WeakPaths.extend
+#print axioms TreeThree.WeakPaths.paired
+#print axioms TreeThree.WeakPaths.one
+#print axioms TreeThree.WeakPaths.three
+#print axioms TreeThree.WeakPaths.withLine
+#print axioms TreeThree.WeakShortPath.height
+#print axioms TreeThree.WeakShortPath.five
+#print axioms TreeThree.WeakShortPath.six
+#print axioms TreeThree.WeakComb.parse
+#print axioms TreeThree.WeakComb.oneThree
+#print axioms TreeThree.WeakComb.twoThree
+#print axioms TreeThree.WeakComb.afterOne
+#print axioms TreeThree.WeakComb.before
+#print axioms TreeThree.WeakComb.afterTwo
+#print axioms TreeThree.WeakComb.bound
+#print axioms TreeThree.WeakComb.comb
+#print axioms TreeThree.WeakQS.project
+#print axioms TreeThree.WeakQS.bound
+#print axioms TreeThree.WeakQS.smallShape
+#print axioms TreeThree.WeakQS.largeShape
+#print axioms TreeThree.WeakQS.smallBound
+#print axioms TreeThree.WeakQS.largeBound
+#print axioms TreeThree.WeakQS.small
+#print axioms TreeThree.WeakQS.large
+#print axioms TreeThree.WeakChild.bound
+#print axioms TreeThree.WeakFork.first
+#print axioms TreeThree.WeakFork.second
+#print axioms TreeThree.WeakExact.reduce
+#print axioms TreeThree.WeakExact.sharpLeft
+#print axioms TreeThree.WeakExact.sharpRight
+#print axioms TreeThree.WeakExact.sharpDouble
+#print axioms TreeThree.WeakExact.sixth
+#print axioms TreeThree.WeakExact.fifth
+#check TreeThree.WeakExact.upper
+#print axioms TreeThree.WeakExact.upper
+#check TreeThree.WeakExact.value
+#print axioms TreeThree.WeakExact.value
+#check TreeThree.WeakExact.maximum
+#print axioms TreeThree.WeakExact.maximum
+#print axioms TreeThree.WeakIndexed.iffEmb
+#print axioms TreeThree.WeakIndexed.spectrum
+#print axioms TreeThree.WeakIndexed.hasMax
+#check TreeThree.WeakIndexed.three
+#print axioms TreeThree.WeakIndexed.three
+#print axioms TreeThree.WeakBlock.last
+#print axioms TreeThree.WeakBlock.split
+#print axioms TreeThree.WeakBlock.sizes
+#check TreeThree.WeakBlock.jump
+#print axioms TreeThree.WeakBlock.jump
+#check TreeThree.WeakBlock.forest
+#print axioms TreeThree.WeakBlock.forest
+#check TreeThree.WeakBlock.formula
+#print axioms TreeThree.WeakBlock.formula

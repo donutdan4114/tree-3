@@ -2951,7 +2951,159 @@ TreeThree.Twelve.optimal {moves : List (TreeResearch.Tree 3)} (legal : TreeResea
                                 TreeThree.TenOpening.parts p Y w (T :: U :: H :: rest) ∧
                                   TreeThree.Phase.Divided 0 (front ++ T :: U :: H :: rest) last
 'TreeThree.Twelve.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 1561 axiom checks.
+'TreeThree.WeakCount.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakCount.lines' depends on axioms: [propext, Quot.sound]
+'TreeThree.WeakCount.plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakLayers.lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakLayers.lineFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakLayers.oneFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakLayers.zeroFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakLayers.H9' does not depend on any axioms
+'TreeThree.WeakLayers.H5' does not depend on any axioms
+'TreeThree.WeakLayers.H8' does not depend on any axioms
+'TreeThree.WeakLayers.H4' does not depend on any axioms
+'TreeThree.WeakLayers.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakLayers.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakLayers.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakLayers.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakLayers.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakLayers.ninePlain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakLayers.eightPlain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakRoot.lineFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakRoot.pairFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakRoot.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakRoot.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakRoot.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakRoot.fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakRoot.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakRoot.thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakRoot.eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakRoot.twentyThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakRoot.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakRoot.eightThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakRoot.ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakRoot.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakTree.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakTree.doubleCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakTree.leftCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakTree.rightCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakTree.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakTree.sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakTree.afterDouble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakTree.afterLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakTree.afterRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakStem.rootThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakStem.twoPlanes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakStem.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakStem.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.WeakStem.sharp :
+  (∃ xs, TreeThree.Sorted.Play 3 xs ∧ xs.length = 422212465065976) ∧
+    ∀ (xs : List TreeThree.Sorted.Triple), TreeThree.Sorted.Play 3 xs → xs.length ≤ 422212465065976
+'TreeThree.WeakStem.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakPaths.extend' depends on axioms: [propext, Quot.sound]
+'TreeThree.WeakPaths.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakPaths.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakPaths.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakPaths.withLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakShortPath.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakShortPath.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakShortPath.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakComb.parse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakComb.oneThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakComb.twoThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakComb.afterOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakComb.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakComb.afterTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakComb.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakComb.comb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakQS.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakQS.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakQS.smallShape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakQS.largeShape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakQS.smallBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakQS.largeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakQS.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakQS.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakChild.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakFork.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakFork.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakExact.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakExact.sharpLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakExact.sharpRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakExact.sharpDouble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakExact.sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakExact.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.WeakExact.upper {us : List (TreeResearch.Tree 1)} (ok : TreeResearch.TreeLegal 4 us) :
+  us.length ≤ 844424930131960
+'TreeThree.WeakExact.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.WeakExact.value : TreeThree.GoucherRuns.weak 3 = 844424930131960
+'TreeThree.WeakExact.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.WeakExact.maximum :
+  (∃ us, TreeResearch.TreeLegal 4 us ∧ us.length = 844424930131960) ∧
+    ∀ (us : List (TreeResearch.Tree 1)), TreeResearch.TreeLegal 4 us → us.length ≤ 844424930131960
+'TreeThree.WeakExact.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakIndexed.iffEmb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakIndexed.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakIndexed.hasMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.WeakIndexed.three :
+  TreeThree.WeakIndexed.playable 3 844424930131960 ∧ ∀ (m : ℕ), TreeThree.WeakIndexed.playable 3 m → m ≤ 844424930131960
+'TreeThree.WeakIndexed.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakBlock.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakBlock.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.WeakBlock.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.WeakBlock.jump {moves : List (TreeResearch.Tree 3)} (ok : TreeResearch.TreeLegal 1 moves)
+  (opt : moves.length = FriedmanOrderBridge.TREE 3) :
+  (List.map TreeResearch.Tree.n moves)[844424930131970]? = some 9 ∧
+    (List.map TreeResearch.Tree.n moves)[844424930131971]? = some 844424930131972
+'TreeThree.WeakBlock.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.WeakBlock.forest :
+  TreeThree.GreenForests.value 5 = 844424930131962 + TreeThree.QuadPhase.triples 844424930131967
+'TreeThree.WeakBlock.forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.WeakBlock.formula {w : FundingShapes.Bi} {p Y : TreeThree.Small.Bi} (r : TreeThree.Shift.Order p Y w) :
+  FriedmanOrderBridge.TREE 3 =
+    TreeThree.SharedFinish.run
+        (TreeThree.SharedFinish.run
+            (5 +
+              (TreeThree.WeakBlock.wide +
+                GlobalExchange.peak (10 + TreeThree.WeakBlock.wide) (TreeThree.MarkedNext.Double p Y w))) +
+          7) -
+      1
+'TreeThree.WeakBlock.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 1653 axiom checks.
+structure FriedmanOrderBridge.Rooted (q : ℕ) : Type
+number of parameters: 1
+fields:
+  FriedmanOrderBridge.Rooted.n : ℕ
+  FriedmanOrderBridge.Rooted.colour : Fin self.n → Fin q
+  FriedmanOrderBridge.Rooted.anc : Fin self.n → Fin self.n → Prop
+  FriedmanOrderBridge.Rooted.refl : ∀ (x : Fin self.n), self.anc x x
+  FriedmanOrderBridge.Rooted.trans : ∀ {x y z : Fin self.n}, self.anc x y → self.anc y z → self.anc x z
+  FriedmanOrderBridge.Rooted.anti : ∀ {x y : Fin self.n}, self.anc x y → self.anc y x → x = y
+  FriedmanOrderBridge.Rooted.root : Fin self.n
+  FriedmanOrderBridge.Rooted.least : ∀ (x : Fin self.n), self.anc self.root x
+  FriedmanOrderBridge.Rooted.linear : ∀ {x y z : Fin self.n}, self.anc x z → self.anc y z → self.anc x y ∨ self.anc y x
+constructor:
+  FriedmanOrderBridge.Rooted.mk {q : ℕ} (n : ℕ) (colour : Fin n → Fin q) (anc : Fin n → Fin n → Prop)
+    (refl : ∀ (x : Fin n), anc x x) (trans : ∀ {x y z : Fin n}, anc x y → anc y z → anc x z)
+    (anti : ∀ {x y : Fin n}, anc x y → anc y x → x = y) (root : Fin n) (least : ∀ (x : Fin n), anc root x)
+    (linear : ∀ {x y z : Fin n}, anc x z → anc y z → anc x y ∨ anc y x) : Rooted q
+def FriedmanOrderBridge.IsInf : {q : ℕ} → (T : Rooted q) → Fin T.n → Fin T.n → Fin T.n → Prop :=
+fun {q} T x y z => T.anc z x ∧ T.anc z y ∧ ∀ (a : Fin T.n), T.anc a x → T.anc a y → T.anc a z
+def CanPlay : ℕ → Prop :=
+fun m =>
+  ∃ T,
+    (∀ (i : Fin m), (T i).n ≤ ↑i + 1 + 3) ∧
+      ∀ (i j : Fin m),
+        ↑i < ↑j →
+          ¬∃ f,
+              Function.Injective f ∧
+                (∀ (x y : Fin (T i).n), (T i).anc x y → (T j).anc (f x) (f y)) ∧
+                  ∀ (x y z : Fin (T i).n), IsInf (T i) x y z → IsInf (T j) (f x) (f y) (f z)
+exactWeakThree : CanPlay 844424930131960 ∧ ∀ (m : ℕ), CanPlay m → m ≤ 844424930131960
+'exactWeakThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+adjacentSizes {xs : List (TreeResearch.Tree 3)} (ok : TreeLegal 1 xs) (longest : xs.length = TREE 3) :
+  (List.map Tree.n xs)[844424930131970]? = some 9 ∧ (List.map Tree.n xs)[844424930131971]? = some 844424930131972
+'adjacentSizes' depends on axioms: [propext, Classical.choice, Quot.sound]
 00 {'1(0,0)': 5, '1(0,1)': 8, '0(1,1)': 3, '110': 6, '101': 5, '011': 4} 31
 10 {'0(0,0)': 5, '0(0,1)': 7, '0(1,1)': 5, '000': 6, '001': 6, '011': 5} 34
 01 {'0(0,0)': 4, '1(0,0)': 5, '1(0,1)': 7, '000': 4, '100': 5, '110': 6} 31

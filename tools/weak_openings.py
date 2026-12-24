@@ -1,7 +1,7 @@
 """Finite checks for WeakOpening.md. Run Python 3.9+ with assertions on.
 
 These check opening coverage, finite arithmetic and the examples only.
-The reductions for arbitrary plays are mathematical arguments in the note.
+The general upper bound is verified separately in TreeThree/WeakExact.lean.
 """
 
 from functools import cache

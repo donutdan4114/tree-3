@@ -1,0 +1,178 @@
+% The mathematical proof is checked separately in Lean 4.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.96in,headheight=16pt,headsep=17pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,graphicx}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{RGB}{22,45,70}
+\definecolor{green}{RGB}{0,100,87}
+\definecolor{pale}{RGB}{230,244,242}
+\definecolor{grey}{RGB}{72,89,107}
+\hypersetup{linkcolor=green,urlcolor=green,citecolor=green,
+  pdftitle={The exact value of the weak tree function at three},
+  pdfauthor={The tree-3 project},
+  pdfsubject={A Lean proof and a consequence for uppercase TREE(3)}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{grey}The tree-3 project}
+\fancyhead[R]{\small\sffamily\color{grey}The exact value of the weak tree function at three}
+\fancyfoot[L]{\small\sffamily\color{grey}AI-generated research note \enspace / \enspace Independent review pending}
+\fancyfoot[R]{\sffamily\color{green}\thepage\enspace / \enspace 5}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\subhead}[1]{\par\medskip{\large\sffamily\bfseries\color{green}#1}\par\nobreak}
+\newcommand{\topic}[2]{{\color{green}\sffamily\bfseries #1\quad}\textcolor{ink}{\LARGE\sffamily\bfseries #2}\par}
+\newcommand{\smallnote}[1]{\par{\small\color{grey}#1\par}}
+\newcommand{\TREE}{\operatorname{TREE}}
+\newcommand{\weak}{\operatorname{tree}}
+\newcommand{\W}{844\,424\,930\,131\,960}
+\newcommand{\NN}{422\,212\,465\,065\,982}
+\newcommand{\dotat}[2]{\put(#1,#2){\circle*{4.6}}}
+\newcommand{\repo}{https://github.com/donutdan4114/tree-3}
+\newcommand{\src}[2]{\href{\repo/blob/main/#1}{\texttt{#2}}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\fontsize{11.6}{15}\selectfont
+{\small\bfseries\sffamily\color{green}THE TREE-3 PROJECT \enspace / \enspace FORMAL COMBINATORICS}\par
+{\fontsize{24}{28}\selectfont\bfseries\sffamily\color{ink}The exact value of the weak tree\\function at three\par}
+\vspace{4pt}
+{\large\sffamily\color{grey}A proof in Lean 4 and a consequence for uppercase $\TREE(3)$}\par
+\medskip
+\begingroup
+\setlength{\fboxsep}{10pt}
+\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep}{\centering
+\color{green}\Large$\displaystyle\weak(3)=3\cdot 2^{48}-8=\W$}}
+\endgroup
+\subhead{Abstract}
+Giroux [1, Theorem 8] gives a sequence of length $\W$ for the unlabelled tree game. We prove the matching upper bound. After excluding all but one initial tree, we reduce the binary continuations to small recurrences for pairs of arm lengths. A reflection argument bounds the gain from interspersing paths. Together with a formal construction this gives equality. In every longest three-colour game, two consecutive trees at explicitly determined positions have sizes nine and $844\,424\,930\,131\,972$. The total length of that game remains unknown.
+\subhead{What the number counts}
+A move is a finite, nonempty rooted tree. The children of a vertex are unordered. On move $i=1,2,\ldots$ the tree may have at most $i+3$ vertices. An earlier tree must never fit in a later one. To fit, its vertices must map injectively to vertices of the later tree, preserving ancestry and least common ancestors. The root may move. In particular an edge may stretch into a path.
+
+\textbf{A small example.} With just one extra vertex, the first move can be an edge. It rules out every later tree with two or more vertices. Only a singleton remains, and once it is played nothing else can follow. Starting with the singleton ends the game immediately. Thus $\weak(1)=2$. Two more vertices of starting allowance change the answer dramatically.
+
+\textbf{Theorem 1.} Under these rules a sequence of length $\W$ exists and every legal finite sequence has length at most $\W$.
+
+The distinction between these two claims matters. Finding one more long sequence cannot establish optimality. The upper bound must cover small moves, early paths and every interleaving of the surviving shapes.
+
+\subhead{Guide to the proof}
+Page 2 gives an attaining play. Pages 3 and 4 outline the upper bound. Page 5 relates the two games and gives the verification commands. The full case proofs are in Lean [3]. This note makes no claim about priority.
+\newpage
+\topic{01}{How to attain the bound}
+Use the size allowance $s$ as the clock. Its first value is four. A section of $m$ moves starting at $s$ has endpoint $s+m$, the next free allowance. The total length is the final endpoint minus four.
+\begin{center}
+\setlength{\unitlength}{1.1pt}\color{ink}
+\begin{picture}(360,82)
+\linethickness{1.1pt}
+\put(47,68){\line(-1,-1){24}}\put(47,68){\line(0,-1){24}}\put(47,68){\line(1,-1){24}}
+\dotat{47}{68}\dotat{23}{44}\dotat{47}{44}\dotat{71}{44}
+\put(47,6){\makebox(0,0){\small\sffamily Allowance 4}}
+\put(165,68){\line(-1,-1){20}}\put(165,68){\line(1,-1){20}}
+\put(185,48){\line(-1,-1){17}}\put(185,48){\line(1,-1){17}}
+\dotat{165}{68}\dotat{145}{48}\dotat{185}{48}\dotat{168}{31}\dotat{202}{31}
+\put(170,6){\makebox(0,0){\small\sffamily Allowance 5}}
+\put(297,74){\line(0,-1){36}}\put(297,38){\line(-1,-1){16}}\put(297,38){\line(1,-1){16}}
+\dotat{297}{74}\dotat{297}{62}\dotat{297}{50}\dotat{297}{38}\dotat{281}{22}\dotat{313}{22}
+\put(297,6){\makebox(0,0){\small\sffamily Allowance 6}}
+\end{picture}
+\end{center}
+\smallnote{\textbf{Figure 1.} The first three moves of one attaining play. Roots are at the top. After the first two moves, each remaining nonpath has exactly one fork.}
+\subhead{A stem and two arms}
+The three-leaf star forbids three children anywhere later. In a binary tree with two or more forks, some fork has a second fork below it. The second tree in Figure 1 fits there. Thus after these moves every nonpath has a stem of $a$ edges above a fork and two arms of $1+b$ and $1+c$ edges, where $0\le b\le c$. Its size is $3+a+b+c$. Fitting is exactly coordinatewise comparison of $(a,b,c)$.
+
+Fix $a$. With $b+c$ initially allowed to be at most $d$, the sorted-pair theorem gives $d+1+\text{length}=F(d)$ for a longest play, where
+\[
+ F(d)=(6+2(d\bmod 2))\,2^{\lfloor d/2\rfloor}-4.
+\]
+To realize this, start at $(\lfloor d/2\rfloor,\lceil d/2\rceil)$. In this row and each succeeding lower row, start the second coordinate as high as the allowance permits and decrease it to the first. Dropping the stem by one after completing a layer gives the next pair allowance $F(d)$.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Stem $a$ & 3 & 2 & 1 & 0 \\
+\midrule
+Initial pair allowance $d$ & 0 & 2 & 8 & 92 \\
+Shifted endpoint $F(d)$ & 2 & 8 & 92 & $422\,212\,465\,065\,980$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance, at $d=2$ the row $(1,1)$ lasts one move. The next row begins at $(0,3)$ and ends at $(0,0)$. Those five moves give $F(2)=2+1+5=8$.
+
+The next ordinary allowance is $N=F(92)+2=\NN$. Append the paths on $N,N-1,\ldots,1$ vertices. No fork fits into a path. The final endpoint is $2N$, giving $2N-4=\W$ moves.
+\smallnote{Lean sources \enspace \src{TreeThree/SortedPairs.lean}{SortedPairs.lean} \quad \src{TreeThree/GreenStem.lean}{GreenStem.giroux}}
+\newpage
+\topic{02}{Why other openings cannot win}
+If the first move differs from the three-leaf star, project the remaining trees to partitions of weight one less than their size. A four-vertex path, a stem over a fork or a fork with unequal arms covers each alternative first move. Avoiding the covering shape allows an encoding by branch sizes, path lengths or a hook. Containment of partitions implies an embedding. The partition bound at weight four gives at most $196\,604$ moves including the first. See \src{Twelve.md}{Twelve.md} for the three cases.
+
+After the star, all trees are binary. To bound a continuation from above we may enlarge its first tree to the full allowance within the allowed class. Any later tree containing the enlargement would contain the original. This step is only used where such an enlargement exists.
+\subhead{Six choices, then one further split}
+Write $P_i$ for a path on $i$ vertices, $U(X)$ for a unary parent over $X$, and $[X,Y]$ for two children under a new root. Put $K(i,j)=[P_i,P_j]$ and $C=K(1,1)$. At allowance five the list is
+\[
+ P_5,\quad K(1,3),\quad K(2,2),\quad U(K(1,2)),\quad U^2(C),\quad [P_1,C].
+\]
+Only $U^2(C)$ and $[P_1,C]$ need the sharp estimates below. After $U^2(C)$ all forks are at depth zero or one, so extending a leaf preserves admissibility. At allowance six we obtain
+\[
+ P_6,\ K(1,4),\ K(2,3),\ U(K(1,3)),\ U(K(2,2)),\ [P_2,C],\ [P_1,K(1,2)].
+\]
+Only the last two require the sharp estimate. The other cases use bounds on decreasing sequences of integers, as detailed in \src{WeakOpening.md}{WeakOpening.md}. For example, avoiding $K(2,2)$ leaves combs. Each fork has a leaf child. Runs of unary steps along the spine now serve as coordinates.
+\subhead{How the counts handle interleavings}
+A class of at most $k$ moves can be removed if we raise the remaining initial allowance by $k$. Each surviving move then has at least its original allowance. A class with a strictly decreasing nonnegative coordinate $r$ and cost at least $c+r$ contributes at most $s-c+1$ moves if first visited at $s$. Charging all of those moves at once leaves the other classes free to interleave.
+
+For example, avoiding $P_5$ bounds the height by four. The number of trees of height at most $k$, including the empty option, is bounded by $c_0=1$, $c_{k+1}=1+c_k^2$ using two ordered child slots. Thus $c_4=677$ suffices for this case. No shape can recur.
+
+For the three sharp cases, first bound the endpoint of any continuation consisting solely of nonpaths by $N$. Page 4 explains why the endpoint allowing paths is at most $2N$, even if the paths begin early.
+
+\smallnote{Lean sources \enspace \src{TreeThree/WeakTree.lean}{WeakTree.lean} \quad \src{TreeThree/WeakCount.lean}{WeakCount.lean} \quad \src{TreeThree/WeakExact.lean}{WeakExact.lean}}
+\newpage
+\topic{03}{The two sharp estimates}
+\subhead{Counting nonpaths by layers}
+Normalize by subtracting three from the allowance. In the one-fork case the cost becomes $a+b+c$. For the two layers $a=0,1$, restrict layer one to rows $b<k$, with $k=\infty$ permitting all rows. Add $l$ independent decreasing lines of cost $2+r$. Write $H(d,k,l)$ for an upper bound on $d+1+\text{length}$ at normalized allowance $d$.
+
+When $k=l=0$, use $F(d)$. Otherwise take the largest bound from the possible first moves. A line grants at most $d-1$ moves, giving $H(2d-1,k,l-1)$. A point in row $b$ of layer one leaves at most
+\[
+ I=\#\{(i,j): b\le i<k,\quad i\le j<d-1-b\}
+\]
+points in that layer in rows $i\ge b$. Charge them and the first move to get $H(d+1+I,b,l)$. A point in layer zero leaves at most $b+\min(b,k)$ lower rows across both layers. In each remaining row $i\ge b$ the long arm must be less than $d-b$. Charge those finitely many points, then at most double the shifted allowance for each surviving row and each line. The row cutoff or line count falls at each recursive call.
+\[
+ H(9,\infty,0)=H(5,\infty,1)=N-2.
+\]
+Splitting on the first stem and short arm reduces the unrestricted game at $d=3$ and the three layers $a\le2$ at $d=4$ to these estimates and smaller bounds. The complete tables are in [3]. After $[P_2,C]$ the third layer represents $[P_1,K(1+b,1+c)]$. After $[P_1,K(1,2)]$ grant the singleton $[C,C]$, leaving the first two layers and the line $[P_j,C]$. In all three cases the ordinary endpoint is at most $N$.
+\subhead{Allowing paths anywhere}
+Let $h$ be the first path allowance. There are at most $h$ paths and all subsequent nonpaths have height at most $h-1$ vertices. In the one-fork case put $L=h-3-a$. Then $0\le b\le c\le L$. Keep the affordable pairs with $b+c\le L$. Reflect each remaining pair by
+\[
+       (b,c)\longmapsto(L-c,L-b).
+\]
+These images are distinct, affordable and fit inside the originals. Thus each of the two sets separately extends the pre-path prefix in decreasing size, since any earlier obstruction would also forbid the original. Each set has at most $N-h$ terms. In layer two of the three-layer case an extra diagonal maps to layer one by deleting the side leaf. For $[P_j,C]$, height permits $j\le h-2$ and cost permits $j\le h-4$. Since $h\ge7$, the two excess indices can map to $1,2$ respectively. The singleton $[C,C]$ already fits the budget. The same two-set bound gives $h+h+2(N-h)=2N$. This proves Theorem 1.
+\newpage
+\normalsize
+\topic{04}{What this fixes in the larger game}
+In Friedman's uppercase $\TREE(3)$ [2], vertices have three available colours, an embedding must preserve each colour and the allowance on turn $i$ is $i$. The numeral three now counts colours. In the weak function it counts the extra vertices allowed on each move.
+\subhead{Theorem 2 \enspace Two consecutive sizes}
+Every longest legal sequence in the three-colour game has the following sizes, with the first turn numbered one.
+\begin{center}
+\begin{tabular}{@{}rrl@{}}
+\toprule
+Turn & Vertices & Role in the opening \\
+\midrule
+$12$ & $12$ & First varying branch \\
+$844\,424\,930\,131\,971$ & $9$ & Last varying branch \\
+$844\,424\,930\,131\,972$ & $844\,424\,930\,131\,972$ & First triple \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Proof outline.} The opening theorem in [3] identifies a consecutive block starting on turn twelve. The root, a four-vertex pattern and three single leaves use eight vertices. The remaining branch must play an optimal unlabelled game, starting at allowance four. Theorem 1 fixes the last turn of the block at $11+\weak(3)$.
+
+The frame with a singleton in the changing branch fits every member of the block. It is affordable from the start and must occur, since it could otherwise be appended to this optimal block. It therefore occurs last. The next block contains triples of branches. Its first move must use the full allowance, since a smaller move could be preceded by an enlargement. Subtracting the root and fixed pattern leaves $844\,424\,930\,131\,967$ vertices available for the three branches. Their optimal duration remains unknown.
+\subhead{Reproducing the formal statements}
+In a checkout of [3] with elan installed, run the following commands.
+\begin{verbatim}
+. ./env.sh
+lake exe cache get
+lake build TreeThree.WeakBlock
+lake env lean CheckWeak.lean
+\end{verbatim}
+\smallnote{\src{CheckWeak.lean}{exactWeakThree} states attainability and the universal upper bound directly in terms of finite rooted orders. \src{CheckWeak.lean}{adjacentSizes} uses zero-based list indices. Both report only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Run \texttt{./verify.sh} for the full project.}
+\subhead{References and proof materials}
+{\small
+[1] M. Giroux, \emph{A Lower Bound for Kruskal's Weak Tree Function tree(3)}, \href{https://arxiv.org/abs/2601.19658}{arXiv:2601.19658v1} (2026), Definitions 3--4 and Theorem 8.\par
+[2] H. Friedman, \href{https://fomarchive.ugent.be/2006-March/010279.html}{FOM posting on the finite tree function}, 28 March 2006.\par
+[3] The tree-3 project, \href{\repo}{github.com/donutdan4114/tree-3}.\\ See \src{WeakOpening.md}{WeakOpening.md}, \src{Eleven.md}{Eleven.md} and \src{TreeThree/WeakBlock.lean}{WeakBlock.lean}. OpenAI Codex agents developed the proofs and this exposition.\par}
+\end{document}

@@ -1,12 +1,22 @@
-# TREE(3) bounds in Lean 4
+# TREE(3) and the exact value of lowercase tree(3) in Lean 4
 
-**Every longest game has a stretch of at least 844,424,930,131,960 turns where only one branch can change.** It starts on turn 12. The changing branch must itself play a longest game with just one colour. Lean also verifies that only two openings through turn twelve can reach the maximum, up to renaming colours and vertices. **The exact value of TREE(3) remains open.**
+**Lowercase tree(3) is exactly 844,424,930,131,960.** In this game, draw a rooted tree using just one colour. You can use up to four vertices on the first turn, five on the second, six on the third, and so on. No earlier tree may fit inside a later one. The number counts how many turns you can last if you play perfectly.
 
-In Friedman's game you draw a tree on each turn, using three colours. On turn $i$ you can use at most $i$ vertices. No earlier tree may fit inside a later tree. The greatest possible number of turns is TREE(3). A **lower bound** guarantees you can play that long. An **upper bound** guarantees you cannot play longer.
+[Giroux’s Theorem 8](https://arxiv.org/pdf/2601.19658#page=2) gives that many moves as a lower bound. This project [constructs a play of that length](TreeThree/GreenStem.lean) and [proves no longer play is possible](TreeThree/WeakExact.lean). The [short Lean statement](CheckWeak.lean) gives both halves in terms of vertices, ancestry and least common ancestors.
+
+**Uppercase TREE(3) is still unknown.** In [Friedman’s game](https://fomarchive.ugent.be/2006-March/010279.html) the 3 counts available colours. You start with just one vertex. On turn $i$ you can use up to $i$ vertices. A longest play contains an entire optimal lowercase game starting on turn 12. That lets us locate a striking change in **every** longest play.
+
+| Turn in uppercase TREE(3) | Number of vertices | What happens |
+| ---: | ---: | --- |
+| 12 | 12 | A single branch starts the one-colour game. |
+| 844,424,930,131,971 | 9 | That branch has shrunk to a single leaf. |
+| 844,424,930,131,972 | 844,424,930,131,972 | Three branches can vary and the first move uses its entire allowance. |
+
+[Five-page research note](paper/weak-tree.pdf) · [Detailed proof guide](WeakOpening.md) · [Lean proof of the transition](TreeThree/WeakBlock.lean) · [Reproduce the verification](#reproduce-the-verification)
 
 > **Research in progress.** OpenAI Codex agents developed the new arguments, Lean code and write-up. The formal proofs pass the [recorded checks](verification.txt). The improvements compare successive results in this repository. Independent human review and comparisons with prior work are incomplete. We make no claim of priority.
 
-[New bounds](Repeated.md) · [Combined Lean theorem](TreeThree/Repeated.lean) · [Turn twelve](Twelve.md) · [The one-colour block](Eleven.md) · [Research index and failed approaches](RESEARCH.md) · [Reproduce the checks](#reproduce-the-verification)
+[Uppercase bounds](Repeated.md) · [Combined Lean theorem](TreeThree/Repeated.lean) · [Turn twelve](Twelve.md) · [The one-colour block](Eleven.md) · [Research index and failed approaches](RESEARCH.md) · [Reproduce the checks](#reproduce-the-verification)
 
 ## What does a longest game look like?
 
@@ -16,15 +26,13 @@ Read either row from left to right. **The only choice through turn twelve comes 
 
 **What happens on turn twelve?** Keep the green root, the pattern you passed up and three green leaves. That uses eight vertices. [The remaining four vertices must form a green star](Twelve.md), with three leaves under a single parent. Every other start would cap the one-colour game at just 196,604 moves. On the next turn that tree gets an allowance of five, then six, and so on. This continues for exactly the length of a longest one-colour game starting with four vertices. Mathematicians call that smaller number lowercase **tree(3)**.
 
-[Eleven.optimal](TreeThree/ElevenFinal.lean) proves this for **every** longest play. [Twelve.optimal](TreeThree/Twelve.lean) fixes the first tree in that block. The minimum duration uses [the lower bound in Giroux’s preprint](https://arxiv.org/pdf/2601.19658#page=4), independently [formalized here](TreeThree/GreenStem.lean). The [proof guide](Eleven.md) explains what forces the block and why three green sides must follow it. This result describes the opening. The [strongest overall bounds](Repeated.md) are unchanged in this update.
-
-**Open question for review.** Could 844,424,930,131,960 be the exact length of the one-colour block? [A draft argument](WeakOpening.md) proposes a matching upper bound. Its hardest case still needs independent review and a Lean proof. The [finite tests](tools/weak_openings.py) check examples and arithmetic. The verified claims above stand independently of this draft.
+[Eleven.optimal](TreeThree/ElevenFinal.lean) proves this for **every** longest play. [Twelve.optimal](TreeThree/Twelve.lean) fixes the first tree in the block. The [last tree in it](TreeThree/WeakBlock.lean) has the fixed eight vertices and one leaf. This nine-vertex tree fits every member of the block, so it can appear only at the end. A longest block must include it because it could otherwise be appended. The [next game](Eleven.md#what-remains-to-evaluate) uses unordered triples of green trees, starting with 844,424,930,131,967 vertices to share between them. Its length is still unknown. The [overall bounds](Repeated.md) on uppercase TREE(3) are unchanged.
 
 **Why do the two openings tie?** In a longest game the trees containing the unused pattern come first after turn nine. Within that part we can exchange the two patterns without changing how many trees fit. The next part is identical for both openings. [Both rows attain the maximum](TreeThree/TwinFinal.lean).
 
 **There are exactly two ways to play the last $3(N+1)/4$ turns**, counting tree shapes for a fixed final colour, where $N=\mathrm{TREE}(3)$. [The count is verified in Lean](TwoCoordinates.md). On turn $(N-1)/2$ the tree is a root with two leaves. The last $(N+1)/2$ trees are paths of the same colour. They start at $(N+1)/2$ vertices and lose exactly one vertex each turn, ending with a singleton. [Why the ending is forced](Phases.md).
 
-## How much did the bounds improve?
+## How much did the uppercase bounds improve?
 
 To compare the old and new estimates, start with a rule for making a tall stack of powers of two.
 
@@ -127,10 +135,17 @@ Use Git, Python 3.9 or later and [elan](https://github.com/leanprover/elan). The
 ```sh
 . ./env.sh
 lake exe cache get
+lake build TreeThree.WeakBlock
+lake env lean CheckWeak.lean
+```
+
+The focused check prints the definitions, `exactWeakThree` and `adjacentSizes` with their axiom dependencies. Its list indices start at zero. To repeat the full project verification, including this focused check, run
+
+```sh
 ./verify.sh
 ```
 
-The [recorded run](verification.txt) reports `Passed 1561 axiom checks.` and `Opening counts match through size 7.` The [driver](verify.sh) builds the Lean extension, runs [Check.lean](Check.lean) and checks the axioms of 1,561 distinct declarations. The driver also checks for an explicit report when Lean uses no axioms. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. An [independent Python enumeration](check_opening.py) checks small opening cases. The [spine test](check_spine.py) also checks 97,344 ordered pairs of small trees and 7,488 fork exclusions. The [ranked test](check_band.py) checks 179,776 ordered pairs with 36,799 embeddings.
+The [recorded run](verification.txt) reports `Passed 1653 axiom checks.` and `Opening counts match through size 7.` The [driver](verify.sh) builds the Lean extension, runs [Check.lean](Check.lean) and checks the axioms of 1,653 distinct declarations, followed by the two statements in [CheckWeak.lean](CheckWeak.lean). The driver also checks for an explicit report when Lean uses no axioms. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. An [independent Python enumeration](check_opening.py) checks small opening cases. The [spine test](check_spine.py) also checks 97,344 ordered pairs of small trees and 7,488 fork exclusions. The [ranked test](check_band.py) checks 179,776 ordered pairs with 36,799 embeddings.
 
 The [research index](RESEARCH.md) also links exploratory tests. Run them and check local links with `python3 -B tools/check_research.py` using Python 3.10 or newer. Their results are separate from the Lean proof.
 
@@ -159,7 +174,7 @@ head -n 24 work/deps.log
 python3 tools/measure.py
 ```
 
-The lower-bound constructions and comparisons span 13,551 lines in 120 dedicated files. The latest additions account for 1,098 of those lines. The repeated inversions and combined interval span 1,249 lines in 10 files. The phase and tenth-move proofs span 2,688 lines in 24 files. The eleventh move and one-colour block add 2,255 lines in 21 files. The twelfth move and partition game add 985 lines in nine files. The full project extension contains 72,056 lines in 584 files, including 5,021 explicit theorems or lemmas by a line-based count. These proofs rely on shared results and imported libraries. The [measurement report](tools/counts.txt) separates those categories. Counting lines or generated declarations does not measure mathematical significance.
+The lower-bound constructions and comparisons span 13,551 lines in 120 dedicated files. The latest additions account for 1,098 of those lines. The repeated inversions and combined interval span 1,249 lines in 10 files. The phase and tenth-move proofs span 2,688 lines in 24 files. The eleventh move and one-colour block add 2,255 lines in 21 files. The twelfth move and partition game add 985 lines in nine files. The lowercase proof and transition add 4,470 lines across 39 files, building on the earlier results. The full project extension contains 76,527 lines in 623 files, including 5,308 explicit theorems or lemmas by a line-based count. These proofs rely on shared results and imported libraries. The [measurement report](tools/counts.txt) separates those categories. Counting lines or generated declarations does not measure mathematical significance.
 
 </details>
 
@@ -205,4 +220,4 @@ Further reading includes [Giroux on weak trees](https://arxiv.org/pdf/2601.19658
 
 The [upstream archive](https://tree-arithmetic-barstein.barstein.chatgpt.site/) identifies its source snapshot as `9ee5e48e06eb868be19577b70ce8b858c5b86f43`. The SHA-256 of the downloaded `TREE-Lean.zip` is `98c4356f588fc19410d8c2b7b73f00662cb8d592b4a86d3055f067ecbd73a8b1`.
 
-[Manuscript source](paper/spines.tex) · [Diagram generator](paper/draw_spines.py) · [Earlier note](paper/markers.tex) · [Proof measurements](tools/counts.txt) · [Software citation](CITATION.cff)
+[Lowercase note source](paper/weak-tree.tex) · [Spine manuscript source](paper/spines.tex) · [Diagram generator](paper/draw_spines.py) · [Earlier note](paper/markers.tex) · [Proof measurements](tools/counts.txt) · [Software citation](CITATION.cff)

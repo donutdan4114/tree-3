@@ -35,6 +35,14 @@ for name in names:
         raise SystemExit(f'Unexpected or missing axiom report for {name}')
 print(f'Passed {len(names)} axiom checks.')
 PY
+lake env lean CheckWeak.lean > work/weak-review.log 2>&1 || {
+  cat work/weak-review.log
+  exit 1
+}
+cat work/weak-review.log
+for name in exactWeakThree adjacentSizes; do
+  grep -Fqx "'$name' depends on axioms: [propext, Classical.choice, Quot.sound]" work/weak-review.log
+done
 python3 check_opening.py
 python3 check_spine.py
 python3 check_band.py

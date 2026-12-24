@@ -1,22 +1,34 @@
-# Can the known lower bound for weak tree(3) be exact?
+# The exact value of weak tree(3)
 
-> **Research draft for review.** The proposed upper bound in this note is a paper argument. Lean has verified the lower bound and ruled out every first move except the three-leaf star. The upper bound after that star still needs independent review and formal verification. No claim of priority is made.
+**Lean proves that 844,424,930,131,960 moves are possible and that every legal play ends within that many moves.** This is the unlabelled, unordered, rooted game with a moving root. Move $i$ has allowance $i+3$, starting at $i=1$. The [five-page note](paper/weak-tree.pdf) gives a short overview. [CheckWeak.lean](CheckWeak.lean) spells out the claim without referring to a maximum function.
 
 ## Abstract
 
-For rooted trees of one colour with first allowance four, we propose the matching upper bound
-
+We obtain the matching upper bound for the lower bound of [Giroux, Theorem 8](https://arxiv.org/pdf/2601.19658#page=2), so
 $$
-\mathrm{tree}(3)\le 844\,424\,930\,131\,960=3\cdot 2^{48}-8.
+\mathrm{tree}(3)=844\,424\,930\,131\,960=3\cdot 2^{48}-8.
 $$
 
-[Giroux, Theorem 8](https://arxiv.org/pdf/2601.19658#page=4) gives this number as a lower bound. The [Lean construction](TreeThree/GreenStem.lean) attains it. [Twelve.weakFirst](TreeThree/Twelve.lean) bounds every play beginning without the three-leaf star by 196,604 moves. This leaves only binary trees after the star. We split the binary continuations by the next one or two moves. For the cases reaching the proposed bound, a reflection of arm lengths controls arbitrary interleavings with paths. Small recurrences then reduce the required counts to the [sorted-pair theorem](TreeThree/SortedPairs.lean). Three different prefixes admit the same long continuation.
+The [Lean construction](TreeThree/GreenStem.lean) attains it. [Twelve.weakFirst](TreeThree/Twelve.lean) bounds every play beginning without the three-leaf star by 196,604 moves. This leaves only binary trees after the star. We split the binary continuations by the next one or two moves. For the cases reaching the bound, a reflection of arm lengths controls arbitrary interleavings with paths. Small recurrences then reduce the required counts to the [sorted-pair theorem](TreeThree/SortedPairs.lean). Three different prefixes admit the same long continuation.
 
-The number under investigation is **lowercase** $\mathrm{tree}(3)$. By [Eleven.optimal](TreeThree/ElevenFinal.lean) it is the length of one consecutive block in every longest game for **uppercase** $\mathrm{TREE}(3)$. Even a proof of equality here would leave the latter value open.
+The number under investigation is **lowercase** $\mathrm{tree}(3)$. By [Eleven.optimal](TreeThree/ElevenFinal.lean) it is the length of one consecutive block in every longest game for **uppercase** $\mathrm{TREE}(3)$. [WeakBlock.jump](TreeThree/WeakBlock.lean) places the last turn of this block at 844,424,930,131,971 and proves its size and that of the following tree. The total length of the uppercase game remains open. Independent review and priority checks are incomplete.
 
 ## Guide for reviewers
 
 The sharp cases begin with a two-fork tree on turn five or a stem of length two on turn five followed by one of two specific trees on turn six. Check the [two-layer recurrence and its three-layer extension](#a-finite-calculation-for-the-required-stem-budgets), the [path argument](#paths-can-be-charged-sharply) and the [two stem cases](#a-two-vertex-stem-above-a-cherry) first. In particular, deleting one kind of move without increasing the allowance can invalidate the next move. Each deletion below either prepays a bound on the whole deleted class or uses a separate argument for interleaving.
+
+### How the Lean proof relates to this account
+
+The main result is [WeakExact.maximum](TreeThree/WeakExact.lean). The [indexed version](TreeThree/WeakIndexed.lean) proves the same two claims using just finite rooted orders. [WeakExact.reduce](TreeThree/WeakExactBridge.lean) transfers every star continuation to binary trees. [WeakTree](TreeThree/WeakTree.lean) covers undersized moves by embeddings into the listed representatives. The details below give a companion argument. Some auxiliary estimates differ from the formal proof.
+
+| Step | Choice made in Lean |
+| --- | --- |
+| Count without changing the budget accidentally | [WeakCount](TreeThree/WeakCount.lean) charges whole finite classes before deleting them. [WeakRoot](TreeThree/WeakRoot.lean) and [WeakLayers](TreeThree/WeakLayers.lean) verify the recurrences used at the sharp budgets. |
+| Bound the stem game | [WeakStem.sharp](TreeThree/WeakStem.lean) gives an exact maximum at normalized allowance three. [The capped proof](TreeThree/WeakStemThree.lean) handles allowance four and three layers. Several losing cases use coarser plane and line estimates. No general sorted-triple formula is assumed. |
+| Mix paths and forks | [WeakPathsCharge](TreeThree/WeakPathsCharge.lean) constructs two separate sets of affordable partners for actual later nonpaths. See [one fork](TreeThree/WeakPathsOne.lean), [the diagonal exception](TreeThree/WeakPathsThree.lean) and [the extra line](TreeThree/WeakPaths.lean). |
+| Short paths and small forks | [WeakShortPath](TreeThree/WeakShortPath.lean) uses two ordered child slots, giving bounds 677 and 458,330. [WeakForkStrip](TreeThree/WeakForkStrip.lean) allows 25 groups. [WeakFork](TreeThree/WeakFork.lean) uses 32 groups for a common forbidden fork after the tall stem. |
+| Combs | [One fork](TreeThree/WeakCombOne.lean) allows 17 groups. [Two forks](TreeThree/WeakCombTwo.lean) gives the first lower fork count by allowance 20 if it occurs, then allows 39 groups. |
+| Child forks and pairs | [WeakChild](TreeThree/WeakChild.lean) groups unary trees with path-and-child lines. [WeakQS](TreeThree/WeakQS.lean) uses one three-class calculation for two openings, including unary trees in the zero row. |
 
 ## Conventions and counting rules
 
@@ -215,8 +227,8 @@ Consider the first comb at turn 6. A path bounds the height as before. Otherwise
   When $(u,v)=(0,3)$ this leaves $y+z\le1$, giving three lines. When $(u,v)=(1,2)$ this leaves $z\le1$ and either $x=0$ or $y+z=0$, again at most three lines. Reversing the run list and exchanging $u,v$ exchanges the tests and covers the other two choices. One-fork survivors use at most three lines. Including paths and three-fork survivors this gives at most eight lines from turn 7.
 * With two forks the initial comb has one unary step. Every comb of three or more forks admits it. Every remaining two-fork comb has a fixed zero in the run position of that unary step. It has two free coordinates of cost five plus their sum. Before a lower fork count appears, this plane has initial sum budget two. Its first move leaves at most two lines of minimum cost five. From turn 8 even granting both lines freely gives endpoint at most $2(2\cdot8-4)-4=20$. If a path occurs next, all later combs have height at most 19. The spine has at most 18 steps, each unary or a fork, giving fewer than $2^{19}$ possibilities. Otherwise the first one-fork term at turn $h\le20$ has $u+v\le17$. Its own layer has at most seventeen surviving lines. In the two-fork layer with fixed zero there are also at most seventeen. For $x=0$ the second test requires survivors to satisfy $y<u-1$ or $z<v$. For $y=0$ the first test forces $x<u$ or $z<v-1$. For $z=0$ it forces $x<u$ or $y<v-1$. Each leaves at most $u+v$ lines. Including paths gives at most 35 lines from turn 21, so the endpoint is at most $21\cdot2^{35}<2N$.
 
-All the strict bounds are below $2N$. This completes the conditional value for the first-star game.
+All the strict bounds are below $2N$. Subtracting four from the endpoint $2N$ gives the claimed length. The [nonstar bound](Twelve.md) and the [attaining construction](TreeThree/GreenStem.lean) complete the proof.
 
 ## Finite checks and remaining scope
 
-The recursion tables use only integer arithmetic. The six and seven opening lists can also be checked by enumerating unordered unary and binary child sets with the specified vertex sums. The [accompanying Python script](tools/weak_openings.py) checks both lists, the three explicit prefixes through turn 11 and their common residual on binary trees up to size 15, and the recursion tables. It also compares eight descriptions of the remaining trees with direct embedding tests on all 100,408 unlabelled binary trees through size 17, using the shallow cases only when their depth restriction holds. The common residual consists of paths and one-fork trees with stem zero or one. Run `python3 -B tools/weak_openings.py` from the repository root. These finite tests are supplemental. The proof for arbitrary sizes depends on the counting arguments above and the elementary sorted-pair lemma.
+The recursion tables use only integer arithmetic. The six and seven opening lists can also be checked by enumerating unordered unary and binary child sets with the specified vertex sums. The [accompanying Python script](tools/weak_openings.py) checks both lists, the three explicit prefixes through turn 11 and their common residual on binary trees up to size 15, and the recursion tables. It also compares eight descriptions of the remaining trees with direct embedding tests on all 100,408 unlabelled binary trees through size 17, using the shallow cases only when their depth restriction holds. The common residual consists of paths and one-fork trees with stem zero or one. Run `python3 -B tools/weak_openings.py` from the repository root. These finite tests are supplemental. For the general theorem run the [Lean checks](README.md#reproduce-the-verification).
