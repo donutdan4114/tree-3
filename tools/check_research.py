@@ -20,7 +20,8 @@ NOTES = ["RESEARCH.md", "AGENTS.md", "README.md", "PROGRESS.md", "Joint.md",
          "HighFan.md", "Safe.md", "SafeBoost.md", "T5.md", "T5Ideas.md",
          "PhaseBounds.md", "Fifth.md", "BoostNext.md", "ExtraCap.md",
          "SixClass.md", "Seven.md", "Interval.md", "DiagonalNext.md",
-         "OpeningShift.md", "Inversion.md", "Hyper.md", "Eight.md", "Pure.md"]
+         "OpeningShift.md", "Inversion.md", "Hyper.md", "Eight.md", "Pure.md",
+         "Nine.md", "Ceiling.md"]
 
 
 def heading_ids(path):
@@ -32,7 +33,7 @@ def heading_ids(path):
 def routes():
     """Catch lost entries, duplicated identifiers, and missing evidence."""
     note = (ROOT / "RESEARCH.md").read_text()
-    sections = {"E": 14, "O": 41, "L": 26, "U": 19, "P": 10}
+    sections = {"E": 14, "O": 50, "L": 26, "U": 22, "P": 10}
     existing = {f"{k}{n}" for k, last in sections.items() for n in range(1, last + 1)}
     found = set()
     section = None
@@ -78,15 +79,17 @@ def main():
     links()
     for name in ["profile_experiment", "automata_experiment", "packages_experiment",
                  "d_skeleton", "after_d", "d_payload", "tuple_words", "row_shift",
-                 "ninth", "complex_ninth", "ninth_replay"]:
+                 "ninth", "complex_ninth", "ninth_replay", "tenth"]:
         program = ROOT / "tools" / f"{name}.py"
         print(f"Running {program.name}", flush=True)
         subprocess.run([sys.executable, "-B", str(program)], cwd=ROOT, check=True)
-    drawing = subprocess.check_output([sys.executable, "-B", str(ROOT / "tools/draw_eight.py")],
-                                      cwd=ROOT)
-    if drawing != (ROOT / "paper/eight.svg").read_bytes():
-        raise SystemExit("Regenerate paper/eight.svg with tools/draw_eight.py")
-    print("Opening diagram matches the checked trees.")
+    for number in ("eight", "nine"):
+        program = ROOT / "tools" / f"draw_{number}.py"
+        diagram = ROOT / "paper" / f"{number}.svg"
+        drawing = subprocess.check_output([sys.executable, "-B", str(program)], cwd=ROOT)
+        if drawing != diagram.read_bytes():
+            raise SystemExit(f"Regenerate {diagram.name} with {program.name}")
+    print("Both opening diagrams match the checked trees.")
     print("Research checks passed. These are finite tests.")
 
 

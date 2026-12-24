@@ -18,7 +18,7 @@
       F followed by a path             L followed by a star
 ```
 
-Here B denotes blue and G denotes green. The proof does not decide which column is better or whether they tie. The game has unordered children. Embeddings preserve labels and lowest common ancestors and can skip the target root.
+Here B denotes blue and G denotes green. [The later proof](Nine.md) shows the columns tie. The game has unordered children. Embeddings preserve labels and lowest common ancestors and can skip the target root.
 
 ## How long must the other fourth move wait?
 

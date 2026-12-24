@@ -4,7 +4,7 @@ The [research index](RESEARCH.md) groups attempts by question, including failed 
 
 ## Status
 
-**TREE(3) is still unevaluated.** The long-term objective is an exact evaluation with a checked Lean proof. An unevaluated search and a lower bound each leave that objective open.
+**TREE(3) is still unevaluated.** The long-term objective is an exact evaluation with a checked Lean proof. [The latest opening theorem](Nine.md) proves the two rows tie and fixes turn nine. [The current interval](TreeThree/TwinInterval.lean) retains the checkpoint 48 lower bound and [reduces the upper bound](Ceiling.md).
 
 ## Verified checkpoint 1
 
@@ -299,6 +299,30 @@ TREE(3) remains unevaluated. At this checkpoint the full verification transcript
 - [PureFinal.fixed and interval](TreeThree/PureFinal.lean) prove $L+R_{4+2^{999}}(L)<L'\le\mathrm{TREE}(3)\le U$. The [full comparison](Pure.md) uses the larger seed itself in the level index. The upper endpoint is unchanged. No priority claim is made.
 - The two builds passed [1,254 axiom checks](verification.txt), 12 Lean guards and all three Python regressions. The verification transcripts and [measurement reports](tools/counts.txt) matched byte for byte. The extension contains 59,104 physical lines in 471 files, including 12,453 lines in 112 dedicated lower-bound files. All eleven exploratory programs passed. The [index](RESEARCH.md) now records 110 routes.
 
+## Verified checkpoint 49 · the ninth move
+
+- [Nine.gap](TreeThree/NineGap.lean) proves a uniform loss of at least two blue-containing moves for any full marked choice other than $G(z,z)$. [Nine.three](TreeThree/Ninth.lean) carries this to every longest play. The [diagram](paper/nine.svg) displays both rows.
+- The finite ten-tree replay at O41 remains a separate experiment. A twelve-tree replacement proves the first 24 exclusions with an eleven-turn gain. A ten-tree replacement handles five more, and two three-tree replacements handle the last two losses. [Nine.md](Nine.md) explains the proofs. [Independent counts](tools/ninth.py) give $17+7+5+1+1+1$ in each row.
+
+## Verified checkpoint 50 · both fourth choices win
+
+- The ninth tree excludes a second copy of the unused pattern as a side. [Marked plays](TreeThree/TwinRows.lean) translate at equal cost after turn nine. The unmarked game is common to both rows.
+- At allowance $j\ge10$ a late marked tree of size at least $j$ can supply $j-3$ preliminary trees followed by five more. Using the first unmarked tree as the new marker permits a [replay](TreeThree/TwinExchange.lean) of the rest at a cost of at most $j+1$ per tree. Thus every optimum separates.
+- [Twin.equal, realized, transport and formula](TreeThree/TwinFinal.lean) settle the tie at all five endpoints. Any optimal marked block from either row can precede the same optimal unmarked blue-containing suffix. The marked, unmarked and pure maxima still require evaluation.
+
+## Verified checkpoint 51 · a smaller upper bound
+
+- The [terminal encoding](TreeThree/UpperGhostRaw.lean) permits a spare expression before every encoded continuation after only seven moves. [UpperGhost.middle](TreeThree/UpperGhostRoom.lean) uses it to bound the entire game by the old ceiling for the binary start minus six.
+- [UpperGhost.roundedJump](TreeThree/UpperGhost.lean) beats the previous upper bound even after $\lfloor M/8\rfloor$ diagonal tower operations, with $M$ the old binary-start ceiling. [Twin.interval](TreeThree/TwinInterval.lean) combines this with the current lower result. [Ceiling.md](Ceiling.md) describes the two inversions. Priority and independent review remain open.
+
+## Checks for checkpoints 49 to 51
+
+The working tree and a separate build with freshly compiled project and upstream sources produced identical verification transcripts and measurement reports. Both used the pinned Lean 4.19.0 toolchain and the same cached package dependencies. All 1,370 axiom checks, 12 guards and three regression programs passed. The extension now has 63,777 lines in 512 files. The research checks passed for 122 entries, 12 finite programs and both generated opening diagrams.
+
+## Turn ten · finite test
+
+[The marked pools](tools/tenth.py) have 140 shapes in each row. The test verifies all 19,600 ordered comparisons per direction and direct counterexamples to exchanging the tags across an interleaved pair. Every smaller shape has an affordable proper enlargement. The remaining 88 full-size possibilities have one through five sides. These counts are separate from the unbounded Lean theorems.
+
 ## Parallel investigations · drafts and finite tests
 
 - [Equal-dimensional independent labels](Decomposition.md#equal-dimensions-and-independent-labels) reduce on paper to a labelled antichain theorem of León Sánchez and Ovchinnikov. The greedy list projects because a first offending vector could be improved by moving one unit from slack. Arbitrary antichains need not project. The resulting existence argument does not yet show every optimum is separated.
@@ -309,8 +333,8 @@ TREE(3) remains unevaluated. At this checkpoint the full verification transcript
 ## Open work
 
 1. Evaluate u or the three earlier maxima that determine it. [Degree.md](Degree.md) proposes more degree separations, leaving the fixed-degree games open.
-2. Compare the two games from turn nine. Prove or disprove reflection for the [proposed 24 eliminations](tools/ninth_replay.py). The [turn-nine obstruction](Eight.md#the-ninth-turn) rules out a uniform translation even among marked trees. [Layered](Layered.md) records why a plain multiset substitution can fail.
+2. Evaluate the [common marked maximum](Nine.md#what-remains-to-evaluate) from turn ten. A marked tree now has a single tag, with an unrestricted pure forest or one clean blue side and at most one green companion. Keep the [earlier counterexamples](Eight.md#the-ninth-turn) for prefixes before turn nine.
 3. Test the descending pure side widths in [L26](RESEARCH.md#l--how-much-play-can-we-guarantee). Try increasing the depth during a replay while protecting the outer marker. Test the possibility of replacing the extra leaf in [HighExtra](TreeThree/HighExtra.lean) by a longer branch without creating a comparison. Compare the resulting upper formula to the distinct variant in [UpperResearch.md](UpperResearch.md).
-4. Investigate how much of the product calculation can be eliminated analytically. Compare with other work before claiming priority.
+4. Test longer lists of unused expressions in [the upper calculation](Ceiling.md) and whether an extra allowance permits another inversion. Investigate how much of the product calculation can be eliminated analytically. Compare with other work before claiming priority.
 
 The source snapshot excludes downloaded tools, dependency caches and build products.

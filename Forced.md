@@ -1,6 +1,6 @@
 # How every longest TREE(3) game begins
 
-**The first three moves are forced, up to the names of the colours and the numbering of vertices. Two shapes remain possible on the fourth turn.** Whether one wins outright on turn four or both can win is open. The exact length is unknown.
+**The first three moves are forced, up to the names of the colours and the numbering of vertices. Two shapes remain possible on the fourth turn.** [Both fourth moves win](Nine.md). The exact length is unknown.
 
 **Both fourth-move candidates must eventually appear.** In fact [MustPlay.three](TreeThree/MustPlay.lean) proves that every optimum uses all [15 four-vertex shapes in the restricted game](TreeThree/DFour.lean) on turns 4 through $W-1$. Thirteen are too costly to play first. The distinction is about timing.
 
@@ -72,7 +72,7 @@ $$
 W=5+\max(r(F),r(L)).
 $$
 
-[The fifth move](Fifth.md) is now forced for each candidate, giving a reduction to turn 6 and a tower-sized lower estimate on the waiting time for the other fourth move. The four continuation lengths are unknown. Determining which fourth move wins would still leave a length to calculate.
+[The fifth move](Fifth.md) is now forced for each candidate, giving a reduction to turn 6 and a tower-sized lower estimate on the waiting time for the other fourth move. The four continuation lengths are unknown. [The tie theorem](TreeThree/TwinFinal.lean) removes the choice between rows. The common length still needs an evaluation.
 
 **A common upper bound.** Within either family the size of the green subtree carried by a blue vertex determines how it compares with other such subtrees. [PayloadOrder.reflect](TreeThree/PayloadOrder.lean) proves this for both paths and stars. Replace each blue vertex and its descendants by a terminal labelled by the number of removed green vertices. Keep every other green vertex. A terminal label $k$ costs $k$ in addition to its vertex, so [the code](TreeThree/PayloadCode.lean) preserves the size. A match of codes lifts to a real embedding. The converse can fail when an independent green branch would enter a removed subtree. Thus the coded game can last longer.
 

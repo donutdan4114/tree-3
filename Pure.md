@@ -6,7 +6,7 @@ $$
 \boxed{L+R_{4+2^{999}}(L)< L' \le \mathrm{TREE}(3)\le U.}
 $$
 
-[PureFinal.fixed and interval](TreeThree/PureFinal.lean) formalize the result. The [ceiling](Inversion.md) $U$ stays the same. This comparison is internal to the project. The expressions use a one-colour game maximum. Neither the exact value nor priority over other work follows.
+[PureFinal.fixed and interval](TreeThree/PureFinal.lean) formalize the result. At this step $U$ was the [inversion ceiling](Inversion.md). The [latest interval](TreeThree/TwinInterval.lean) retains this lower bound with a [smaller ceiling](Ceiling.md). This comparison is internal to the project. The expressions use a one-colour game maximum. Neither the exact value nor priority over other work follows.
 
 ## What changed?
 

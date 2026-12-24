@@ -1,6 +1,6 @@
 # The fourth choice determines the eighth tree
 
-**Every longest game follows one of the two rows below through turn eight**, after renaming colours and ignoring vertex numbering. On turn nine it uses exactly nine vertices and contains the four-vertex pattern omitted on turn four. [EightFinal.three](TreeThree/EightFinal.lean) and [NineTime.three](TreeThree/NineTime.lean) are the statements for actual optimal plays of Friedman's uppercase game. We do not know which row wins or whether they tie.
+**Every longest game follows one of the two rows below through turn eight**, after renaming colours and ignoring vertex numbering. On turn nine it uses exactly nine vertices and contains the four-vertex pattern omitted on turn four. [EightFinal.three](TreeThree/EightFinal.lean) and [NineTime.three](TreeThree/NineTime.lean) are the statements for actual optimal plays of Friedman's uppercase game. The subsequent [ninth-move and tie proof](Nine.md) shows that both rows attain TREE(3).
 
 ![Two possible openings with the newly forced eighth trees highlighted.](paper/eight.svg)
 
@@ -69,7 +69,7 @@ N_F=N_L\quad\text{or}\quad D^{[K]}(N_F)<N_L
 \quad\text{or}\quad D^{[K]}(N_L)<N_F.
 $$
 
-The same result gives a quantitative interpretation of every loss in the table. For a losing candidate with best total $S$, row winner with total $T$ and listed margin $j$, [EightLoss.margin](TreeThree/EightLoss.lean) proves $D^{[Kj]}(S)<T$.
+The [later theorem](TreeThree/TwinFinal.lean) selects the equality case for these two rows. The separation argument still gives a quantitative interpretation of every loss in the table. For a losing candidate with best total $S$, row winner with total $T$ and listed margin $j$, [EightLoss.margin](TreeThree/EightLoss.lean) proves $D^{[Kj]}(S)<T$.
 
 To see why, let $s$ be the first unused turn after the longest blue-containing block. All six candidates leave enough legal blue trees to ensure $s\ge2^{999}$ by [EightFund.capital](TreeThree/EightFund.lean). [EightLoss.factor](TreeThree/EightLoss.lean) gives the full optimum for that prefix as $H(s)=s+w(s-1)-1$. [PureJump.jump](TreeThree/PureJump.lean) proves $D^{[K]}(H(s))<H(s+1)$ throughout this range. The proof separates nonbinary from binary play. One extra vertex at the nonbinary start buys at least $4K$ vertices at the binary start. The first four allow a replay of the previous binary game entirely inside the noncomb block. Each subsequent four pay for another comb endgame by [CapPeel.step](TreeThree/CapPeel.lean). This is a comparison at the ordinary budgets of both rows. The [earlier shift theorem](OpeningShift.md) changed the starting budget after turn seven.
 
@@ -89,6 +89,6 @@ Among the 32 marked shapes, the counts for one, two, three and four sides are 18
 
 * A fixed map of individual trees preserving all legal one- and two-move histories fails in both directions. In the marked pool the counts with at least ten embedding targets are 12 and 13. At twelve targets they reverse to 10 and 9. The [argument using equal pool sizes](OpeningShift.md#a-fixed-substitution-cannot-do-this-at-the-real-allowance) applies again.
 * Even allowing a different order of play does not always repair swapping $z$. [A restricted example](tools/complex_ninth.py) selects marked trees with at least two sides and sizes at most ten. The chosen sets admit 49 or 47 moves depending on the row. After exchanging tags every affordable first move would rule out another selected tree of size ten. This says nothing about the winning row.
-* [A proposed replay](tools/ninth_replay.py) targets 17 single-side choices and seven choices of the form $G(z,A,G)$ with $A$ of size three. It replaces the ninth tree by ten moves and has passed finite comparisons on marked trees through size ten and unmarked blue trees through size five. Extending the reflection and avoidance arguments to arbitrary trees is open. **All 32 candidates remain under consideration in the formal result.**
+* [A proposed replay](tools/ninth_replay.py) targets 17 single-side choices and seven choices of the form $G(z,A,G)$ with $A$ of size three. It replaces the ninth tree by ten moves and has passed finite comparisons on marked trees through size ten and unmarked blue trees through size five. The ten-tree test remains finite. A [twelve-tree replacement](TreeThree/NineReplay.lean) now proves all 24 exclusions, and [three more comparisons](Nine.md) exclude seven more. The only survivor is $G(z,z)$.
 
 Run the scripts with [the research checks](tools/check_research.py). They are outside the Lean proof.

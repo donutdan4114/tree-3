@@ -29,7 +29,7 @@ maps, different maps on different turns, or maps only for optimal play.
 from collections import Counter
 
 from row_shift import (
-    B, F, G, L, OPENINGS, direct, generate, green, ideal, size, test, zeros,
+    B, F, G, L, OPENINGS, blue as blue_node, direct, generate, green, ideal, size, test, zeros,
 )
 
 
@@ -69,6 +69,33 @@ def describe(name, pools, expected, thresholds):
     test(pools, 9, 9, thresholds)
 
 
+def group_counts(full, z):
+    """Count the cases in Nine.md independently of the Lean proof."""
+    edge, fork = green(G), green(G, G)
+    five = {green(z, B, green(edge)), green(z, B, fork),
+            green(z, blue_node(G), edge), green(z, green(B), edge),
+            green(z, edge, edge)}
+    assert len(five) == 5 and five <= full
+    # The comparison tree need not be a playable ninth move.
+    target = green(z, green(blue_node(G)), green(fork))
+    assert all(direct(t, target) for t in five)
+    last = {green(z, z), green(z, edge, G, G), green(z, G, G, G, G)}
+    assert last <= full and not five & last
+    groups = Counter()
+    for t in full - five - last:
+        arms = list(t[1])
+        arms.remove(z)
+        if len(arms) == 1:
+            assert arms[0] != z and size(arms[0]) == 4
+        else:
+            assert len(arms) == 2 and G in arms
+            arms.remove(G)
+            assert size(arms[0]) == 3
+        assert direct(t, green(z, arms[0], G))
+        groups[len(t[1])-1] += 1
+    assert groups == {1: 17, 2: 7}
+
+
 def main():
     tags = (L, F)
     pools = tuple(legal_ninth(game, opening, z)
@@ -96,8 +123,10 @@ def main():
         assert all(colour == 1 and z in children for colour, children in full)
         arms = Counter(len(children) - 1 for _, children in full)
         assert arms == expected_arms
+        group_counts(full, z)
     print("  Each row has 32 marked trees of size nine.")
     print("  Counts by number of arms beside z", expected_arms)
+    print("  Cases in Nine.md verified in each row: 17 + 7 + 5 + 1 + 1 + 1.")
     print("Both directions fail for a fixed map in each game.")
 
 

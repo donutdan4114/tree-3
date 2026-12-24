@@ -1,42 +1,42 @@
 # TREE(3) bounds in Lean 4
 
-**The new TREE(3) lower bound beats $2^{999}+4$ levels of repeated power towers applied to this project's previous lower bound.** Each level repeats the entire rule below it. [Lean verifies the comparison](TreeThree/PureFinal.lean) and [forces the eighth tree](Eight.md) in every longest game, once the fourth tree is chosen. The [upper bound](Inversion.md) is unchanged. **The exact value remains open.**
+**Both openings reach the same maximum.** Lean proves there are exactly two ways to play the first nine turns of a longest game, up to renaming colours and vertices. We also proved a [strictly smaller upper bound](Ceiling.md). **The exact value of TREE(3) remains open.**
 
 In Friedman's game you draw a tree on each turn, using three colours. On turn $i$ you can use at most $i$ vertices. No earlier tree may fit inside a later tree. The greatest possible number of turns is TREE(3). A **lower bound** guarantees you can play that long. An **upper bound** guarantees you cannot play longer.
 
 > **Research in progress.** OpenAI Codex agents developed the new arguments, Lean code and write-up. The formal proofs pass the [recorded checks](verification.txt). Independent human review and comparisons with prior work are incomplete. We make no claim of priority.
 
-[Research index and failed approaches](RESEARCH.md) · [Latest lower bound](Pure.md) · [Combined Lean theorem](TreeThree/PureFinal.lean) · [Upper bound](Inversion.md) · [Reproduce the checks](#reproduce-the-verification)
+[Research index and failed approaches](RESEARCH.md) · [Latest lower bound](Pure.md) · [Combined Lean theorem](TreeThree/TwinInterval.lean) · [Upper bound](Ceiling.md) · [Opening proof](Nine.md) · [Reproduce the checks](#reproduce-the-verification)
 
 ## What does a longest game look like?
 
-**Every longest game follows one of two openings through turn eight**, up to renaming colours and vertices. Read each row from left to right. Turn four uses a fork or a path. On turn eight the unused pattern hangs from a green root beside one blue leaf and two green leaves. [The proof](Eight.md) rules out five other legal shapes in each row. Either row might win, or they might tie.
+Read either row from left to right. **Your only choice through turn nine comes on turn four.** Pick the fork or the path. On turn nine, put two copies of the one you passed up under a new green root. Both choices allow a longest game.
 
-![A red singleton, a blue edge and a blue root with two green leaves. Choosing the fork or path on turn four determines turns five through eight.](paper/eight.svg)
+![The two optimal openings through turn nine. The fork leads to two paths, and the path leads to two forks.](paper/nine.svg)
 
-On turn nine every optimum uses [all nine vertices and contains the unused pattern](TreeThree/NineTime.lean). A [separate enumeration](tools/ninth.py) finds **32 shapes per row** meeting those conditions. The ninth move remains unresolved.
+[Lean rules out every other opening](TreeThree/Ninth.lean) and [proves that both rows occur](TreeThree/TwinFinal.lean). A [separate count](tools/ninth.py) finds 32 candidates per row after imposing size nine and the required pattern. The proof eliminates 31 in each row without relying on that count.
+
+**Why do they tie?** After turn nine, look at the stretch of play in which every tree still contains blue. In a longest game, all trees containing the unused pattern come first. In this part we can exchange the two patterns without changing how many trees fit. The next part is identical for both openings. [The proof guide](Nine.md) explains why this works even though swapping patterns can fail in a general legal game.
 
 **There are exactly two ways to play the last $3(N+1)/4$ turns**, counting tree shapes for a fixed final colour, where $N=\mathrm{TREE}(3)$. [The count is verified in Lean](TwoCoordinates.md). On turn $(N-1)/2$ the tree is a root with two leaves. The last $(N+1)/2$ trees are paths of the same colour. They start at $(N+1)/2$ vertices and lose exactly one vertex each turn, ending with a singleton. [Why the ending is forced](Phases.md).
 
 ## How much did the bounds improve?
 
-Let $L$ be the [previous lower bound](Hyper.md), including the entire ending of the game. Here is how to read the [new comparison](Pure.md).
+The [current lower bound](Pure.md) exceeds $2^{999}+4$ levels of repeated power towers applied to our [preceding lower bound](Hyper.md) $L$. Each level repeats the whole rule below it.
 
 1. Start with a rule $R_0$. Given $x$, build a power tower of $x+1$ twos. For example, $R_0(3)=2^{2^{2^2}}=65{,}536$.
 2. Make a stronger rule $R_1$. Start at $x$ and use $R_0$ exactly $x$ times, feeding each result into the next calculation. Even $R_1(3)$ needs a tower of 65,537 twos on its **second** step.
 3. Repeat that recipe to make $R_2$, then $R_3$, and so on. Each new rule uses the one before it as many times as its starting number. Go up to level $2^{999}+4$ and start that rule at $L$.
 
-[PureFinal.fixed and PureFinal.interval](TreeThree/PureFinal.lean) together prove
+[Twin.interval](TreeThree/TwinInterval.lean) combines the lower and upper comparisons.
 
 $$
-L+R_{2^{999}+4}(L)<L_{\rm new}\le\mathrm{TREE}(3)\le U.
+L+R_{2^{999}+4}(L)<L_{\rm new}\le\mathrm{TREE}(3)\le U_{\rm new}.
 $$
 
 The number $2^{999}+4$ counts levels in the comparison. It has 301 decimal digits. The [full theorem](Pure.md) goes up to a level set by an earlier tree construction. Both lower bounds use a one-colour game maximum. We cannot estimate what fraction of TREE(3) the new bound reaches.
 
-**The upper bound $U$ comes from [inverting whole endgames](Inversion.md).** Apply $R_1$ to $U$ repeatedly, for as many rounds as a **power tower of 65,538 twos**. Even that result is below the [older upper bound](ExtraCap.md). [See the calculation](Inversion.md).
-
-**Could the two rows finish just a few turns apart?** [Lean proves](TreeThree/EightLoss.lean) that they tie or differ enormously. If one loses, start with its best total length and apply $R_1$ as many times as a tower of 65,538 twos. The winner lasts longer still. The [opening guide](Eight.md) explains how a single extra blue-containing turn can have that effect.
+**How far did the upper bound fall?** Take the [new upper bound](Ceiling.md). Apply $R_1$ repeatedly, feeding each result back in. Even after $\lfloor M/8\rfloor$ applications, the result is below the [previous upper bound](Inversion.md). Here $M$ is itself an explicit upper estimate, at least $\mathrm{TREE}(3)+6$. This measures the improvement between our two estimates. We still do not know how close either is to the answer.
 
 The [three earlier ranked guarantees](Ranks.md) already exceed the one in the [six-page paper](paper/spines.pdf). That paper compares the older proof to [Deedlit’s 2013 expression](https://math.stackexchange.com/a/320162) and [our two-depth bound](Goucher.md). The new formulas use a one-colour game maximum. Priority relative to other work remains unresolved.
 
@@ -58,7 +58,7 @@ In the formal game, children are unordered, the root may move, and embeddings pr
 
 ## Continuing the work
 
-The [research index](RESEARCH.md) lists each approach, result, evidence and next test. The [log](PROGRESS.md) records milestones in order. [Lean rules out 13 of the 15 four-vertex choices on turn four](TreeThree/DTwo.lean) in the restricted colour game. Yet [all 15 must be played](TreeThree/MustPlay.lean) before the final one-colour phase. [Every full optimum](TreeThree/Forced.lean) attains that restricted maximum before turning permanently green. After turn 4, [a long stretch of moves must contain the other candidate as a pattern](Fifth.md). Switching those candidates can change an embedding in either direction. [Two small examples](Seven.md#why-exchanging-the-two-patterns-fails) show why. Even identifying a winner would leave the continuation length to calculate.
+The [research index](RESEARCH.md) lists each approach, result, evidence and next test. The [log](PROGRESS.md) records milestones in order. [Lean rules out 13 of the 15 four-vertex choices on turn four](TreeThree/DTwo.lean) in the restricted colour game. Yet [all 15 must be played](TreeThree/MustPlay.lean) before the final one-colour phase. [Every full optimum](TreeThree/Forced.lean) attains that restricted maximum before turning permanently green. After turn 4, [a long stretch of moves must contain the other candidate as a pattern](Fifth.md). Switching those candidates can change an embedding in either direction. [Two small examples](Seven.md#why-exchanging-the-two-patterns-fails) show why. The new [tie and phase decomposition](Nine.md) leave three lengths to calculate.
 
 **You’re welcome to fork this repository, check the arguments and publish your own findings.** Please maintain follow-up work in your own fork. There’s no need to contact the repository owner or wait for a pull request to be merged.
 
@@ -121,7 +121,7 @@ lake exe cache get
 ./verify.sh
 ```
 
-The [recorded run](verification.txt) reports `Passed 1254 axiom checks.` and `Opening counts match through size 7.` The [driver](verify.sh) builds the Lean extension, runs [Check.lean](Check.lean) and checks the axioms of 1,254 distinct declarations. The driver also checks for an explicit report when Lean uses no axioms. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. An [independent Python enumeration](check_opening.py) checks small opening cases. The [spine test](check_spine.py) also checks 97,344 ordered pairs of small trees and 7,488 fork exclusions. The [ranked test](check_band.py) checks 179,776 ordered pairs with 36,799 embeddings.
+The [recorded run](verification.txt) reports `Passed 1370 axiom checks.` and `Opening counts match through size 7.` The [driver](verify.sh) builds the Lean extension, runs [Check.lean](Check.lean) and checks the axioms of 1,370 distinct declarations. The driver also checks for an explicit report when Lean uses no axioms. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. An [independent Python enumeration](check_opening.py) checks small opening cases. The [spine test](check_spine.py) also checks 97,344 ordered pairs of small trees and 7,488 fork exclusions. The [ranked test](check_band.py) checks 179,776 ordered pairs with 36,799 embeddings.
 
 The [research index](RESEARCH.md) also links exploratory tests. Run them and check local links with `python3 -B tools/check_research.py` using Python 3.10 or newer. Their results are separate from the Lean proof.
 
@@ -150,7 +150,7 @@ head -n 24 work/deps.log
 python3 tools/measure.py
 ```
 
-The 112 dedicated files for the direct lower bounds and comparisons contain 12,453 physical lines and 967 explicit theorems or lemmas, including private helpers. They rely on shared results and imported libraries. The [measurement report](tools/counts.txt) separates those categories. Counting lines or generated declarations does not measure mathematical significance.
+The 112 dedicated files for the direct lower bounds and comparisons contain 12,453 physical lines and 967 explicit theorems or lemmas, including private helpers. The ninth-move and tie proofs span 4,331 lines in 38 files including the earlier size argument. The new upper bound and combined interval span 562 lines in four files. These proofs rely on shared results and imported libraries. The [measurement report](tools/counts.txt) separates those categories. Counting lines or generated declarations does not measure mathematical significance.
 
 </details>
 
@@ -179,7 +179,7 @@ Start on turn 2. Allow every tree containing blue. Allow a green-only tree if it
 | How many opening pairs need consideration? | [Forced.three](TreeThree/Forced.lean) forces one pair on turns 2 and 3 and leaves two possible shapes on turn 4. |
 | Can a fixed family of moves be put in legal order? | [Profile.schedule](TreeThree/Profile.lean), [Profile.insert](TreeThree/Insertion.lean) and [ProfileTrees.transition](TreeThree/Transition.lean) |
 | How long can the tuple and sorted-pair games last? | [GeneralLex.tupleEndpoint](TreeThree/Tuples.lean) and [Sorted.pairLower and pairUpper](TreeThree/SortedPairs.lean) |
-| Are there explicit upper bounds? | [CapFinal.interval](TreeThree/CapFinal.lean) lowers the preceding ceiling by [inverting complete endgames](Inversion.md). |
+| Are there explicit upper bounds? | [Twin.interval](TreeThree/TwinInterval.lean) uses an [extra move in an upper estimate](Ceiling.md) to lower the ceiling again. |
 | What can we say about the digits? | [Agreement.threeFour](TreeThree/Agreement.lean) and [Agreement.hundredCommon](TreeThree/Hundred.lean) concern the **number of matching trailing digits** of TREE(3) and TREE(4) |
 
 [OpeningFour.split](TreeThree/OpeningFour.lean) reduces the comparison of D with E to 14 cases after E. [OpeningOne.gap](TreeThree/OpeningOne.lean) proves D wins that comparison in the colour game. The [two-colour upper calculation](Joint.md#one-branch-after-the-optimal-opening) now uses just one of 27 entries, counted with repeats. The [spare-turn proof](ExtraCap.md) gives a strict reduction compared with the later four-label estimate.

@@ -124,10 +124,12 @@ Second diagonal                        7      906       787       81
 Nested replays                         8      894       782       79
 Green side game and comparison         5      610       548       43
 Lower bound, dedicated               112   12,453    10,965      967
-Project extension                    471   59,104    52,547    4,160
-Verification and measurement           2    1,747     1,675        0
+Ninth move and tie                    38    4,331     3,851      300
+New ceiling and combined interval      4      562       512       36
+Project extension                    512   63,777    56,710    4,483
+Verification and measurement           2    1,889     1,814        0
 Imported Barstein source             169   19,275    17,196    1,530
-Total repository                     642   80,126    71,418    5,690
+Total repository                     683   84,941    75,720    6,013
 Local transitive imports incl. main  523   65,275    58,041    4,718
 
 Lean axiom traversal                Files    Decls  Thm info

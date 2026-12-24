@@ -1,6 +1,6 @@
 # An upper bound from repeated endgame inversion
 
-> [Nested replays](Hyper.md) have since raised the lower endpoint from $L_1$ to a new value. [HyperFinal.interval](TreeThree/HyperFinal.lean) keeps the upper endpoint $U_2$ proved here.
+> The subsequent [upper estimate](Ceiling.md) improves on $U_2$ below. [Twin.interval](TreeThree/TwinInterval.lean) pairs that improvement with the [green side lower bound](Pure.md).
 
 **The upper endpoint has fallen again.** Let $T(n)$ be a tower of $n+1$ twos. Starting at $x$, apply $T$ successively $x$ times. Call this whole calculation $D(x)$. A second application $D(D(x))$ uses the much larger input $D(x)$ as its repetition count.
 
@@ -10,7 +10,7 @@ Let $K=T(65537)$, a tower with 65,538 twos. Starting with the new upper bound, r
 |---|---|
 | Older four-label ceiling | $S(B)$ |
 | [Preceding ceiling](ExtraCap.md) | $U_1=S(B-c_7)$ |
-| Current ceiling | $U_2=S(I^{[K]}(B))$ |
+| Inversion ceiling | $U_2=S(I^{[K]}(B))$ |
 
 Here $B$ is [FourLabels.top](TreeThree/FourInterval.lean), $S$ is the [endgame score](TreeThree/Bracket.lean), and $I(b)$ is the largest $x$ satisfying $S(x)+5\le b$ on the range used. Superscript $[k]$ means successive applications. In Lean $I(b)$ is `Bracket.last (b-5)`, computed by bisection. The lower endpoints $L_0,L_1$ are defined in [the preceding comparison](Interval.md). The complete [CapFinal.interval](TreeThree/CapFinal.lean) is
 

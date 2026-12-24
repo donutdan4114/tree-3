@@ -1621,3 +1621,145 @@ import TreeThree
 #print axioms TreeThree.PureFinal.interval
 #check TreeThree.PureFinal.fixed
 #print axioms TreeThree.PureFinal.fixed
+
+-- Turn nine, the complete list and four strict comparisons
+#print axioms TreeThree.NineCover.size
+#print axioms TreeThree.NineCover.valid
+#print axioms TreeThree.NineCover.cover
+#print axioms TreeThree.NinePrefix.valid
+#print axioms TreeThree.NinePrefix.play
+#print axioms TreeThree.NinePrefix.pair
+#print axioms TreeThree.NinePrefix.two
+#print axioms TreeThree.Nine.Pack.clean
+#print axioms TreeThree.Nine.Pack.avoid
+#print axioms TreeThree.Nine.Pack.size
+#print axioms TreeThree.Nine.Pack.blue
+#print axioms TreeThree.Nine.Pack.reflect
+#print axioms TreeThree.Nine.Pack.reach
+#print axioms TreeThree.Nine.make
+#print axioms TreeThree.Nine.classify
+#print axioms TreeThree.Nine.valid
+#print axioms TreeThree.Nine.fee
+#print axioms TreeThree.Nine.reflect
+#print axioms TreeThree.Nine.replay
+#check TreeThree.Nine.margin
+#print axioms TreeThree.Nine.margin
+#print axioms TreeThree.Nine.skip
+#print axioms TreeThree.Nine.skipOne
+#print axioms TreeThree.NinePurePrefix.valid
+#print axioms TreeThree.NinePurePrefix.two
+#print axioms TreeThree.NinePurePrefix.play
+#print axioms TreeThree.NineMix.packageClean
+#print axioms TreeThree.NineMix.packageOrder
+#print axioms TreeThree.NineMix.lowPackage
+#print axioms TreeThree.NineMix.bluePackage
+#print axioms TreeThree.NineMix.reduce
+#print axioms TreeThree.NineMix.blueMatch
+#print axioms TreeThree.NineMix.blueEnter
+#print axioms TreeThree.NineMix.blueMiss
+#print axioms TreeThree.NineMix.blueReflect
+#print axioms TreeThree.NineMix.classify
+#print axioms TreeThree.NineMix.fee
+#print axioms TreeThree.NineMix.reflect
+#print axioms TreeThree.NineMix.replay
+#check TreeThree.NineMix.margin
+#print axioms TreeThree.NineMix.margin
+#print axioms TreeThree.NineMix.skip
+#print axioms TreeThree.NineMix.five
+#print axioms TreeThree.NineTriple.classify
+#print axioms TreeThree.NineTriple.reflect
+#print axioms TreeThree.NineTriple.replay
+#check TreeThree.NineTriple.improve
+#print axioms TreeThree.NineTriple.improve
+#print axioms TreeThree.NineTriple.skip
+#print axioms TreeThree.NineQuad.tripleClear
+#print axioms TreeThree.NineQuad.tripleSize
+#print axioms TreeThree.NineQuad.tripleOne
+#print axioms TreeThree.NineQuad.tripleLeaf
+#print axioms TreeThree.NineQuad.tripleOrder
+#print axioms TreeThree.NineQuad.classify
+#print axioms TreeThree.NineQuad.fee
+#print axioms TreeThree.NineQuad.reflect
+#print axioms TreeThree.NineQuad.replay
+#check TreeThree.NineQuad.improve
+#print axioms TreeThree.NineQuad.improve
+#print axioms TreeThree.NineQuad.margin
+#print axioms TreeThree.NineQuad.skip
+
+-- Both nine-turn openings attain the optimum
+#check TreeThree.Nine.gap
+#print axioms TreeThree.Nine.gap
+#print axioms TreeThree.Nine.first
+#print axioms TreeThree.Nine.ninth
+#check TreeThree.Nine.three
+#print axioms TreeThree.Nine.three
+#print axioms TreeThree.NineClocks.split
+#print axioms TreeThree.NineClocks.wins
+#print axioms TreeThree.NineClocks.endpoints
+#print axioms TreeThree.NineClocks.allIff
+#print axioms TreeThree.NineClocks.tie
+#print axioms TreeThree.NineClocks.completionIff
+#print axioms TreeThree.NineClocks.realized
+#print axioms TreeThree.TwinRows.inside
+#print axioms TreeThree.TwinRows.lowValid
+#print axioms TreeThree.TwinRows.reflect
+#print axioms TreeThree.TwinRows.replay
+#check TreeThree.TwinRows.outside
+#print axioms TreeThree.TwinRows.outside
+#print axioms TreeThree.TwinSorted.extendsSafe
+#print axioms TreeThree.TwinSorted.sorted
+#print axioms TreeThree.TwinSorted.join
+#print axioms TreeThree.TwinSorted.transport
+#print axioms TreeThree.Twin.blue
+#print axioms TreeThree.Twin.clean
+#print axioms TreeThree.Twin.fee
+#print axioms TreeThree.Twin.reflect
+#print axioms TreeThree.Twin.padLen
+#print axioms TreeThree.Twin.padClean
+#print axioms TreeThree.Twin.padBlue
+#print axioms TreeThree.Twin.padSep
+#print axioms TreeThree.Twin.padLegal
+#print axioms TreeThree.Twin.lowClean
+#print axioms TreeThree.Twin.classify
+#print axioms TreeThree.Twin.replay
+#print axioms TreeThree.Twin.padded
+#check TreeThree.Twin.affordable
+#print axioms TreeThree.Twin.affordable
+#check TreeThree.Twin.split
+#print axioms TreeThree.Twin.split
+#check TreeThree.Twin.equal
+#print axioms TreeThree.Twin.equal
+#check TreeThree.Twin.sorted
+#print axioms TreeThree.Twin.sorted
+#check TreeThree.Twin.transport
+#print axioms TreeThree.Twin.transport
+#check TreeThree.Twin.tie
+#print axioms TreeThree.Twin.tie
+#check TreeThree.Twin.fourth
+#print axioms TreeThree.Twin.fourth
+#check TreeThree.Twin.realized
+#print axioms TreeThree.Twin.realized
+#check TreeThree.Twin.endpoints
+#print axioms TreeThree.Twin.endpoints
+#check TreeThree.Twin.formula
+#print axioms TreeThree.Twin.formula
+
+-- An extra move in the four-label upper estimate
+#print axioms TreeThree.UpperGhost.hitIsTip
+#print axioms TreeThree.UpperGhost.noGreenHit
+#print axioms TreeThree.UpperGhost.early
+#print axioms TreeThree.UpperGhost.realRoom
+#print axioms TreeThree.UpperGhost.maxRoom
+#check TreeThree.UpperGhost.middle
+#print axioms TreeThree.UpperGhost.middle
+#print axioms TreeThree.UpperGhost.upper
+#print axioms TreeThree.UpperGhost.rounding
+#print axioms TreeThree.UpperGhost.margin
+#print axioms TreeThree.UpperGhost.count
+#check TreeThree.UpperGhost.gap
+#print axioms TreeThree.UpperGhost.gap
+#print axioms TreeThree.UpperGhost.strict
+#print axioms TreeThree.UpperGhost.jump
+#print axioms TreeThree.UpperGhost.roundedJump
+#check TreeThree.Twin.interval
+#print axioms TreeThree.Twin.interval

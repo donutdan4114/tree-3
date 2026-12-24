@@ -1,6 +1,6 @@
 # The seventh tree has two blue leaves beside the large branch
 
-**Every longest TREE(3) game starts with one of the two rows below**, up to renaming. They differ at turn four. That choice determines all three following moves. Lean verifies the [classification of every optimum](TreeThree/Seventh.lean). Whether one row wins outright or both rows tie is open.
+**Every longest TREE(3) game starts with one of the two rows below**, up to renaming. They differ at turn four. That choice determines all three following moves. Lean verifies the [classification of every optimum](TreeThree/Seventh.lean). [The later comparison](Nine.md) shows the rows tie.
 
 ![Both openings through turn seven. A fork or a path on turn four fixes the next three trees.](paper/openings.svg)
 
@@ -96,7 +96,7 @@ $$
 \mathrm{TREE}(3)=7+\max(R_F,R_L).
 $$
 
-[Seventh.tree, Seventh.compare and Seventh.tie](TreeThree/Seventh.lean) prove this formula and agreement between the two-colour restricted and unrestricted comparisons. [SevenClocks.sameWinners](TreeThree/SevenClocks.lean) also handles the intermediate phases. A winning row can be extended to an optimum for any choice of the first colour. Neither maximum has been evaluated. A way to compare them must account for the [failure of the multiset exchange](Layered.md#a-failed-stronger-exchange-and-the-remaining-question).
+[Seventh.tree, Seventh.compare and Seventh.tie](TreeThree/Seventh.lean) prove this formula and agreement between the two-colour restricted and unrestricted comparisons. [SevenClocks.sameWinners](TreeThree/SevenClocks.lean) also handles the intermediate phases. A winning row can be extended to an optimum for any choice of the first colour. Neither maximum has been evaluated. [The tie proof](Nine.md) splits the game after turn nine to handle the [failure of the multiset exchange](Layered.md#a-failed-stronger-exchange-and-the-remaining-question).
 
 ## Why exchanging the two patterns fails
 

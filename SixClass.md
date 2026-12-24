@@ -9,7 +9,7 @@ Write $B$ for blue and $G$ for green, with children listed in parentheses. A str
 | $F$ | $BGGGG$ | $GGBGGG$ | $L$ |
 | $L$ | $B(G(G,G,G))$ | $G(G(F))$ | $F$ |
 
-Children are unordered. As in the uppercase game, embeddings preserve colours and lowest common ancestors and may skip the target root. The theorem leaves open which row wins and whether both can occur in longest plays.
+Children are unordered. As in the uppercase game, embeddings preserve colours and lowest common ancestors and may skip the target root. [Both rows occur in longest plays](Nine.md), by the later ninth-turn analysis.
 
 ## Why the sixth move is forced
 

@@ -2386,7 +2386,232 @@ TreeThree.PureFinal.fixed :
       TreeThree.PureFinal.lower ∧
     TreeThree.PureFinal.lower ≤ FriedmanOrderBridge.TREE 3
 'TreeThree.PureFinal.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 1254 axiom checks.
+'TreeThree.NineCover.size' depends on axioms: [propext, Quot.sound]
+'TreeThree.NineCover.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineCover.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NinePrefix.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NinePrefix.play' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NinePrefix.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NinePrefix.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Nine.Pack.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Nine.Pack.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Nine.Pack.size' depends on axioms: [propext, Quot.sound]
+'TreeThree.Nine.Pack.blue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Nine.Pack.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Nine.Pack.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Nine.make' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Nine.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Nine.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Nine.fee' depends on axioms: [propext, Quot.sound]
+'TreeThree.Nine.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Nine.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Nine.margin {p Y : TreeThree.Small.Bi} {A w : FundingShapes.Bi} (r : TreeThree.Shift.Order p Y w)
+  (c : TreeThree.Shift.Clean A) (sz : A.nodes.length ≤ 4) :
+  12 + GlobalExchange.peak 10 (TreeThree.Nine.Remain p Y w A) ≤ GlobalExchange.peak 9 (TreeThree.Nine.Allowed p Y w)
+'TreeThree.Nine.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Nine.skip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Nine.skipOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NinePurePrefix.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NinePurePrefix.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NinePurePrefix.play' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineMix.packageClean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineMix.packageOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineMix.lowPackage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineMix.bluePackage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineMix.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineMix.blueMatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineMix.blueEnter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineMix.blueMiss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineMix.blueReflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineMix.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineMix.fee' depends on axioms: [propext, Quot.sound]
+'TreeThree.NineMix.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineMix.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.NineMix.margin {p Y : TreeThree.Small.Bi} {w : FundingShapes.Bi} (r : TreeThree.Shift.Order p Y w) :
+  10 + GlobalExchange.peak 10 (TreeThree.NineMix.Remain p Y w) ≤ GlobalExchange.peak 9 (TreeThree.Nine.Allowed p Y w)
+'TreeThree.NineMix.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineMix.skip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineMix.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineTriple.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineTriple.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineTriple.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.NineTriple.improve {p Y : TreeThree.Small.Bi} {w : FundingShapes.Bi} (r : TreeThree.Shift.Order p Y w) :
+  3 + GlobalExchange.peak 10 (TreeThree.NineTriple.Remain p Y w) ≤ GlobalExchange.peak 9 (TreeThree.Nine.Allowed p Y w)
+'TreeThree.NineTriple.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineTriple.skip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineQuad.tripleClear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineQuad.tripleSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineQuad.tripleOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineQuad.tripleLeaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineQuad.tripleOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineQuad.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineQuad.fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineQuad.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineQuad.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.NineQuad.improve {p Y : TreeThree.Small.Bi} {w : FundingShapes.Bi} (r : TreeThree.Shift.Order p Y w) :
+  2 + GlobalExchange.peak 10 (TreeThree.NineQuad.Remain p Y w TreeThree.NineCover.Candidate.gggg) ≤
+    GlobalExchange.peak 10 (TreeThree.NineQuad.Remain p Y w TreeThree.NineCover.Candidate.twin)
+'TreeThree.NineQuad.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineQuad.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineQuad.skip' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Nine.gap {p Y T : TreeThree.Small.Bi} {w : FundingShapes.Bi} (r : TreeThree.Shift.Order p Y w)
+  (ok : TreeThree.Nine.Allowed p Y w T)
+  (has : TreeThree.Small.E (NativeBranches.real (FundingShapes.unary FundingShapes.B w)) T) (sz : T.n = 9) :
+  TreeThree.Small.E T
+        (TreeThree.Nine.choice (FundingShapes.unary FundingShapes.B w) TreeThree.NineCover.Candidate.twin) ∧
+      TreeThree.Small.E
+        (TreeThree.Nine.choice (FundingShapes.unary FundingShapes.B w) TreeThree.NineCover.Candidate.twin) T ∨
+    3 + GlobalExchange.peak 10 (TreeThree.Nine.after p Y w T) ≤ GlobalExchange.peak 9 (TreeThree.Nine.Allowed p Y w)
+'TreeThree.Nine.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Nine.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Nine.ninth' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Nine.three {xs : List (TreeResearch.Tree 3)} (legal : TreeResearch.TreeLegal 1 xs)
+  (opt : xs.length = FriedmanOrderBridge.TREE 3) :
+  ∃ first d ys a p tail,
+    xs = first :: List.map (OpeningEquivalence.includeTree d) ys ∧
+      first.n = 1 ∧
+        MultiOrder.Only d first ∧
+          List.map (MultiOrder.paint a 1) ys = p ++ List.map (MultiOrder.mono 1) tail ∧
+            TreeThree.Nine.Starts p ∧ TreeThree.Phase.Divided 0 p tail
+'TreeThree.Nine.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineClocks.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineClocks.wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineClocks.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineClocks.allIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineClocks.tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineClocks.completionIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NineClocks.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TwinRows.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TwinRows.lowValid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TwinRows.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TwinRows.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.TwinRows.outside {p Y p' Y' : TreeThree.Small.Bi} {w w' : FundingShapes.Bi} (r : TreeThree.Shift.Order p Y w)
+  (s : TreeThree.Shift.Order p' Y' w') (t : ℕ) :
+  GlobalExchange.peak t
+      (GlobalExchange.Outside (TreeThree.NineQuad.Remain p Y w TreeThree.NineCover.Candidate.twin)
+        (TreeThree.TwinRows.Inside w)) =
+    GlobalExchange.peak t
+      (GlobalExchange.Outside (TreeThree.NineQuad.Remain p' Y' w' TreeThree.NineCover.Candidate.twin)
+        (TreeThree.TwinRows.Inside w'))
+'TreeThree.TwinRows.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TwinSorted.extendsSafe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TwinSorted.sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TwinSorted.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.TwinSorted.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Twin.blue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Twin.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Twin.fee' depends on axioms: [propext, Quot.sound]
+'TreeThree.Twin.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Twin.padLen' depends on axioms: [propext, Quot.sound]
+'TreeThree.Twin.padClean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Twin.padBlue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Twin.padSep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Twin.padLegal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Twin.lowClean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Twin.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Twin.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.Twin.padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Twin.affordable {p Y : TreeThree.Small.Bi} {w : FundingShapes.Bi} {t : ℕ} (r : TreeThree.Shift.Order p Y w)
+  (start : 10 ≤ t) :
+  GlobalExchange.Affordable t (TreeThree.NineQuad.Remain p Y w TreeThree.NineCover.Candidate.twin)
+    (TreeThree.TwinRows.Inside w)
+'TreeThree.Twin.affordable' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Twin.split {p Y : TreeThree.Small.Bi} {w : FundingShapes.Bi} {t : ℕ} (r : TreeThree.Shift.Order p Y w)
+  (h : 10 ≤ t) :
+  GlobalExchange.peak t (TreeThree.NineQuad.Remain p Y w TreeThree.NineCover.Candidate.twin) =
+    TreeThree.Twin.marked p Y w t + GlobalExchange.peak (t + TreeThree.Twin.marked p Y w t) TreeThree.DGoal.Safe
+'TreeThree.Twin.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Twin.equal {p Y p' Y' : TreeThree.Small.Bi} {w w' : FundingShapes.Bi} {t : ℕ}
+  (r : TreeThree.Shift.Order p Y w) (s : TreeThree.Shift.Order p' Y' w') (h : 10 ≤ t) :
+  GlobalExchange.peak t (TreeThree.NineQuad.Remain p Y w TreeThree.NineCover.Candidate.twin) =
+    GlobalExchange.peak t (TreeThree.NineQuad.Remain p' Y' w' TreeThree.NineCover.Candidate.twin)
+'TreeThree.Twin.equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Twin.sorted {p Y : TreeThree.Small.Bi} {w : FundingShapes.Bi} {t : ℕ} {xs : List TreeThree.Small.Bi}
+  (r : TreeThree.Shift.Order p Y w) (h : 10 ≤ t)
+  (opt : TreeThree.Phase.Best t (TreeThree.NineQuad.Remain p Y w TreeThree.NineCover.Candidate.twin) xs) :
+  ∃ pre tail,
+    xs = pre ++ tail ∧
+      TreeThree.Phase.Best t
+          (GlobalExchange.Outside (TreeThree.NineQuad.Remain p Y w TreeThree.NineCover.Candidate.twin)
+            (TreeThree.TwinRows.Inside w))
+          pre ∧
+        TreeThree.Phase.Best (t + TreeThree.Twin.marked p Y w t) TreeThree.DGoal.Safe tail ∧
+          TreeThree.Phase.Spends (t + TreeThree.Twin.marked p Y w t) tail
+'TreeThree.Twin.sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Twin.transport {p Y p' Y' : TreeThree.Small.Bi} {w w' : FundingShapes.Bi} {t : ℕ}
+  {xs : List TreeThree.Small.Bi} (r : TreeThree.Shift.Order p Y w) (s : TreeThree.Shift.Order p' Y' w') (h : 10 ≤ t)
+  (opt : TreeThree.Phase.Best t (TreeThree.NineQuad.Remain p Y w TreeThree.NineCover.Candidate.twin) xs) :
+  ∃ pre tail,
+    xs = pre ++ tail ∧
+      TreeThree.Phase.Best t
+          (GlobalExchange.Outside (TreeThree.NineQuad.Remain p Y w TreeThree.NineCover.Candidate.twin)
+            (TreeThree.TwinRows.Inside w))
+          pre ∧
+        ∀ (ys : List (TreeResearch.Tree 2)),
+          TreeThree.Phase.Best t
+              (GlobalExchange.Outside (TreeThree.NineQuad.Remain p' Y' w' TreeThree.NineCover.Candidate.twin)
+                (TreeThree.TwinRows.Inside w'))
+              ys →
+            TreeThree.Phase.Best t (TreeThree.NineQuad.Remain p' Y' w' TreeThree.NineCover.Candidate.twin) (ys ++ tail)
+'TreeThree.Twin.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Twin.tie :
+  TreeThree.NineClocks.left TreeThree.Small.hit = TreeThree.NineClocks.right TreeThree.Small.hit ∧
+    TreeThree.NineClocks.left TreeThree.OpeningLift.anyTree = TreeThree.NineClocks.right TreeThree.OpeningLift.anyTree
+'TreeThree.Twin.tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Twin.fourth : TreeThree.DFour.Wins TreeThree.DGoal.F ∧ TreeThree.DFour.Wins TreeThree.DGoal.L
+'TreeThree.Twin.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Twin.realized {p Y : TreeThree.Small.Bi} {w : FundingShapes.Bi} (r : TreeThree.Shift.Order p Y w)
+  (c : Fin 3) :
+  ∃ tail,
+    TreeResearch.TreeLegal 1 (TreeThree.NineClocks.play c p Y w tail) ∧
+      (TreeThree.NineClocks.play c p Y w tail).length = FriedmanOrderBridge.TREE 3
+'TreeThree.Twin.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Twin.endpoints {p Y : TreeThree.Small.Bi} {w : FundingShapes.Bi} (r : TreeThree.Shift.Order p Y w) :
+  MultiOrder.W 0 = 10 + TreeThree.NineClocks.value TreeThree.Small.hit p Y w ∧
+    TreeThree.BinarySplit.v 0 = 10 + TreeThree.NineClocks.value (TreeThree.OpeningLift.wide 0) p Y w ∧
+      TREEn.u 0 = 10 + TreeThree.NineClocks.value (TreeThree.Front.allow 0) p Y w ∧
+        TREEn.w 0 = 10 + TreeThree.NineClocks.value (Collapse.external 0) p Y w ∧
+          FriedmanOrderBridge.TREE 3 = 9 + TreeThree.NineClocks.value TreeThree.OpeningLift.anyTree p Y w
+'TreeThree.Twin.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Twin.formula {p Y : TreeThree.Small.Bi} {w : FundingShapes.Bi} (r : TreeThree.Shift.Order p Y w) :
+  FriedmanOrderBridge.TREE 3 =
+    TreeThree.PureJump.total
+      (10 + TreeThree.Twin.marked p Y w 10 +
+        GlobalExchange.peak (10 + TreeThree.Twin.marked p Y w 10) TreeThree.DGoal.Safe)
+'TreeThree.Twin.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.UpperGhost.hitIsTip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.UpperGhost.noGreenHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.UpperGhost.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.UpperGhost.realRoom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.UpperGhost.maxRoom' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.UpperGhost.middle : FriedmanOrderBridge.TREE 3 + 6 ≤ TreeThree.FourLabels.middle
+'TreeThree.UpperGhost.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.UpperGhost.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.UpperGhost.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.UpperGhost.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.UpperGhost.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.UpperGhost.gap :
+  TreeThree.MarkerGrowth.iterate TreeThree.CapIter.diagonal
+      (TreeThree.UpperGhost.repetitions TreeThree.FourLabels.middle TreeThree.CapHeight.rounds
+        TreeThree.UpperGhost.seed)
+      TreeThree.FourLabels.middle <
+    TreeThree.CapIter.ceiling TreeThree.CapHeight.rounds
+'TreeThree.UpperGhost.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.UpperGhost.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.UpperGhost.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.UpperGhost.roundedJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.Twin.interval :
+  TreeThree.HyperFinal.current + TreeThree.PureLevels.R (4 + 2 ^ 999) TreeThree.HyperFinal.current <
+      TreeThree.PureFinal.lower ∧
+    TreeThree.PureFinal.lower ≤ FriedmanOrderBridge.TREE 3 ∧
+      FriedmanOrderBridge.TREE 3 ≤ TreeThree.UpperGhost.rounded ∧
+        TreeThree.UpperGhost.rounded ≤ TreeThree.UpperGhost.top ∧
+          TreeThree.UpperGhost.top + 6 = TreeThree.FourLabels.middle ∧
+            TreeThree.MarkerGrowth.iterate TreeThree.CapIter.diagonal (TreeThree.FourLabels.middle / 8)
+                TreeThree.UpperGhost.rounded <
+              TreeThree.CapIter.ceiling TreeThree.CapHeight.rounds
+'TreeThree.Twin.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 1370 axiom checks.
 00 {'1(0,0)': 5, '1(0,1)': 8, '0(1,1)': 3, '110': 6, '101': 5, '011': 4} 31
 10 {'0(0,0)': 5, '0(0,1)': 7, '0(1,1)': 5, '000': 6, '001': 6, '011': 5} 34
 01 {'0(0,0)': 4, '1(0,0)': 5, '1(0,1)': 7, '000': 4, '100': 5, '110': 6} 31
