@@ -4184,6 +4184,97 @@ import TreeThree
 #print axioms TreeThree.AfterSpike.allEleven
 #check TreeThree.AfterSpike.uppercaseNext
 #print axioms TreeThree.AfterSpike.uppercaseNext
+#check TreeThree.AfterSpike.guardFillers
+#print axioms TreeThree.AfterSpike.guardFillers
+#check TreeThree.AfterSpike.threeFourteen
+#print axioms TreeThree.AfterSpike.threeFourteen
+#check TreeThree.AfterSpike.allFourteen
+#print axioms TreeThree.AfterSpike.allFourteen
+#check TreeThree.AfterSpike.uppercaseSector
+#print axioms TreeThree.AfterSpike.uppercaseSector
+#print axioms TreeThree.AfterSpike.twelfthSize
+#print axioms TreeThree.AfterSpike.thirteenthSize
+#print axioms TreeThree.AfterSpike.fourteenthSize
+#print axioms TreeThree.AfterSpike.firstSevenFixed
+#print axioms TreeThree.AfterSpike.sectorNine
+#print axioms TreeThree.AfterSpike.Pivot.wait
+#print axioms TreeThree.AfterSpike.Pivot.allow
+#print axioms TreeThree.AfterSpike.Moved.live
+#print axioms TreeThree.AfterSpike.Pivot.affordable
+#print axioms TreeThree.AfterSpike.chooseFifth
+#print axioms TreeThree.AfterSpike.chooseSixth
+#print axioms TreeThree.AfterSpike.Pivot.move
+#check TreeThree.AfterSpike.Pivot.cut
+#print axioms TreeThree.AfterSpike.Pivot.cut
+#print axioms TreeThree.AfterSpike.growMarkers
+#print axioms TreeThree.AfterSpike.growLarger
+#print axioms TreeThree.AfterSpike.downFour
+#print axioms TreeThree.AfterSpike.downFive
+#print axioms TreeThree.AfterSpike.downSix
+#print axioms TreeThree.AfterSpike.sectorFour
+#print axioms TreeThree.AfterSpike.sectorFive
+#print axioms TreeThree.AfterSpike.sectorSix
+#check TreeThree.AfterSpike.sectorExtend
+#print axioms TreeThree.AfterSpike.sectorExtend
+#check TreeThree.AfterSpike.restoreScore
+#print axioms TreeThree.AfterSpike.restoreScore
+#check TreeThree.AfterSpike.sectorLength
+#print axioms TreeThree.AfterSpike.sectorLength
+#print axioms TreeThree.AfterSpike.firstLimit
+#check TreeThree.AfterSpike.sectorLimit
+#print axioms TreeThree.AfterSpike.sectorLimit
+#print axioms TreeThree.AfterSpike.upperStart
+#check TreeThree.AfterSpike.sevenStart
+#print axioms TreeThree.AfterSpike.sevenStart
+#print axioms TreeThree.AfterSpike.Pivot.shift
+#print axioms TreeThree.AfterSpike.Moved.info
+#print axioms TreeThree.AfterSpike.Moved.back
+#print axioms TreeThree.AfterSpike.banSuffix
+#check TreeThree.AfterSpike.fifthAndSixth
+#print axioms TreeThree.AfterSpike.fifthAndSixth
+#check TreeThree.AfterSpike.whole
+#print axioms TreeThree.AfterSpike.whole
+#print axioms TreeThree.AfterSpike.Sector.control
+#check TreeThree.AfterSpike.Sector.phase
+#print axioms TreeThree.AfterSpike.Sector.phase
+#print axioms TreeThree.AfterSpike.Extra.up
+#print axioms TreeThree.AfterSpike.Extra.down
+#print axioms TreeThree.AfterSpike.Extra.cheap
+#check TreeThree.AfterSpike.Sector.delay
+#print axioms TreeThree.AfterSpike.Sector.delay
+#print axioms TreeThree.AfterSpike.Pivot.low
+#print axioms TreeThree.AfterSpike.Pivot.steady
+#print axioms TreeThree.AfterSpike.Moved.reject
+#print axioms TreeThree.AfterSpike.Pivot.translate
+#print axioms TreeThree.AfterSpike.Pivot.play
+#print axioms TreeThree.AfterSpike.markersCheap
+#print axioms TreeThree.AfterSpike.largerCheap
+#print axioms TreeThree.AfterSpike.Within.weaken
+#print axioms TreeThree.AfterSpike.supplyPrepend
+#print axioms TreeThree.AfterSpike.fifthAllowed
+#print axioms TreeThree.AfterSpike.sixthAllowed
+#print axioms TreeThree.AfterSpike.upperPair
+#print axioms TreeThree.AfterSpike.upperAfterMT
+#print axioms TreeThree.AfterSpike.upperCancel
+#check TreeThree.AfterSpike.sevenSupply
+#print axioms TreeThree.AfterSpike.sevenSupply
+#print axioms TreeThree.AfterSpike.upperPacket
+#check TreeThree.AfterSpike.seventh
+#print axioms TreeThree.AfterSpike.seventh
+#print axioms TreeThree.AfterSpike.Sector.closed
+#print axioms TreeThree.AfterSpike.Sector.exposed
+#check TreeThree.AfterSpike.Sector.split
+#print axioms TreeThree.AfterSpike.Sector.split
+#print axioms TreeThree.AfterSpike.supplyAfterFive
+#print axioms TreeThree.AfterSpike.supplyAfterFour
+#print axioms TreeThree.AfterSpike.earlyChoice
+#print axioms TreeThree.AfterSpike.Within.arms
+#print axioms TreeThree.AfterSpike.Within.lift
+#print axioms TreeThree.AfterSpike.Sector.shrink
+#print axioms TreeThree.AfterSpike.SectorArm.notPack
+#check TreeThree.AfterSpike.sectorWide
+#print axioms TreeThree.AfterSpike.sectorWide
+#print axioms TreeThree.AfterSpike.sectorVariables
 #print axioms TreeThree.AfterSpike.tenthSize
 #print axioms TreeThree.AfterSpike.eleventhSize
 #check TreeThree.AfterSpike.firstFour

@@ -7119,6 +7119,343 @@ TreeThree.AfterSpike.uppercaseNext {moves : List (TreeResearch.Tree 3)} (legal :
                           (TreeThree.AfterSpike.eleventh (TreeThree.StarWarm.leaves - 2) b V))
                         Y
 'TreeThree.AfterSpike.uppercaseNext' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.AfterSpike.guardFillers {n s : ℕ} {A C : TreeResearch.Tree 1} (eq : n + 1 = TreeThree.StarWarm.leaves - 1)
+  (a : TreeThree.PairStart.Big (n + 1) A) (c : TreeThree.PairStart.Big (n + 1) C) (fit : A.n + C.n + (n + 4) ≤ s)
+  (large : 20 * (n + 8) ≤ s) :
+  ∃ fs,
+    TreeThree.QuadPhase.Play (2 * s - 4 * (n + 8)) fs ∧
+      4 * s ≤ fs.length ∧
+        ∀ x ∈ fs,
+          ∃ W,
+            x = TreeThree.PairStart.row (n + 1) A W ∧
+              TreeThree.PairStart.Big (n + 1) W ∧
+                TreeThree.ProfileTrees.E (TreeThree.StrictSeeds.spike n) W ∧
+                  TreeThree.ProfileTrees.E C W ∧
+                    ∀ (T V : TreeResearch.Tree 1),
+                      ¬TreeThree.ProfileTrees.E (TreeThree.AfterSpike.guard n C) T →
+                        ¬TreeThree.ProfileTrees.E (TreeThree.AfterSpike.guard n C) V →
+                          ¬TreeThree.ProfileTrees.E W (TreeThree.AfterSpike.box n C T V)
+'TreeThree.AfterSpike.guardFillers' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.AfterSpike.threeFourteen {xs : List TreeThree.QuadPhase.Trio}
+  (o : TreeThree.TrioNext.Opt TreeThree.Trio.initial TreeThree.TrioMore.Three xs) :
+  ∃ b A T,
+    TreeThree.PairStart.Big (TreeThree.StarWarm.leaves - 1) A ∧
+      TreeThree.AfterSpike.Free (TreeThree.StarWarm.leaves - 2) A ∧
+        A.n = 281474976710660 ∧
+          TreeThree.PairStart.Big (TreeThree.StarWarm.leaves - 1) T ∧
+            TreeThree.AfterSpike.Free (TreeThree.StarWarm.leaves - 2) T ∧
+              ¬TreeThree.ProfileTrees.E A T ∧
+                T.n = 281474976710662 ∧
+                  TreeThree.AfterSpike.FullAt xs 0 TreeThree.StarChoice.candidate ∧
+                    TreeThree.AfterSpike.FullAt xs 1 (TreeThree.TwoRows.row false) ∧
+                      TreeThree.AfterSpike.FullAt xs 2
+                          (TreeThree.JointForce.thirdRow (TreeThree.StarWarm.leaves - 1) false) ∧
+                        TreeThree.AfterSpike.FullAt xs 3
+                            (TreeThree.UpperSteps.term (TreeThree.StarWarm.leaves - 1)
+                              (TreeThree.UpperSteps.double (TreeThree.StarWarm.leaves - 1))) ∧
+                          TreeThree.AfterSpike.FullAt xs 4
+                              (TreeThree.UpperSteps.term (TreeThree.StarWarm.leaves - 1)
+                                (TreeThree.FiveRows.side (TreeThree.StarWarm.leaves - 1))) ∧
+                            TreeThree.AfterSpike.FullAt xs 5
+                                (TreeThree.UpperSteps.term (TreeThree.StarWarm.leaves - 1)
+                                  (TreeThree.SingleSide.label (TreeThree.StarWarm.leaves - 1) (!b) 3)) ∧
+                              TreeThree.AfterSpike.FullAt xs 6
+                                  (TreeThree.UpperSteps.term (TreeThree.StarWarm.leaves - 1)
+                                    (TreeThree.SingleSide.label (TreeThree.StarWarm.leaves - 1) b 4)) ∧
+                                TreeThree.AfterSpike.FullAt xs 7
+                                    (TreeThree.Inside.eighth (TreeThree.StarWarm.leaves - 2) b) ∧
+                                  TreeThree.AfterSpike.FullAt xs 8
+                                      (TreeThree.AfterSpike.ninth (TreeThree.StarWarm.leaves - 2) b) ∧
+                                    TreeThree.AfterSpike.FullAt xs 9
+                                        (TreeThree.AfterSpike.tenth (TreeThree.StarWarm.leaves - 2) b) ∧
+                                      TreeThree.AfterSpike.FullAt xs 10
+                                          (TreeThree.AfterSpike.eleventh (TreeThree.StarWarm.leaves - 2) b A) ∧
+                                        TreeThree.AfterSpike.FullAt xs 11
+                                            (TreeThree.AfterSpike.twelfth (TreeThree.StarWarm.leaves - 2) b A) ∧
+                                          TreeThree.AfterSpike.FullAt xs 12
+                                              (TreeThree.AfterSpike.thirteenth (TreeThree.StarWarm.leaves - 2) b T) ∧
+                                            TreeThree.AfterSpike.FullAt xs 13
+                                              (TreeThree.AfterSpike.fourteenth (TreeThree.StarWarm.leaves - 2) b A)
+'TreeThree.AfterSpike.threeFourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.AfterSpike.allFourteen {moves : List (TreeResearch.Tree 3)} (legal : TreeResearch.TreeLegal 1 moves)
+  (opt : moves.length = FriedmanOrderBridge.TREE 3) :
+  ∃ d a w b A T,
+    TreeThree.Shift.Payload w ∧
+      TreeThree.PairStart.Big (TreeThree.StarWarm.leaves - 1) A ∧
+        TreeThree.AfterSpike.Free (TreeThree.StarWarm.leaves - 2) A ∧
+          A.n = 281474976710660 ∧
+            TreeThree.PairStart.Big (TreeThree.StarWarm.leaves - 1) T ∧
+              TreeThree.AfterSpike.Free (TreeThree.StarWarm.leaves - 2) T ∧
+                ¬TreeThree.ProfileTrees.E A T ∧
+                  T.n = 281474976710662 ∧
+                    TreeThree.AfterSpike.Located moves d a w 0 TreeThree.StarChoice.candidate ∧
+                      TreeThree.AfterSpike.Located moves d a w 1 (TreeThree.TwoRows.row false) ∧
+                        TreeThree.AfterSpike.Located moves d a w 2
+                            (TreeThree.JointForce.thirdRow (TreeThree.StarWarm.leaves - 1) false) ∧
+                          TreeThree.AfterSpike.Located moves d a w 3
+                              (TreeThree.UpperSteps.term (TreeThree.StarWarm.leaves - 1)
+                                (TreeThree.UpperSteps.double (TreeThree.StarWarm.leaves - 1))) ∧
+                            TreeThree.AfterSpike.Located moves d a w 4
+                                (TreeThree.UpperSteps.term (TreeThree.StarWarm.leaves - 1)
+                                  (TreeThree.FiveRows.side (TreeThree.StarWarm.leaves - 1))) ∧
+                              TreeThree.AfterSpike.Located moves d a w 5
+                                  (TreeThree.UpperSteps.term (TreeThree.StarWarm.leaves - 1)
+                                    (TreeThree.SingleSide.label (TreeThree.StarWarm.leaves - 1) (!b) 3)) ∧
+                                TreeThree.AfterSpike.Located moves d a w 6
+                                    (TreeThree.UpperSteps.term (TreeThree.StarWarm.leaves - 1)
+                                      (TreeThree.SingleSide.label (TreeThree.StarWarm.leaves - 1) b 4)) ∧
+                                  TreeThree.AfterSpike.Located moves d a w 7
+                                      (TreeThree.Inside.eighth (TreeThree.StarWarm.leaves - 2) b) ∧
+                                    TreeThree.AfterSpike.Located moves d a w 8
+                                        (TreeThree.AfterSpike.ninth (TreeThree.StarWarm.leaves - 2) b) ∧
+                                      TreeThree.AfterSpike.Located moves d a w 9
+                                          (TreeThree.AfterSpike.tenth (TreeThree.StarWarm.leaves - 2) b) ∧
+                                        TreeThree.AfterSpike.Located moves d a w 10
+                                            (TreeThree.AfterSpike.eleventh (TreeThree.StarWarm.leaves - 2) b A) ∧
+                                          TreeThree.AfterSpike.Located moves d a w 11
+                                              (TreeThree.AfterSpike.twelfth (TreeThree.StarWarm.leaves - 2) b A) ∧
+                                            TreeThree.AfterSpike.Located moves d a w 12
+                                                (TreeThree.AfterSpike.thirteenth (TreeThree.StarWarm.leaves - 2) b T) ∧
+                                              TreeThree.AfterSpike.Located moves d a w 13
+                                                (TreeThree.AfterSpike.fourteenth (TreeThree.StarWarm.leaves - 2) b A)
+'TreeThree.AfterSpike.allFourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.AfterSpike.uppercaseSector {moves : List (TreeResearch.Tree 3)} (legal : TreeResearch.TreeLegal 1 moves)
+  (opt : moves.length = FriedmanOrderBridge.TREE 3) :
+  ∃ d a w b A T X Y Z R,
+    TreeThree.Shift.Payload w ∧
+      TreeThree.PairStart.Big (TreeThree.StarWarm.leaves - 1) A ∧
+        TreeThree.AfterSpike.Free (TreeThree.StarWarm.leaves - 2) A ∧
+          A.n = 281474976710660 ∧
+            TreeThree.PairStart.Big (TreeThree.StarWarm.leaves - 1) T ∧
+              TreeThree.AfterSpike.Free (TreeThree.StarWarm.leaves - 2) T ∧
+                ¬TreeThree.ProfileTrees.E A T ∧
+                  T.n = 281474976710662 ∧
+                    moves[844424930131981]? = some X ∧
+                      X.n = 844424930131982 ∧
+                        TreeThree.StarBridge.Same
+                            (TreeThree.StarBridge.image d a w
+                              (TreeThree.AfterSpike.eleventh (TreeThree.StarWarm.leaves - 2) b A))
+                            X ∧
+                          moves[844424930131982]? = some Y ∧
+                            Y.n = 844424930131983 ∧
+                              TreeThree.StarBridge.Same
+                                  (TreeThree.StarBridge.image d a w
+                                    (TreeThree.AfterSpike.twelfth (TreeThree.StarWarm.leaves - 2) b A))
+                                  Y ∧
+                                moves[844424930131983]? = some Z ∧
+                                  Z.n = 844424930131984 ∧
+                                    TreeThree.StarBridge.Same
+                                        (TreeThree.StarBridge.image d a w
+                                          (TreeThree.AfterSpike.thirteenth (TreeThree.StarWarm.leaves - 2) b T))
+                                        Z ∧
+                                      moves[844424930131984]? = some R ∧
+                                        R.n = 844424930131985 ∧
+                                          TreeThree.StarBridge.Same
+                                            (TreeThree.StarBridge.image d a w
+                                              (TreeThree.AfterSpike.fourteenth (TreeThree.StarWarm.leaves - 2) b A))
+                                            R
+'TreeThree.AfterSpike.uppercaseSector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.twelfthSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.thirteenthSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.fourteenthSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.firstSevenFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.sectorNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.Pivot.wait' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.Pivot.allow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.Moved.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.Pivot.affordable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.chooseFifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.chooseSixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.Pivot.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.AfterSpike.Pivot.cut {n t : ℕ} {C : TreeResearch.Tree 1} {x : TreeThree.QuadPhase.Trio}
+  {xs : List TreeThree.QuadPhase.Trio} {A : TreeResearch.Tree 1} {pre : List TreeThree.QuadPhase.Trio}
+  {P : TreeThree.QuadPhase.Trio → Prop} {S : TreeResearch.Tree 1 → Prop} {J : TreeThree.QuadPhase.Trio → Prop}
+  (eq : n + 1 = TreeThree.StarWarm.leaves - 1) (b : TreeThree.AfterSpike.Pivot n (t + pre.length) P S J A C)
+  (o : TreeThree.TrioNext.Opt t P (pre ++ x :: xs)) (early : ∀ u ∈ pre, ¬TreeThree.AfterSpike.Reach n A u)
+  (g : TreeThree.MixOrder.Both x (TreeThree.PairStart.row (n + 1) A C)) (stop : TreeThree.AfterSpike.Freeze n A J xs)
+  (supply : TreeThree.AfterSpike.Supply t P J) (sh : TreeThree.AfterSpike.Shrink n P J) :
+  TreeThree.AfterSpike.reserve ≤ 2 * pre.length + t + 3 ∧ ∀ y ∈ x :: xs, ¬J y
+'TreeThree.AfterSpike.Pivot.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.growMarkers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.growLarger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.downFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.downFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.downSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.sectorFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.sectorFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.sectorSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.AfterSpike.sectorExtend {n : ℕ} {A C : TreeResearch.Tree 1} (eq : n + 1 = TreeThree.StarWarm.leaves - 1)
+  (_a : TreeThree.PairStart.Big (n + 1) A) (_af : TreeThree.AfterSpike.Free n A) (an : A.n = n + 8)
+  (c : TreeThree.PairStart.Big (n + 1) C) (cf : TreeThree.AfterSpike.Free n C) (cn : C.n ≤ n + 9)
+  (miss : ¬TreeThree.ProfileTrees.E A C) :
+  ∃ V,
+    TreeThree.PairStart.Big (n + 1) V ∧
+      TreeThree.AfterSpike.Free n V ∧ ¬TreeThree.ProfileTrees.E A V ∧ TreeThree.ProfileTrees.E C V ∧ V.n = C.n + 1
+'TreeThree.AfterSpike.sectorExtend' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.AfterSpike.restoreScore {n s : ℕ} (hn : 5 ≤ n) (score : s ∈ TreeThree.AfterSpike.Scores n) :
+  ∃ xs,
+    TreeThree.QuadPhase.Play (3 * (n + 4) + 5) xs ∧ (∀ x ∈ xs, TreeThree.AfterSpike.OpenSlot n x) ∧ xs.length = 3 + s
+'TreeThree.AfterSpike.restoreScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.AfterSpike.sectorLength {n : ℕ} (eq : n + 1 = TreeThree.StarWarm.leaves - 1) :
+  ∃ A T u v,
+    TreeThree.AfterSpike.Compatible n A T ∧
+      TreeThree.Trio.Maximum (TreeThree.AfterSpike.Upper n A T) (3 * (n + 4) + 8) u ∧
+        TreeThree.Trio.Maximum (TreeThree.AfterSpike.Outside n A T) (3 * (n + 4) + 8 + u) v ∧
+          IsGreatest (TreeThree.AfterSpike.Scores n) (u + v) ∧
+            TreeThree.FivePair.pairs 2 =
+              6 + (u + v) + GlobalExchange.peak (n + 4 + 8 + (u + v)) (TreeThree.MarkedCut.mid (n + 1))
+'TreeThree.AfterSpike.sectorLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.firstLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.AfterSpike.sectorLimit {n t : ℕ} {xs : List TreeThree.QuadPhase.Trio} {A : TreeResearch.Tree 1}
+  {P : TreeThree.QuadPhase.Trio → Prop} {S : TreeResearch.Tree 1 → Prop}
+  {H : TreeResearch.Tree 1 → TreeThree.QuadPhase.Trio → Prop} (b : TreeThree.AfterSpike.Sector n P S)
+  {K : TreeResearch.Tree 1 → Prop}
+  (smaller :
+    ∀ {A D : TreeResearch.Tree 1}, K A → TreeThree.PairStart.Big (n + 1) D → TreeThree.ProfileTrees.E D A → K D)
+  (nest :
+    ∀ {A D : TreeResearch.Tree 1} {y : TreeThree.QuadPhase.Trio},
+      K A → TreeThree.PairStart.Big (n + 1) D → TreeThree.ProfileTrees.E D A → H A y → H D y)
+  (fire :
+    ∀ {A C : TreeResearch.Tree 1} {pre : List TreeThree.QuadPhase.Trio} {x : TreeThree.QuadPhase.Trio}
+      {tail : List TreeThree.QuadPhase.Trio},
+      K A →
+        ¬S A →
+          TreeThree.PairStart.Big (n + 1) A →
+            TreeThree.PairStart.Big (n + 1) C →
+              xs = pre ++ x :: tail →
+                (∀ u ∈ pre, ¬TreeThree.AfterSpike.Reach n A u) →
+                  TreeThree.MixOrder.Both x (TreeThree.PairStart.row (n + 1) A C) →
+                    TreeThree.AfterSpike.Freeze n A (H A) tail →
+                      TreeThree.AfterSpike.reserve ≤ 2 * pre.length + t + 3 ∧ ∀ y ∈ x :: tail, ¬H A y)
+  (k : K A) (no : ¬S A) (big : TreeThree.PairStart.Big (n + 1) A) : TreeThree.AfterSpike.Limit n t A (H A) xs
+'TreeThree.AfterSpike.sectorLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.upperStart' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.AfterSpike.sevenStart {n : ℕ} {xs : List TreeThree.QuadPhase.Trio}
+  (eq : n + 1 = TreeThree.StarWarm.leaves - 1)
+  (opt : TreeThree.TrioNext.Opt (3 * (n + 4) + 2) (TreeThree.MiddleCut.Pairs (n + 1)) xs) :
+  ∃ p q r u v w z tail A T,
+    xs = p :: q :: r :: u :: v :: w :: z :: tail ∧
+      TreeThree.MixOrder.Both p (TreeThree.StrictSeeds.pair n 0 0) ∧
+        TreeThree.MixOrder.Both q (TreeThree.AfterSpike.winner n) ∧
+          TreeThree.MixOrder.Both r (TreeThree.AfterSpike.square n) ∧
+            TreeThree.MixOrder.Both u (TreeThree.PairStart.row (n + 1) (TreeThree.StrictSeeds.spike n) A) ∧
+              TreeThree.MixOrder.Both v (TreeThree.PairStart.row (n + 1) (TreeThree.Inside.m0 n) A) ∧
+                TreeThree.MixOrder.Both w (TreeThree.PairStart.row (n + 1) (TreeThree.StrictSeeds.spike n) T) ∧
+                  TreeThree.MixOrder.Both z (TreeThree.PairStart.row (n + 1) A A) ∧
+                    TreeThree.PairStart.Big (n + 1) A ∧
+                      TreeThree.AfterSpike.Free n A ∧
+                        A.n = n + 8 ∧
+                          TreeThree.PairStart.Big (n + 1) T ∧
+                            TreeThree.AfterSpike.Free n T ∧ ¬TreeThree.ProfileTrees.E A T ∧ T.n = n + 10
+'TreeThree.AfterSpike.sevenStart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.Pivot.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.Moved.info' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.Moved.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.banSuffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.AfterSpike.fifthAndSixth {n : ℕ} {xs : List TreeThree.QuadPhase.Trio} {A : TreeResearch.Tree 1}
+  (eq : n + 1 = TreeThree.StarWarm.leaves - 1) (a : TreeThree.PairStart.Big (n + 1) A)
+  (af : TreeThree.AfterSpike.Free n A) (an : A.n = n + 8)
+  (o : TreeThree.TrioNext.Opt (3 * (n + 4) + 6) (TreeThree.AfterSpike.Four n A) xs) :
+  ∃ v w tail T,
+    xs = v :: w :: tail ∧
+      TreeThree.MixOrder.Both v (TreeThree.PairStart.row (n + 1) (TreeThree.Inside.m0 n) A) ∧
+        TreeThree.MixOrder.Both w (TreeThree.PairStart.row (n + 1) (TreeThree.StrictSeeds.spike n) T) ∧
+          TreeThree.PairStart.Big (n + 1) T ∧
+            TreeThree.AfterSpike.Free n T ∧
+              ¬TreeThree.ProfileTrees.E A T ∧
+                T.n = n + 10 ∧ TreeThree.TrioNext.Opt (3 * (n + 4) + 8) (TreeThree.AfterSpike.Six n A T) tail
+'TreeThree.AfterSpike.fifthAndSixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.AfterSpike.whole {n : ℕ} {T : TreeResearch.Tree 1} {xs : List TreeThree.QuadPhase.Trio}
+  {A : TreeResearch.Tree 1} (eq : n + 1 = TreeThree.StarWarm.leaves - 1) (a : TreeThree.PairStart.Big (n + 1) A)
+  (af : TreeThree.AfterSpike.Free n A) (an : A.n = n + 8) (t : TreeThree.PairStart.Big (n + 1) T)
+  (tf : TreeThree.AfterSpike.Free n T) (miss : ¬TreeThree.ProfileTrees.E A T) (tn : T.n = n + 10)
+  (o : TreeThree.TrioNext.Opt (3 * (n + 4) + 8) (TreeThree.AfterSpike.Six n A T) xs) :
+  ∃ pre tail,
+    xs = pre ++ tail ∧
+      TreeThree.TrioNext.Opt (3 * (n + 4) + 8) (TreeThree.AfterSpike.Upper n A T) pre ∧
+        TreeThree.TrioNext.Opt (3 * (n + 4) + 8 + pre.length) (TreeThree.AfterSpike.Outside n A T) tail
+'TreeThree.AfterSpike.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.Sector.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.AfterSpike.Sector.phase {n t : ℕ} {xs : List TreeThree.QuadPhase.Trio} {P : TreeThree.QuadPhase.Trio → Prop}
+  {S : TreeResearch.Tree 1 → Prop} (b : TreeThree.AfterSpike.Sector n P S) (eq : n + 1 = TreeThree.StarWarm.leaves - 1)
+  (down : TreeThree.AfterSpike.DownGame n P) (cheap : TreeThree.AfterSpike.CheapArm n S)
+  (supply : TreeThree.AfterSpike.Supply t P (TreeThree.AfterSpike.Within n S)) (o : TreeThree.TrioNext.Opt t P xs) :
+  ∃ pre tail,
+    xs = pre ++ tail ∧
+      TreeThree.TrioNext.Opt t (fun x => P x ∧ TreeThree.AfterSpike.Within n S x) pre ∧
+        TreeThree.TrioNext.Opt (t + pre.length) (fun x => P x ∧ ¬TreeThree.AfterSpike.Within n S x) tail
+'TreeThree.AfterSpike.Sector.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.Extra.up' depends on axioms: [propext, Quot.sound]
+'TreeThree.AfterSpike.Extra.down' depends on axioms: [propext, Quot.sound]
+'TreeThree.AfterSpike.Extra.cheap' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.AfterSpike.Sector.delay {n t : ℕ} {xs : List TreeThree.QuadPhase.Trio} {A : TreeResearch.Tree 1}
+  {P : TreeThree.QuadPhase.Trio → Prop} {S : TreeResearch.Tree 1 → Prop} (b : TreeThree.AfterSpike.Sector n P S)
+  (eq : n + 1 = TreeThree.StarWarm.leaves - 1) (down : TreeThree.AfterSpike.DownGame n P)
+  (cheap : TreeThree.AfterSpike.CheapArm n S)
+  (supply :
+    ∀ (A : TreeResearch.Tree 1),
+      TreeThree.PairStart.Big (n + 1) A →
+        ¬S A →
+          A.n ≤ n + 9 →
+            TreeThree.AfterSpike.Supply t P (TreeThree.AfterSpike.Within n (TreeThree.AfterSpike.Extra S A)))
+  (o : TreeThree.TrioNext.Opt t P xs) (a : TreeThree.PairStart.Big (n + 1) A) (no : ¬S A) (l : A.n ≤ n + 9) :
+  TreeThree.AfterSpike.Limit n t A (TreeThree.AfterSpike.Within n (TreeThree.AfterSpike.Extra S A)) xs
+'TreeThree.AfterSpike.Sector.delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.Pivot.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.Pivot.steady' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.Moved.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.Pivot.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.Pivot.play' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.markersCheap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.largerCheap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.Within.weaken' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.supplyPrepend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.fifthAllowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.sixthAllowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.upperPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.upperAfterMT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.upperCancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.AfterSpike.sevenSupply {n : ℕ} {A T : TreeResearch.Tree 1} (eq : n + 1 = TreeThree.StarWarm.leaves - 1)
+  (a : TreeThree.PairStart.Big (n + 1) A) (af : TreeThree.AfterSpike.Free n A) (an : A.n = n + 8)
+  (t : TreeThree.PairStart.Big (n + 1) T) (tf : TreeThree.AfterSpike.Free n T) (miss : ¬TreeThree.ProfileTrees.E A T)
+  (tn : T.n ≤ n + 10) :
+  TreeThree.AfterSpike.Supply (3 * (n + 4) + 8) (TreeThree.AfterSpike.Six n A T)
+    (TreeThree.AfterSpike.Within n (TreeThree.AfterSpike.Larger n A T))
+'TreeThree.AfterSpike.sevenSupply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.upperPacket' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.AfterSpike.seventh {n : ℕ} {A T : TreeResearch.Tree 1} {x : TreeThree.QuadPhase.Trio}
+  {xs : List TreeThree.QuadPhase.Trio} (eq : n + 1 = TreeThree.StarWarm.leaves - 1)
+  (a : TreeThree.PairStart.Big (n + 1) A) (af : TreeThree.AfterSpike.Free n A) (an : A.n = n + 8)
+  (t : TreeThree.PairStart.Big (n + 1) T) (tf : TreeThree.AfterSpike.Free n T) (miss : ¬TreeThree.ProfileTrees.E A T)
+  (tn : T.n = n + 10) (o : TreeThree.TrioNext.Opt (3 * (n + 4) + 8) (TreeThree.AfterSpike.Upper n A T) (x :: xs)) :
+  TreeThree.MixOrder.Both x (TreeThree.PairStart.row (n + 1) A A)
+'TreeThree.AfterSpike.seventh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.Sector.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.Sector.exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.AfterSpike.Sector.split {n t : ℕ} {xs : List TreeThree.QuadPhase.Trio} {P : TreeThree.QuadPhase.Trio → Prop}
+  {S : TreeResearch.Tree 1 → Prop} (b : TreeThree.AfterSpike.Sector n P S) (o : TreeThree.TrioNext.Opt t P xs)
+  (cuts :
+    ∀ (A : TreeResearch.Tree 1),
+      ¬S A →
+        TreeThree.PairStart.Big (n + 1) A → TreeThree.AfterSpike.Limit n t A (TreeThree.AfterSpike.Within n S) xs) :
+  ∃ pre tail,
+    xs = pre ++ tail ∧
+      TreeThree.TrioNext.Opt t (fun x => P x ∧ TreeThree.AfterSpike.Within n S x) pre ∧
+        TreeThree.TrioNext.Opt (t + pre.length) (fun x => P x ∧ ¬TreeThree.AfterSpike.Within n S x) tail
+'TreeThree.AfterSpike.Sector.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.supplyAfterFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.supplyAfterFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.earlyChoice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.Within.arms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.Within.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.Sector.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.SectorArm.notPack' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.AfterSpike.sectorWide {n : ℕ} (hn : 5 ≤ n) :
+  ∃ vs,
+    TreeResearch.TreeLegal (n + 7) vs ∧
+      TreeThree.AfterSpike.reserve ≤ vs.length ∧ ∀ V ∈ vs, TreeThree.AfterSpike.SectorArm n V
+'TreeThree.AfterSpike.sectorWide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.AfterSpike.sectorVariables' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.AfterSpike.tenthSize' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.AfterSpike.eleventhSize' depends on axioms: [propext, Classical.choice, Quot.sound]
 TreeThree.AfterSpike.firstFour {n : ℕ} {xs : List TreeThree.QuadPhase.Trio} (eq : n + 1 = TreeThree.StarWarm.leaves - 1)
@@ -7553,7 +7890,7 @@ TreeThree.ShiftTax.arithmetic :
         TreeThree.ShiftTax.arithmeticHigh < TreeThree.TaxLeap.Diagonal.arithmeticHigh
 'TreeThree.ShiftTax.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.ShiftTax.arithmeticPaid' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 3570 axiom checks.
+Passed 3643 axiom checks.
 structure FriedmanOrderBridge.Rooted (q : ℕ) : Type
 number of parameters: 1
 fields:

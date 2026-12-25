@@ -4,7 +4,7 @@ The [research index](RESEARCH.md) groups attempts by question, including failed 
 
 ## Status
 
-**TREE(3) is still unevaluated.** The long-term objective is an exact evaluation with a checked Lean proof. [Turn twelve](Twelve.md) is forced in both optimal rows. It begins a longest one-colour game. [The exact length of that block](WeakOpening.md) is now verified as 844,424,930,131,960. [The transition](TreeThree/WeakBlock.lean) fixes two consecutive sizes in every optimum. [The latest interval](NestBound.md) raises the lower end while keeping the [smaller upper bound](Shift.md). The [first eleven triples](Delay.md) share a common frame with two possible side patterns and one unresolved arm on move eleven. [Two independently optimal games](MarkedBlock.md) follow the first two moves.
+**TREE(3) is still unevaluated.** The long-term objective is an exact evaluation with a checked Lean proof. [Turn twelve](Twelve.md) is forced in both optimal rows. It begins a longest one-colour game. [The exact length of that block](WeakOpening.md) is now verified as 844,424,930,131,960. [The transition](TreeThree/WeakBlock.lean) fixes two consecutive sizes in every optimum. [The latest interval](NestBound.md) raises the lower end while keeping the [smaller upper bound](Shift.md). The [first fourteen triples](Sector.md) share a common frame with two possible side patterns and two unresolved branches. The strict pair game splits into two optimal regions after six pairs. [Two independently optimal games](MarkedBlock.md) follow the first two moves.
 
 **Resumed on the destination Mac on 24 December 2026 UTC.** The earlier pause followed checkpoints 77 and 78. See [checkpoint 79](#verified-checkpoint-79--a-preliminary-game-inside-three) and the [new research entries](RESEARCH.md#o--which-opening-can-attain-the-optimum).
 
@@ -602,6 +602,10 @@ Together these leave [two possibilities](TwoRows.md) for turn 844,424,930,131,97
 ## Verified checkpoint 104 · a compulsory third pair and a long delay
 
 **25 December 2026 UTC.** At $2b+4$ a longest play must use $(M_0,M_0)$. At $2b+5$ it must use a double elongation and one free arm with $b+4$ vertices. [The first-occurrence proof](Delay.md) excludes every smaller free arm throughout at least $2^{1000t}/4$ terms from the first of those two allowances. A stop at a proper predecessor protects the replay. [The transfer](TreeThree/DelayBridge.lean) fixes the tenth triple for each side and restricts the eleventh, through turn 844,424,930,131,982. [Finite enumeration](tools/delay.py) gives 46 local choices. Which can win and how long the residual lasts are open. The global bounds are unchanged. Verification passed 3,570 main axiom checks, two focused statements and the 37 finite research programs. [Review and sources](PRIOR_ART.md#the-third-strict-pair-and-the-delay).
+
+## Verified checkpoint 105 · a full split after six pairs
+
+**25 December 2026 UTC.** [Positions eleven through fourteen](TreeThree/SectorBridge.lean) have the common pattern $(B,A),(M,A),(B,T),(A,A)$ in a longest uppercase sequence. The [full split](Sector.md) proves that every optimum after the first six pairs consists of a high optimum followed by a low optimum at the allowance it inherits. The split applies for any compatible choice of $A,T$. [The linked totals](TreeThree/SectorLength.lean) have to be maximized over those choices. The [finite check](tools/sector.py) gives 13,474 compatible choices and reproduces a failed unary-parent starter. The maximum, individual lengths, and the identity of an optimal choice remain unknown. The global estimates are unchanged. The audit passed 3,643 main axiom checks, both focused statements and 38 finite research programs. [Related arguments and sources](PRIOR_ART.md#the-full-cut-after-six-pairs).
 
 ## Parallel investigations · drafts and finite tests
 

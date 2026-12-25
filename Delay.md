@@ -1,5 +1,7 @@
 # A forced third pair and a long delay
 
+[The next three positions and a full split](Sector.md) are now checked. The letters $A,T$ there refer to the fourth and sixth partners. The cutoff below uses $A$ for an arbitrary small free component.
+
 **25 December 2026 UTC.** At turn 844,424,930,131,981 of every longest TREE(3) sequence, two of the three variable trees are identical up to shape. Each has a single active branch which ends in three tips. On the next turn one tree switches back to a double elongation. The size and two exclusions for its partner are compulsory. [Lean identifies all eleven positions in the same frame](TreeThree/DelayBridge.lean). There are two preceding patterns and the partner at the eleventh position is unresolved.
 
 The proof rules out a family of small components throughout at least $2^{844424930131966998}$ turns in the first strict pair game. The claim concerns **which components can occur**. Neither global estimate changes.

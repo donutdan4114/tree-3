@@ -102,10 +102,10 @@ private theorem descendingPlay (f : Nat → Trio)
     have := back k (by omega) j (by omega) e
     omega
 
-theorem fillers (eq : n+1 = leaves-1) (a : Small n A) (c : Big (n+1) C)
+theorem guardFillers (eq : n+1 = leaves-1) (a : Big (n+1) A) (c : Big (n+1) C)
     (fit : A.n+C.n+(n+4) ≤ s) (large : 20*(n+8) ≤ s) :
     ∃ fs, Play (2*s-4*(n+8)) fs ∧ 4*s ≤ fs.length ∧
-      ∀ x ∈ fs, ∃ W, x = row (n+1) A W ∧ Big (n+1) W ∧ E (spike n) W ∧
+      ∀ x ∈ fs, ∃ W, x = row (n+1) A W ∧ Big (n+1) W ∧ E (spike n) W ∧ E C W ∧
         ∀ T V, ¬ E (guard n C) T → ¬ E (guard n C) V → ¬ E W (box n C T V) := by
   have hn : 9 ≤ n := by unfold leaves at eq; omega
   let f (i : Nat) := row (n+1) A (filler n s C i)
@@ -113,14 +113,26 @@ theorem fillers (eq : n+1 = leaves-1) (a : Small n A) (c : Big (n+1) C)
     (fun _ lt => fillerPrice fit large lt) ?_,by simp,?_⟩
   · intro i _ j lt e
     apply fillerBack (n:=n) (s:=s) (C:=C)
-    rcases PairStart.compare (by omega) a.1 (fillerBig hn c lt).1 e with p|p
+    rcases PairStart.compare (by omega) a (fillerBig hn c lt).1 e with p|p
     · exact p.2
     exact ProfileTrees.law.trans p.2 p.1
   intro x m
   obtain ⟨i,h,rfl⟩ := List.mem_map.mp m
   obtain ⟨u,v⟩ := fillerBig hn c (List.mem_range.mp (List.mem_reverse.mp h))
-  exact ⟨_,rfl,u,v,fun _ _ a b => coreAvoid a b⟩
+  exact ⟨_,rfl,u,v,ProfileTrees.law.trans (GuardPair.right _ _)
+    (ProfileTrees.law.trans (coreGuard _ _) (stemIn _ _)),fun _ _ a b => coreAvoid a b⟩
+
+theorem fillers (eq : n+1 = leaves-1) (a : Small n A) (c : Big (n+1) C)
+    (fit : A.n+C.n+(n+4) ≤ s) (large : 20*(n+8) ≤ s) :
+    ∃ fs, Play (2*s-4*(n+8)) fs ∧ 4*s ≤ fs.length ∧
+      ∀ x ∈ fs, ∃ W, x = row (n+1) A W ∧ Big (n+1) W ∧ E (spike n) W ∧
+        ∀ T V, ¬ E (guard n C) T → ¬ E (guard n C) V → ¬ E W (box n C T V) := by
+  obtain ⟨fs,p,l,h⟩ := guardFillers eq a.1 c fit large
+  refine ⟨fs,p,l,fun x i => ?_⟩
+  obtain ⟨W,e,b,g,_,k⟩ := h x i
+  exact ⟨W,e,b,g,k⟩
 
 #print axioms fillers
+#print axioms guardFillers
 end TreeThree.AfterSpike
 end
