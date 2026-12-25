@@ -39,6 +39,8 @@ import TreeThree.AfterSpikeBridge
 import TreeThree.DelayBridge
 import TreeThree.SectorLength
 import TreeThree.SectorBridge
+import TreeThree.TerminalLength
+import TreeThree.TerminalBridge
 import TreeThree.TaxLeapFinal
 import TreeThree.ShiftTax
 import TreeThree.TagPeakFirst

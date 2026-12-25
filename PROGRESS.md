@@ -607,6 +607,10 @@ Together these leave [two possibilities](TwoRows.md) for turn 844,424,930,131,97
 
 **25 December 2026 UTC.** [Positions eleven through fourteen](TreeThree/SectorBridge.lean) have the common pattern $(B,A),(M,A),(B,T),(A,A)$ in a longest uppercase sequence. The [full split](Sector.md) proves that every optimum after the first six pairs consists of a high optimum followed by a low optimum at the allowance it inherits. The split applies for any compatible choice of $A,T$. [The linked totals](TreeThree/SectorLength.lean) have to be maximized over those choices. The [finite check](tools/sector.py) gives 13,474 compatible choices and reproduces a failed unary-parent starter. The maximum, individual lengths, and the identity of an optimal choice remain unknown. The global estimates are unchanged. The audit passed 3,643 main axiom checks, both focused statements and 38 finite research programs. [Related arguments and sources](PRIOR_ART.md#the-full-cut-after-six-pairs).
 
+## Verified checkpoint 106 · a one-vertex extension and a final row
+
+**25 December 2026 UTC.** [Every fifteenth move](TreeThree/TerminalBridge.lean) of the first Three block extends the thirteenth partner by one vertex, with the same side and colour data. In the first regional game the seventh pair is followed by [two separately optimal parts](Terminal.md#length-identity). The last part has $T$ in every pair and is exactly a game on a single variable tree. [A finite enumeration](tools/terminal.py) finds 116,361 triples of locally permitted partners. It leaves their optimality open. The global estimates are unchanged. The audit passed 3,696 main axiom checks, both focused statements and 39 finite research programs. [Overlap and possible reviewers](PRIOR_ART.md#the-eighth-pair-and-the-final-row).
+
 ## Parallel investigations · drafts and finite tests
 
 - The [general scalar claim](FiveUpper.md) beyond the cases used for the verified formula and [the tail estimate](NarrowRays.md) for an arbitrary prefix are paper arguments.

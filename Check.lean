@@ -4192,6 +4192,74 @@ import TreeThree
 #print axioms TreeThree.AfterSpike.allFourteen
 #check TreeThree.AfterSpike.uppercaseSector
 #print axioms TreeThree.AfterSpike.uppercaseSector
+#check TreeThree.AfterSpike.threeFifteen
+#print axioms TreeThree.AfterSpike.threeFifteen
+#check TreeThree.AfterSpike.allFifteen
+#print axioms TreeThree.AfterSpike.allFifteen
+#check TreeThree.AfterSpike.uppercaseTerminal
+#print axioms TreeThree.AfterSpike.uppercaseTerminal
+#print axioms TreeThree.AfterSpike.fifteenthSize
+#print axioms TreeThree.AfterSpike.firstEightFixed
+#print axioms TreeThree.AfterSpike.terminalTen
+#check TreeThree.AfterSpike.upperTwo
+#print axioms TreeThree.AfterSpike.upperTwo
+#check TreeThree.AfterSpike.eightStart
+#print axioms TreeThree.AfterSpike.eightStart
+#print axioms TreeThree.AfterSpike.exactSlot
+#check TreeThree.AfterSpike.terminalRowLength
+#print axioms TreeThree.AfterSpike.terminalRowLength
+#print axioms TreeThree.AfterSpike.Terminal.growBranch
+#print axioms TreeThree.AfterSpike.Terminal.childGrow
+#print axioms TreeThree.AfterSpike.Terminal.two
+#check TreeThree.AfterSpike.terminalCovers
+#print axioms TreeThree.AfterSpike.terminalCovers
+#print axioms TreeThree.AfterSpike.Terminal.Room.copy
+#print axioms TreeThree.AfterSpike.Terminal.Room.upward
+#print axioms TreeThree.AfterSpike.Terminal.Room.lower
+#print axioms TreeThree.AfterSpike.Terminal.denyExtra
+#print axioms TreeThree.AfterSpike.Terminal.denyRaised
+#print axioms TreeThree.AfterSpike.Terminal.Room.extraTip
+#print axioms TreeThree.AfterSpike.Terminal.Room.raiseOne
+#print axioms TreeThree.AfterSpike.Terminal.shortRaise
+#print axioms TreeThree.AfterSpike.Terminal.branchAlt
+#print axioms TreeThree.AfterSpike.Terminal.widths
+#print axioms TreeThree.AfterSpike.Terminal.full
+#print axioms TreeThree.AfterSpike.Terminal.graftRoom
+#print axioms TreeThree.AfterSpike.Terminal.graftGrow
+#print axioms TreeThree.AfterSpike.Terminal.noSmallRoot
+#print axioms TreeThree.AfterSpike.Terminal.binaryNext
+#print axioms TreeThree.AfterSpike.Terminal.fullNext
+#print axioms TreeThree.AfterSpike.Terminal.fullTwo
+#check TreeThree.AfterSpike.terminalCut
+#print axioms TreeThree.AfterSpike.terminalCut
+#print axioms TreeThree.AfterSpike.TopTail.source
+#print axioms TreeThree.AfterSpike.TopImage.info
+#print axioms TreeThree.AfterSpike.TopImage.back
+#print axioms TreeThree.AfterSpike.replayTop
+#check TreeThree.AfterSpike.eighthPair
+#print axioms TreeThree.AfterSpike.eighthPair
+#print axioms TreeThree.AfterSpike.topTailPair
+#print axioms TreeThree.AfterSpike.TopTail.view
+#print axioms TreeThree.AfterSpike.topTailFixed
+#print axioms TreeThree.AfterSpike.eighthOptions
+#check TreeThree.AfterSpike.eighthSupply
+#print axioms TreeThree.AfterSpike.eighthSupply
+#check TreeThree.AfterSpike.terminalFill
+#print axioms TreeThree.AfterSpike.terminalFill
+#print axioms TreeThree.AfterSpike.TopTail.remains
+#print axioms TreeThree.AfterSpike.reachBack
+#print axioms TreeThree.AfterSpike.LastSlot.guard
+#print axioms TreeThree.AfterSpike.LastSlot.replay
+#check TreeThree.AfterSpike.terminalLength
+#print axioms TreeThree.AfterSpike.terminalLength
+#check TreeThree.AfterSpike.LastSlot.move
+#print axioms TreeThree.AfterSpike.LastSlot.move
+#print axioms TreeThree.AfterSpike.LastSlot.protect
+#print axioms TreeThree.AfterSpike.LastSlot.affordable
+#check TreeThree.AfterSpike.terminalSplit
+#print axioms TreeThree.AfterSpike.terminalSplit
+#check TreeThree.AfterSpike.terminalTrim
+#print axioms TreeThree.AfterSpike.terminalTrim
 #print axioms TreeThree.AfterSpike.twelfthSize
 #print axioms TreeThree.AfterSpike.thirteenthSize
 #print axioms TreeThree.AfterSpike.fourteenthSize

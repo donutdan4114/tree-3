@@ -4,6 +4,8 @@
 
 The maximum in that formula is unevaluated. The exact value of TREE(3) and both regional lengths are still open. This proof leaves both global bounds unchanged.
 
+[The next pair and the last row](Terminal.md) give a further exact reduction of the first regional length.
+
 ## The seven pairs
 
 Use the [delay theorem's conventions](Delay.md). Write $b=2^{48}$, $d=b-2$, $t=3b-1$, $Z=2^{1000t}$. A pair consists of two unordered monochrome trees. The order is injective meet-preserving embedding with moving roots and either matching of the two components. Each component is strict. It has more than $b$ vertices, has outdegree at most $d$ everywhere, and receives $Y=D(P_2)$. Here $P_i,S_i$ are a path and a root-centred star on $i$ vertices and $D$ adds a root padded with tips to have $d$ children. Put

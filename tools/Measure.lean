@@ -39,6 +39,8 @@ import TreeThree.AfterSpikeBridge
 import TreeThree.DelayBridge
 import TreeThree.SectorLength
 import TreeThree.SectorBridge
+import TreeThree.TerminalLength
+import TreeThree.TerminalBridge
 import TreeThree.TaxLeapFinal
 import TreeThree.ShiftTax
 import TreeThree.TagPeakFirst
@@ -846,6 +848,36 @@ open Lean
 #print axioms TreeThree.AfterSpike.allFourteen
 #check TreeThree.AfterSpike.uppercaseSector
 #print axioms TreeThree.AfterSpike.uppercaseSector
+#check TreeThree.AfterSpike.terminalCovers
+#print axioms TreeThree.AfterSpike.terminalCovers
+#check TreeThree.AfterSpike.eighthSupply
+#print axioms TreeThree.AfterSpike.eighthSupply
+#check TreeThree.AfterSpike.eighthPair
+#print axioms TreeThree.AfterSpike.eighthPair
+#check TreeThree.AfterSpike.terminalFill
+#print axioms TreeThree.AfterSpike.terminalFill
+#check TreeThree.AfterSpike.terminalTrim
+#print axioms TreeThree.AfterSpike.terminalTrim
+#check TreeThree.AfterSpike.LastSlot.move
+#print axioms TreeThree.AfterSpike.LastSlot.move
+#check TreeThree.AfterSpike.terminalCut
+#print axioms TreeThree.AfterSpike.terminalCut
+#check TreeThree.AfterSpike.terminalSplit
+#print axioms TreeThree.AfterSpike.terminalSplit
+#check TreeThree.AfterSpike.terminalRowLength
+#print axioms TreeThree.AfterSpike.terminalRowLength
+#check TreeThree.AfterSpike.terminalLength
+#print axioms TreeThree.AfterSpike.terminalLength
+#check TreeThree.AfterSpike.upperTwo
+#print axioms TreeThree.AfterSpike.upperTwo
+#check TreeThree.AfterSpike.eightStart
+#print axioms TreeThree.AfterSpike.eightStart
+#check TreeThree.AfterSpike.threeFifteen
+#print axioms TreeThree.AfterSpike.threeFifteen
+#check TreeThree.AfterSpike.allFifteen
+#print axioms TreeThree.AfterSpike.allFifteen
+#check TreeThree.AfterSpike.uppercaseTerminal
+#print axioms TreeThree.AfterSpike.uppercaseTerminal
 #check TreeThree.ShiftTax.concatenate
 #print axioms TreeThree.ShiftTax.concatenate
 #check TreeThree.ShiftTax.capacity
@@ -1417,6 +1449,21 @@ run_cmd do
     CollectAxioms.collect ``TreeThree.AfterSpike.threeFourteen
     CollectAxioms.collect ``TreeThree.AfterSpike.allFourteen
     CollectAxioms.collect ``TreeThree.AfterSpike.uppercaseSector
+    CollectAxioms.collect ``TreeThree.AfterSpike.terminalCovers
+    CollectAxioms.collect ``TreeThree.AfterSpike.eighthSupply
+    CollectAxioms.collect ``TreeThree.AfterSpike.eighthPair
+    CollectAxioms.collect ``TreeThree.AfterSpike.terminalFill
+    CollectAxioms.collect ``TreeThree.AfterSpike.terminalTrim
+    CollectAxioms.collect ``TreeThree.AfterSpike.LastSlot.move
+    CollectAxioms.collect ``TreeThree.AfterSpike.terminalCut
+    CollectAxioms.collect ``TreeThree.AfterSpike.terminalSplit
+    CollectAxioms.collect ``TreeThree.AfterSpike.terminalRowLength
+    CollectAxioms.collect ``TreeThree.AfterSpike.terminalLength
+    CollectAxioms.collect ``TreeThree.AfterSpike.upperTwo
+    CollectAxioms.collect ``TreeThree.AfterSpike.eightStart
+    CollectAxioms.collect ``TreeThree.AfterSpike.threeFifteen
+    CollectAxioms.collect ``TreeThree.AfterSpike.allFifteen
+    CollectAxioms.collect ``TreeThree.AfterSpike.uppercaseTerminal
     CollectAxioms.collect ``TreeThree.ShiftTax.concatenate
     CollectAxioms.collect ``TreeThree.ShiftTax.capacity
     CollectAxioms.collect ``TreeThree.ShiftTax.upper
