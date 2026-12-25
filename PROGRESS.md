@@ -4,7 +4,7 @@ The [research index](RESEARCH.md) groups attempts by question, including failed 
 
 ## Status
 
-**TREE(3) is still unevaluated.** The long-term objective is an exact evaluation with a checked Lean proof. [Turn twelve](Twelve.md) is forced in both optimal rows. It begins a longest one-colour game. [The exact length of that block](WeakOpening.md) is now verified as 844,424,930,131,960. [The transition](TreeThree/WeakBlock.lean) fixes two consecutive sizes in every optimum. [The latest interval](NestBound.md) raises the lower end while keeping the [smaller upper bound](Shift.md). The [first three triples](ThirdStar.md) are fixed. [Two independently optimal games](MarkedBlock.md) follow the first two moves.
+**TREE(3) is still unevaluated.** The long-term objective is an exact evaluation with a checked Lean proof. [Turn twelve](Twelve.md) is forced in both optimal rows. It begins a longest one-colour game. [The exact length of that block](WeakOpening.md) is now verified as 844,424,930,131,960. [The transition](TreeThree/WeakBlock.lean) fixes two consecutive sizes in every optimum. [The latest interval](NestBound.md) raises the lower end while keeping the [smaller upper bound](Shift.md). The [first nine triples](AfterSpike.md) share a common frame with two possible side patterns. [Two independently optimal games](MarkedBlock.md) follow the first two moves.
 
 **Resumed on the destination Mac on 24 December 2026 UTC.** The earlier pause followed checkpoints 77 and 78. See [checkpoint 79](#verified-checkpoint-79--a-preliminary-game-inside-three) and the [new research entries](RESEARCH.md#o--which-opening-can-attain-the-optimum).
 
@@ -594,6 +594,10 @@ Together these leave [two possibilities](TwoRows.md) for turn 844,424,930,131,97
 ## Verified checkpoint 102 · a larger global lower bound
 
 **24 December 2026 UTC.** [Nested counters](NestBound.md) choose both depth and dimension from the growing allowance. Two families of extra children and one six-vertex marker suffice for all resets. [Lean at the actual input](TreeThree/NestPlay.lean) checks the first unresolved Three game with its growing budget. [One phase](TreeThree/NestWidth.lean) already covers the entire reserve from the earlier vector construction. The other 140,737,488,355,320 phases raise it further. [NestClock.separation](comparison/NestClock.lean) proves that even $b$ applications of the score to VectorClock.low fall strictly short of the new global lower endpoint, where $b$ is the new reserve. The [upper endpoint](Shift.md) is unchanged. The comparison passed 194 checks and the main audit passed 3,421. See the [source review](PRIOR_ART.md#nested-counters-with-variable-depth). This gives no exact value for either remaining game.
+
+## Verified checkpoint 103 · a compulsory second pair and the ninth triple
+
+**25 December 2026 UTC.** After two double elongations, [the shorter arm of the next pair](TreeThree/AfterSpikeFirst.lean) must itself be a double elongation. The eight locally legal partners with this arm reduce to [one in every optimum](AfterSpike.md). A single active branch ending with three tips wins. The comparison retains both sorts of surviving pairs and uses four copies per term, with no cap on the suffix. [AfterSpike.length](TreeThree/AfterSpikeForced.lean) removes that decision from the length calculation. The main run passed 3,521 axiom checks, both focused statements and all 36 research programs. The strict residual from $2b+4$, the single-tree levels and the later games remain open. [AfterSpike.allNine](TreeThree/AfterSpikeBridge.lean) now links nine consecutive positions in the original game, ending at turn 844,424,930,131,980. [The source review](PRIOR_ART.md#the-second-strict-pair) distinguishes earlier constructions from this universal result. Neither global estimate changes.
 
 ## Parallel investigations · drafts and finite tests
 

@@ -4156,6 +4156,123 @@ import TreeThree
 #print axioms TreeThree.FanCut.five
 #check TreeThree.FanCut.uppercase
 #print axioms TreeThree.FanCut.uppercase
+#print axioms TreeThree.AfterSpike.raised
+#print axioms TreeThree.AfterSpike.armsPlay
+#check TreeThree.AfterSpike.Render.back
+#print axioms TreeThree.AfterSpike.Render.back
+#print axioms TreeThree.AfterSpike.spikeBig
+#print axioms TreeThree.AfterSpike.spikeSize
+#print axioms TreeThree.AfterSpike.spikeBox
+#print axioms TreeThree.AfterSpike.boxSize
+#print axioms TreeThree.AfterSpike.boxBig
+#print axioms TreeThree.AfterSpike.stopBox
+#print axioms TreeThree.AfterSpike.Mark.upward
+#print axioms TreeThree.AfterSpike.stopWarm
+#print axioms TreeThree.AfterSpike.position
+#check TreeThree.AfterSpike.allNine
+#print axioms TreeThree.AfterSpike.allNine
+#check TreeThree.AfterSpike.uppercase
+#print axioms TreeThree.AfterSpike.uppercase
+#print axioms TreeThree.AfterSpike.clear
+#print axioms TreeThree.AfterSpike.change
+#print axioms TreeThree.AfterSpike.Change.valid
+#print axioms TreeThree.AfterSpike.Change.cost
+#print axioms TreeThree.AfterSpike.Change.excludes
+#print axioms TreeThree.AfterSpike.Change.back
+#print axioms TreeThree.AfterSpikeCode.depth
+#print axioms TreeThree.AfterSpikeCode.price
+#print axioms TreeThree.AfterSpikeCode.coords
+#print axioms TreeThree.AfterSpikeCode.reflect
+#print axioms TreeThree.AfterSpikeCode.misses
+#print axioms TreeThree.AfterSpikeCode.simple
+#print axioms TreeThree.AfterSpikeCode.onePrice
+#print axioms TreeThree.AfterSpikeCode.oneReflect
+#print axioms TreeThree.AfterSpikeCode.noAbove
+#print axioms TreeThree.AfterSpikeCode.oneArm
+#print axioms TreeThree.AfterSpikeCode.payload
+#print axioms TreeThree.AfterSpikeCode.terminal
+#check TreeThree.AfterSpike.defeat
+#print axioms TreeThree.AfterSpike.defeat
+#print axioms TreeThree.AfterSpike.graftCase
+#print axioms TreeThree.AfterSpike.yLift
+#print axioms TreeThree.AfterSpike.kSafe
+#print axioms TreeThree.AfterSpike.doubleCase
+#print axioms TreeThree.AfterSpike.excludeSeed
+#print axioms TreeThree.AfterSpike.small
+#check TreeThree.AfterSpike.common
+#print axioms TreeThree.AfterSpike.common
+#check TreeThree.AfterSpike.firstTwoFixed
+#print axioms TreeThree.AfterSpike.firstTwoFixed
+#check TreeThree.AfterSpike.ninthSize
+#print axioms TreeThree.AfterSpike.ninthSize
+#check TreeThree.AfterSpike.four
+#print axioms TreeThree.AfterSpike.four
+#check TreeThree.AfterSpike.encoders
+#print axioms TreeThree.AfterSpike.encoders
+#check TreeThree.AfterSpike.forced
+#print axioms TreeThree.AfterSpike.forced
+#print axioms TreeThree.AfterSpike.nonempty
+#check TreeThree.AfterSpike.firstTwo
+#print axioms TreeThree.AfterSpike.firstTwo
+#print axioms TreeThree.AfterSpike.after
+#check TreeThree.AfterSpike.length
+#print axioms TreeThree.AfterSpike.length
+#print axioms TreeThree.AfterSpike.batchLen
+#print axioms TreeThree.AfterSpike.batchMem
+#print axioms TreeThree.AfterSpike.batchPlay
+#check TreeThree.AfterSpike.fourfold
+#print axioms TreeThree.AfterSpike.fourfold
+#print axioms TreeThree.AfterSpike.render
+#print axioms TreeThree.AfterSpike.Render.valid
+#print axioms TreeThree.AfterSpike.Render.fee
+#print axioms TreeThree.AfterSpike.Render.legal
+#print axioms TreeThree.AfterSpike.Render.exclude
+#print axioms TreeThree.AfterSpikeLift.liftFull
+#print axioms TreeThree.AfterSpikeLift.lift
+#print axioms TreeThree.AfterSpikeLift.packetSize
+#print axioms TreeThree.AfterSpikeLift.codeSize
+#print axioms TreeThree.AfterSpikeLift.matchesAtRoot
+#print axioms TreeThree.AfterSpikeLift.codeSafe
+#print axioms TreeThree.AfterSpikeLift.codeOmit
+#print axioms TreeThree.AfterSpikeLift.codeDepth
+#print axioms TreeThree.AfterSpikeLift.codeCeiling
+#print axioms TreeThree.AfterSpike.partnerSize
+#print axioms TreeThree.AfterSpike.singleArm
+#print axioms TreeThree.AfterSpike.fourVertex
+#print axioms TreeThree.AfterSpike.partners
+#check TreeThree.AfterSpike.eight
+#print axioms TreeThree.AfterSpike.eight
+#print axioms TreeThree.AfterSpike.partnerValid
+#print axioms TreeThree.AfterSpike.partnerDistinct
+#print axioms TreeThree.AfterSpike.partnerLegal
+#print axioms TreeThree.AfterSpike.partnerRowDistinct
+#check TreeThree.AfterSpike.uniquePartner
+#print axioms TreeThree.AfterSpike.uniquePartner
+#print axioms TreeThree.AfterSpike.payload
+#print axioms TreeThree.AfterSpike.remaining
+#check TreeThree.AfterSpike.classify
+#print axioms TreeThree.AfterSpike.classify
+#print axioms TreeThree.AfterSpike.replay
+#print axioms TreeThree.AfterSpike.replacement
+#print axioms TreeThree.AfterSpike.cannot
+#print axioms TreeThree.AfterSpike.shortCases
+#print axioms TreeThree.AfterSpike.sideStrip
+#print axioms TreeThree.AfterSpike.sideLength
+#print axioms TreeThree.AfterSpike.sideCode
+#print axioms TreeThree.AfterSpike.sideCase
+#print axioms TreeThree.AfterSpike.supplyLong
+#print axioms TreeThree.AfterSpike.supply
+#print axioms TreeThree.AfterSpikeCode.Input.sub
+#print axioms TreeThree.AfterSpikeCode.compile
+#print axioms TreeThree.AfterSpikeCode.compileOmitting
+#print axioms TreeThree.AfterSpike.strictPayload
+#print axioms TreeThree.AfterSpike.warmVariables
+#print axioms TreeThree.AfterSpike.WarmRow.exclude
+#print axioms TreeThree.AfterSpike.WarmArm.dive
+#print axioms TreeThree.AfterSpike.WarmArm.notPack
+#print axioms TreeThree.AfterSpike.warmLong
+#check TreeThree.AfterSpike.warmSupply
+#print axioms TreeThree.AfterSpike.warmSupply
 #print axioms TreeThree.FanCut.arity
 #print axioms TreeThree.FanCut.bigD
 #print axioms TreeThree.FanCut.Domain.down

@@ -34,6 +34,8 @@ import TreeThree.InsideBridge
 import TreeThree.InsideNext
 import TreeThree.InsideFiveBridge
 import TreeThree.FanRows
+import TreeThree.AfterSpikeRemaining
+import TreeThree.AfterSpikeBridge
 import TreeThree.TaxLeapFinal
 import TreeThree.ShiftTax
 import TreeThree.TagPeakFirst
@@ -737,6 +739,40 @@ open Lean
 #print axioms TreeThree.FanCut.five
 #check TreeThree.FanCut.uppercase
 #print axioms TreeThree.FanCut.uppercase
+#check TreeThree.AfterSpike.common
+#print axioms TreeThree.AfterSpike.common
+#check TreeThree.AfterSpike.eight
+#print axioms TreeThree.AfterSpike.eight
+#check TreeThree.AfterSpike.uniquePartner
+#print axioms TreeThree.AfterSpike.uniquePartner
+#check TreeThree.AfterSpike.warmSupply
+#print axioms TreeThree.AfterSpike.warmSupply
+#check TreeThree.AfterSpike.Render.back
+#print axioms TreeThree.AfterSpike.Render.back
+#check TreeThree.AfterSpike.fourfold
+#print axioms TreeThree.AfterSpike.fourfold
+#check TreeThree.AfterSpike.defeat
+#print axioms TreeThree.AfterSpike.defeat
+#check TreeThree.AfterSpike.encoders
+#print axioms TreeThree.AfterSpike.encoders
+#check TreeThree.AfterSpike.forced
+#print axioms TreeThree.AfterSpike.forced
+#check TreeThree.AfterSpike.firstTwo
+#print axioms TreeThree.AfterSpike.firstTwo
+#check TreeThree.AfterSpike.length
+#print axioms TreeThree.AfterSpike.length
+#check TreeThree.AfterSpike.classify
+#print axioms TreeThree.AfterSpike.classify
+#check TreeThree.AfterSpike.firstTwoFixed
+#print axioms TreeThree.AfterSpike.firstTwoFixed
+#check TreeThree.AfterSpike.ninthSize
+#print axioms TreeThree.AfterSpike.ninthSize
+#check TreeThree.AfterSpike.four
+#print axioms TreeThree.AfterSpike.four
+#check TreeThree.AfterSpike.allNine
+#print axioms TreeThree.AfterSpike.allNine
+#check TreeThree.AfterSpike.uppercase
+#print axioms TreeThree.AfterSpike.uppercase
 #check TreeThree.ShiftTax.concatenate
 #print axioms TreeThree.ShiftTax.concatenate
 #check TreeThree.ShiftTax.capacity
@@ -1256,6 +1292,23 @@ run_cmd do
     CollectAxioms.collect ``TreeThree.FanCut.pairRow
     CollectAxioms.collect ``TreeThree.FanCut.five
     CollectAxioms.collect ``TreeThree.FanCut.uppercase
+    CollectAxioms.collect ``TreeThree.AfterSpike.common
+    CollectAxioms.collect ``TreeThree.AfterSpike.eight
+    CollectAxioms.collect ``TreeThree.AfterSpike.uniquePartner
+    CollectAxioms.collect ``TreeThree.AfterSpike.warmSupply
+    CollectAxioms.collect ``TreeThree.AfterSpike.Render.back
+    CollectAxioms.collect ``TreeThree.AfterSpike.fourfold
+    CollectAxioms.collect ``TreeThree.AfterSpike.defeat
+    CollectAxioms.collect ``TreeThree.AfterSpike.encoders
+    CollectAxioms.collect ``TreeThree.AfterSpike.forced
+    CollectAxioms.collect ``TreeThree.AfterSpike.firstTwo
+    CollectAxioms.collect ``TreeThree.AfterSpike.length
+    CollectAxioms.collect ``TreeThree.AfterSpike.classify
+    CollectAxioms.collect ``TreeThree.AfterSpike.firstTwoFixed
+    CollectAxioms.collect ``TreeThree.AfterSpike.ninthSize
+    CollectAxioms.collect ``TreeThree.AfterSpike.four
+    CollectAxioms.collect ``TreeThree.AfterSpike.allNine
+    CollectAxioms.collect ``TreeThree.AfterSpike.uppercase
     CollectAxioms.collect ``TreeThree.ShiftTax.concatenate
     CollectAxioms.collect ``TreeThree.ShiftTax.capacity
     CollectAxioms.collect ``TreeThree.ShiftTax.upper
