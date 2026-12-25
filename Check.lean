@@ -4173,6 +4173,72 @@ import TreeThree
 #print axioms TreeThree.AfterSpike.allNine
 #check TreeThree.AfterSpike.uppercase
 #print axioms TreeThree.AfterSpike.uppercase
+#print axioms TreeThree.AfterSpike.entered
+#print axioms TreeThree.AfterSpike.Reach.low
+#print axioms TreeThree.AfterSpike.stoppedBelow
+#print axioms TreeThree.AfterSpike.freeRow
+#print axioms TreeThree.AfterSpike.Gate.blocked
+#check TreeThree.AfterSpike.threeEleven
+#print axioms TreeThree.AfterSpike.threeEleven
+#check TreeThree.AfterSpike.allEleven
+#print axioms TreeThree.AfterSpike.allEleven
+#check TreeThree.AfterSpike.uppercaseNext
+#print axioms TreeThree.AfterSpike.uppercaseNext
+#print axioms TreeThree.AfterSpike.tenthSize
+#print axioms TreeThree.AfterSpike.eleventhSize
+#check TreeThree.AfterSpike.firstFour
+#print axioms TreeThree.AfterSpike.firstFour
+#check TreeThree.AfterSpike.firstFourFixed
+#print axioms TreeThree.AfterSpike.firstFourFixed
+#print axioms TreeThree.AfterSpike.six
+#check TreeThree.AfterSpike.Gate.affordable
+#print axioms TreeThree.AfterSpike.Gate.affordable
+#check TreeThree.AfterSpike.firstReach
+#print axioms TreeThree.AfterSpike.firstReach
+#print axioms TreeThree.AfterSpike.CutAt.limit
+#print axioms TreeThree.AfterSpike.Small.below
+#check TreeThree.AfterSpike.cutAt
+#print axioms TreeThree.AfterSpike.cutAt
+#check TreeThree.AfterSpike.fillers
+#print axioms TreeThree.AfterSpike.fillers
+#check TreeThree.AfterSpike.openSlot
+#print axioms TreeThree.AfterSpike.openSlot
+#print axioms TreeThree.AfterSpike.squareFromDelay
+#print axioms TreeThree.AfterSpike.nextFromDelay
+#print axioms TreeThree.AfterSpike.placed
+#print axioms TreeThree.AfterSpike.squarePlaced
+#print axioms TreeThree.AfterSpike.Over.map
+#print axioms TreeThree.AfterSpike.Over.down
+#print axioms TreeThree.AfterSpike.Over.ban
+#print axioms TreeThree.AfterSpike.High.down
+#print axioms TreeThree.AfterSpike.High.map
+#print axioms TreeThree.AfterSpike.wide
+#check TreeThree.AfterSpike.longDelay
+#print axioms TreeThree.AfterSpike.longDelay
+#print axioms TreeThree.AfterSpike.afterSquare
+#check TreeThree.AfterSpike.delayStart
+#print axioms TreeThree.AfterSpike.delayStart
+#check TreeThree.AfterSpike.delayLength
+#print axioms TreeThree.AfterSpike.delayLength
+#check TreeThree.AfterSpike.moveHigh
+#print axioms TreeThree.AfterSpike.moveHigh
+#print axioms TreeThree.AfterSpike.reserveSize
+#check TreeThree.AfterSpike.Gate.wait
+#print axioms TreeThree.AfterSpike.Gate.wait
+#print axioms TreeThree.AfterSpike.Gate.allow
+#print axioms TreeThree.AfterSpike.Shift.live
+#print axioms TreeThree.AfterSpike.Gate.translate
+#print axioms TreeThree.AfterSpike.Gate.play
+#print axioms TreeThree.AfterSpike.Gate.shift
+#print axioms TreeThree.AfterSpike.Shift.info
+#print axioms TreeThree.AfterSpike.Shift.back
+#print axioms TreeThree.AfterSpike.Shift.reject
+#check TreeThree.AfterSpike.highSupply
+#print axioms TreeThree.AfterSpike.highSupply
+#print axioms TreeThree.AfterSpike.unaryArm
+#print axioms TreeThree.AfterSpike.branchArm
+#check TreeThree.AfterSpike.trim
+#print axioms TreeThree.AfterSpike.trim
 #print axioms TreeThree.AfterSpike.clear
 #print axioms TreeThree.AfterSpike.change
 #print axioms TreeThree.AfterSpike.Change.valid

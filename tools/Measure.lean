@@ -36,6 +36,7 @@ import TreeThree.InsideFiveBridge
 import TreeThree.FanRows
 import TreeThree.AfterSpikeRemaining
 import TreeThree.AfterSpikeBridge
+import TreeThree.DelayBridge
 import TreeThree.TaxLeapFinal
 import TreeThree.ShiftTax
 import TreeThree.TagPeakFirst
@@ -773,6 +774,40 @@ open Lean
 #print axioms TreeThree.AfterSpike.allNine
 #check TreeThree.AfterSpike.uppercase
 #print axioms TreeThree.AfterSpike.uppercase
+#check TreeThree.AfterSpike.openSlot
+#print axioms TreeThree.AfterSpike.openSlot
+#check TreeThree.AfterSpike.highSupply
+#print axioms TreeThree.AfterSpike.highSupply
+#check TreeThree.AfterSpike.trim
+#print axioms TreeThree.AfterSpike.trim
+#check TreeThree.AfterSpike.fillers
+#print axioms TreeThree.AfterSpike.fillers
+#check TreeThree.AfterSpike.moveHigh
+#print axioms TreeThree.AfterSpike.moveHigh
+#check TreeThree.AfterSpike.Gate.wait
+#print axioms TreeThree.AfterSpike.Gate.wait
+#check TreeThree.AfterSpike.Gate.affordable
+#print axioms TreeThree.AfterSpike.Gate.affordable
+#check TreeThree.AfterSpike.firstReach
+#print axioms TreeThree.AfterSpike.firstReach
+#check TreeThree.AfterSpike.cutAt
+#print axioms TreeThree.AfterSpike.cutAt
+#check TreeThree.AfterSpike.longDelay
+#print axioms TreeThree.AfterSpike.longDelay
+#check TreeThree.AfterSpike.delayStart
+#print axioms TreeThree.AfterSpike.delayStart
+#check TreeThree.AfterSpike.delayLength
+#print axioms TreeThree.AfterSpike.delayLength
+#check TreeThree.AfterSpike.firstFour
+#print axioms TreeThree.AfterSpike.firstFour
+#check TreeThree.AfterSpike.firstFourFixed
+#print axioms TreeThree.AfterSpike.firstFourFixed
+#check TreeThree.AfterSpike.threeEleven
+#print axioms TreeThree.AfterSpike.threeEleven
+#check TreeThree.AfterSpike.allEleven
+#print axioms TreeThree.AfterSpike.allEleven
+#check TreeThree.AfterSpike.uppercaseNext
+#print axioms TreeThree.AfterSpike.uppercaseNext
 #check TreeThree.ShiftTax.concatenate
 #print axioms TreeThree.ShiftTax.concatenate
 #check TreeThree.ShiftTax.capacity
@@ -1309,6 +1344,23 @@ run_cmd do
     CollectAxioms.collect ``TreeThree.AfterSpike.four
     CollectAxioms.collect ``TreeThree.AfterSpike.allNine
     CollectAxioms.collect ``TreeThree.AfterSpike.uppercase
+    CollectAxioms.collect ``TreeThree.AfterSpike.openSlot
+    CollectAxioms.collect ``TreeThree.AfterSpike.highSupply
+    CollectAxioms.collect ``TreeThree.AfterSpike.trim
+    CollectAxioms.collect ``TreeThree.AfterSpike.fillers
+    CollectAxioms.collect ``TreeThree.AfterSpike.moveHigh
+    CollectAxioms.collect ``TreeThree.AfterSpike.Gate.wait
+    CollectAxioms.collect ``TreeThree.AfterSpike.Gate.affordable
+    CollectAxioms.collect ``TreeThree.AfterSpike.firstReach
+    CollectAxioms.collect ``TreeThree.AfterSpike.cutAt
+    CollectAxioms.collect ``TreeThree.AfterSpike.longDelay
+    CollectAxioms.collect ``TreeThree.AfterSpike.delayStart
+    CollectAxioms.collect ``TreeThree.AfterSpike.delayLength
+    CollectAxioms.collect ``TreeThree.AfterSpike.firstFour
+    CollectAxioms.collect ``TreeThree.AfterSpike.firstFourFixed
+    CollectAxioms.collect ``TreeThree.AfterSpike.threeEleven
+    CollectAxioms.collect ``TreeThree.AfterSpike.allEleven
+    CollectAxioms.collect ``TreeThree.AfterSpike.uppercaseNext
     CollectAxioms.collect ``TreeThree.ShiftTax.concatenate
     CollectAxioms.collect ``TreeThree.ShiftTax.capacity
     CollectAxioms.collect ``TreeThree.ShiftTax.upper

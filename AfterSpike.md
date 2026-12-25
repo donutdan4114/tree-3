@@ -122,6 +122,6 @@ The combs are binary and have no vertex with two nonleaf children. The [terminal
 
 [AfterSpikeFixed](TreeThree/AfterSpikeFixed.lean) transports both pairs without changing their places in the list. [AfterSpike.allNine and uppercase](TreeThree/AfterSpikeBridge.lean) use one colour choice and one embedding of the block for all positions. Triple nine costs $3b+7$ and the original tree adds five vertices. The two side patterns are known to occur in optimal Three plays. The theorem for the original game is universal over its optima and does not require a separate realization claim for both sides.
 
-The second pair in the replacement prefix, $(M_0,M_0)$, is a device in the proof. Its use here does not force it to be the third pair. [Finite regression](tools/after_spike.py) checks 2,155,042 ordered packet comparisons and 22,667 variable code comparisons at degrees four through six. These are small examples of the coding rules. Only the Lean argument establishes the forced move at the actual start.
+The second pair in the replacement prefix, $(M_0,M_0)$, is a device in the proof. A [separate delay argument](Delay.md) now proves it must be the third pair. [Finite regression](tools/after_spike.py) checks 2,155,042 ordered packet comparisons and 22,667 variable code comparisons at degrees four through six. These are small examples of the coding rules. Only the Lean argument establishes the forced move at the actual start.
 
 [Source and reviewer notes](PRIOR_ART.md#the-second-strict-pair) · [Research index](RESEARCH.md) · [Main audit](verification.txt)

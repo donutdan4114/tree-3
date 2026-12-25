@@ -1,6 +1,6 @@
 # TREE(3) and the exact value of lowercase tree(3) in Lean 4
 
-**The exact value of uppercase TREE(3) remains unknown.** [Lean now divides the first unresolved block into two separately optimal games](MarkedBlock.md) after the first two moves. Every longest play finishes the first game before starting the second. The first game has one distinguished arm and two interchangeable arms. [Its first two pairs are forced](AfterSpike.md). This fixes the eighth and ninth moves of the block for each of the two preceding patterns. [One theorem](TreeThree/AfterSpikeBridge.lean) links all nine moves, through turn 844,424,930,131,980. [Five later stretches contain the same compulsory family](InsideFive.md). Each single-tree stretch must follow [the same descending order of 281,474,976,710,654 levels](FanCut.md). Both game lengths remain to be evaluated.
+**The exact value of uppercase TREE(3) remains unknown.** [Lean now divides the first unresolved block into two separately optimal games](MarkedBlock.md) after the first two moves. Every longest play finishes the first game before starting the second. The first game has one distinguished arm and two interchangeable arms. [Its first three pairs are forced](Delay.md). That fixes moves eight through ten for each preceding pattern. [One theorem](TreeThree/DelayBridge.lean) also fixes the size and two exclusions for the unresolved branch on move eleven, at turn 844,424,930,131,982. [Five later stretches contain the same compulsory family](InsideFive.md). Each single-tree stretch must follow [the same descending order of 281,474,976,710,654 levels](FanCut.md). Both game lengths remain to be evaluated.
 
 **The global lower bound has increased.** A [new construction](NestBound.md) lets each counter run its own list of counters. It can also increase the nesting depth as play progresses. The first phase alone covers the previous reserve. [Lean verifies a strict improvement](comparison/NestClock.lean) while retaining the [smaller upper bound](Shift.md).
 
@@ -33,6 +33,9 @@ The right side shows the manuscript's main upper bound. The upper bound $U$ also
 | 844,424,930,131,977 | 844,424,930,131,977 | A [three-vertex fork or path](FivePair.md) sits beside the large star. The other two arms are elongated stars. |
 | 844,424,930,131,978 | 844,424,930,131,978 | A four-vertex path follows the fork, or a four-vertex star follows the path. The other two arms stay the same. |
 | 844,424,930,131,979 | 844,424,930,131,979 | [Two stars each have two lengthened leaves](InsideOpening.md). Beside the large star sits a three-vertex path after the four-vertex path, or a three-vertex fork after the four-vertex star. |
+| 844,424,930,131,980 | 844,424,930,131,980 | [One double elongation stays](AfterSpike.md). On the other star, one original leaf now has three children. |
+| 844,424,930,131,981 | 844,424,930,131,981 | [Both stars now have the same shape](Delay.md). Each has one branch ending in three tips. |
+| 844,424,930,131,982 | 844,424,930,131,982 | The double elongation returns. Its partner has 281,474,976,710,660 vertices and avoids both preceding shapes. |
 
 [Five-page research note](paper/weak-tree.pdf) · [Detailed proof guide](WeakOpening.md) · [Lean proof of the transition](TreeThree/WeakBlock.lean) · [Reproduce the verification](#reproduce-the-verification)
 
@@ -63,6 +66,8 @@ Let $a(r)$ be the longest play of the two middle trees with $r$ spare vertices. 
 **Which pair wins the first move?** Each tree has 281,474,976,710,657 vertices. Four shapes give ten unordered pairs. [Every longest play uses all ten](StrictSeeds.md), but [only one can come first](InsideOpening.md). Lengthen two different leaves of a star by one edge each and take two copies. Against any of the other nine openings, Lean constructs a longer play by encoding every remaining move of the strict segment four times. After this forced pair, at least one tree in every remaining pair must avoid the double elongation. The length of that continuation is open.
 
 **What comes second?** Keep one double elongation. On the other star choose a single leaf and give it three children. [Lean proves this pair is compulsory](AfterSpike.md). Once the shorter tree is fixed, eight partners fit the budget. For each of the seven rivals, we can build a longer play that reuses the rival’s entire continuation. [The exact remaining game](AfterSpike.md#the-exact-residual) starts with 562,949,953,421,316 vertices to share between the two trees. Its length is unknown.
+
+**What forces the third pair?** A family of small trees must wait at least $2^{844424930131966998}$ moves from the restart after the second pair. That leaves only one pair that fits immediately. [The proof](Delay.md) keeps the entire continuation while comparing alternatives. The fourth pair still has 46 locally possible partners in a separate finite count. We do not yet know which can occur in a longest play.
 
 **What must appear in all five rows?** Call a tree middle if it contains the elongated star $Y$ but misses the plain star $E$ of the same size $b=2^{48}$. Take any middle tree on at most $b+5+2^{1000(3b-1)}$ vertices. [Lean proves](TreeThree/InsideFiveBridge.lean) it must occur beside $Y$ with each of the five successive fixed trees in every longest TREE(3) play. [A counting formula](InsideFive.md) gives the number of these compulsory terms. The complete set of larger trees is still unknown.
 
@@ -196,7 +201,7 @@ The focused check prints the definitions, `exactWeakThree` and `adjacentSizes` w
 ./verify.sh
 ```
 
-The [recorded run](verification.txt) reports `Passed 3521 axiom checks.` and `Opening counts match through size 7.` The [driver](verify.sh) builds the Lean extension, runs [Check.lean](Check.lean) and checks the axioms of 3,521 distinct declarations, followed by the two statements in [CheckWeak.lean](CheckWeak.lean). The driver also checks for an explicit report when Lean uses no axioms. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. An [independent Python enumeration](check_opening.py) checks small opening cases. The [spine test](check_spine.py) also checks 97,344 ordered pairs of small trees and 7,488 fork exclusions. The [ranked test](check_band.py) checks 179,776 ordered pairs with 36,799 embeddings.
+The [recorded run](verification.txt) reports `Passed 3570 axiom checks.` and `Opening counts match through size 7.` The [driver](verify.sh) builds the Lean extension, runs [Check.lean](Check.lean) and checks the axioms of 3,570 distinct declarations, followed by the two statements in [CheckWeak.lean](CheckWeak.lean). The driver also checks for an explicit report when Lean uses no axioms. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. An [independent Python enumeration](check_opening.py) checks small opening cases. The [spine test](check_spine.py) also checks 97,344 ordered pairs of small trees and 7,488 fork exclusions. The [ranked test](check_band.py) checks 179,776 ordered pairs with 36,799 embeddings.
 
 **For the December comparison**, run `./comparison/verify.sh` after the main build. This downloads a pinned [third-party source archive](https://tree3-bounds.ryansim92.chatgpt.site/review/) and builds it in a temporary directory. [Instructions and checksum](Comparison.md#reproduction) · [194 additional checks](comparison/verification.txt)
 
@@ -224,7 +229,7 @@ These commands measure the proofs of the interval, opening results, earlier boun
 
 ```sh
 mkdir -p work
-lake build TreeThree.StarFinal TreeThree.OneArm TreeThree.NestWidth TreeThree.AfterSpikeBridge TreeThree.AfterSpikeRemaining TreeThree.FourthFan TreeThree.SecondThird TreeThree.OpeningSixCap \
+lake build TreeThree.StarFinal TreeThree.OneArm TreeThree.NestWidth TreeThree.DelayBridge TreeThree.AfterSpikeBridge TreeThree.AfterSpikeRemaining TreeThree.FourthFan TreeThree.SecondThird TreeThree.OpeningSixCap \
   TreeThree.TrioNextAdaptive TreeThree.ScoreRun TreeThree.GuardWidth \
   TreeThree.TaxLeapFinal TreeThree.TagPeakFirst TreeThree.TagExactFinal TreeThree.HyperSpread
 lake env lean tools/Measure.lean > work/deps.log
@@ -232,7 +237,7 @@ head -n 24 work/deps.log
 python3 tools/measure.py
 ```
 
-The main project extension has 120,846 lines in 1,019 Lean files, with 8,106 explicit theorems or lemmas by a line-based count. The 25 files on opening recovery and capped play account for 3,021 lines and 154 theorems or lemmas. The 262 files on the three-star opening add 27,210 lines and 1,568 theorems or lemmas. The three files on binary triples and local extensions add 676 lines. The 21 modules on guarded plays and 14 on local upper bounds account for 4,862 lines. The [measurement report](tools/counts.txt) separates the core source, imported libraries and verification drivers. The 39 files for lowercase three and its transition account for 4,470 lines and use earlier shared results. The [external comparison](comparison) adds 6,943 lines in 35 separately checked files. The address translation adds 67 lines. Line counts include comments and blank lines.
+The main project extension has 122,322 lines in 1,035 Lean files, with 8,172 explicit theorems or lemmas by a line-based count. The 25 files on opening recovery and capped play account for 3,021 lines and 154 theorems or lemmas. The 278 files on the three-star opening add 28,685 lines and 1,634 theorems or lemmas. The three files on binary triples and local extensions add 676 lines. The 21 modules on guarded plays and 14 on local upper bounds account for 4,862 lines. The [measurement report](tools/counts.txt) separates the core source, imported libraries and verification drivers. The 39 files for lowercase three and its transition account for 4,470 lines and use earlier shared results. The [external comparison](comparison) adds 6,943 lines in 35 separately checked files. The address translation adds 67 lines. Line counts include comments and blank lines.
 
 </details>
 

@@ -1,6 +1,6 @@
 # Two double elongations must come first
 
-[The second pair](AfterSpike.md) is now also forced. The first two choices in the construction below are compulsory in every optimum at the actual pair start. The third choice remains open.
+[The second pair](AfterSpike.md) is now also forced. The [first three choices](Delay.md) in the construction below are compulsory in every optimum at the actual pair start.
 
 **24 December 2026 UTC.** At the first input in the [five-row formula](FivePair.md) there were ten choices for the first pair. **Only one can start a longest play.** Lengthen two different leaves of a star by one edge each, then take two copies of the resulting tree. This settles the [one-pair test](StrictSeeds.md) in the unrestricted game. The proof compares whole continuations, with no limit on the number of moves or on the eventual size of a tree.
 
