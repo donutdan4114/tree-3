@@ -1,5 +1,7 @@
 # Several counters on one root
 
+[The later comparison](NestBound.md) raises the lower endpoint from VectorClock and retains the upper endpoint from ShiftClock. The formulas below record the earlier result.
+
 **Lean verifies the path and star construction and a stronger global lower bound.** This extends the [single leaf countdown](Graft.md). The alternative using the weak tail as an alphabet remains a paper proposal. See [the quantitative comparison](#the-verified-comparison).
 
 Use the notation and actual starting allowance of [Graft](Graft.md), including the two unary parents above each tag. Write $a=|A|$, $N=w(x)$ and $L=G(10)$ in this note. Start after the preliminary play at allowance $6a+10$. The following rows precede all the original $N$ rows.

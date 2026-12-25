@@ -4,6 +4,7 @@ import TreeThree.GuardWidth
 import TreeThree.PrefixWidth
 import TreeThree.GraftWidth
 import TreeThree.VectorWidth
+import TreeThree.NestWidth
 import TreeThree.BinaryDelay
 import TreeThree.FourthFan
 import TreeThree.OneArm
@@ -126,6 +127,26 @@ open Lean
 #print axioms TreeThree.VectorWidth.reserve
 #check TreeThree.VectorWidth.capacity
 #print axioms TreeThree.VectorWidth.capacity
+#check TreeThree.NestLetters.alphabet
+#print axioms TreeThree.NestLetters.alphabet
+#check TreeThree.NestGrowth.covers
+#print axioms TreeThree.NestGrowth.covers
+#check TreeThree.NestRun.stages
+#print axioms TreeThree.NestRun.stages
+#check TreeThree.NestRun.launch
+#print axioms TreeThree.NestRun.launch
+#check TreeThree.NestRun.bound
+#print axioms TreeThree.NestRun.bound
+#check TreeThree.NestRun.actual
+#print axioms TreeThree.NestRun.actual
+#check TreeThree.NestWidth.firstPhase
+#print axioms TreeThree.NestWidth.firstPhase
+#check TreeThree.NestWidth.surplus
+#print axioms TreeThree.NestWidth.surplus
+#check TreeThree.NestWidth.reserve
+#print axioms TreeThree.NestWidth.reserve
+#check TreeThree.NestWidth.capacity
+#print axioms TreeThree.NestWidth.capacity
 #check TreeThree.MixCode.longer
 #print axioms TreeThree.MixCode.longer
 #check TreeThree.OneArm.forced
@@ -930,6 +951,16 @@ run_cmd do
     CollectAxioms.collect ``TreeThree.VectorWidth.surplus
     CollectAxioms.collect ``TreeThree.VectorWidth.reserve
     CollectAxioms.collect ``TreeThree.VectorWidth.capacity
+    CollectAxioms.collect ``TreeThree.NestLetters.alphabet
+    CollectAxioms.collect ``TreeThree.NestGrowth.covers
+    CollectAxioms.collect ``TreeThree.NestRun.stages
+    CollectAxioms.collect ``TreeThree.NestRun.launch
+    CollectAxioms.collect ``TreeThree.NestRun.bound
+    CollectAxioms.collect ``TreeThree.NestRun.actual
+    CollectAxioms.collect ``TreeThree.NestWidth.firstPhase
+    CollectAxioms.collect ``TreeThree.NestWidth.surplus
+    CollectAxioms.collect ``TreeThree.NestWidth.reserve
+    CollectAxioms.collect ``TreeThree.NestWidth.capacity
     CollectAxioms.collect ``TreeThree.MixCode.longer
     CollectAxioms.collect ``TreeThree.OneArm.forced
     CollectAxioms.collect ``TreeThree.OneArm.actual

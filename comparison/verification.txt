@@ -258,4 +258,22 @@ TreeBounds.ShiftClock.separation :
 'TreeBounds.ShiftClock.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeBounds.ShiftClock.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeBounds.ShiftClock.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 183 comparison axiom checks.
+TreeBounds.NestClock.interval :
+  VectorClock.low < low ∧ low ≤ FriedmanOrderBridge.TREE 3 ∧ FriedmanOrderBridge.TREE 3 ≤ ShiftClock.high
+TreeBounds.NestClock.separation :
+  NestGrowth.phi^[NestRun.phases - 1] VectorWidth.bank < bank ∧
+    score^[bank] VectorClock.low < low ∧
+      low ≤ FriedmanOrderBridge.TREE 3 ∧
+        FriedmanOrderBridge.TREE 3 ≤ ShiftClock.high ∧ score^[ShiftClock.high] ShiftClock.high ≤ Fresh.high
+'TreeBounds.NestClock.funds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.NestClock.oldCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.NestClock.possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.NestClock.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.NestClock.improves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.NestClock.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.NestClock.previous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.NestClock.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.NestClock.lowerGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.NestClock.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBounds.NestClock.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 194 comparison axiom checks.

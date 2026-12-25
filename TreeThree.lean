@@ -4,6 +4,7 @@ import TreeThree.GuardWidth
 import TreeThree.PrefixWidth
 import TreeThree.GraftWidth
 import TreeThree.VectorWidth
+import TreeThree.NestWidth
 import TreeThree.BinaryDelay
 import TreeThree.FourthFan
 import TreeThree.OneArm

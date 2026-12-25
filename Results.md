@@ -2,7 +2,7 @@
 
 **Uppercase TREE(3) remains unknown. Lowercase tree(3) is exactly 844,424,930,131,960.** See the [five-page note](paper/weak-tree.pdf) and [focused theorem statements](CheckWeak.lean). Lean verifies exactly two optimal openings through turn twelve, strictly tighter bounds on both sides, the exact comb endpoint, and a product identity. The product encodes a search that has not been evaluated at the full horizon. Priority relative to earlier work is unresolved.
 
-[ShiftClock.interval and gap](comparison/ShiftClock.lean) give the [current interval](Shift.md). The [lower endpoint](GraftVectors.md) stays the same. Applying the score to the new upper endpoint as many times as the endpoint itself still fits inside the previous upper bound.
+[NestClock.interval and separation](comparison/NestClock.lean) give the [current interval](NestBound.md). One new phase covers the previous reserve from [VectorClock](comparison/VectorClock.lean). Both lower estimates improve. The [smaller upper endpoint](Shift.md) from [ShiftClock](comparison/ShiftClock.lean) is unchanged.
 
 [Fresh.interval and separation](comparison/Fresh.lean) improve the two rounded endpoints from [Refined](Refinement.md). [The previous guide](Fresh.md) gives the exact inequalities and limitations. [Earlier proofs of lowercase tree(3)](PRIOR_ART.md#other-formalizations) include Dstty's complete November Lean proof. [Address.upper](address/Bridge.lean) verifies the weak premise used by another project. Its uppercase bounds use different growth conventions.
 

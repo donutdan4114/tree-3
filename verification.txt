@@ -4058,6 +4058,87 @@ TreeThree.VectorWidth.capacity : TreeThree.VectorWidth.extend + 1 ≤ TreeThree.
 'TreeThree.VectorWidth.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.VectorWidth.previous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.VectorWidth.localGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestLetters.binaryAlphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestLetters.alphabetStrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.NestLetters.alphabet {A : TreeResearch.Tree 1} (big : 8 ≤ A.n) :
+  ∃ Q R C,
+    Q.n = 6 ∧
+      ∀ (i h : ℕ),
+        (C i h).n ≤ 2 * i + h + 4 ∧
+          ¬TreeThree.ProfileTrees.E A (C i h) ∧
+            TreeThree.ProfileTrees.E (R i) (C i h) ∧
+              ¬TreeThree.ProfileTrees.E Q (C i h) ∧
+                (∀ (l : ℕ), i < l → ¬TreeThree.ProfileTrees.E (R l) (C i h)) ∧
+                  ∀ k < h, ¬TreeThree.ProfileTrees.E (C i h) (C i k)
+'TreeThree.NestLetters.alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestCost.openSpace' depends on axioms: [propext]
+'TreeThree.NestCost.closeSpace' depends on axioms: [propext, Quot.sound]
+'TreeThree.NestCost.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestCost.update' depends on axioms: [propext, Quot.sound]
+'TreeThree.NestGrowth.vecGrow' does not depend on any axioms
+'TreeThree.NestGrowth.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestGrowth.rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestGrowth.vecMono' depends on axioms: [propext]
+'TreeThree.NestGrowth.vecDepth' does not depend on any axioms
+'TreeThree.NestGrowth.hMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestGrowth.hDepth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestGrowth.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestGrowth.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.NestGrowth.covers {z : ℕ} (big : 2 ≤ z) :
+  TreeThree.MarkerGrowth.iterate TreeThree.VectorGrowth.diag z z ≤ TreeThree.NestGrowth.phi z
+'TreeThree.NestGrowth.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestRun.Fill.restrict' depends on axioms: [propext, Quot.sound]
+'TreeThree.NestRun.Fill.absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestRun.Fill.record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestRun.digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.NestRun.stages {A Q : TreeResearch.Tree 1} {m : ℕ} {f : Fin m → TreeResearch.Tree 1}
+  {R : ℕ → TreeResearch.Tree 1} {C : ℕ → ℕ → TreeResearch.Tree 1}
+  (a : TreeThree.ProfileTrees.E A (TreeThree.RayShape.node f)) (eq : A.n = (TreeThree.RayShape.node f).n)
+  (ok : TreeThree.NestRun.Valid A Q R C) (k i : ℕ) : TreeThree.NestRun.Stage A f C k i
+'TreeThree.NestRun.stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestRun.seedBig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestRun.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.NestRun.launch {A : TreeResearch.Tree 1} {m k t : ℕ} {f : Fin m → TreeResearch.Tree 1}
+  (a : TreeThree.ProfileTrees.E A (TreeThree.RayShape.node f)) (eq : A.n = (TreeThree.RayShape.node f).n)
+  (big : 8 ≤ A.n) (hk : 1 ≤ k) (fit : 3 * A.n + 40 + 6 * k ≤ t) :
+  TreeThree.VectorRun.Run A f t (TreeThree.MarkerGrowth.iterate TreeThree.NestGrowth.phi k TreeThree.VectorGrowth.seed)
+    fun x => True
+'TreeThree.NestRun.launch' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.NestRun.bound {k t s x : ℕ} {us : List TreeThree.QuadPhase.Trio} (ok : TreeThree.QuadPhase.Play s us)
+  (hx : 7 ≤ x) (hk : 1 ≤ k) (fit : 3 * x + 6 + s ≤ t) (paid : 3 * (x + 1) + 40 + 6 * k ≤ t + us.length) :
+  4 *
+        TreeThree.MarkerGrowth.iterate TreeThree.GuardTriple.gain (TreeThree.GoucherRuns.weak x)
+          (TreeThree.MarkerGrowth.iterate TreeThree.NestGrowth.phi k TreeThree.VectorGrowth.seed) +
+      6 ≤
+    TreeThree.TrioMore.triple t
+'TreeThree.NestRun.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.NestRun.actual : 4 * TreeThree.NestRun.length + 6 ≤ TreeThree.TrioMore.triple TreeThree.Trio.initial
+'TreeThree.NestRun.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestWidth.old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestWidth.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestWidth.previousBank' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.NestWidth.firstPhase : TreeThree.VectorWidth.bank ≤ TreeThree.NestGrowth.phi TreeThree.VectorGrowth.seed
+'TreeThree.NestWidth.firstPhase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestWidth.ahead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestWidth.floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestWidth.larger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestWidth.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestWidth.firstBig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestWidth.secondBig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestWidth.budgetGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestWidth.rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.NestWidth.surplus :
+  TreeThree.MarkerGrowth.iterate TreeThree.NestGrowth.phi (TreeThree.NestRun.phases - 1) TreeThree.VectorWidth.bank <
+    TreeThree.NestWidth.bank
+'TreeThree.NestWidth.surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestWidth.firstStage' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.NestWidth.reserve : 64 * TreeThree.NestWidth.bank ≤ TreeThree.Trio.wide
+'TreeThree.NestWidth.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestWidth.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeThree.NestWidth.capacity : TreeThree.NestWidth.extend + 1 ≤ TreeThree.PhaseBudget.clock
+'TreeThree.NestWidth.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestWidth.previous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeThree.NestWidth.localGap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.FullCode.fullSize' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.FullCode.fullIn' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.FullCode.fullStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -7001,7 +7082,7 @@ TreeThree.ShiftTax.arithmetic :
         TreeThree.ShiftTax.arithmeticHigh < TreeThree.TaxLeap.Diagonal.arithmeticHigh
 'TreeThree.ShiftTax.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TreeThree.ShiftTax.arithmeticPaid' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 3375 axiom checks.
+Passed 3421 axiom checks.
 structure FriedmanOrderBridge.Rooted (q : ℕ) : Type
 number of parameters: 1
 fields:

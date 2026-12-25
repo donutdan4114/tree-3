@@ -15,7 +15,7 @@ spines = {m for m in local if m.startswith('TreeThree.Spine')}
 segments = {m for m in local if m.startswith('TreeThree.Segment')}
 bands = {m for m in local if m.startswith('TreeThree.Band')}
 sweeps = {m for m in local if m.startswith('TreeThree.AfterBand')}
-guarded_rows = {m for m in local if m.startswith(('TreeThree.GuardPair','TreeThree.GuardTriple','TreeThree.GuardWidth','TreeThree.GuardPrefix','TreeThree.PrefixWidth','TreeThree.Graft','TreeThree.Vector'))}
+guarded_rows = {m for m in local if m.startswith(('TreeThree.GuardPair','TreeThree.GuardTriple','TreeThree.GuardWidth','TreeThree.GuardPrefix','TreeThree.PrefixWidth','TreeThree.Graft','TreeThree.Vector'))} | {'TreeThree.'+m for m in 'NestLetters NestCost NestGrowth NestFill NestRun NestPlay NestWidth'.split()}
 guards = {m for m in local if m.startswith('TreeThree.Guard') and m != 'TreeThree.GuardWindow'} - guarded_rows
 fans = {m for m in local if m.startswith('TreeThree.FanGuard')}
 highfans = {m for m in local if m.startswith('TreeThree.HighFan')}
@@ -98,6 +98,7 @@ visit('TreeThree.GuardWidth')
 visit('TreeThree.PrefixWidth')
 visit('TreeThree.GraftWidth')
 visit('TreeThree.VectorWidth')
+visit('TreeThree.NestWidth')
 visit('TreeThree.OneArm')
 visit('TreeThree.StarFinal')
 visit('TreeThree.StarListFinal')

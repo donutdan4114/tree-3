@@ -1,5 +1,7 @@
 # A smaller upper bound for TREE(3)
 
+[The later comparison](NestBound.md) raises the lower endpoint from VectorClock and retains the upper endpoint from ShiftClock. The formulas below record the earlier result.
+
 **Verified 24 December 2026 UTC.** Let $N$ be uppercase TREE(3). Trees have three colours and unordered children. Embeddings are injective, preserve colours and meets, and may move the root. Turn $i$ allows at most $i$ vertices.
 
 Write $S$ for [Bracket.score](TreeThree/Bracket.lean), the formula converting a turn in the endgame into a length. Write $P(x)=S^{[x]}(x)$, with brackets denoting iteration. Start at the new upper bound $H$ and apply the formula as many times as the bound itself. The result still fits within the previous upper bound $U$.

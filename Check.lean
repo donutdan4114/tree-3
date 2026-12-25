@@ -2725,6 +2725,62 @@ import TreeThree
 #print axioms TreeThree.VectorWidth.capacity
 #print axioms TreeThree.VectorWidth.previous
 #print axioms TreeThree.VectorWidth.localGap
+#print axioms TreeThree.NestLetters.binaryAlphabet
+#print axioms TreeThree.NestLetters.alphabetStrong
+#check TreeThree.NestLetters.alphabet
+#print axioms TreeThree.NestLetters.alphabet
+#print axioms TreeThree.NestCost.openSpace
+#print axioms TreeThree.NestCost.closeSpace
+#print axioms TreeThree.NestCost.charge
+#print axioms TreeThree.NestCost.update
+#print axioms TreeThree.NestGrowth.vecGrow
+#print axioms TreeThree.NestGrowth.grow
+#print axioms TreeThree.NestGrowth.rise
+#print axioms TreeThree.NestGrowth.vecMono
+#print axioms TreeThree.NestGrowth.vecDepth
+#print axioms TreeThree.NestGrowth.hMono
+#print axioms TreeThree.NestGrowth.hDepth
+#print axioms TreeThree.NestGrowth.mono
+#print axioms TreeThree.NestGrowth.first
+#check TreeThree.NestGrowth.covers
+#print axioms TreeThree.NestGrowth.covers
+#print axioms TreeThree.NestRun.Fill.restrict
+#print axioms TreeThree.NestRun.Fill.absent
+#print axioms TreeThree.NestRun.Fill.record
+#print axioms TreeThree.NestRun.digits
+#check TreeThree.NestRun.stages
+#print axioms TreeThree.NestRun.stages
+#print axioms TreeThree.NestRun.seedBig
+#print axioms TreeThree.NestRun.phase
+#check TreeThree.NestRun.launch
+#print axioms TreeThree.NestRun.launch
+#check TreeThree.NestRun.bound
+#print axioms TreeThree.NestRun.bound
+#check TreeThree.NestRun.actual
+#print axioms TreeThree.NestRun.actual
+#print axioms TreeThree.NestWidth.old
+#print axioms TreeThree.NestWidth.earlier
+#print axioms TreeThree.NestWidth.previousBank
+#check TreeThree.NestWidth.firstPhase
+#print axioms TreeThree.NestWidth.firstPhase
+#print axioms TreeThree.NestWidth.ahead
+#print axioms TreeThree.NestWidth.floor
+#print axioms TreeThree.NestWidth.larger
+#print axioms TreeThree.NestWidth.large
+#print axioms TreeThree.NestWidth.firstBig
+#print axioms TreeThree.NestWidth.secondBig
+#print axioms TreeThree.NestWidth.budgetGain
+#print axioms TreeThree.NestWidth.rich
+#check TreeThree.NestWidth.surplus
+#print axioms TreeThree.NestWidth.surplus
+#print axioms TreeThree.NestWidth.firstStage
+#check TreeThree.NestWidth.reserve
+#print axioms TreeThree.NestWidth.reserve
+#print axioms TreeThree.NestWidth.budget
+#check TreeThree.NestWidth.capacity
+#print axioms TreeThree.NestWidth.capacity
+#print axioms TreeThree.NestWidth.previous
+#print axioms TreeThree.NestWidth.localGap
 #print axioms TreeThree.FullCode.fullSize
 #print axioms TreeThree.FullCode.fullIn
 #print axioms TreeThree.FullCode.fullStrict
